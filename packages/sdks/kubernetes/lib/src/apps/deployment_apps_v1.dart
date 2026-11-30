@@ -74,35 +74,35 @@ import 'deployment_status.dart';
 /// import pulumi_kubernetes as kubernetes
 ///
 /// deployment = kubernetes.apps.v1.Deployment("deployment",
-///     metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///         labels={
+///     metadata={
+///         "labels": {
 ///             "app": "nginx",
 ///         },
-///     ),
-///     spec=kubernetes.apps.v1.DeploymentSpecArgs(
-///         replicas=3,
-///         selector=kubernetes.meta.v1.LabelSelectorArgs(
-///             match_labels={
+///     },
+///     spec={
+///         "replicas": 3,
+///         "selector": {
+///             "match_labels": {
 ///                 "app": "nginx",
 ///             },
-///         ),
-///         template=kubernetes.core.v1.PodTemplateSpecArgs(
-///             metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///                 labels={
+///         },
+///         "template": {
+///             "metadata": {
+///                 "labels": {
 ///                     "app": "nginx",
 ///                 },
-///             ),
-///             spec=kubernetes.core.v1.PodSpecArgs(
-///                 containers=[kubernetes.core.v1.ContainerArgs(
-///                     image="nginx:1.14.2",
-///                     name="nginx",
-///                     ports=[kubernetes.core.v1.ContainerPortArgs(
-///                         container_port=80,
-///                     )],
-///                 )],
-///             ),
-///         ),
-///     ))
+///             },
+///             "spec": {
+///                 "containers": [{
+///                     "image": "nginx:1.14.2",
+///                     "name": "nginx",
+///                     "ports": [{
+///                         "container_port": 80,
+///                     }],
+///                 }],
+///             },
+///         },
+///     })
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -232,8 +232,10 @@ import 'deployment_status.dart';
 /// import com.pulumi.kubernetes.meta_v1.inputs.LabelSelectorArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.PodTemplateSpecArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.PodSpecArgs;
-/// import java.util.List;
+/// import com.pulumi.kubernetes.core_v1.inputs.ContainerArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.ContainerPortArgs;
 /// import java.util.ArrayList;
+/// import java.util.Arrays;
 /// import java.util.Map;
 /// import java.io.File;
 /// import java.nio.file.Files;
@@ -302,7 +304,7 @@ import 'deployment_status.dart';
 /// runtime: yaml
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     kubernetes = {
 ///       source = "pulumi/kubernetes"
@@ -311,22 +313,25 @@ import 'deployment_status.dart';
 /// }
 ///
 /// resource "kubernetes_apps_v1_deployment" "deployment" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   metadata = {
 ///     labels = {
-///       app = "nginx"
+///       "app" = "nginx"
 ///     }
 ///   }
 ///   spec = {
 ///     replicas = 3
 ///     selector = {
 ///       match_labels = {
-///         app = "nginx"
+///         "app" = "nginx"
 ///       }
 ///     }
 ///     template = {
 ///       metadata = {
 ///         labels = {
-///           app = "nginx"
+///           "app" = "nginx"
 ///         }
 ///       }
 ///       spec = {
@@ -388,36 +393,36 @@ import 'deployment_status.dart';
 /// import pulumi_kubernetes as kubernetes
 ///
 /// deployment = kubernetes.apps.v1.Deployment("deployment",
-///     metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///         labels={
+///     metadata={
+///         "labels": {
 ///             "app": "nginx",
 ///         },
-///         name="nginx-deployment",
-///     ),
-///     spec=kubernetes.apps.v1.DeploymentSpecArgs(
-///         replicas=3,
-///         selector=kubernetes.meta.v1.LabelSelectorArgs(
-///             match_labels={
+///         "name": "nginx-deployment",
+///     },
+///     spec={
+///         "replicas": 3,
+///         "selector": {
+///             "match_labels": {
 ///                 "app": "nginx",
 ///             },
-///         ),
-///         template=kubernetes.core.v1.PodTemplateSpecArgs(
-///             metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///                 labels={
+///         },
+///         "template": {
+///             "metadata": {
+///                 "labels": {
 ///                     "app": "nginx",
 ///                 },
-///             ),
-///             spec=kubernetes.core.v1.PodSpecArgs(
-///                 containers=[kubernetes.core.v1.ContainerArgs(
-///                     image="nginx:1.14.2",
-///                     name="nginx",
-///                     ports=[kubernetes.core.v1.ContainerPortArgs(
-///                         container_port=80,
-///                     )],
-///                 )],
-///             ),
-///         ),
-///     ))
+///             },
+///             "spec": {
+///                 "containers": [{
+///                     "image": "nginx:1.14.2",
+///                     "name": "nginx",
+///                     "ports": [{
+///                         "container_port": 80,
+///                     }],
+///                 }],
+///             },
+///         },
+///     })
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -549,8 +554,10 @@ import 'deployment_status.dart';
 /// import com.pulumi.kubernetes.meta_v1.inputs.LabelSelectorArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.PodTemplateSpecArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.PodSpecArgs;
-/// import java.util.List;
+/// import com.pulumi.kubernetes.core_v1.inputs.ContainerArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.ContainerPortArgs;
 /// import java.util.ArrayList;
+/// import java.util.Arrays;
 /// import java.util.Map;
 /// import java.io.File;
 /// import java.nio.file.Files;
@@ -621,7 +628,7 @@ import 'deployment_status.dart';
 /// runtime: yaml
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     kubernetes = {
 ///       source = "pulumi/kubernetes"
@@ -630,9 +637,12 @@ import 'deployment_status.dart';
 /// }
 ///
 /// resource "kubernetes_apps_v1_deployment" "deployment" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   metadata = {
 ///     labels = {
-///       app = "nginx"
+///       "app" = "nginx"
 ///     }
 ///     name = "nginx-deployment"
 ///   }
@@ -640,13 +650,13 @@ import 'deployment_status.dart';
 ///     replicas = 3
 ///     selector = {
 ///       match_labels = {
-///         app = "nginx"
+///         "app" = "nginx"
 ///       }
 ///     }
 ///     template = {
 ///       metadata = {
 ///         labels = {
-///           app = "nginx"
+///           "app" = "nginx"
 ///         }
 ///       }
 ///       spec = {
