@@ -60,29 +60,29 @@ import 'ingress_status.dart';
 /// import pulumi_kubernetes as kubernetes
 ///
 /// ingress = kubernetes.networking.v1.Ingress("ingress",
-///     metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///         annotations={
+///     metadata={
+///         "annotations": {
 ///             "nginx.ingress.kubernetes.io/rewrite-target": "/",
 ///         },
-///     ),
-///     spec=kubernetes.networking.v1.IngressSpecArgs(
-///         rules=[kubernetes.networking.v1.IngressRuleArgs(
-///             http=kubernetes.networking.v1.HTTPIngressRuleValueArgs(
-///                 paths=[kubernetes.networking.v1.HTTPIngressPathArgs(
-///                     backend=kubernetes.networking.v1.IngressBackendArgs(
-///                         service=kubernetes.networking.v1.IngressServiceBackendArgs(
-///                             name="test",
-///                             port=kubernetes.networking.v1.ServiceBackendPortArgs(
-///                                 number=80,
-///                             ),
-///                         ),
-///                     ),
-///                     path="/testpath",
-///                     path_type="Prefix",
-///                 )],
-///             ),
-///         )],
-///     ))
+///     },
+///     spec={
+///         "rules": [{
+///             "http": {
+///                 "paths": [{
+///                     "backend": {
+///                         "service": {
+///                             "name": "test",
+///                             "port": {
+///                                 "number": 80,
+///                             },
+///                         },
+///                     },
+///                     "path": "/testpath",
+///                     "path_type": "Prefix",
+///                 }],
+///             },
+///         }],
+///     })
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -194,8 +194,14 @@ import 'ingress_status.dart';
 /// import com.pulumi.kubernetes.networking.k8s.io_v1.IngressArgs;
 /// import com.pulumi.kubernetes.meta_v1.inputs.ObjectMetaArgs;
 /// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.IngressSpecArgs;
-/// import java.util.List;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.IngressRuleArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.HTTPIngressRuleValueArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.HTTPIngressPathArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.IngressBackendArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.IngressServiceBackendArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.ServiceBackendPortArgs;
 /// import java.util.ArrayList;
+/// import java.util.Arrays;
 /// import java.util.Map;
 /// import java.io.File;
 /// import java.nio.file.Files;
@@ -258,7 +264,7 @@ import 'ingress_status.dart';
 /// runtime: yaml
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     kubernetes = {
 ///       source = "pulumi/kubernetes"
@@ -267,6 +273,9 @@ import 'ingress_status.dart';
 /// }
 ///
 /// resource "kubernetes_networking.k8s.io_v1_ingress" "ingress" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   metadata = {
 ///     annotations = {
 ///       "nginx.ingress.kubernetes.io/rewrite-target" = "/"
@@ -332,30 +341,30 @@ import 'ingress_status.dart';
 /// import pulumi_kubernetes as kubernetes
 ///
 /// ingress = kubernetes.networking.v1.Ingress("ingress",
-///     metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///         annotations={
+///     metadata={
+///         "annotations": {
 ///             "nginx.ingress.kubernetes.io/rewrite-target": "/",
 ///         },
-///         name="minimal-ingress",
-///     ),
-///     spec=kubernetes.networking.v1.IngressSpecArgs(
-///         rules=[kubernetes.networking.v1.IngressRuleArgs(
-///             http=kubernetes.networking.v1.HTTPIngressRuleValueArgs(
-///                 paths=[kubernetes.networking.v1.HTTPIngressPathArgs(
-///                     backend=kubernetes.networking.v1.IngressBackendArgs(
-///                         service=kubernetes.networking.v1.IngressServiceBackendArgs(
-///                             name="test",
-///                             port=kubernetes.networking.v1.ServiceBackendPortArgs(
-///                                 number=80,
-///                             ),
-///                         ),
-///                     ),
-///                     path="/testpath",
-///                     path_type="Prefix",
-///                 )],
-///             ),
-///         )],
-///     ))
+///         "name": "minimal-ingress",
+///     },
+///     spec={
+///         "rules": [{
+///             "http": {
+///                 "paths": [{
+///                     "backend": {
+///                         "service": {
+///                             "name": "test",
+///                             "port": {
+///                                 "number": 80,
+///                             },
+///                         },
+///                     },
+///                     "path": "/testpath",
+///                     "path_type": "Prefix",
+///                 }],
+///             },
+///         }],
+///     })
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -469,8 +478,14 @@ import 'ingress_status.dart';
 /// import com.pulumi.kubernetes.networking.k8s.io_v1.IngressArgs;
 /// import com.pulumi.kubernetes.meta_v1.inputs.ObjectMetaArgs;
 /// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.IngressSpecArgs;
-/// import java.util.List;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.IngressRuleArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.HTTPIngressRuleValueArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.HTTPIngressPathArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.IngressBackendArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.IngressServiceBackendArgs;
+/// import com.pulumi.kubernetes.networking.k8s.io_v1.inputs.ServiceBackendPortArgs;
 /// import java.util.ArrayList;
+/// import java.util.Arrays;
 /// import java.util.Map;
 /// import java.io.File;
 /// import java.nio.file.Files;
@@ -535,7 +550,7 @@ import 'ingress_status.dart';
 /// runtime: yaml
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     kubernetes = {
 ///       source = "pulumi/kubernetes"
@@ -544,6 +559,9 @@ import 'ingress_status.dart';
 /// }
 ///
 /// resource "kubernetes_networking.k8s.io_v1_ingress" "ingress" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   metadata = {
 ///     annotations = {
 ///       "nginx.ingress.kubernetes.io/rewrite-target" = "/"
