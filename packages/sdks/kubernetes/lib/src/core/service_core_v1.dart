@@ -47,16 +47,16 @@ import 'service_status.dart';
 /// import pulumi
 /// import pulumi_kubernetes as kubernetes
 ///
-/// service = kubernetes.core.v1.Service("service", spec=kubernetes.core.v1.ServiceSpecArgs(
-///     ports=[kubernetes.core.v1.ServicePortArgs(
-///         port=80,
-///         protocol="TCP",
-///         target_port=9376,
-///     )],
-///     selector={
+/// service = kubernetes.core.v1.Service("service", spec={
+///     "ports": [{
+///         "port": 80,
+///         "protocol": "TCP",
+///         "target_port": 9376,
+///     }],
+///     "selector": {
 ///         "app": "MyApp",
 ///     },
-/// ))
+/// })
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -129,8 +129,9 @@ import 'service_status.dart';
 /// import com.pulumi.kubernetes.core_v1.Service;
 /// import com.pulumi.kubernetes.core_v1.ServiceArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.ServiceSpecArgs;
-/// import java.util.List;
+/// import com.pulumi.kubernetes.core_v1.inputs.ServicePortArgs;
 /// import java.util.ArrayList;
+/// import java.util.Arrays;
 /// import java.util.Map;
 /// import java.io.File;
 /// import java.nio.file.Files;
@@ -173,7 +174,7 @@ import 'service_status.dart';
 /// runtime: yaml
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     kubernetes = {
 ///       source = "pulumi/kubernetes"
@@ -182,6 +183,9 @@ import 'service_status.dart';
 /// }
 ///
 /// resource "kubernetes_core_v1_service" "service" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   spec = {
 ///     ports = [{
 ///       port        = 80
@@ -189,7 +193,7 @@ import 'service_status.dart';
 ///       target_port = 9376
 ///     }]
 ///     selector = {
-///       app = "MyApp"
+///       "app" = "MyApp"
 ///     }
 ///   }
 /// }
@@ -223,19 +227,19 @@ import 'service_status.dart';
 /// import pulumi_kubernetes as kubernetes
 ///
 /// service = kubernetes.core.v1.Service("service",
-///     metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///         name="my-service",
-///     ),
-///     spec=kubernetes.core.v1.ServiceSpecArgs(
-///         ports=[kubernetes.core.v1.ServicePortArgs(
-///             port=80,
-///             protocol="TCP",
-///             target_port=9376,
-///         )],
-///         selector={
+///     metadata={
+///         "name": "my-service",
+///     },
+///     spec={
+///         "ports": [{
+///             "port": 80,
+///             "protocol": "TCP",
+///             "target_port": 9376,
+///         }],
+///         "selector": {
 ///             "app": "MyApp",
 ///         },
-///     ))
+///     })
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -317,8 +321,9 @@ import 'service_status.dart';
 /// import com.pulumi.kubernetes.core_v1.ServiceArgs;
 /// import com.pulumi.kubernetes.meta_v1.inputs.ObjectMetaArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.ServiceSpecArgs;
-/// import java.util.List;
+/// import com.pulumi.kubernetes.core_v1.inputs.ServicePortArgs;
 /// import java.util.ArrayList;
+/// import java.util.Arrays;
 /// import java.util.Map;
 /// import java.io.File;
 /// import java.nio.file.Files;
@@ -366,7 +371,7 @@ import 'service_status.dart';
 /// runtime: yaml
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     kubernetes = {
 ///       source = "pulumi/kubernetes"
@@ -375,6 +380,9 @@ import 'service_status.dart';
 /// }
 ///
 /// resource "kubernetes_core_v1_service" "service" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   metadata = {
 ///     name = "my-service"
 ///   }
@@ -385,7 +393,7 @@ import 'service_status.dart';
 ///       target_port = 9376
 ///     }]
 ///     selector = {
-///       app = "MyApp"
+///       "app" = "MyApp"
 ///     }
 ///   }
 /// }
