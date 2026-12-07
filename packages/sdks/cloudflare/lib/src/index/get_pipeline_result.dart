@@ -15,6 +15,8 @@ class GetPipelineResult {
   final String? modifiedAt;
   /// Indicates the name of the Pipeline.
   final String? name;
+  /// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+  final bool? outdated;
   /// Specifies the public ID of the pipeline.
   final String? pipelineId;
   /// Specifies SQL for the Pipeline processing flow.
@@ -31,6 +33,7 @@ class GetPipelineResult {
   /// [id] Specifies the public ID of the pipeline.
   /// [modifiedAt] Optional.
   /// [name] Indicates the name of the Pipeline.
+  /// [outdated] Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
   /// [pipelineId] Specifies the public ID of the pipeline.
   /// [sql] Specifies SQL for the Pipeline processing flow.
   /// [status] Indicates the current status of the Pipeline.
@@ -42,6 +45,7 @@ class GetPipelineResult {
     this.id,
     this.modifiedAt,
     this.name,
+    this.outdated,
     this.pipelineId,
     this.sql,
     this.status,
@@ -56,6 +60,7 @@ class GetPipelineResult {
       'id': ?id,
       'modifiedAt': ?modifiedAt,
       'name': ?name,
+      'outdated': ?outdated,
       'pipelineId': ?pipelineId,
       'sql': ?sql,
       'status': ?status,
@@ -71,6 +76,7 @@ class GetPipelineResult {
       id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
       modifiedAt: (() { final guardedValue = map['modifiedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
       name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      outdated: (() { final guardedValue = map['outdated']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       pipelineId: (() { final guardedValue = map['pipelineId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       sql: (() { final guardedValue = map['sql']; if (guardedValue == null) return null; return guardedValue as String; })(),
       status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),

@@ -70,7 +70,7 @@ import 'pipeline_table.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -79,6 +79,9 @@ import 'pipeline_table.dart';
 /// }
 ///
 /// resource "cloudflare_pipeline" "example_pipeline" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id = "0123105f4ecef8ad9ca31a8372d0c353"
 ///   name       = "my_pipeline"
 ///   sql        = "insert into sink select * from source;"
@@ -140,6 +143,8 @@ class Pipeline extends pulumi.CustomResource {
   late final pulumi.Output<String> modifiedAt;
   /// Specifies the name of the Pipeline.
   late final pulumi.Output<String> name;
+  /// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+  late final pulumi.Output<bool> outdated;
   /// Specifies SQL for the Pipeline processing flow.
   late final pulumi.Output<String> sql;
   /// Indicates the current status of the Pipeline.
@@ -159,13 +164,14 @@ class Pipeline extends pulumi.CustomResource {
           'cloudflare:index/pipeline:Pipeline',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     failureReason = registerOutput<String>('failureReason');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
+    outdated = registerOutput<bool>('outdated');
     sql = registerOutput<String>('sql');
     status = registerOutput<String>('status');
     tables = registerOutput<List<PipelineTable>>('tables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineTable>(guardedValue, (value) => PipelineTable.fromMap((value as Map).cast<String, dynamic>())); });
@@ -200,6 +206,7 @@ class Pipeline extends pulumi.CustomResource {
     failureReason = registerOutput<String>('failureReason');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
+    outdated = registerOutput<bool>('outdated');
     sql = registerOutput<String>('sql');
     status = registerOutput<String>('status');
     tables = registerOutput<List<PipelineTable>>('tables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineTable>(guardedValue, (value) => PipelineTable.fromMap((value as Map).cast<String, dynamic>())); });
@@ -219,6 +226,7 @@ class Pipeline extends pulumi.CustomResource {
     failureReason = registerOutput<String>('failureReason');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
+    outdated = registerOutput<bool>('outdated');
     sql = registerOutput<String>('sql');
     status = registerOutput<String>('status');
     tables = registerOutput<List<PipelineTable>>('tables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineTable>(guardedValue, (value) => PipelineTable.fromMap((value as Map).cast<String, dynamic>())); });

@@ -7,8 +7,14 @@ import 'zero_trust_access_identity_provider_state.dart';
 
 /// Accepted Permissions
 ///
+/// - `Access: Identity Providers Read`
+/// - `Access: Identity Providers Write`
 /// - `Access: Organizations, Identity Providers, and Groups Read`
 /// - `Access: Organizations, Identity Providers, and Groups Write`
+/// - `Individual Access Identity Provider Admin`
+/// - `Individual Access Identity Provider Read`
+/// - `Zero Trust Read`
+/// - `Zero Trust Write`
 ///
 /// ## Example Usage
 ///
@@ -35,6 +41,7 @@ import 'zero_trust_access_identity_provider_state.dart';
 ///     name: "Widget Corps IDP",
 ///     type: "onetimepin",
 ///     zoneId: "zone_id",
+///     samlCertificateSetId: "c409ef44-e72c-41c8-8c0b-278c8a6f4fd8",
 ///     scimConfig: {
 ///         enabled: true,
 ///         identityUpdateBehavior: "automatic",
@@ -65,6 +72,7 @@ import 'zero_trust_access_identity_provider_state.dart';
 ///     name="Widget Corps IDP",
 ///     type="onetimepin",
 ///     zone_id="zone_id",
+///     saml_certificate_set_id="c409ef44-e72c-41c8-8c0b-278c8a6f4fd8",
 ///     scim_config={
 ///         "enabled": True,
 ///         "identity_update_behavior": "automatic",
@@ -101,6 +109,7 @@ import 'zero_trust_access_identity_provider_state.dart';
 ///         Name = "Widget Corps IDP",
 ///         Type = "onetimepin",
 ///         ZoneId = "zone_id",
+///         SamlCertificateSetId = "c409ef44-e72c-41c8-8c0b-278c8a6f4fd8",
 ///         ScimConfig = new Cloudflare.Inputs.ZeroTrustAccessIdentityProviderScimConfigArgs
 ///         {
 ///             Enabled = true,
@@ -137,9 +146,10 @@ import 'zero_trust_access_identity_provider_state.dart';
 /// 				Prompt:                   pulumi.String("login"),
 /// 				SupportGroups:            pulumi.Bool(true),
 /// 			},
-/// 			Name:   pulumi.String("Widget Corps IDP"),
-/// 			Type:   pulumi.String("onetimepin"),
-/// 			ZoneId: pulumi.String("zone_id"),
+/// 			Name:                 pulumi.String("Widget Corps IDP"),
+/// 			Type:                 pulumi.String("onetimepin"),
+/// 			ZoneId:               pulumi.String("zone_id"),
+/// 			SamlCertificateSetId: pulumi.String("c409ef44-e72c-41c8-8c0b-278c8a6f4fd8"),
 /// 			ScimConfig: &cloudflare.ZeroTrustAccessIdentityProviderScimConfigArgs{
 /// 				Enabled:                pulumi.Bool(true),
 /// 				IdentityUpdateBehavior: pulumi.String("automatic"),
@@ -155,7 +165,7 @@ import 'zero_trust_access_identity_provider_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -163,7 +173,10 @@ import 'zero_trust_access_identity_provider_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_zerotrustaccessidentityprovider" "example_zero_trust_access_identity_provider" {
+/// resource "cloudflare_zero_trust_access_identity_provider" "example_zero_trust_access_identity_provider" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   config = {
 ///     claims                     = ["email_verified", "preferred_username", "custom_claim_name"]
 ///     client_id                  = "<your client id>"
@@ -174,9 +187,10 @@ import 'zero_trust_access_identity_provider_state.dart';
 ///     prompt                     = "login"
 ///     support_groups             = true
 ///   }
-///   name    = "Widget Corps IDP"
-///   type    = "onetimepin"
-///   zone_id = "zone_id"
+///   name                    = "Widget Corps IDP"
+///   type                    = "onetimepin"
+///   zone_id                 = "zone_id"
+///   saml_certificate_set_id = "c409ef44-e72c-41c8-8c0b-278c8a6f4fd8"
 ///   scim_config = {
 ///     enabled                  = true
 ///     identity_update_behavior = "automatic"
@@ -225,6 +239,7 @@ import 'zero_trust_access_identity_provider_state.dart';
 ///             .name("Widget Corps IDP")
 ///             .type("onetimepin")
 ///             .zoneId("zone_id")
+///             .samlCertificateSetId("c409ef44-e72c-41c8-8c0b-278c8a6f4fd8")
 ///             .scimConfig(ZeroTrustAccessIdentityProviderScimConfigArgs.builder()
 ///                 .enabled(true)
 ///                 .identityUpdateBehavior("automatic")
@@ -257,6 +272,7 @@ import 'zero_trust_access_identity_provider_state.dart';
 ///       name: Widget Corps IDP
 ///       type: onetimepin
 ///       zoneId: zone_id
+///       samlCertificateSetId: c409ef44-e72c-41c8-8c0b-278c8a6f4fd8
 ///       scimConfig:
 ///         enabled: true
 ///         identityUpdateBehavior: automatic
@@ -289,7 +305,7 @@ class ZeroTrustAccessIdentityProvider extends pulumi.CustomResource {
   /// The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider.
   late final pulumi.Output<ZeroTrustAccessIdentityProviderScimConfig> scimConfig;
   /// The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/).
-  /// Available values: "onetimepin", "azureAD", "saml", "centrify", "facebook", "github", "google-apps", "google", "linkedin", "oidc", "okta", "onelogin", "pingone", "yandex", "cloudflare".
+  /// Available values: "onetimepin", "azureAD", "saml", "centrify", "facebook", "github", "google-apps", "google", "linkedin", "oidc", "duo", "okta", "onelogin", "pingone", "yandex", "cloudflare", "passkeys".
   late final pulumi.Output<String> type;
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
@@ -306,7 +322,7 @@ class ZeroTrustAccessIdentityProvider extends pulumi.CustomResource {
           'cloudflare:index/zeroTrustAccessIdentityProvider:ZeroTrustAccessIdentityProvider',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String?>('accountId');
     config = registerOutput<ZeroTrustAccessIdentityProviderConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessIdentityProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });

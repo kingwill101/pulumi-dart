@@ -103,7 +103,7 @@ import 'ruleset_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -112,17 +112,20 @@ import 'ruleset_state.dart';
 /// }
 ///
 /// resource "cloudflare_ruleset" "example_ruleset" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id     = "9f1839b6152d298aca64c4e906b6d074"
 ///   name        = "My ruleset"
 ///   phase       = "http_request_firewall_custom"
 ///   kind        = "root"
 ///   description = "A description for my ruleset."
-///   rules {
+///   rules = [{
 ///     description = "Block the request."
 ///     expression  = "ip.src ne 1.1.1.1"
 ///     action      = "block"
 ///     ref         = "my_rule"
-///   }
+///   }]
 /// }
 /// ```
 /// ```java
@@ -183,6 +186,111 @@ import 'ruleset_state.dart';
 /// ```
 ///
 ///
+/// ## Rules passed through a module variable
+///
+/// When `rules` reach this resource through a module variable with an object type,
+/// Terraform silently drops every attribute the type doesn't declare. Those fields
+/// arrive as `null`, and the plan shows them being removed, even right after
+/// `pulumi import`. Fields often missed this way include
+/// `action_parameters.phases`, `products`, `ruleset`, `rulesets` and `rules`, and
+/// `ratelimit.counting_expression`.
+///
+/// &gt; Don't apply a plan that shows these removals. The apply removes the fields
+/// from the live rules.
+///
+/// Declare every attribute your rules use in the variable's type:
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+///
+/// const config = new pulumi.Config();
+/// const rules = config.requireObject<Array<{action?: string, actionParameters?: {id?: string, phases?: Array<string>, products?: Array<string>, rules?: Record<string, Array<string>>, ruleset?: string, rulesets?: Array<string>}, description?: string, enabled?: boolean, expression?: string, ratelimit?: {characteristics?: Array<string>, countingExpression?: string, mitigationTimeout?: number, period?: number, requestsPerPeriod?: number}, ref?: string}>>("rules");
+/// ```
+/// ```python
+/// import pulumi
+///
+/// config = pulumi.Config()
+/// rules = config.require_object("rules")
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var config = new Config();
+///     var rules = config.RequireObject<Rules[]>("rules");
+/// });
+///
+/// public class Rules
+/// {
+///     public string action { get; set; }
+///     public dynamic actionParameters { get; set; }
+///     public string description { get; set; }
+///     public bool enabled { get; set; }
+///     public string expression { get; set; }
+///     public dynamic ratelimit { get; set; }
+///     public string ref { get; set; }
+/// }
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		cfg := config.New(ctx, "")
+/// 		rules := cfg.Require("rules")
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// variable "rules" {
+///   type = list(object({action=string, actionParameters=object({id=string, phases=list(string), products=list(string), rules=map(list(string)), ruleset=string, rulesets=list(string)}), description=string, enabled=bool, expression=string, ratelimit=object({characteristics=list(string), countingExpression=string, mitigationTimeout=number, period=number, requestsPerPeriod=number}), ref=string}))
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         final var config = ctx.config();
+///         final var rules = config.requireObject("rules", com.pulumi.core.TypeShape.list(Object.class));
+///     }
+/// }
+/// ```
+/// ```yaml
+/// configuration:
+///   rules:
+///     type: list<object>
+/// ```
+///
+///
+/// Or use `type = any` for the variable. To check, evaluate the rules value the
+/// module passes to this resource in `terraform console`. Dropped fields are
+/// missing from it.
+///
 /// ## Import
 ///
 /// ```sh
@@ -222,7 +330,7 @@ class Ruleset extends pulumi.CustomResource {
           'cloudflare:index/ruleset:Ruleset',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String?>('accountId');
     description = registerOutput<String>('description');

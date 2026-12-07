@@ -15,8 +15,18 @@ class NotificationPolicyFilters {
   final pulumi.Input<List<String>?>? airportCodes;
   /// Usage depends on specific alert type
   final pulumi.Input<List<String>?>? alertTriggerPreferences;
+  /// Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+  final pulumi.Input<List<String>?>? alertTriggerPreferencesLongWindows;
+  /// Usage depends on specific alert type. Takes at most one value, a number as a string.
+  final pulumi.Input<List<String>?>? alertTriggerPreferencesMinimumThresholds;
+  /// Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+  final pulumi.Input<List<String>?>? alertTriggerPreferencesOperators;
+  /// Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
+  final pulumi.Input<List<String>?>? alertTriggerPreferencesShortWindows;
   /// Usage depends on specific alert type
   final pulumi.Input<List<String>?>? alertTriggerPreferencesValues;
+  /// Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
+  final pulumi.Input<List<String>?>? checkIds;
   /// Used for configuring load*balancing*pool*enablement*alert
   final pulumi.Input<List<String>?>? enableds;
   /// Used for configuring pages*event*alert
@@ -27,6 +37,8 @@ class NotificationPolicyFilters {
   final pulumi.Input<List<String>?>? eventTypes;
   /// Used for configuring pages*event*alert
   final pulumi.Input<List<String>?>? events;
+  /// Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
+  final pulumi.Input<List<String>?>? executionIntervals;
   /// Usage depends on specific alert type
   final pulumi.Input<List<String>?>? groupBies;
   /// Used for configuring health*check*status_notification
@@ -59,6 +71,8 @@ class NotificationPolicyFilters {
   final pulumi.Input<List<String>?>? projectIds;
   /// Used for configuring advanced*ddos*attack*l4*alert
   final pulumi.Input<List<String>?>? protocols;
+  /// Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
+  final pulumi.Input<List<String>?>? queryIds;
   /// Usage depends on specific alert type
   final pulumi.Input<List<String>?>? queryTags;
   /// Used for configuring advanced*ddos*attack*l7*alert
@@ -69,6 +83,8 @@ class NotificationPolicyFilters {
   final pulumi.Input<List<String>?>? services;
   /// Usage depends on specific alert type
   final pulumi.Input<List<String>?>? slos;
+  /// Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+  final pulumi.Input<List<String>?>? sources;
   /// Used for configuring health*check*status_notification
   final pulumi.Input<List<String>?>? statuses;
   /// Used for configuring advanced*ddos*attack*l7*alert
@@ -77,6 +93,10 @@ class NotificationPolicyFilters {
   final pulumi.Input<List<String>?>? targetIps;
   /// Used for configuring advanced*ddos*attack*l7*alert
   final pulumi.Input<List<String>?>? targetZoneNames;
+  /// Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
+  final pulumi.Input<List<String>?>? tokenIds;
+  /// Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+  final pulumi.Input<List<String>?>? totalSpendDollars;
   /// Used for configuring traffic*anomalies*alert
   final pulumi.Input<List<String>?>? trafficExclusions;
   /// Used for configuring tunnel*health*event
@@ -97,12 +117,18 @@ class NotificationPolicyFilters {
   /// [affectedLocations] Used for configuring radar_notification
   /// [airportCodes] Used for configuring maintenance*event*notification
   /// [alertTriggerPreferences] Usage depends on specific alert type
+  /// [alertTriggerPreferencesLongWindows] Usage depends on specific alert type. Takes at most one value, a duration such as `4h`. custom*analytics requires it when alert*trigger*preferences is slo, zscore*spike, zscore*drop or zscore*spike*and*drop. There it must be at most 24h, and for the z-score types at least six times alert*trigger*preferences*short*window.
+  /// [alertTriggerPreferencesMinimumThresholds] Usage depends on specific alert type. Takes at most one value, a number as a string.
+  /// [alertTriggerPreferencesOperators] Used for configuring custom*analytics, which requires it. Takes exactly one value, the operator that compares the result with alert*trigger*preferences*value. It must be `&lt;` unless alert*trigger*preferences is threshold.
+  /// [alertTriggerPreferencesShortWindows] Usage depends on specific alert type. Takes at most one value, a duration such as `5m`. custom*analytics requires it, and it must be at least 1m there. queues*lag_alert requires it, at least 5m.
   /// [alertTriggerPreferencesValues] Usage depends on specific alert type
+  /// [checkIds] Used for configuring magic*endpoint*healthcheck*alert. Takes one or more health check IDs, each a UUID. That alert type requires check*id together with alert*trigger*preferences set to slo, a numeric alert*trigger*preferences_value, and selectors set to failures.
   /// [enableds] Used for configuring load*balancing*pool*enablement*alert
   /// [environments] Used for configuring pages*event*alert
   /// [eventSources] Used for configuring load*balancing*health_alert
   /// [eventTypes] Usage depends on specific alert type
   /// [events] Used for configuring pages*event*alert
+  /// [executionIntervals] Used for configuring custom*analytics when source is sql*api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as `5m`. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum. Removing it from the configuration while nothing else changes keeps the stored value.
   /// [groupBies] Usage depends on specific alert type
   /// [healthCheckIds] Used for configuring health*check*status_notification
   /// [incidentImpacts] Used for configuring incident_alert
@@ -119,15 +145,19 @@ class NotificationPolicyFilters {
   /// [products] Used for configuring billing*usage*alert
   /// [projectIds] Used for configuring pages*event*alert
   /// [protocols] Used for configuring advanced*ddos*attack*l4*alert
+  /// [queryIds] Used for configuring stakeout*saved*query*daily*digest*alert and stakeout*saved*query*immediate_alert, which require it. Takes exactly one value, the saved query ID.
   /// [queryTags] Usage depends on specific alert type
   /// [requestsPerSeconds] Used for configuring advanced*ddos*attack*l7*alert
   /// [selectors] Usage depends on specific alert type
   /// [services] Used for configuring clickhouse*alert*fw*ent*anomaly
   /// [slos] Usage depends on specific alert type
+  /// [sources] Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
   /// [statuses] Used for configuring health*check*status_notification
   /// [targetHostnames] Used for configuring advanced*ddos*attack*l7*alert
   /// [targetIps] Used for configuring advanced*ddos*attack*l4*alert
   /// [targetZoneNames] Used for configuring advanced*ddos*attack*l7*alert
+  /// [tokenIds] Access service token IDs to include for expiring*service*token_alert. Omit this property to include all current and future service tokens.
+  /// [totalSpendDollars] Used for configuring billing*budget*alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
   /// [trafficExclusions] Used for configuring traffic*anomalies*alert
   /// [tunnelIds] Used for configuring tunnel*health*event
   /// [tunnelNames] Usage depends on specific alert type
@@ -141,12 +171,18 @@ class NotificationPolicyFilters {
     this.affectedLocations,
     this.airportCodes,
     this.alertTriggerPreferences,
+    this.alertTriggerPreferencesLongWindows,
+    this.alertTriggerPreferencesMinimumThresholds,
+    this.alertTriggerPreferencesOperators,
+    this.alertTriggerPreferencesShortWindows,
     this.alertTriggerPreferencesValues,
+    this.checkIds,
     this.enableds,
     this.environments,
     this.eventSources,
     this.eventTypes,
     this.events,
+    this.executionIntervals,
     this.groupBies,
     this.healthCheckIds,
     this.incidentImpacts,
@@ -163,15 +199,19 @@ class NotificationPolicyFilters {
     this.products,
     this.projectIds,
     this.protocols,
+    this.queryIds,
     this.queryTags,
     this.requestsPerSeconds,
     this.selectors,
     this.services,
     this.slos,
+    this.sources,
     this.statuses,
     this.targetHostnames,
     this.targetIps,
     this.targetZoneNames,
+    this.tokenIds,
+    this.totalSpendDollars,
     this.trafficExclusions,
     this.tunnelIds,
     this.tunnelNames,
@@ -188,12 +228,18 @@ class NotificationPolicyFilters {
       'affectedLocations': ?affectedLocations,
       'airportCodes': ?airportCodes,
       'alertTriggerPreferences': ?alertTriggerPreferences,
+      'alertTriggerPreferencesLongWindows': ?alertTriggerPreferencesLongWindows,
+      'alertTriggerPreferencesMinimumThresholds': ?alertTriggerPreferencesMinimumThresholds,
+      'alertTriggerPreferencesOperators': ?alertTriggerPreferencesOperators,
+      'alertTriggerPreferencesShortWindows': ?alertTriggerPreferencesShortWindows,
       'alertTriggerPreferencesValues': ?alertTriggerPreferencesValues,
+      'checkIds': ?checkIds,
       'enableds': ?enableds,
       'environments': ?environments,
       'eventSources': ?eventSources,
       'eventTypes': ?eventTypes,
       'events': ?events,
+      'executionIntervals': ?executionIntervals,
       'groupBies': ?groupBies,
       'healthCheckIds': ?healthCheckIds,
       'incidentImpacts': ?incidentImpacts,
@@ -210,15 +256,19 @@ class NotificationPolicyFilters {
       'products': ?products,
       'projectIds': ?projectIds,
       'protocols': ?protocols,
+      'queryIds': ?queryIds,
       'queryTags': ?queryTags,
       'requestsPerSeconds': ?requestsPerSeconds,
       'selectors': ?selectors,
       'services': ?services,
       'slos': ?slos,
+      'sources': ?sources,
       'statuses': ?statuses,
       'targetHostnames': ?targetHostnames,
       'targetIps': ?targetIps,
       'targetZoneNames': ?targetZoneNames,
+      'tokenIds': ?tokenIds,
+      'totalSpendDollars': ?totalSpendDollars,
       'trafficExclusions': ?trafficExclusions,
       'tunnelIds': ?tunnelIds,
       'tunnelNames': ?tunnelNames,
@@ -236,12 +286,18 @@ class NotificationPolicyFilters {
       affectedLocations: (() { final guardedValue = map['affectedLocations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       airportCodes: (() { final guardedValue = map['airportCodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       alertTriggerPreferences: (() { final guardedValue = map['alertTriggerPreferences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      alertTriggerPreferencesLongWindows: (() { final guardedValue = map['alertTriggerPreferencesLongWindows']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      alertTriggerPreferencesMinimumThresholds: (() { final guardedValue = map['alertTriggerPreferencesMinimumThresholds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      alertTriggerPreferencesOperators: (() { final guardedValue = map['alertTriggerPreferencesOperators']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      alertTriggerPreferencesShortWindows: (() { final guardedValue = map['alertTriggerPreferencesShortWindows']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       alertTriggerPreferencesValues: (() { final guardedValue = map['alertTriggerPreferencesValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      checkIds: (() { final guardedValue = map['checkIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       enableds: (() { final guardedValue = map['enableds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       environments: (() { final guardedValue = map['environments']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       eventSources: (() { final guardedValue = map['eventSources']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       eventTypes: (() { final guardedValue = map['eventTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       events: (() { final guardedValue = map['events']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      executionIntervals: (() { final guardedValue = map['executionIntervals']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       groupBies: (() { final guardedValue = map['groupBies']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       healthCheckIds: (() { final guardedValue = map['healthCheckIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       incidentImpacts: (() { final guardedValue = map['incidentImpacts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
@@ -258,15 +314,19 @@ class NotificationPolicyFilters {
       products: (() { final guardedValue = map['products']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       projectIds: (() { final guardedValue = map['projectIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       protocols: (() { final guardedValue = map['protocols']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      queryIds: (() { final guardedValue = map['queryIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       queryTags: (() { final guardedValue = map['queryTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       requestsPerSeconds: (() { final guardedValue = map['requestsPerSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       selectors: (() { final guardedValue = map['selectors']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       services: (() { final guardedValue = map['services']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       slos: (() { final guardedValue = map['slos']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      sources: (() { final guardedValue = map['sources']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       statuses: (() { final guardedValue = map['statuses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       targetHostnames: (() { final guardedValue = map['targetHostnames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       targetIps: (() { final guardedValue = map['targetIps']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       targetZoneNames: (() { final guardedValue = map['targetZoneNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      tokenIds: (() { final guardedValue = map['tokenIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      totalSpendDollars: (() { final guardedValue = map['totalSpendDollars']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       trafficExclusions: (() { final guardedValue = map['trafficExclusions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       tunnelIds: (() { final guardedValue = map['tunnelIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       tunnelNames: (() { final guardedValue = map['tunnelNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),

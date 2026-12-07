@@ -3,6 +3,14 @@ import 'ai_search_namespace_args.dart';
 import 'ai_search_namespace_public_endpoint_params.dart';
 import 'ai_search_namespace_state.dart';
 
+/// Accepted Permissions
+///
+/// - `AI Search Metadata Read`
+/// - `AI Search Read`
+/// - `AI Search Write`
+/// - `Auto Rag Read`
+/// - `Auto Rag Write`
+///
 /// ## Import
 ///
 /// &gt; This resource does not currently support `pulumi import`.
@@ -27,7 +35,7 @@ class AiSearchNamespace extends pulumi.CustomResource {
           'cloudflare:index/aiSearchNamespace:AiSearchNamespace',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');

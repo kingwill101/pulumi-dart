@@ -11,6 +11,9 @@ import 'zero_trust_tunnel_cloudflared_config_state.dart';
 /// - `Cloudflare One Connectors Write`
 /// - `Cloudflare Tunnel Read`
 /// - `Cloudflare Tunnel Write`
+/// - `Connectivity Directory Admin`
+/// - `Connectivity Directory Bind`
+/// - `Connectivity Directory Read`
 ///
 /// ## Example Usage
 ///
@@ -287,7 +290,7 @@ import 'zero_trust_tunnel_cloudflared_config_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -295,35 +298,38 @@ import 'zero_trust_tunnel_cloudflared_config_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_zerotrusttunnelcloudflaredconfig" "example_zero_trust_tunnel_cloudflared_config" {
+/// resource "cloudflare_zero_trust_tunnel_cloudflared_config" "example_zero_trust_tunnel_cloudflared_config" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   tunnel_id  = "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
 ///   config = {
 ///     ingresses = [{
-///       "hostname" = "tunnel.example.com"
-///       "service"  = "https://localhost:8001"
-///       "originRequest" = {
-///         "access" = {
-///           "audTag"   = ["string"]
-///           "teamName" = "zero-trust-organization-name"
-///           "required" = false
+///       hostname = "tunnel.example.com"
+///       service  = "https://localhost:8001"
+///       origin_request = {
+///         access = {
+///           aud_tag   = ["string"]
+///           team_name = "zero-trust-organization-name"
+///           required  = false
 ///         }
-///         "caPool"                 = "caPool"
-///         "connectTimeout"         = 10
-///         "disableChunkedEncoding" = true
-///         "http2Origin"            = true
-///         "httpHostHeader"         = "httpHostHeader"
-///         "keepAliveConnections"   = 100
-///         "keepAliveTimeout"       = 90
-///         "matchSnItoHost"         = false
-///         "noHappyEyeballs"        = false
-///         "noTlsVerify"            = false
-///         "originServerName"       = "originServerName"
-///         "proxyType"              = "proxyType"
-///         "tcpKeepAlive"           = 30
-///         "tlsTimeout"             = 10
+///         ca_pool                  = "caPool"
+///         connect_timeout          = 10
+///         disable_chunked_encoding = true
+///         http2_origin             = true
+///         http_host_header         = "httpHostHeader"
+///         keep_alive_connections   = 100
+///         keep_alive_timeout       = 90
+///         match_sn_ito_host        = false
+///         no_happy_eyeballs        = false
+///         no_tls_verify            = false
+///         origin_server_name       = "originServerName"
+///         proxy_type               = "proxyType"
+///         tcp_keep_alive           = 30
+///         tls_timeout              = 10
 ///       }
-///       "path" = "subpath"
+///       path = "subpath"
 ///     }]
 ///     origin_request = {
 ///       access = {
@@ -498,7 +504,7 @@ class ZeroTrustTunnelCloudflaredConfig extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
   /// The tunnel configuration and ingress rules.
-  late final pulumi.Output<ZeroTrustTunnelCloudflaredConfigConfig> config;
+  late final pulumi.Output<ZeroTrustTunnelCloudflaredConfigConfig?> config;
   late final pulumi.Output<String> createdAt;
   /// Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel's configuration on the Zero Trust dashboard.
   /// Available values: "local", "cloudflare".
@@ -520,10 +526,10 @@ class ZeroTrustTunnelCloudflaredConfig extends pulumi.CustomResource {
           'cloudflare:index/zeroTrustTunnelCloudflaredConfig:ZeroTrustTunnelCloudflaredConfig',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelCloudflaredConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelCloudflaredConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdAt = registerOutput<String>('createdAt');
     source = registerOutput<String>('source');
     tunnelId = registerOutput<String>('tunnelId');
@@ -555,7 +561,7 @@ class ZeroTrustTunnelCloudflaredConfig extends pulumi.CustomResource {
           options ?? pulumi.CustomResourceOptions(),
         ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelCloudflaredConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelCloudflaredConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdAt = registerOutput<String>('createdAt');
     source = registerOutput<String>('source');
     tunnelId = registerOutput<String>('tunnelId');
@@ -572,7 +578,7 @@ class ZeroTrustTunnelCloudflaredConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelCloudflaredConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<ZeroTrustTunnelCloudflaredConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustTunnelCloudflaredConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdAt = registerOutput<String>('createdAt');
     source = registerOutput<String>('source');
     tunnelId = registerOutput<String>('tunnelId');

@@ -2,6 +2,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'zero_trust_gateway_certificate_args.dart';
 import 'zero_trust_gateway_certificate_state.dart';
 
+/// Accepted Permissions
+///
+/// - `Zero Trust Read`
+/// - `Zero Trust Write`
+///
 /// ## Example Usage
 ///
 ///
@@ -11,6 +16,7 @@ import 'zero_trust_gateway_certificate_state.dart';
 ///
 /// const exampleZeroTrustGatewayCertificate = new cloudflare.ZeroTrustGatewayCertificate("example_zero_trust_gateway_certificate", {
 ///     accountId: "699d98642c564d2e855e9661899b7252",
+///     region: "wnam",
 ///     validityPeriodDays: 1826,
 /// });
 /// ```
@@ -20,6 +26,7 @@ import 'zero_trust_gateway_certificate_state.dart';
 ///
 /// example_zero_trust_gateway_certificate = cloudflare.ZeroTrustGatewayCertificate("example_zero_trust_gateway_certificate",
 ///     account_id="699d98642c564d2e855e9661899b7252",
+///     region="wnam",
 ///     validity_period_days=1826)
 /// ```
 /// ```csharp
@@ -33,6 +40,7 @@ import 'zero_trust_gateway_certificate_state.dart';
 ///     var exampleZeroTrustGatewayCertificate = new Cloudflare.ZeroTrustGatewayCertificate("example_zero_trust_gateway_certificate", new()
 ///     {
 ///         AccountId = "699d98642c564d2e855e9661899b7252",
+///         Region = "wnam",
 ///         ValidityPeriodDays = 1826,
 ///     });
 ///
@@ -50,6 +58,7 @@ import 'zero_trust_gateway_certificate_state.dart';
 /// 	pulumi.Run(func(ctx *pulumi.Context) error {
 /// 		_, err := cloudflare.NewZeroTrustGatewayCertificate(ctx, "example_zero_trust_gateway_certificate", &cloudflare.ZeroTrustGatewayCertificateArgs{
 /// 			AccountId:          pulumi.String("699d98642c564d2e855e9661899b7252"),
+/// 			Region:             pulumi.String("wnam"),
 /// 			ValidityPeriodDays: pulumi.Int(1826),
 /// 		})
 /// 		if err != nil {
@@ -60,7 +69,7 @@ import 'zero_trust_gateway_certificate_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -68,8 +77,12 @@ import 'zero_trust_gateway_certificate_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_zerotrustgatewaycertificate" "example_zero_trust_gateway_certificate" {
+/// resource "cloudflare_zero_trust_gateway_certificate" "example_zero_trust_gateway_certificate" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id           = "699d98642c564d2e855e9661899b7252"
+///   region               = "wnam"
 ///   validity_period_days = 1826
 /// }
 /// ```
@@ -96,6 +109,7 @@ import 'zero_trust_gateway_certificate_state.dart';
 ///     public static void stack(Context ctx) {
 ///         var exampleZeroTrustGatewayCertificate = new ZeroTrustGatewayCertificate("exampleZeroTrustGatewayCertificate", ZeroTrustGatewayCertificateArgs.builder()
 ///             .accountId("699d98642c564d2e855e9661899b7252")
+///             .region("wnam")
 ///             .validityPeriodDays(1826)
 ///             .build());
 ///
@@ -109,6 +123,7 @@ import 'zero_trust_gateway_certificate_state.dart';
 ///     name: example_zero_trust_gateway_certificate
 ///     properties:
 ///       accountId: 699d98642c564d2e855e9661899b7252
+///       region: wnam
 ///       validityPeriodDays: 1826
 /// ```
 ///
@@ -119,6 +134,7 @@ import 'zero_trust_gateway_certificate_state.dart';
 /// $ pulumi import cloudflare:index/zeroTrustGatewayCertificate:ZeroTrustGatewayCertificate example '<account_id>/<certificate_id>'
 /// ```
 class ZeroTrustGatewayCertificate extends pulumi.CustomResource {
+  /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
   /// Whether to activate the certificate on Cloudflare's edge. When true, the certificate will be activated. When false, the certificate will be deactivated at the edge. This is a Terraform-only field and does not appear in the API response. Monitor `bindingStatus` for the activation status. Once a certificate is activated, you may use the certificate to intercept traffic
   late final pulumi.Output<bool?> activate;
@@ -137,12 +153,14 @@ class ZeroTrustGatewayCertificate extends pulumi.CustomResource {
   late final pulumi.Output<String> issuerOrg;
   /// Provide the entire issuer field of the certificate (read-only).
   late final pulumi.Output<String> issuerRaw;
+  /// Pin the generated certificate authority's key material to one of the account's selected Data Localization Suite regions. **Important**: This field is only settable during certificate creation. Certificates become immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+  late final pulumi.Output<String> region;
   /// Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed.
   /// Available values: "custom", "gatewayManaged".
   late final pulumi.Output<String> type;
   late final pulumi.Output<String> updatedAt;
   late final pulumi.Output<String> uploadedOn;
-  /// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation.  Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
+  /// Sets the certificate validity period in days (range: 1-10,950 days / ~30 years). Defaults to 1,825 days (5 years). **Important**: This field is only settable during the certificate creation. Certificates becomes immutable after creation - use the `/activate` and `/deactivate` endpoints to manage certificate lifecycle.
   late final pulumi.Output<int?> validityPeriodDays;
 
   /// Creates a new [ZeroTrustGatewayCertificate].
@@ -157,7 +175,7 @@ class ZeroTrustGatewayCertificate extends pulumi.CustomResource {
           'cloudflare:index/zeroTrustGatewayCertificate:ZeroTrustGatewayCertificate',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     activate = registerOutput<bool?>('activate');
@@ -169,6 +187,7 @@ class ZeroTrustGatewayCertificate extends pulumi.CustomResource {
     inUse = registerOutput<bool>('inUse');
     issuerOrg = registerOutput<String>('issuerOrg');
     issuerRaw = registerOutput<String>('issuerRaw');
+    region = registerOutput<String>('region');
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     uploadedOn = registerOutput<String>('uploadedOn');
@@ -209,6 +228,7 @@ class ZeroTrustGatewayCertificate extends pulumi.CustomResource {
     inUse = registerOutput<bool>('inUse');
     issuerOrg = registerOutput<String>('issuerOrg');
     issuerRaw = registerOutput<String>('issuerRaw');
+    region = registerOutput<String>('region');
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     uploadedOn = registerOutput<String>('uploadedOn');
@@ -234,6 +254,7 @@ class ZeroTrustGatewayCertificate extends pulumi.CustomResource {
     inUse = registerOutput<bool>('inUse');
     issuerOrg = registerOutput<String>('issuerOrg');
     issuerRaw = registerOutput<String>('issuerRaw');
+    region = registerOutput<String>('region');
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     uploadedOn = registerOutput<String>('uploadedOn');

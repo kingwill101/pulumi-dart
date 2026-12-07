@@ -7,7 +7,7 @@ class GetGoogleTagGatewayResult {
   final bool? enabled;
   /// Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
   final String? endpoint;
-  /// Hides the original client IP address from Google when enabled.
+  /// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
   final bool? hideOriginalIp;
   /// Identifier.
   final String? id;
@@ -21,7 +21,7 @@ class GetGoogleTagGatewayResult {
   /// Creates a new [GetGoogleTagGatewayResult].
   /// [enabled] Enables or disables Google Tag Gateway for this zone.
   /// [endpoint] Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
-  /// [hideOriginalIp] Hides the original client IP address from Google when enabled.
+  /// [hideOriginalIp] Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
   /// [id] Identifier.
   /// [measurementId] Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
   /// [setUpTag] Set up the associated Google Tag on the zone automatically when enabled.

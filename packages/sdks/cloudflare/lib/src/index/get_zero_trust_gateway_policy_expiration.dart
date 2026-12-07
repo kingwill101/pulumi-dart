@@ -7,13 +7,13 @@ class GetZeroTrustGatewayPolicyExpiration {
   final pulumi.Input<int> duration;
   /// Indicates whether the policy is expired.
   final pulumi.Input<bool> expired;
-  /// Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+  /// Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
   final pulumi.Input<String> expiresAt;
 
   /// Creates a new [GetZeroTrustGatewayPolicyExpiration].
   /// [duration] Defines the default duration a policy active in minutes. Must set in order to use the `resetExpiration` endpoint on this rule.
   /// [expired] Indicates whether the policy is expired.
-  /// [expiresAt] Show the timestamp when the policy expires and stops applying.  The value must follow RFC 3339 and include a UTC offset.  The system accepts non-zero offsets but converts them to the equivalent UTC+00:00  value and returns timestamps with a trailing Z. Expiration policies ignore client  timezones and expire globally at the specified expiresAt time.
+  /// [expiresAt] Show the timestamp when the policy expires and stops applying. The value must follow RFC 3339 and include a UTC offset. The system accepts non-zero offsets but converts them to the equivalent UTC+00:00 value and returns timestamps with a trailing Z. Expiration policies ignore client timezones and expire globally at the specified expiresAt time.
   const GetZeroTrustGatewayPolicyExpiration({
     required this.duration,
     required this.expired,
@@ -30,7 +30,7 @@ class GetZeroTrustGatewayPolicyExpiration {
 
   factory GetZeroTrustGatewayPolicyExpiration.fromMap(Map<String, dynamic> map) {
     return GetZeroTrustGatewayPolicyExpiration(
-      duration: pulumi.Input.fromValue((map['duration'] as num).toInt()),
+      duration: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['duration'])),
       expired: pulumi.Input.fromValue(map['expired'] as bool),
       expiresAt: pulumi.Input.fromValue(map['expiresAt'] as String),
     );

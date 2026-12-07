@@ -10,7 +10,7 @@ class EmailRoutingRuleState {
   final pulumi.Input<List<EmailRoutingRuleAction>?>? actions;
   /// Routing rule status.
   final pulumi.Input<bool?>? enabled;
-  /// Matching patterns to forward to your actions.
+  /// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
   final pulumi.Input<List<EmailRoutingRuleMatcher>?>? matchers;
   /// Routing rule name.
   final pulumi.Input<String?>? name;
@@ -32,7 +32,7 @@ class EmailRoutingRuleState {
   /// Creates a new [EmailRoutingRuleState].
   /// [actions] List actions patterns.
   /// [enabled] Routing rule status.
-  /// [matchers] Matching patterns to forward to your actions.
+  /// [matchers] Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
   /// [name] Routing rule name.
   /// [ownerWorkerTag] Public tag (script_tag) of the Worker that owns this rule. Required when
   /// [priority] Priority of the routing rule.
