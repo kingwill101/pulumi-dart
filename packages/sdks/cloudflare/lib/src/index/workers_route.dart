@@ -4,6 +4,7 @@ import 'workers_route_state.dart';
 
 /// Accepted Permissions
 ///
+/// - `Workers Metadata Read-Only`
 /// - `Workers Routes Read`
 /// - `Workers Routes Write`
 ///
@@ -69,7 +70,7 @@ import 'workers_route_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -77,7 +78,10 @@ import 'workers_route_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_workersroute" "example_workers_route" {
+/// resource "cloudflare_workers_route" "example_workers_route" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   pattern = "example.com/*"
 ///   script  = "my-workers-script"
@@ -150,7 +154,7 @@ class WorkersRoute extends pulumi.CustomResource {
           'cloudflare:index/workersRoute:WorkersRoute',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     pattern = registerOutput<String>('pattern');
     script = registerOutput<String?>('script');

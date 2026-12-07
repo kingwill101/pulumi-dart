@@ -13,6 +13,7 @@ import 'teams_account_settings_fips.dart';
 import 'teams_account_settings_host_selector.dart';
 import 'teams_account_settings_inspection.dart';
 import 'teams_account_settings_protocol_detection.dart';
+import 'teams_account_settings_regions.dart';
 import 'teams_account_settings_sandbox.dart';
 import 'teams_account_settings_tls_decrypt.dart';
 
@@ -43,6 +44,8 @@ class TeamsAccountSettings {
   final pulumi.Input<int?>? maxTtlSecs;
   /// Specify whether to detect protocols from the initial bytes of client traffic.
   final pulumi.Input<TeamsAccountSettingsProtocolDetection?>? protocolDetection;
+  /// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+  final pulumi.Input<Map<String, TeamsAccountSettingsRegions>?>? regions;
   /// Specify whether to enable the sandbox.
   final pulumi.Input<TeamsAccountSettingsSandbox?>? sandbox;
   /// Specify whether to inspect encrypted HTTP traffic.
@@ -62,6 +65,7 @@ class TeamsAccountSettings {
   /// [inspection] Define the proxy inspection mode.
   /// [maxTtlSecs] Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `maxTtl` setting.
   /// [protocolDetection] Specify whether to detect protocols from the initial bytes of client traffic.
+  /// [regions] Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
   /// [sandbox] Specify whether to enable the sandbox.
   /// [tlsDecrypt] Specify whether to inspect encrypted HTTP traffic.
   const TeamsAccountSettings({
@@ -78,6 +82,7 @@ class TeamsAccountSettings {
     this.inspection,
     this.maxTtlSecs,
     this.protocolDetection,
+    this.regions,
     this.sandbox,
     this.tlsDecrypt,
   });
@@ -97,6 +102,7 @@ class TeamsAccountSettings {
       'inspection': ?pulumi.Input.mapOptionalInputValue<TeamsAccountSettingsInspection, Map<String, dynamic>>(inspection, (value) => value.toMap()),
       'maxTtlSecs': ?maxTtlSecs,
       'protocolDetection': ?pulumi.Input.mapOptionalInputValue<TeamsAccountSettingsProtocolDetection, Map<String, dynamic>>(protocolDetection, (value) => value.toMap()),
+      'regions': ?pulumi.Input.mapOptionalInputValue<Map<String, TeamsAccountSettingsRegions>, Map<String, Map<String, dynamic>>>(regions, (value) => pulumi.Input.encodeMapValues<TeamsAccountSettingsRegions, Map<String, dynamic>>(value, (value) => value.toMap())),
       'sandbox': ?pulumi.Input.mapOptionalInputValue<TeamsAccountSettingsSandbox, Map<String, dynamic>>(sandbox, (value) => value.toMap()),
       'tlsDecrypt': ?pulumi.Input.mapOptionalInputValue<TeamsAccountSettingsTlsDecrypt, Map<String, dynamic>>(tlsDecrypt, (value) => value.toMap()),
     };
@@ -115,8 +121,9 @@ class TeamsAccountSettings {
       fips: (() { final guardedValue = map['fips']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TeamsAccountSettingsFips.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       hostSelector: (() { final guardedValue = map['hostSelector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TeamsAccountSettingsHostSelector.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       inspection: (() { final guardedValue = map['inspection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TeamsAccountSettingsInspection.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      maxTtlSecs: (() { final guardedValue = map['maxTtlSecs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toInt()); })(),
+      maxTtlSecs: (() { final guardedValue = map['maxTtlSecs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       protocolDetection: (() { final guardedValue = map['protocolDetection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TeamsAccountSettingsProtocolDetection.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<TeamsAccountSettingsRegions>(guardedValue, (value) => TeamsAccountSettingsRegions.fromMap((value as Map).cast<String, dynamic>()))); })(),
       sandbox: (() { final guardedValue = map['sandbox']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TeamsAccountSettingsSandbox.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       tlsDecrypt: (() { final guardedValue = map['tlsDecrypt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TeamsAccountSettingsTlsDecrypt.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
     );

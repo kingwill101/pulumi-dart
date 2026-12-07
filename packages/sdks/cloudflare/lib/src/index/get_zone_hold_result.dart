@@ -7,7 +7,7 @@ class GetZoneHoldResult {
   final String? holdAfter;
   /// Identifier.
   final String? id;
-  final String? includeSubdomains;
+  final bool? includeSubdomains;
   /// Identifier.
   final String? zoneId;
 
@@ -40,7 +40,7 @@ class GetZoneHoldResult {
       hold: (() { final guardedValue = map['hold']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       holdAfter: (() { final guardedValue = map['holdAfter']; if (guardedValue == null) return null; return guardedValue as String; })(),
       id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      includeSubdomains: (() { final guardedValue = map['includeSubdomains']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      includeSubdomains: (() { final guardedValue = map['includeSubdomains']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
     );
   }

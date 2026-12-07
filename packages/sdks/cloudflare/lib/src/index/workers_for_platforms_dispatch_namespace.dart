@@ -4,6 +4,11 @@ import 'workers_for_platforms_dispatch_namespace_state.dart';
 
 /// Accepted Permissions
 ///
+/// - `Workers Admin`
+/// - `Workers Content Read-Only`
+/// - `Workers Editor`
+/// - `Workers Metadata Read-Only`
+/// - `Workers Namespace Admin`
 /// - `Workers Scripts Read`
 /// - `Workers Scripts Write`
 /// - `Workers Tail Read`
@@ -18,6 +23,7 @@ import 'workers_for_platforms_dispatch_namespace_state.dart';
 /// const exampleWorkersForPlatformsDispatchNamespace = new cloudflare.WorkersForPlatformsDispatchNamespace("example_workers_for_platforms_dispatch_namespace", {
 ///     accountId: "023e105f4ecef8ad9ca31a8372d0c353",
 ///     name: "my-dispatch-namespace",
+///     trustedWorkers: false,
 /// });
 /// ```
 /// ```python
@@ -26,7 +32,8 @@ import 'workers_for_platforms_dispatch_namespace_state.dart';
 ///
 /// example_workers_for_platforms_dispatch_namespace = cloudflare.WorkersForPlatformsDispatchNamespace("example_workers_for_platforms_dispatch_namespace",
 ///     account_id="023e105f4ecef8ad9ca31a8372d0c353",
-///     name="my-dispatch-namespace")
+///     name="my-dispatch-namespace",
+///     trusted_workers=False)
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -40,6 +47,7 @@ import 'workers_for_platforms_dispatch_namespace_state.dart';
 ///     {
 ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
 ///         Name = "my-dispatch-namespace",
+///         TrustedWorkers = false,
 ///     });
 ///
 /// });
@@ -55,8 +63,9 @@ import 'workers_for_platforms_dispatch_namespace_state.dart';
 /// func main() {
 /// 	pulumi.Run(func(ctx *pulumi.Context) error {
 /// 		_, err := cloudflare.NewWorkersForPlatformsDispatchNamespace(ctx, "example_workers_for_platforms_dispatch_namespace", &cloudflare.WorkersForPlatformsDispatchNamespaceArgs{
-/// 			AccountId: pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
-/// 			Name:      pulumi.String("my-dispatch-namespace"),
+/// 			AccountId:      pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
+/// 			Name:           pulumi.String("my-dispatch-namespace"),
+/// 			TrustedWorkers: pulumi.Bool(false),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -66,7 +75,7 @@ import 'workers_for_platforms_dispatch_namespace_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -74,9 +83,13 @@ import 'workers_for_platforms_dispatch_namespace_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_workersforplatformsdispatchnamespace" "example_workers_for_platforms_dispatch_namespace" {
-///   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
-///   name       = "my-dispatch-namespace"
+/// resource "cloudflare_workers_for_platforms_dispatch_namespace" "example_workers_for_platforms_dispatch_namespace" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   account_id      = "023e105f4ecef8ad9ca31a8372d0c353"
+///   name            = "my-dispatch-namespace"
+///   trusted_workers = false
 /// }
 /// ```
 /// ```java
@@ -103,6 +116,7 @@ import 'workers_for_platforms_dispatch_namespace_state.dart';
 ///         var exampleWorkersForPlatformsDispatchNamespace = new WorkersForPlatformsDispatchNamespace("exampleWorkersForPlatformsDispatchNamespace", WorkersForPlatformsDispatchNamespaceArgs.builder()
 ///             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
 ///             .name("my-dispatch-namespace")
+///             .trustedWorkers(false)
 ///             .build());
 ///
 ///     }
@@ -116,6 +130,7 @@ import 'workers_for_platforms_dispatch_namespace_state.dart';
 ///     properties:
 ///       accountId: 023e105f4ecef8ad9ca31a8372d0c353
 ///       name: my-dispatch-namespace
+///       trustedWorkers: false
 /// ```
 ///
 ///
@@ -158,7 +173,7 @@ class WorkersForPlatformsDispatchNamespace extends pulumi.CustomResource {
           'cloudflare:index/workersForPlatformsDispatchNamespace:WorkersForPlatformsDispatchNamespace',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     createdBy = registerOutput<String>('createdBy');

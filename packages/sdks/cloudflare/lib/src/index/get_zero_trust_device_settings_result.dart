@@ -18,6 +18,8 @@ class GetZeroTrustDeviceSettingsResult {
   final bool? gatewayProxyEnabled;
   /// Enable gateway proxy filtering on UDP.
   final bool? gatewayUdpProxyEnabled;
+  /// The ID of this resource.
+  final String? id;
   /// Enable installation of cloudflare managed root certificate.
   final bool? rootCertificateInstallationEnabled;
   /// Enable using CGNAT virtual IPv4.
@@ -32,6 +34,7 @@ class GetZeroTrustDeviceSettingsResult {
   /// [externalEmergencySignalUrl] The HTTPS URL from which to fetch the emergency disconnect signal. Must use HTTPS and have an IPv4 or IPv6 address as the host.
   /// [gatewayProxyEnabled] Enable gateway proxy filtering on TCP.
   /// [gatewayUdpProxyEnabled] Enable gateway proxy filtering on UDP.
+  /// [id] The ID of this resource.
   /// [rootCertificateInstallationEnabled] Enable installation of cloudflare managed root certificate.
   /// [useZtVirtualIp] Enable using CGNAT virtual IPv4.
   const GetZeroTrustDeviceSettingsResult({
@@ -43,6 +46,7 @@ class GetZeroTrustDeviceSettingsResult {
     this.externalEmergencySignalUrl,
     this.gatewayProxyEnabled,
     this.gatewayUdpProxyEnabled,
+    this.id,
     this.rootCertificateInstallationEnabled,
     this.useZtVirtualIp,
   });
@@ -57,6 +61,7 @@ class GetZeroTrustDeviceSettingsResult {
       'externalEmergencySignalUrl': ?externalEmergencySignalUrl,
       'gatewayProxyEnabled': ?gatewayProxyEnabled,
       'gatewayUdpProxyEnabled': ?gatewayUdpProxyEnabled,
+      'id': ?id,
       'rootCertificateInstallationEnabled': ?rootCertificateInstallationEnabled,
       'useZtVirtualIp': ?useZtVirtualIp,
     };
@@ -72,6 +77,7 @@ class GetZeroTrustDeviceSettingsResult {
       externalEmergencySignalUrl: (() { final guardedValue = map['externalEmergencySignalUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
       gatewayProxyEnabled: (() { final guardedValue = map['gatewayProxyEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       gatewayUdpProxyEnabled: (() { final guardedValue = map['gatewayUdpProxyEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
       rootCertificateInstallationEnabled: (() { final guardedValue = map['rootCertificateInstallationEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       useZtVirtualIp: (() { final guardedValue = map['useZtVirtualIp']; if (guardedValue == null) return null; return guardedValue as bool; })(),
     );

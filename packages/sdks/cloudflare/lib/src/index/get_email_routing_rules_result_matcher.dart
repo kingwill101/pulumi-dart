@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetEmailRoutingRulesResultMatcher {
-  /// Field for type matcher.
+  /// Field for type matcher. Required for `literal` matchers, and must be `to`.
   /// Available values: "to".
   final pulumi.Input<String> field;
   /// Type of matcher.
@@ -13,7 +13,7 @@ class GetEmailRoutingRulesResultMatcher {
   final pulumi.Input<String> value;
 
   /// Creates a new [GetEmailRoutingRulesResultMatcher].
-  /// [field] Field for type matcher.
+  /// [field] Field for type matcher. Required for `literal` matchers, and must be `to`.
   /// [type] Type of matcher.
   /// [value] Value for matcher.
   const GetEmailRoutingRulesResultMatcher({

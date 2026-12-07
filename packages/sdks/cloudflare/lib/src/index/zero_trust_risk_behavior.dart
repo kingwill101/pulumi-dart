@@ -16,11 +16,12 @@ import 'zero_trust_risk_behavior_state.dart';
 /// import * as cloudflare from "@pulumi/cloudflare";
 ///
 /// const exampleZeroTrustRiskBehavior = new cloudflare.ZeroTrustRiskBehavior("example_zero_trust_risk_behavior", {
-///     accountId: "account_id",
+///     accountId: "0ee7ea44703746e777422a5a11d797b9",
 ///     behaviors: {
 ///         foo: {
 ///             enabled: true,
-///             riskLevel: "low",
+///             points: 50,
+///             riskLevel: "info",
 ///         },
 ///     },
 /// });
@@ -30,11 +31,12 @@ import 'zero_trust_risk_behavior_state.dart';
 /// import pulumi_cloudflare as cloudflare
 ///
 /// example_zero_trust_risk_behavior = cloudflare.ZeroTrustRiskBehavior("example_zero_trust_risk_behavior",
-///     account_id="account_id",
+///     account_id="0ee7ea44703746e777422a5a11d797b9",
 ///     behaviors={
 ///         "foo": {
 ///             "enabled": True,
-///             "risk_level": "low",
+///             "points": 50,
+///             "risk_level": "info",
 ///         },
 ///     })
 /// ```
@@ -48,13 +50,14 @@ import 'zero_trust_risk_behavior_state.dart';
 /// {
 ///     var exampleZeroTrustRiskBehavior = new Cloudflare.ZeroTrustRiskBehavior("example_zero_trust_risk_behavior", new()
 ///     {
-///         AccountId = "account_id",
+///         AccountId = "0ee7ea44703746e777422a5a11d797b9",
 ///         Behaviors =
 ///         {
 ///             { "foo", new Cloudflare.Inputs.ZeroTrustRiskBehaviorBehaviorsArgs
 ///             {
 ///                 Enabled = true,
-///                 RiskLevel = "low",
+///                 Points = 50,
+///                 RiskLevel = "info",
 ///             } },
 ///         },
 ///     });
@@ -72,11 +75,12 @@ import 'zero_trust_risk_behavior_state.dart';
 /// func main() {
 /// 	pulumi.Run(func(ctx *pulumi.Context) error {
 /// 		_, err := cloudflare.NewZeroTrustRiskBehavior(ctx, "example_zero_trust_risk_behavior", &cloudflare.ZeroTrustRiskBehaviorArgs{
-/// 			AccountId: pulumi.String("account_id"),
+/// 			AccountId: pulumi.String("0ee7ea44703746e777422a5a11d797b9"),
 /// 			Behaviors: cloudflare.ZeroTrustRiskBehaviorBehaviorsMap{
 /// 				"foo": &cloudflare.ZeroTrustRiskBehaviorBehaviorsArgs{
 /// 					Enabled:   pulumi.Bool(true),
-/// 					RiskLevel: pulumi.String("low"),
+/// 					Points:    pulumi.Int(50),
+/// 					RiskLevel: pulumi.String("info"),
 /// 				},
 /// 			},
 /// 		})
@@ -88,7 +92,7 @@ import 'zero_trust_risk_behavior_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -96,12 +100,16 @@ import 'zero_trust_risk_behavior_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_zerotrustriskbehavior" "example_zero_trust_risk_behavior" {
-///   account_id = "account_id"
+/// resource "cloudflare_zero_trust_risk_behavior" "example_zero_trust_risk_behavior" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   account_id = "0ee7ea44703746e777422a5a11d797b9"
 ///   behaviors = {
 ///     "foo" = {
 ///       enabled    = true
-///       risk_level = "low"
+///       points     = 50
+///       risk_level = "info"
 ///     }
 ///   }
 /// }
@@ -129,10 +137,11 @@ import 'zero_trust_risk_behavior_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var exampleZeroTrustRiskBehavior = new ZeroTrustRiskBehavior("exampleZeroTrustRiskBehavior", ZeroTrustRiskBehaviorArgs.builder()
-///             .accountId("account_id")
+///             .accountId("0ee7ea44703746e777422a5a11d797b9")
 ///             .behaviors(Map.of("foo", ZeroTrustRiskBehaviorBehaviorsArgs.builder()
 ///                 .enabled(true)
-///                 .riskLevel("low")
+///                 .points(50)
+///                 .riskLevel("info")
 ///                 .build()))
 ///             .build());
 ///
@@ -145,11 +154,12 @@ import 'zero_trust_risk_behavior_state.dart';
 ///     type: cloudflare:ZeroTrustRiskBehavior
 ///     name: example_zero_trust_risk_behavior
 ///     properties:
-///       accountId: account_id
+///       accountId: 0ee7ea44703746e777422a5a11d797b9
 ///       behaviors:
 ///         foo:
 ///           enabled: true
-///           riskLevel: low
+///           points: 50
+///           riskLevel: info
 /// ```
 ///
 ///
@@ -158,6 +168,7 @@ import 'zero_trust_risk_behavior_state.dart';
 /// &gt; This resource does not currently support `pulumi import`.
 class ZeroTrustRiskBehavior extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+  /// Settings for each behavior to update, keyed by behavior ID.
   late final pulumi.Output<Map<String, ZeroTrustRiskBehaviorBehaviors>> behaviors;
 
   /// Creates a new [ZeroTrustRiskBehavior].
@@ -172,7 +183,7 @@ class ZeroTrustRiskBehavior extends pulumi.CustomResource {
           'cloudflare:index/zeroTrustRiskBehavior:ZeroTrustRiskBehavior',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     behaviors = registerOutput<Map<String, ZeroTrustRiskBehaviorBehaviors>>('behaviors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<ZeroTrustRiskBehaviorBehaviors>(guardedValue, (value) => ZeroTrustRiskBehaviorBehaviors.fromMap((value as Map).cast<String, dynamic>())); });

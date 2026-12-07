@@ -2,9 +2,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'ai_search_token_args.dart';
 import 'ai_search_token_state.dart';
 
+/// Accepted Permissions
+///
+/// - `AI Search Metadata Read`
+/// - `AI Search Read`
+/// - `AI Search Write`
+/// - `Auto Rag Read`
+/// - `Auto Rag Write`
+///
 /// ## Import
 ///
-/// &gt; This resource does not currently support `pulumi import`.
+/// ```sh
+/// $ pulumi import cloudflare:index/aiSearchToken:AiSearchToken example '<account_id>/<id>'
+/// ```
 class AiSearchToken extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> cfApiId;
@@ -29,7 +39,7 @@ class AiSearchToken extends pulumi.CustomResource {
           'cloudflare:index/aiSearchToken:AiSearchToken',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
           additionalSecretOutputs: const ['cfApiKey'],
         ) {
     accountId = registerOutput<String>('accountId');

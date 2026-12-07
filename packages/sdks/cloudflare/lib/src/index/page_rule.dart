@@ -5,11 +5,17 @@ import 'page_rule_state.dart';
 
 /// Accepted Permissions
 ///
+/// - `Access: Apps Read`
+/// - `Access: Apps Revoke`
+/// - `Access: Apps Write`
 /// - `Access: Apps and Policies Read`
 /// - `Access: Apps and Policies Revoke`
 /// - `Access: Apps and Policies Write`
 /// - `Access: Mutual TLS Certificates Write`
 /// - `Access: Organizations, Identity Providers, and Groups Write`
+/// - `Access: Policies Read`
+/// - `Access: Policies Write`
+/// - `Account Abuse Protection PII Read`
 /// - `Analytics Read`
 /// - `Apps Write`
 /// - `Cache Purge`
@@ -21,14 +27,26 @@ import 'page_rule_state.dart';
 /// - `Load Balancers Write`
 /// - `Logs Read`
 /// - `Logs Write`
+/// - `Observability Read`
+/// - `Observability Write`
 /// - `Page Rules Read`
 /// - `Page Rules Write`
+/// - `Precursor Read`
+/// - `Precursor Write`
+/// - `Registrar Domains Admin`
+/// - `Registrar Domains Read`
+/// - `Registrar Sandbox Domains Admin`
+/// - `Registrar Sandbox Domains Read`
 /// - `SSL and Certificates Read`
 /// - `SSL and Certificates Write`
 /// - `Stream Read`
 /// - `Stream Write`
 /// - `Trust and Safety Read`
 /// - `Trust and Safety Write`
+/// - `Workers Admin`
+/// - `Workers Content Read-Only`
+/// - `Workers Editor`
+/// - `Workers Metadata Read-Only`
 /// - `Workers Routes Read`
 /// - `Workers Routes Write`
 /// - `Workers Scripts Read`
@@ -38,6 +56,9 @@ import 'page_rule_state.dart';
 /// - `Zaraz Read`
 /// - `Zero Trust: PII Read`
 /// - `Zone Read`
+/// - `Zone Security Center Insights Read`
+/// - `Zone Security Center Insights Write`
+/// - `Zone Security Insights Partner Assets Read`
 /// - `Zone Settings Read`
 /// - `Zone Settings Write`
 /// - `Zone Write`
@@ -134,7 +155,7 @@ import 'page_rule_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -142,7 +163,10 @@ import 'page_rule_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_pagerule" "example_page_rule" {
+/// resource "cloudflare_page_rule" "example_page_rule" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id  = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   target   = "example.com/*"
 ///   priority = 1
@@ -247,7 +271,7 @@ class PageRule extends pulumi.CustomResource {
           'cloudflare:index/pageRule:PageRule',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     actions = registerOutput<PageRuleActions>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PageRuleActions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdOn = registerOutput<String>('createdOn');

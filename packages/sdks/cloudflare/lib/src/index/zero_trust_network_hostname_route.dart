@@ -75,7 +75,7 @@ import 'zero_trust_network_hostname_route_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -83,7 +83,10 @@ import 'zero_trust_network_hostname_route_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_zerotrustnetworkhostnameroute" "example_zero_trust_network_hostname_route" {
+/// resource "cloudflare_zero_trust_network_hostname_route" "example_zero_trust_network_hostname_route" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id = "699d98642c564d2e855e9661899b7252"
 ///   comment    = "example comment"
 ///   hostname   = "office-1.local"
@@ -143,7 +146,7 @@ class ZeroTrustNetworkHostnameRoute extends pulumi.CustomResource {
   /// Cloudflare account ID
   late final pulumi.Output<String> accountId;
   /// An optional description of the hostname route.
-  late final pulumi.Output<String?> comment;
+  late final pulumi.Output<String> comment;
   /// Timestamp of when the resource was created.
   late final pulumi.Output<String> createdAt;
   /// Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
@@ -170,10 +173,10 @@ class ZeroTrustNetworkHostnameRoute extends pulumi.CustomResource {
           'cloudflare:index/zeroTrustNetworkHostnameRoute:ZeroTrustNetworkHostnameRoute',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
-    comment = registerOutput<String?>('comment');
+    comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
     deletedAt = registerOutput<String>('deletedAt');
     hostname = registerOutput<String?>('hostname');
@@ -207,7 +210,7 @@ class ZeroTrustNetworkHostnameRoute extends pulumi.CustomResource {
           options ?? pulumi.CustomResourceOptions(),
         ) {
     accountId = registerOutput<String>('accountId');
-    comment = registerOutput<String?>('comment');
+    comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
     deletedAt = registerOutput<String>('deletedAt');
     hostname = registerOutput<String?>('hostname');
@@ -226,7 +229,7 @@ class ZeroTrustNetworkHostnameRoute extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    comment = registerOutput<String?>('comment');
+    comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
     deletedAt = registerOutput<String>('deletedAt');
     hostname = registerOutput<String?>('hostname');

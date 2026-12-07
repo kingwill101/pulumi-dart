@@ -3,6 +3,11 @@ import 'zero_trust_gateway_settings_args.dart';
 import 'zero_trust_gateway_settings_settings.dart';
 import 'zero_trust_gateway_settings_state.dart';
 
+/// Accepted Permissions
+///
+/// - `Zero Trust Read`
+/// - `Zero Trust Write`
+///
 /// ## Example Usage
 ///
 ///
@@ -70,6 +75,16 @@ import 'zero_trust_gateway_settings_state.dart';
 ///         maxTtlSecs: 3600,
 ///         protocolDetection: {
 ///             enabled: true,
+///         },
+///         regions: {
+///             wnam: {
+///                 tlsDecrypt: {
+///                     enabled: true,
+///                 },
+///                 certificate: {
+///                     id: "d1b364c5-1311-466e-a194-f0e943e0799f",
+///                 },
+///             },
 ///         },
 ///         sandbox: {
 ///             enabled: true,
@@ -145,6 +160,16 @@ import 'zero_trust_gateway_settings_state.dart';
 ///         "max_ttl_secs": 3600,
 ///         "protocol_detection": {
 ///             "enabled": True,
+///         },
+///         "regions": {
+///             "wnam": {
+///                 "tls_decrypt": {
+///                     "enabled": True,
+///                 },
+///                 "certificate": {
+///                     "id": "d1b364c5-1311-466e-a194-f0e943e0799f",
+///                 },
+///             },
 ///         },
 ///         "sandbox": {
 ///             "enabled": True,
@@ -239,6 +264,20 @@ import 'zero_trust_gateway_settings_state.dart';
 ///             {
 ///                 Enabled = true,
 ///             },
+///             Regions =
+///             {
+///                 { "wnam", new Cloudflare.Inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs
+///                 {
+///                     TlsDecrypt = new Cloudflare.Inputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs
+///                     {
+///                         Enabled = true,
+///                     },
+///                     Certificate = new Cloudflare.Inputs.ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs
+///                     {
+///                         Id = "d1b364c5-1311-466e-a194-f0e943e0799f",
+///                     },
+///                 } },
+///             },
 ///             Sandbox = new Cloudflare.Inputs.ZeroTrustGatewaySettingsSettingsSandboxArgs
 ///             {
 ///                 Enabled = true,
@@ -324,6 +363,16 @@ import 'zero_trust_gateway_settings_state.dart';
 /// 				ProtocolDetection: &cloudflare.ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs{
 /// 					Enabled: pulumi.Bool(true),
 /// 				},
+/// 				Regions: cloudflare.ZeroTrustGatewaySettingsSettingsRegionsMap{
+/// 					"wnam": &cloudflare.ZeroTrustGatewaySettingsSettingsRegionsArgs{
+/// 						TlsDecrypt: &cloudflare.ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs{
+/// 							Enabled: pulumi.Bool(true),
+/// 						},
+/// 						Certificate: &cloudflare.ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs{
+/// 							Id: pulumi.String("d1b364c5-1311-466e-a194-f0e943e0799f"),
+/// 						},
+/// 					},
+/// 				},
 /// 				Sandbox: &cloudflare.ZeroTrustGatewaySettingsSettingsSandboxArgs{
 /// 					Enabled:        pulumi.Bool(true),
 /// 					FallbackAction: pulumi.String("allow"),
@@ -341,7 +390,7 @@ import 'zero_trust_gateway_settings_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -349,7 +398,10 @@ import 'zero_trust_gateway_settings_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_zerotrustgatewaysettings" "example_zero_trust_gateway_settings" {
+/// resource "cloudflare_zero_trust_gateway_settings" "example_zero_trust_gateway_settings" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id = "699d98642c564d2e855e9661899b7252"
 ///   settings = {
 ///     activity_log = {
@@ -410,6 +462,16 @@ import 'zero_trust_gateway_settings_state.dart';
 ///     protocol_detection = {
 ///       enabled = true
 ///     }
+///     regions = {
+///       "wnam" = {
+///         tls_decrypt = {
+///           enabled = true
+///         }
+///         certificate = {
+///           id = "d1b364c5-1311-466e-a194-f0e943e0799f"
+///         }
+///       }
+///     }
 ///     sandbox = {
 ///       enabled         = true
 ///       fallback_action = "allow"
@@ -442,6 +504,9 @@ import 'zero_trust_gateway_settings_state.dart';
 /// import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsHostSelectorArgs;
 /// import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsInspectionArgs;
 /// import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs;
+/// import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsArgs;
+/// import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs;
+/// import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs;
 /// import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsSandboxArgs;
 /// import com.pulumi.cloudflare.inputs.ZeroTrustGatewaySettingsSettingsTlsDecryptArgs;
 /// import java.util.ArrayList;
@@ -518,6 +583,14 @@ import 'zero_trust_gateway_settings_state.dart';
 ///                 .protocolDetection(ZeroTrustGatewaySettingsSettingsProtocolDetectionArgs.builder()
 ///                     .enabled(true)
 ///                     .build())
+///                 .regions(Map.of("wnam", ZeroTrustGatewaySettingsSettingsRegionsArgs.builder()
+///                     .tlsDecrypt(ZeroTrustGatewaySettingsSettingsRegionsTlsDecryptArgs.builder()
+///                         .enabled(true)
+///                         .build())
+///                     .certificate(ZeroTrustGatewaySettingsSettingsRegionsCertificateArgs.builder()
+///                         .id("d1b364c5-1311-466e-a194-f0e943e0799f")
+///                         .build())
+///                     .build()))
 ///                 .sandbox(ZeroTrustGatewaySettingsSettingsSandboxArgs.builder()
 ///                     .enabled(true)
 ///                     .fallbackAction("allow")
@@ -584,6 +657,12 @@ import 'zero_trust_gateway_settings_state.dart';
 ///         maxTtlSecs: 3600
 ///         protocolDetection:
 ///           enabled: true
+///         regions:
+///           wnam:
+///             tlsDecrypt:
+///               enabled: true
+///             certificate:
+///               id: d1b364c5-1311-466e-a194-f0e943e0799f
 ///         sandbox:
 ///           enabled: true
 ///           fallbackAction: allow
@@ -598,6 +677,7 @@ import 'zero_trust_gateway_settings_state.dart';
 /// $ pulumi import cloudflare:index/zeroTrustGatewaySettings:ZeroTrustGatewaySettings example '<account_id>'
 /// ```
 class ZeroTrustGatewaySettings extends pulumi.CustomResource {
+  /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
   /// Specify account settings.
@@ -616,7 +696,7 @@ class ZeroTrustGatewaySettings extends pulumi.CustomResource {
           'cloudflare:index/zeroTrustGatewaySettings:ZeroTrustGatewaySettings',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');

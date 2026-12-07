@@ -8,8 +8,11 @@ import 'ai_gateway_dynamic_routing_version.dart';
 
 /// Accepted Permissions
 ///
+/// - `AI Gateway Metadata Read`
 /// - `AI Gateway Read`
 /// - `AI Gateway Write`
+/// - `AI Search Index Engine`
+/// - `Auto Rag Write Run Engine`
 ///
 /// ## Example Usage
 ///
@@ -30,7 +33,7 @@ import 'ai_gateway_dynamic_routing_version.dart';
 ///         },
 ///         type: "start",
 ///     }],
-///     name: "name",
+///     name: "x",
 /// });
 /// ```
 /// ```python
@@ -49,7 +52,7 @@ import 'ai_gateway_dynamic_routing_version.dart';
 ///         },
 ///         "type": "start",
 ///     }],
-///     name="name")
+///     name="x")
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -78,7 +81,7 @@ import 'ai_gateway_dynamic_routing_version.dart';
 ///                 Type = "start",
 ///             },
 ///         },
-///         Name = "name",
+///         Name = "x",
 ///     });
 ///
 /// });
@@ -107,7 +110,7 @@ import 'ai_gateway_dynamic_routing_version.dart';
 /// 					Type: pulumi.String("start"),
 /// 				},
 /// 			},
-/// 			Name: pulumi.String("name"),
+/// 			Name: pulumi.String("x"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -117,7 +120,7 @@ import 'ai_gateway_dynamic_routing_version.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -125,10 +128,13 @@ import 'ai_gateway_dynamic_routing_version.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_aigatewaydynamicrouting" "example_ai_gateway_dynamic_routing" {
+/// resource "cloudflare_ai_gateway_dynamic_routing" "example_ai_gateway_dynamic_routing" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id = "0d37909e38d3e99c29fa2cd343ac421a"
 ///   gateway_id = "54442216"
-///   elements {
+///   elements = [{
 ///     id = "id"
 ///     outputs = {
 ///       next = {
@@ -136,8 +142,8 @@ import 'ai_gateway_dynamic_routing_version.dart';
 ///       }
 ///     }
 ///     type = "start"
-///   }
-///   name = "name"
+///   }]
+///   name = "x"
 /// }
 /// ```
 /// ```java
@@ -176,7 +182,7 @@ import 'ai_gateway_dynamic_routing_version.dart';
 ///                     .build())
 ///                 .type("start")
 ///                 .build())
-///             .name("name")
+///             .name("x")
 ///             .build());
 ///
 ///     }
@@ -196,7 +202,7 @@ import 'ai_gateway_dynamic_routing_version.dart';
 ///             next:
 ///               elementId: elementId
 ///           type: start
-///       name: name
+///       name: x
 /// ```
 ///
 ///
@@ -229,7 +235,7 @@ class AiGatewayDynamicRouting extends pulumi.CustomResource {
           'cloudflare:index/aiGatewayDynamicRouting:AiGatewayDynamicRouting',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');

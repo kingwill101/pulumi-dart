@@ -9,11 +9,12 @@ import 'risk_behavior_behaviors.dart';
 /// {@macro pulumi_index_risk_behavior_risk_behavior_args_doc}
 class RiskBehaviorArgs {
   final pulumi.Input<String> accountId;
+  /// Settings for each behavior to update, keyed by behavior ID.
   final pulumi.Input<Map<String, RiskBehaviorBehaviors>> behaviors;
 
   /// Creates a new [RiskBehaviorArgs].
   /// [accountId] Required.
-  /// [behaviors] Required.
+  /// [behaviors] Settings for each behavior to update, keyed by behavior ID.
   const RiskBehaviorArgs({
     required this.accountId,
     required this.behaviors,

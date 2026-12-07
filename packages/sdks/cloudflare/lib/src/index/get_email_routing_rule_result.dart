@@ -14,7 +14,7 @@ class GetEmailRoutingRuleResult {
   final GetEmailRoutingRuleFilter? filter;
   /// Routing rule identifier.
   final String? id;
-  /// Matching patterns to forward to your actions.
+  /// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
   final List<GetEmailRoutingRuleMatcher>? matchers;
   /// Routing rule name.
   final String? name;
@@ -37,7 +37,7 @@ class GetEmailRoutingRuleResult {
   /// [enabled] Routing rule status.
   /// [filter] Optional.
   /// [id] Routing rule identifier.
-  /// [matchers] Matching patterns to forward to your actions.
+  /// [matchers] Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
   /// [name] Routing rule name.
   /// [priority] Priority of the routing rule.
   /// [ruleIdentifier] Routing rule identifier.

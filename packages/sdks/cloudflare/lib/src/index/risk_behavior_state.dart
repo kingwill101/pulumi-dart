@@ -6,11 +6,12 @@ import 'risk_behavior_behaviors.dart';
 /// Input properties used for looking up and filtering RiskBehavior resources.
 class RiskBehaviorState {
   final pulumi.Input<String?>? accountId;
+  /// Settings for each behavior to update, keyed by behavior ID.
   final pulumi.Input<Map<String, RiskBehaviorBehaviors>?>? behaviors;
 
   /// Creates a new [RiskBehaviorState].
   /// [accountId] Optional.
-  /// [behaviors] Optional.
+  /// [behaviors] Settings for each behavior to update, keyed by behavior ID.
   const RiskBehaviorState({
     this.accountId,
     this.behaviors,

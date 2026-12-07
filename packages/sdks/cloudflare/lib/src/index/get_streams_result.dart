@@ -16,8 +16,13 @@ class GetStreamsResult {
   final pulumi.Input<String> created;
   /// A user-defined identifier for the media creator.
   final pulumi.Input<String> creator;
+  /// The account's unique customer code.
+  final pulumi.Input<String> customerCode;
   /// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
   final pulumi.Input<double> duration;
+  /// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+  /// Available values: "default", "previewFirst".
+  final pulumi.Input<String> encodingMode;
   final pulumi.Input<GetStreamsResultInput> input;
   /// The live input ID used to upload a video with Stream Live.
   final pulumi.Input<String> liveInput;
@@ -32,6 +37,9 @@ class GetStreamsResult {
   final pulumi.Input<GetStreamsResultPlayback> playback;
   /// The video's preview page URI. This field is omitted until encoding is complete.
   final pulumi.Input<String> preview;
+  /// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+  /// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+  final pulumi.Input<String> previewStatus;
   /// Public details for the video including title, share link, channel link, and logo.
   final pulumi.Input<GetStreamsResultPublicDetails> publicDetails;
   /// Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -63,7 +71,9 @@ class GetStreamsResult {
   /// [clippedFrom] The unique identifier of the source video this video was clipped from.
   /// [created] The date and time the media item was created.
   /// [creator] A user-defined identifier for the media creator.
+  /// [customerCode] The account's unique customer code.
   /// [duration] The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
+  /// [encodingMode] Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
   /// [input] Required.
   /// [liveInput] The live input ID used to upload a video with Stream Live.
   /// [maxDurationSeconds] The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown.
@@ -72,6 +82,7 @@ class GetStreamsResult {
   /// [modified] The date and time the media item was last modified.
   /// [playback] Required.
   /// [preview] The video's preview page URI. This field is omitted until encoding is complete.
+  /// [previewStatus] Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
   /// [publicDetails] Public details for the video including title, share link, channel link, and logo.
   /// [readyToStream] Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
   /// [readyToStreamAt] Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -90,7 +101,9 @@ class GetStreamsResult {
     required this.clippedFrom,
     required this.created,
     required this.creator,
+    required this.customerCode,
     required this.duration,
+    required this.encodingMode,
     required this.input,
     required this.liveInput,
     required this.maxDurationSeconds,
@@ -99,6 +112,7 @@ class GetStreamsResult {
     required this.modified,
     required this.playback,
     required this.preview,
+    required this.previewStatus,
     required this.publicDetails,
     required this.readyToStream,
     required this.readyToStreamAt,
@@ -120,7 +134,9 @@ class GetStreamsResult {
       'clippedFrom': clippedFrom,
       'created': created,
       'creator': creator,
+      'customerCode': customerCode,
       'duration': duration,
+      'encodingMode': encodingMode,
       'input': pulumi.Input.mapInputValue<GetStreamsResultInput, Map<String, dynamic>>(input, (value) => value.toMap()),
       'liveInput': liveInput,
       'maxDurationSeconds': maxDurationSeconds,
@@ -129,6 +145,7 @@ class GetStreamsResult {
       'modified': modified,
       'playback': pulumi.Input.mapInputValue<GetStreamsResultPlayback, Map<String, dynamic>>(playback, (value) => value.toMap()),
       'preview': preview,
+      'previewStatus': previewStatus,
       'publicDetails': pulumi.Input.mapInputValue<GetStreamsResultPublicDetails, Map<String, dynamic>>(publicDetails, (value) => value.toMap()),
       'readyToStream': readyToStream,
       'readyToStreamAt': readyToStreamAt,
@@ -151,15 +168,18 @@ class GetStreamsResult {
       clippedFrom: pulumi.Input.fromValue(map['clippedFrom'] as String),
       created: pulumi.Input.fromValue(map['created'] as String),
       creator: pulumi.Input.fromValue(map['creator'] as String),
+      customerCode: pulumi.Input.fromValue(map['customerCode'] as String),
       duration: pulumi.Input.fromValue((map['duration'] as num).toDouble()),
+      encodingMode: pulumi.Input.fromValue(map['encodingMode'] as String),
       input: pulumi.Input.fromValue(GetStreamsResultInput.fromMap((map['input']! as Map).cast<String, dynamic>())),
       liveInput: pulumi.Input.fromValue(map['liveInput'] as String),
-      maxDurationSeconds: pulumi.Input.fromValue((map['maxDurationSeconds'] as num).toInt()),
-      maxSizeBytes: pulumi.Input.fromValue((map['maxSizeBytes'] as num).toInt()),
+      maxDurationSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxDurationSeconds'])),
+      maxSizeBytes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxSizeBytes'])),
       meta: pulumi.Input.fromValue(map['meta'] as String),
       modified: pulumi.Input.fromValue(map['modified'] as String),
       playback: pulumi.Input.fromValue(GetStreamsResultPlayback.fromMap((map['playback']! as Map).cast<String, dynamic>())),
       preview: pulumi.Input.fromValue(map['preview'] as String),
+      previewStatus: pulumi.Input.fromValue(map['previewStatus'] as String),
       publicDetails: pulumi.Input.fromValue(GetStreamsResultPublicDetails.fromMap((map['publicDetails']! as Map).cast<String, dynamic>())),
       readyToStream: pulumi.Input.fromValue(map['readyToStream'] as bool),
       readyToStreamAt: pulumi.Input.fromValue(map['readyToStreamAt'] as String),

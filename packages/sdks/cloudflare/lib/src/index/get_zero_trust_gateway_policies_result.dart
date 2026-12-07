@@ -7,7 +7,7 @@ import 'get_zero_trust_gateway_policies_result_schedule.dart';
 
 class GetZeroTrustGatewayPoliciesResult {
   /// Specify the action to perform when the associated traffic, identity, and device posture expressions either absent or evaluate to `true`.
-  /// Available values: "on", "off", "allow", "block", "scan", "noscan", "safesearch", "ytrestricted", "isolate", "noisolate", "override", "l4Override", "egress", "resolve", "quarantine", "redirect".
+  /// Available values: "on", "off", "allow", "block", "scan", "noscan", "safesearch", "ytrestricted", "isolate", "noisolate", "override", "l4Override", "egress", "resolve", "quarantine", "redirect", "forward".
   final pulumi.Input<String> action;
   final pulumi.Input<String> createdAt;
   /// Indicate the date of deletion, if any.
@@ -18,7 +18,7 @@ class GetZeroTrustGatewayPoliciesResult {
   final pulumi.Input<String> devicePosture;
   /// Specify whether the rule is enabled.
   final pulumi.Input<bool> enabled;
-  /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+  /// Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
   final pulumi.Input<GetZeroTrustGatewayPoliciesResultExpiration> expiration;
   /// Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
   final pulumi.Input<List<String>> filters;
@@ -55,7 +55,7 @@ class GetZeroTrustGatewayPoliciesResult {
   /// [description] Specify the rule description.
   /// [devicePosture] Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
   /// [enabled] Specify whether the rule is enabled.
-  /// [expiration] Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This  does not apply to HTTP or network policies. Settable only for `dns` rules.
+  /// [expiration] Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's `schedule` configuration, if any. This does not apply to HTTP or network policies. Settable only for `dns` rules.
   /// [filters] Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
   /// [id] Identify the API resource with a UUID.
   /// [identity] Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
@@ -133,7 +133,7 @@ class GetZeroTrustGatewayPoliciesResult {
       id: pulumi.Input.fromValue(map['id'] as String),
       identity: pulumi.Input.fromValue(map['identity'] as String),
       name: pulumi.Input.fromValue(map['name'] as String),
-      precedence: pulumi.Input.fromValue((map['precedence'] as num).toInt()),
+      precedence: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['precedence'])),
       readOnly: pulumi.Input.fromValue(map['readOnly'] as bool),
       ruleSettings: pulumi.Input.fromValue(GetZeroTrustGatewayPoliciesResultRuleSettings.fromMap((map['ruleSettings']! as Map).cast<String, dynamic>())),
       schedule: pulumi.Input.fromValue(GetZeroTrustGatewayPoliciesResultSchedule.fromMap((map['schedule']! as Map).cast<String, dynamic>())),
@@ -141,7 +141,7 @@ class GetZeroTrustGatewayPoliciesResult {
       sourceAccount: pulumi.Input.fromValue(map['sourceAccount'] as String),
       traffic: pulumi.Input.fromValue(map['traffic'] as String),
       updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
-      version: pulumi.Input.fromValue((map['version'] as num).toInt()),
+      version: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['version'])),
       warningStatus: pulumi.Input.fromValue(map['warningStatus'] as String),
     );
   }

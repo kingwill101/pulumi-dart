@@ -18,8 +18,13 @@ class GetStreamResult {
   final String? created;
   /// A user-defined identifier for the media creator.
   final String? creator;
+  /// The account's unique customer code.
+  final String? customerCode;
   /// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
   final double? duration;
+  /// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+  /// Available values: "default", "previewFirst".
+  final String? encodingMode;
   /// A Cloudflare-generated unique identifier for a media item.
   final String? identifier;
   final GetStreamInput? input;
@@ -36,6 +41,9 @@ class GetStreamResult {
   final GetStreamPlayback? playback;
   /// The video's preview page URI. This field is omitted until encoding is complete.
   final String? preview;
+  /// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+  /// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+  final String? previewStatus;
   /// Public details for the video including title, share link, channel link, and logo.
   final GetStreamPublicDetails? publicDetails;
   /// Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -68,7 +76,9 @@ class GetStreamResult {
   /// [clippedFrom] The unique identifier of the source video this video was clipped from.
   /// [created] The date and time the media item was created.
   /// [creator] A user-defined identifier for the media creator.
+  /// [customerCode] The account's unique customer code.
   /// [duration] The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
+  /// [encodingMode] Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
   /// [identifier] A Cloudflare-generated unique identifier for a media item.
   /// [input] Optional.
   /// [liveInput] The live input ID used to upload a video with Stream Live.
@@ -78,6 +88,7 @@ class GetStreamResult {
   /// [modified] The date and time the media item was last modified.
   /// [playback] Optional.
   /// [preview] The video's preview page URI. This field is omitted until encoding is complete.
+  /// [previewStatus] Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
   /// [publicDetails] Public details for the video including title, share link, channel link, and logo.
   /// [readyToStream] Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
   /// [readyToStreamAt] Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -97,7 +108,9 @@ class GetStreamResult {
     this.clippedFrom,
     this.created,
     this.creator,
+    this.customerCode,
     this.duration,
+    this.encodingMode,
     this.identifier,
     this.input,
     this.liveInput,
@@ -107,6 +120,7 @@ class GetStreamResult {
     this.modified,
     this.playback,
     this.preview,
+    this.previewStatus,
     this.publicDetails,
     this.readyToStream,
     this.readyToStreamAt,
@@ -129,7 +143,9 @@ class GetStreamResult {
       'clippedFrom': ?clippedFrom,
       'created': ?created,
       'creator': ?creator,
+      'customerCode': ?customerCode,
       'duration': ?duration,
+      'encodingMode': ?encodingMode,
       'identifier': ?identifier,
       'input': ?input?.toMap(),
       'liveInput': ?liveInput,
@@ -139,6 +155,7 @@ class GetStreamResult {
       'modified': ?modified,
       'playback': ?playback?.toMap(),
       'preview': ?preview,
+      'previewStatus': ?previewStatus,
       'publicDetails': ?publicDetails?.toMap(),
       'readyToStream': ?readyToStream,
       'readyToStreamAt': ?readyToStreamAt,
@@ -162,16 +179,19 @@ class GetStreamResult {
       clippedFrom: (() { final guardedValue = map['clippedFrom']; if (guardedValue == null) return null; return guardedValue as String; })(),
       created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return guardedValue as String; })(),
       creator: (() { final guardedValue = map['creator']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      customerCode: (() { final guardedValue = map['customerCode']; if (guardedValue == null) return null; return guardedValue as String; })(),
       duration: (() { final guardedValue = map['duration']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
+      encodingMode: (() { final guardedValue = map['encodingMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
       identifier: (() { final guardedValue = map['identifier']; if (guardedValue == null) return null; return guardedValue as String; })(),
       input: (() { final guardedValue = map['input']; if (guardedValue == null) return null; return GetStreamInput.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       liveInput: (() { final guardedValue = map['liveInput']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maxDurationSeconds: (() { final guardedValue = map['maxDurationSeconds']; if (guardedValue == null) return null; return (guardedValue as num).toInt(); })(),
-      maxSizeBytes: (() { final guardedValue = map['maxSizeBytes']; if (guardedValue == null) return null; return (guardedValue as num).toInt(); })(),
+      maxDurationSeconds: (() { final guardedValue = map['maxDurationSeconds']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+      maxSizeBytes: (() { final guardedValue = map['maxSizeBytes']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
       meta: (() { final guardedValue = map['meta']; if (guardedValue == null) return null; return guardedValue as String; })(),
       modified: (() { final guardedValue = map['modified']; if (guardedValue == null) return null; return guardedValue as String; })(),
       playback: (() { final guardedValue = map['playback']; if (guardedValue == null) return null; return GetStreamPlayback.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       preview: (() { final guardedValue = map['preview']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      previewStatus: (() { final guardedValue = map['previewStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
       publicDetails: (() { final guardedValue = map['publicDetails']; if (guardedValue == null) return null; return GetStreamPublicDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       readyToStream: (() { final guardedValue = map['readyToStream']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       readyToStreamAt: (() { final guardedValue = map['readyToStreamAt']; if (guardedValue == null) return null; return guardedValue as String; })(),

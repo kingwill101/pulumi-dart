@@ -7,8 +7,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_index_r2_bucket_r2_bucket_args_doc}
 class R2BucketArgs {
-  /// Account ID.
+  /// Cloudflare account ID that owns the R2 resource.
   final pulumi.Input<String> accountId;
+  /// Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
+  final pulumi.Input<bool?>? forceDestroy;
   /// Jurisdiction where objects in this bucket are guaranteed to be stored.
   /// Available values: "default", "eu", "fedramp", "us".
   final pulumi.Input<String?>? jurisdiction;
@@ -22,13 +24,15 @@ class R2BucketArgs {
   final pulumi.Input<String?>? storageClass;
 
   /// Creates a new [R2BucketArgs].
-  /// [accountId] Account ID.
+  /// [accountId] Cloudflare account ID that owns the R2 resource.
+  /// [forceDestroy] Whether destroying the bucket first deletes every object in it. Without it, destroying a bucket that still has objects fails. The objects are deleted permanently, by an R2 job that empties the bucket. The setting is read from state, so set it to `true` and apply before you destroy the bucket. A bucket with event notification rules can't be emptied. Objects protected by bucket lock rules can't be deleted, and in-progress multipart uploads aren't aborted, so a bucket that has any of these still can't be deleted. This setting exists only in Terraform and isn't sent to the Cloudflare API. Defaults to `false`.
   /// [jurisdiction] Jurisdiction where objects in this bucket are guaranteed to be stored.
   /// [location] Location of the bucket.
   /// [name] Name of the bucket.
   /// [storageClass] Storage class for newly uploaded objects, unless specified otherwise.
   const R2BucketArgs({
     required this.accountId,
+    this.forceDestroy,
     this.jurisdiction,
     this.location,
     required this.name,
@@ -38,6 +42,7 @@ class R2BucketArgs {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
+      'forceDestroy': ?forceDestroy,
       'jurisdiction': ?jurisdiction,
       'location': ?location,
       'name': name,
@@ -48,6 +53,7 @@ class R2BucketArgs {
   factory R2BucketArgs.fromMap(Map<String, dynamic> map) {
     return R2BucketArgs(
       accountId: pulumi.Input.fromValue(map['accountId'] as String),
+      forceDestroy: (() { final guardedValue = map['forceDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
       jurisdiction: (() { final guardedValue = map['jurisdiction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       name: pulumi.Input.fromValue(map['name'] as String),
