@@ -120,7 +120,7 @@ import 'rule_state.dart';
 /// 		_, err = waf.NewRule(ctx, "wafrule", &waf.RuleArgs{
 /// 			Predicates: waf.RulePredicateArray{
 /// 				&waf.RulePredicateArgs{
-/// 					DataId:  ipset.ID().ToIDOutput().ToStringOutput(),
+/// 					DataId:  ipset.ID(),
 /// 					Negated: pulumi.Bool(false),
 /// 					Type:    pulumi.String("IPMatch"),
 /// 				},
@@ -138,7 +138,7 @@ import 'rule_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -146,7 +146,10 @@ import 'rule_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_waf_ipset" "ipset" {
+/// resource "aws_waf_ip_set" "ipset" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   ip_set_descriptors {
 ///     type  = "IPV4"
 ///     value = "192.0.7.0/24"
@@ -154,9 +157,12 @@ import 'rule_state.dart';
 ///   name = "tfIPSet"
 /// }
 /// resource "aws_waf_rule" "wafrule" {
-///   depends_on = [aws_waf_ipset.ipset]
+///   depends_on = [aws_waf_ip_set.ipset]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   predicates {
-///     data_id = aws_waf_ipset.ipset.id
+///     data_id = aws_waf_ip_set.ipset.id
 ///     negated = false
 ///     type    = "IPMatch"
 ///   }
@@ -245,17 +251,17 @@ import 'rule_state.dart';
 /// $ pulumi import aws:waf/rule:Rule example a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc
 /// ```
 class Rule extends pulumi.CustomResource {
-  /// The ARN of the WAF rule.
+  /// ARN of the WAF rule.
   late final pulumi.Output<String> arn;
-  /// The name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
+  /// Name or description for the Amazon CloudWatch metric of this rule. The name can contain only alphanumeric characters (A-Z, a-z, 0-9); the name can't contain whitespace.
   late final pulumi.Output<String> metricName;
-  /// The name or description of the rule.
+  /// Name or description of the rule.
   late final pulumi.Output<String> name;
-  /// The objects to include in a rule (documented below).
+  /// Objects to include in a rule. See `predicates` Block below for details.
   late final pulumi.Output<List<RulePredicate>?> predicates;
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [Rule].
@@ -270,7 +276,7 @@ class Rule extends pulumi.CustomResource {
           'aws:waf/rule:Rule',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     metricName = registerOutput<String>('metricName');

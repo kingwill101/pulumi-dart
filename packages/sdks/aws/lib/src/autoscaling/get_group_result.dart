@@ -44,7 +44,7 @@ class GetGroupResult {
   final int? minSize;
   /// List of mixed instances policy objects for the group.
   final List<GetGroupMixedInstancesPolicy>? mixedInstancesPolicies;
-  /// Name of the Auto Scaling group.
+  /// Name of the launch template.
   final String? name;
   /// Whether newly launched instances are protected from termination by Amazon EC2 Auto Scaling when scaling in.
   final bool? newInstancesProtectedFromScaleIn;
@@ -92,7 +92,7 @@ class GetGroupResult {
   /// [maxSize] Maximum size of the group.
   /// [minSize] Minimum number of instances to maintain in the warm pool.
   /// [mixedInstancesPolicies] List of mixed instances policy objects for the group.
-  /// [name] Name of the Auto Scaling group.
+  /// [name] Name of the launch template.
   /// [newInstancesProtectedFromScaleIn] Whether newly launched instances are protected from termination by Amazon EC2 Auto Scaling when scaling in.
   /// [placementGroup] Name of the placement group into which to launch your instances, if any. For more information, see Placement Groups (http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html) in the EC2 User Guide.
   /// [predictedCapacity] Predicted capacity of the group.

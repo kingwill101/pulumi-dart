@@ -84,7 +84,7 @@ import 'network_peering_connection_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -92,7 +92,10 @@ import 'network_peering_connection_timeouts.dart';
 ///   }
 /// }
 ///
-/// resource "aws_odb_networkpeeringconnection" "example" {
+/// resource "aws_odb_network_peering_connection" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   display_name    = "example"
 ///   odb_network_id  = "my-odb-network-id"
 ///   peer_network_id = "my-vpc-id"
@@ -167,7 +170,7 @@ class NetworkPeeringConnection extends pulumi.CustomResource {
   late final pulumi.Output<String> odbPeeringConnectionType;
   /// ARN of the peer network peering connection.
   late final pulumi.Output<String> peerNetworkArn;
-  /// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+  /// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
   late final pulumi.Output<List<String>> peerNetworkCidrs;
   /// Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
   ///
@@ -199,7 +202,7 @@ class NetworkPeeringConnection extends pulumi.CustomResource {
           'aws:odb/networkPeeringConnection:NetworkPeeringConnection',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');

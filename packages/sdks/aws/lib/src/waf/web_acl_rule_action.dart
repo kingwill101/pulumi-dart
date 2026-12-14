@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class WebAclRuleAction {
-  /// valid values are: `BLOCK`, `ALLOW`, or `COUNT`
+  /// valid values are: `BLOCK`, `ALLOW`, or `COUNT`.
   final pulumi.Input<String> type;
 
   /// Creates a new [WebAclRuleAction].
-  /// [type] valid values are: `BLOCK`, `ALLOW`, or `COUNT`
+  /// [type] valid values are: `BLOCK`, `ALLOW`, or `COUNT`.
   const WebAclRuleAction({
     required this.type,
   });

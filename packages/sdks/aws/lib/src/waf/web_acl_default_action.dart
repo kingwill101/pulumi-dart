@@ -3,12 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class WebAclDefaultAction {
-  /// Specifies how you want AWS WAF to respond to requests that don't match the criteria in any of the `rules`.
-  /// e.g., `ALLOW` or `BLOCK`
+  /// How AWS WAF responds to requests that don't match the criteria in any of the `rules`. e.g., `ALLOW` or `BLOCK`.
   final pulumi.Input<String> type;
 
   /// Creates a new [WebAclDefaultAction].
-  /// [type] Specifies how you want AWS WAF to respond to requests that don't match the criteria in any of the `rules`.
+  /// [type] How AWS WAF responds to requests that don't match the criteria in any of the `rules`. e.g., `ALLOW` or `BLOCK`.
   const WebAclDefaultAction({
     required this.type,
   });

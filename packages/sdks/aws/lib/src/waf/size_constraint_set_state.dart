@@ -9,13 +9,13 @@ class SizeConstraintSetState {
   final pulumi.Input<String?>? arn;
   /// Name or description of the Size Constraint Set.
   final pulumi.Input<String?>? name;
-  /// Parts of web requests that you want to inspect the size of.
+  /// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
   final pulumi.Input<List<SizeConstraintSetSizeConstraint>?>? sizeConstraints;
 
   /// Creates a new [SizeConstraintSetState].
   /// [arn] ARN.
   /// [name] Name or description of the Size Constraint Set.
-  /// [sizeConstraints] Parts of web requests that you want to inspect the size of.
+  /// [sizeConstraints] Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
   const SizeConstraintSetState({
     this.arn,
     this.name,

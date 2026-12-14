@@ -11,7 +11,6 @@ class GetTableResult {
   final String? arn;
   /// Time that table was created.
   final String? creationTime;
-  /// Name of database.
   final String? databaseName;
   /// Last time table was updated.
   final String? lastUpdatedTime;
@@ -30,7 +29,7 @@ class GetTableResult {
   /// Creates a new [GetTableResult].
   /// [arn] ARN that uniquely identifies the table.
   /// [creationTime] Time that table was created.
-  /// [databaseName] Name of database.
+  /// [databaseName] Optional.
   /// [lastUpdatedTime] Last time table was updated.
   /// [magneticStoreWriteProperties] Object containing the following attributes to describe magnetic store writes.
   /// [name] Name of the timestream attribute used for a dimension key.

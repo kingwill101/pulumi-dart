@@ -3,7 +3,6 @@
 
 /// Result data returned by getSecret.
 class GetSecretResult {
-  /// ARN of the secret.
   final String? arn;
   /// Created date of the secret in UTC.
   final String? createdDate;
@@ -25,7 +24,7 @@ class GetSecretResult {
   final String? type;
 
   /// Creates a new [GetSecretResult].
-  /// [arn] ARN of the secret.
+  /// [arn] Optional.
   /// [createdDate] Created date of the secret in UTC.
   /// [description] Description of the secret.
   /// [id] The provider-assigned unique ID for this managed resource.

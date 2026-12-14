@@ -104,7 +104,7 @@ import 'ip_set_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -112,7 +112,10 @@ import 'ip_set_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_wafv2_ipset" "example" {
+/// resource "aws_wafv2_ip_set" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = "example"
 ///   description        = "Example IP set"
 ///   scope              = "REGIONAL"
@@ -202,26 +205,27 @@ import 'ip_set_state.dart';
 /// $ pulumi import aws:wafv2/ipSet:IpSet example a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc/example/REGIONAL
 /// ```
 class IpSet extends pulumi.CustomResource {
-  /// Contains an array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
+  /// Array of strings that specifies zero or more IP addresses or blocks of IP addresses. All addresses must be specified using Classless Inter-Domain Routing (CIDR) notation. WAF supports all IPv4 and IPv6 CIDR ranges except for `/0`.
   late final pulumi.Output<List<String>?> addresses;
   /// ARN of the IP set.
   late final pulumi.Output<String> arn;
-  /// A friendly description of the IP set.
+  /// Friendly description of the IP set.
   late final pulumi.Output<String?> description;
   /// Specify IPV4 or IPV6. Valid values are `IPV4` or `IPV6`.
   late final pulumi.Output<String> ipAddressVersion;
+  /// Token used for optimistic locking of the IP set.
   late final pulumi.Output<String> lockToken;
-  /// A friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+  /// Friendly name of the IP set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
   late final pulumi.Output<String> name;
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
+  /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the Region US East (N. Virginia).
   late final pulumi.Output<String> scope;
-  /// An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [IpSet].
@@ -236,7 +240,7 @@ class IpSet extends pulumi.CustomResource {
           'aws:wafv2/ipSet:IpSet',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     addresses = registerOutput<List<String>?>('addresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     arn = registerOutput<String>('arn');

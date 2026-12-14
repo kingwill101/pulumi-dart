@@ -2,6 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'code_path_options.dart';
+import 'function_accelerator_config.dart';
 import 'function_capacity_provider_config.dart';
 import 'function_dead_letter_config.dart';
 import 'function_durable_config.dart';
@@ -21,6 +22,8 @@ import 'runtime.dart';
 /// {@endtemplate}
 /// {@macro pulumi_lambda_callback_function_callback_function_args_doc}
 class CallbackFunctionArgs {
+  /// Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+  final pulumi.Input<FunctionAcceleratorConfig?>? acceleratorConfig;
   /// Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
   final pulumi.Input<List<String>?>? architectures;
   /// The Javascript function to use as the entrypoint for the AWS Lambda out of. Either callback or callbackFactory must be provided.
@@ -51,7 +54,7 @@ class CallbackFunctionArgs {
   final pulumi.Input<FunctionImageConfig?>? imageConfig;
   /// ECR image URI containing the function's deployment package. Conflicts with `filename` and `s3Bucket`. One of `filename`, `imageUri`, or `s3Bucket` must be specified.
   final pulumi.Input<String?>? imageUri;
-  /// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+  /// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
   final pulumi.Input<String?>? kmsKeyArn;
   /// List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function.
   final pulumi.Input<List<String>?>? layers;
@@ -103,12 +106,13 @@ class CallbackFunctionArgs {
   final pulumi.Input<int?>? timeout;
   /// Configuration block for X-Ray tracing. See below.
   final pulumi.Input<FunctionTracingConfig?>? tracingConfig;
-  /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+  /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
   final pulumi.Input<bool?>? useResourceTimeoutForPropagation;
   /// Configuration block for VPC. See below.
   final pulumi.Input<FunctionVpcConfig?>? vpcConfig;
 
   /// Creates a new [CallbackFunctionArgs].
+  /// [acceleratorConfig] Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
   /// [architectures] Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
   /// [callback] The Javascript function to use as the entrypoint for the AWS Lambda out of. Either callback or callbackFactory must be provided.
   /// [callbackFactory] The Javascript function that will be called to produce the callback function that is the entrypoint for the AWS Lambda. Either callback or callbackFactory must be provided.
@@ -124,7 +128,7 @@ class CallbackFunctionArgs {
   /// [fileSystemConfig] Configuration block for EFS or S3 Files file system. See below.
   /// [imageConfig] Container image configuration values. See below.
   /// [imageUri] ECR image URI containing the function's deployment package. Conflicts with `filename` and `s3Bucket`. One of `filename`, `imageUri`, or `s3Bucket` must be specified.
-  /// [kmsKeyArn] ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+  /// [kmsKeyArn] ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
   /// [layers] List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function.
   /// [loggingConfig] Configuration block for advanced logging settings. See below.
   /// [memorySize] Amount of memory in MB your Lambda Function can use at runtime. Valid value between 128 MB to 32,768 MB (32 GB), in 1 MB increments. Defaults to 128.
@@ -150,9 +154,10 @@ class CallbackFunctionArgs {
   /// [tenancyConfig] Configuration block for Tenancy. See below.
   /// [timeout] Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
   /// [tracingConfig] Configuration block for X-Ray tracing. See below.
-  /// [useResourceTimeoutForPropagation] Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+  /// [useResourceTimeoutForPropagation] Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
   /// [vpcConfig] Configuration block for VPC. See below.
   const CallbackFunctionArgs({
+    this.acceleratorConfig,
     this.architectures,
     this.callback,
     this.callbackFactory,
@@ -200,6 +205,7 @@ class CallbackFunctionArgs {
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
+      'acceleratorConfig': ?pulumi.Input.mapOptionalInputValue<FunctionAcceleratorConfig, Map<String, dynamic>>(acceleratorConfig, (value) => value.toMap()),
       'architectures': ?architectures,
       'callback': ?callback,
       'callbackFactory': ?callbackFactory,
@@ -248,6 +254,7 @@ class CallbackFunctionArgs {
 
   factory CallbackFunctionArgs.fromMap(Map<String, dynamic> map) {
     return CallbackFunctionArgs(
+      acceleratorConfig: (() { final guardedValue = map['acceleratorConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FunctionAcceleratorConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       architectures: (() { final guardedValue = map['architectures']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       callback: (() { final guardedValue = map['callback']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
       callbackFactory: (() { final guardedValue = map['callbackFactory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),

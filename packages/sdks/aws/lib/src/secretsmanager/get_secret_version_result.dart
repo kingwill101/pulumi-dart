@@ -17,7 +17,6 @@ class GetSecretVersionResult {
   final String? secretId;
   /// Decrypted part of the protected secret information that was originally provided as a string.
   final String? secretString;
-  /// Unique identifier of this version of the secret.
   final String? versionId;
   final String? versionStage;
   /// List of staging labels attached to this version of the secret.
@@ -32,7 +31,7 @@ class GetSecretVersionResult {
   /// [secretBinary] Decrypted part of the protected secret information that was originally provided as a binary.
   /// [secretId] Optional.
   /// [secretString] Decrypted part of the protected secret information that was originally provided as a string.
-  /// [versionId] Unique identifier of this version of the secret.
+  /// [versionId] Optional.
   /// [versionStage] Optional.
   /// [versionStages] List of staging labels attached to this version of the secret.
   const GetSecretVersionResult({

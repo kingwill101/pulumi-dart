@@ -11,7 +11,7 @@ import 'instance_s3_import.dart';
 class InstanceState {
   /// DNS address of the DB instance.
   final pulumi.Input<String?>? address;
-  /// Allocated storage in gibibytes. If `maxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicateSourceDb` is set, the value is ignored during the creation of the instance.
+  /// Allocated storage in gibibytes. Required unless a `snapshotIdentifier`, `replicateSourceDb`, or `replicateSourceDbCluster` is provided. If `maxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicateSourceDb` or `replicateSourceDbCluster` is set, the value is ignored during the creation of the instance.
   final pulumi.Input<int?>? allocatedStorage;
   /// Whether major version upgrades are allowed. Changing this parameter does not result in an outage and the change is asynchronously applied as soon as possible.
   final pulumi.Input<bool?>? allowMajorVersionUpgrade;
@@ -33,7 +33,7 @@ class InstanceState {
   final pulumi.Input<InstanceBlueGreenUpdate?>? blueGreenUpdate;
   /// Identifier of the CA certificate for the DB instance.
   final pulumi.Input<String?>? caCertIdentifier;
-  /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicateSourceDb`, `restoreToPointInTime`, `s3Import`, or `snapshotIdentifier`.
+  /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicateSourceDb`, `replicateSourceDbCluster`, `restoreToPointInTime`, `s3Import`, or `snapshotIdentifier`.
   final pulumi.Input<String?>? characterSetName;
   /// Copy all Instance `tags` to snapshots. Default is `false`.
   final pulumi.Input<bool?>? copyTagsToSnapshot;
@@ -69,7 +69,7 @@ class InstanceState {
   final pulumi.Input<List<String>?>? enabledCloudwatchLogsExports;
   /// Connection endpoint in `address:port` format.
   final pulumi.Input<String?>? endpoint;
-  /// Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+  /// Database engine to use. Required unless a `snapshotIdentifier`, `replicateSourceDb`, or `replicateSourceDbCluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
   final pulumi.Input<String?>? engine;
   /// Life cycle type for this DB instance. This setting applies only to RDS for MySQL and RDS for PostgreSQL. Valid values are `open-source-rds-extended-support`, `open-source-rds-extended-support-disabled`. Default value is `open-source-rds-extended-support`. [Using Amazon RDS Extended Support]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
   final pulumi.Input<String?>? engineLifecycleSupport;
@@ -115,6 +115,8 @@ class InstanceState {
   final pulumi.Input<String?>? monitoringRoleArn;
   /// Whether the RDS instance is multi-AZ.
   final pulumi.Input<bool?>? multiAz;
+  /// Whether to use the multi-tenant configuration of the Oracle CDB architecture. Only valid for RDS for Oracle CDB engines (`oracle-ee-cdb` and `oracle-se2-cdb`). Changing from `false` to `true` converts the instance in place and requires `applyImmediately = true`; RDS also applies any pending modifications at that time. Restored instances and read replicas are converted after creation. Conversion is irreversible, so changing from `true` to `false` forces a new resource. After conversion, RDS rejects changes to `password`, `passwordWo`, and `manageMasterUserPassword` on the instance; manage master user credentials on the tenant database instead. Additional tenant databases are managed outside this resource. See the [AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.CDBs.html) for details.
+  final pulumi.Input<bool?>? multiTenant;
   /// National character set is used in the NCHAR, NVARCHAR2, and NCLOB data types for Oracle instances. This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html).
   final pulumi.Input<String?>? ncharCharacterSetName;
   /// Network type of the DB instance. Valid values: `IPV4`, `DUAL`.
@@ -126,7 +128,7 @@ class InstanceState {
   /// Password for the master DB user. Note that this may show up in logs, and it will be stored in the state file. Cannot be set if `manageMasterUserPassword` is set to `true`.
   final pulumi.Input<String?>? password;
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-  /// Password for the master DB user. Note that this may show up in logs, and it will be stored in the state file. Cannot be set if `manageMasterUserPassword` is set to `true`. If set, requires `passwordWoVersion` to be set.
+  /// Password for the master DB user. Note that this may show up in logs. Cannot be set if `manageMasterUserPassword` is set to `true`. If set, requires `passwordWoVersion` to be set.
   final pulumi.Input<String?>? passwordWo;
   /// Required when `passwordWo` is set. Changing this value triggers an update to `passwordWo`.
   final pulumi.Input<int?>? passwordWoVersion;
@@ -148,6 +150,8 @@ class InstanceState {
   final pulumi.Input<List<String>?>? replicas;
   /// Set this to specify that this resource is a Replica database, and to use this value as the source database. If replicating an Amazon RDS Database Instance in the same region, use the `identifier` of the source DB, unless also specifying the `dbSubnetGroupName`. If specifying the `dbSubnetGroupName` in the same region, use the `arn` of the source DB. If replicating an Instance in a different region, use the `arn` of the source DB. Note that if you are creating a cross-region replica of an encrypted database you will also need to specify a `kmsKeyId`. See [DB Instance Replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Replication.html) and [Working with PostgreSQL and MySQL Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html) for more information on using Replication.
   final pulumi.Input<String?>? replicateSourceDb;
+  /// Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `clusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backupRetentionPeriod` greater than `0`. Conflicts with `replicateSourceDb`. The replica inherits encryption from the source cluster, so set `storageEncrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+  final pulumi.Input<String?>? replicateSourceDbCluster;
   /// RDS Resource ID of this instance.
   final pulumi.Input<String?>? resourceId;
   /// Configuration block for restoring a DB instance to an arbitrary point in time. Requires the `identifier` argument to be set with the name of the new DB instance to be created. See `restoreToPointInTime` Block below for details.
@@ -176,7 +180,7 @@ class InstanceState {
   final pulumi.Input<String?>? upgradeRolloutOrder;
   /// Whether to upgrade the storage file system configuration on the read replica. Can only be set with `replicateSourceDb`.
   final pulumi.Input<bool?>? upgradeStorageConfig;
-  /// Username for the master DB user. Cannot be specified for a replica.
+  /// Username for the master DB user. Required unless a `snapshotIdentifier`, `replicateSourceDb`, or `replicateSourceDbCluster` is provided. Cannot be specified for a replica.
   final pulumi.Input<String?>? username;
   /// List of VPC security groups to associate.
   final pulumi.Input<List<String>?>? vpcSecurityGroupIds;
@@ -185,7 +189,7 @@ class InstanceState {
 
   /// Creates a new [InstanceState].
   /// [address] DNS address of the DB instance.
-  /// [allocatedStorage] Allocated storage in gibibytes. If `maxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicateSourceDb` is set, the value is ignored during the creation of the instance.
+  /// [allocatedStorage] Allocated storage in gibibytes. Required unless a `snapshotIdentifier`, `replicateSourceDb`, or `replicateSourceDbCluster` is provided. If `maxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicateSourceDb` or `replicateSourceDbCluster` is set, the value is ignored during the creation of the instance.
   /// [allowMajorVersionUpgrade] Whether major version upgrades are allowed. Changing this parameter does not result in an outage and the change is asynchronously applied as soon as possible.
   /// [applyImmediately] Whether any database modifications are applied immediately, or during the next maintenance window. Default is `false`. See [Amazon RDS Documentation for more information.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html)
   /// [arn] ARN of the RDS instance.
@@ -196,7 +200,7 @@ class InstanceState {
   /// [backupWindow] Daily time range (in UTC) during which automated backups are created if they are enabled. Example: "09:46-10:16". Must not overlap with `maintenanceWindow`.
   /// [blueGreenUpdate] Enables low-downtime updates using [RDS Blue/Green deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html). See `blueGreenUpdate` Block below.
   /// [caCertIdentifier] Identifier of the CA certificate for the DB instance.
-  /// [characterSetName] Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicateSourceDb`, `restoreToPointInTime`, `s3Import`, or `snapshotIdentifier`.
+  /// [characterSetName] Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicateSourceDb`, `replicateSourceDbCluster`, `restoreToPointInTime`, `s3Import`, or `snapshotIdentifier`.
   /// [copyTagsToSnapshot] Copy all Instance `tags` to snapshots. Default is `false`.
   /// [customIamInstanceProfile] Instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance.
   /// [customerOwnedIpEnabled] Whether to enable a customer-owned IP address (CoIP) for an RDS on Outposts DB instance. See [CoIP for RDS on Outposts](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-on-outposts.html#rds-on-outposts.coip) for more information.
@@ -214,7 +218,7 @@ class InstanceState {
   /// [domainOu] Self managed Active Directory organizational unit for your DB instance to join. Conflicts with `domain` and `domainIamRoleName`.
   /// [enabledCloudwatchLogsExports] Set of log types to enable for exporting to CloudWatch logs. If omitted, no logs will be exported. For supported values, see the EnableCloudwatchLogsExports.member.N parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html).
   /// [endpoint] Connection endpoint in `address:port` format.
-  /// [engine] Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+  /// [engine] Database engine to use. Required unless a `snapshotIdentifier`, `replicateSourceDb`, or `replicateSourceDbCluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
   /// [engineLifecycleSupport] Life cycle type for this DB instance. This setting applies only to RDS for MySQL and RDS for PostgreSQL. Valid values are `open-source-rds-extended-support`, `open-source-rds-extended-support-disabled`. Default value is `open-source-rds-extended-support`. [Using Amazon RDS Extended Support]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
   /// [engineVersion] Engine version to use. If `autoMinorVersionUpgrade` is enabled, you can provide a prefix of the version such as `8.0` (for `8.0.36`). The actual engine version used is returned in the attribute `engineVersionActual`, see Attribute Reference below. For supported values, see the EngineVersion parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine version must match the DB cluster's engine version'.
   /// [engineVersionActual] Running version of the database.
@@ -237,6 +241,7 @@ class InstanceState {
   /// [monitoringInterval] Interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB instance. To disable collecting Enhanced Monitoring metrics, specify 0. The default is 0. Valid Values: 0, 1, 5, 10, 15, 30, 60.
   /// [monitoringRoleArn] ARN for the IAM role that permits RDS to send enhanced monitoring metrics to CloudWatch Logs. You can find more information on the [AWS Documentation](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Monitoring.html) what IAM permissions are needed to allow Enhanced Monitoring for RDS Instances.
   /// [multiAz] Whether the RDS instance is multi-AZ.
+  /// [multiTenant] Whether to use the multi-tenant configuration of the Oracle CDB architecture. Only valid for RDS for Oracle CDB engines (`oracle-ee-cdb` and `oracle-se2-cdb`). Changing from `false` to `true` converts the instance in place and requires `applyImmediately = true`; RDS also applies any pending modifications at that time. Restored instances and read replicas are converted after creation. Conversion is irreversible, so changing from `true` to `false` forces a new resource. After conversion, RDS rejects changes to `password`, `passwordWo`, and `manageMasterUserPassword` on the instance; manage master user credentials on the tenant database instead. Additional tenant databases are managed outside this resource. See the [AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.CDBs.html) for details.
   /// [ncharCharacterSetName] National character set is used in the NCHAR, NVARCHAR2, and NCLOB data types for Oracle instances. This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html).
   /// [networkType] Network type of the DB instance. Valid values: `IPV4`, `DUAL`.
   /// [optionGroupName] Name of the DB option group to associate.
@@ -253,6 +258,7 @@ class InstanceState {
   /// [replicaMode] Whether the replica is in either `mounted` or `open-read-only` mode. This attribute is only supported by Oracle instances. Oracle replicas operate in `open-read-only` mode unless otherwise specified. See [Working with Oracle Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-read-replicas.html) for more information.
   /// [replicas] List of read replica identifiers associated with this instance.
   /// [replicateSourceDb] Set this to specify that this resource is a Replica database, and to use this value as the source database. If replicating an Amazon RDS Database Instance in the same region, use the `identifier` of the source DB, unless also specifying the `dbSubnetGroupName`. If specifying the `dbSubnetGroupName` in the same region, use the `arn` of the source DB. If replicating an Instance in a different region, use the `arn` of the source DB. Note that if you are creating a cross-region replica of an encrypted database you will also need to specify a `kmsKeyId`. See [DB Instance Replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Replication.html) and [Working with PostgreSQL and MySQL Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html) for more information on using Replication.
+  /// [replicateSourceDbCluster] Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `clusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backupRetentionPeriod` greater than `0`. Conflicts with `replicateSourceDb`. The replica inherits encryption from the source cluster, so set `storageEncrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
   /// [resourceId] RDS Resource ID of this instance.
   /// [restoreToPointInTime] Configuration block for restoring a DB instance to an arbitrary point in time. Requires the `identifier` argument to be set with the name of the new DB instance to be created. See `restoreToPointInTime` Block below for details.
   /// [s3Import] Restore from a Percona XtraBackup in S3. See [Importing Data into an Amazon RDS MySQL DB Instance](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.html). See `s3Import` Block below.
@@ -267,7 +273,7 @@ class InstanceState {
   /// [timezone] Time zone of the DB instance. `timezone` is currently only supported by Microsoft SQL Server. The `timezone` can only be set on creation. See [MSSQL User Guide](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html#SQLServer.Concepts.General.TimeZone) for more information.
   /// [upgradeRolloutOrder] Order in which the instances are upgraded (`first`, `second`, `last`). See [the AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Maintenance.AMVU.UpgradeRollout.html) for details.
   /// [upgradeStorageConfig] Whether to upgrade the storage file system configuration on the read replica. Can only be set with `replicateSourceDb`.
-  /// [username] Username for the master DB user. Cannot be specified for a replica.
+  /// [username] Username for the master DB user. Required unless a `snapshotIdentifier`, `replicateSourceDb`, or `replicateSourceDbCluster` is provided. Cannot be specified for a replica.
   /// [vpcSecurityGroupIds] List of VPC security groups to associate.
   /// [warningEventCategories] Set of RDS event categories (for example `failure`, `maintenance`) to check for after create and update operations. If set, the provider describes RDS events reported for this instance during the operation and surfaces a warning diagnostic, with the RDS event message, for each one found in these categories. Has no effect if unset; see [DescribeEvents](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeEvents.html) and the `aws.rds.getEvents` data source for the source of these events. Requires the `rds:DescribeEvents` IAM permission when set.
   const InstanceState({
@@ -324,6 +330,7 @@ class InstanceState {
     this.monitoringInterval,
     this.monitoringRoleArn,
     this.multiAz,
+    this.multiTenant,
     this.ncharCharacterSetName,
     this.networkType,
     this.optionGroupName,
@@ -340,6 +347,7 @@ class InstanceState {
     this.replicaMode,
     this.replicas,
     this.replicateSourceDb,
+    this.replicateSourceDbCluster,
     this.resourceId,
     this.restoreToPointInTime,
     this.s3Import,
@@ -414,6 +422,7 @@ class InstanceState {
       'monitoringInterval': ?monitoringInterval,
       'monitoringRoleArn': ?monitoringRoleArn,
       'multiAz': ?multiAz,
+      'multiTenant': ?multiTenant,
       'ncharCharacterSetName': ?ncharCharacterSetName,
       'networkType': ?networkType,
       'optionGroupName': ?optionGroupName,
@@ -430,6 +439,7 @@ class InstanceState {
       'replicaMode': ?replicaMode,
       'replicas': ?replicas,
       'replicateSourceDb': ?replicateSourceDb,
+      'replicateSourceDbCluster': ?replicateSourceDbCluster,
       'resourceId': ?resourceId,
       'restoreToPointInTime': ?pulumi.Input.mapOptionalInputValue<InstanceRestoreToPointInTime, Map<String, dynamic>>(restoreToPointInTime, (value) => value.toMap()),
       's3Import': ?pulumi.Input.mapOptionalInputValue<InstanceS3Import, Map<String, dynamic>>(s3Import, (value) => value.toMap()),
@@ -505,6 +515,7 @@ class InstanceState {
       monitoringInterval: (() { final guardedValue = map['monitoringInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       monitoringRoleArn: (() { final guardedValue = map['monitoringRoleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       multiAz: (() { final guardedValue = map['multiAz']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+      multiTenant: (() { final guardedValue = map['multiTenant']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
       ncharCharacterSetName: (() { final guardedValue = map['ncharCharacterSetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       networkType: (() { final guardedValue = map['networkType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       optionGroupName: (() { final guardedValue = map['optionGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
@@ -521,6 +532,7 @@ class InstanceState {
       replicaMode: (() { final guardedValue = map['replicaMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       replicas: (() { final guardedValue = map['replicas']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
       replicateSourceDb: (() { final guardedValue = map['replicateSourceDb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      replicateSourceDbCluster: (() { final guardedValue = map['replicateSourceDbCluster']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       restoreToPointInTime: (() { final guardedValue = map['restoreToPointInTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InstanceRestoreToPointInTime.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       s3Import: (() { final guardedValue = map['s3Import']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InstanceS3Import.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),

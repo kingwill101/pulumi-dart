@@ -14,7 +14,7 @@ class NetworkPeeringConnectionArgs {
   final pulumi.Input<String?>? odbNetworkArn;
   /// Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
   final pulumi.Input<String?>? odbNetworkId;
-  /// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+  /// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
   final pulumi.Input<List<String>?>? peerNetworkCidrs;
   /// Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
   ///
@@ -30,7 +30,7 @@ class NetworkPeeringConnectionArgs {
   /// [displayName] Display name of the ODB network peering connection. Changing this will force Terraform to create a new resource.
   /// [odbNetworkArn] ARN of the ODB network that initiates the peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
   /// [odbNetworkId] Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
-  /// [peerNetworkCidrs] Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+  /// [peerNetworkCidrs] Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
   /// [peerNetworkId] Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.

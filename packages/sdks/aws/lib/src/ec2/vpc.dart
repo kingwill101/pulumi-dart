@@ -1,5 +1,6 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'vpc_args.dart';
+import 'vpc_network_firewall_association.dart';
 import 'vpc_state.dart';
 
 /// Provides a VPC resource.
@@ -59,7 +60,7 @@ import 'vpc_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -68,6 +69,9 @@ import 'vpc_state.dart';
 /// }
 ///
 /// resource "aws_ec2_vpc" "main" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block = "10.0.0.0/16"
 /// }
 /// ```
@@ -179,7 +183,7 @@ import 'vpc_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -188,6 +192,9 @@ import 'vpc_state.dart';
 /// }
 ///
 /// resource "aws_ec2_vpc" "main" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block       = "10.0.0.0/16"
 ///   instance_tenancy = "default"
 ///   tags = {
@@ -366,14 +373,14 @@ import 'vpc_state.dart';
 /// 			return err
 /// 		}
 /// 		testVpcIpamPoolCidr, err := ec2.NewVpcIpamPoolCidr(ctx, "test", &ec2.VpcIpamPoolCidrArgs{
-/// 			IpamPoolId: testVpcIpamPool.ID().ToIDOutput().ToStringOutput(),
+/// 			IpamPoolId: testVpcIpamPool.ID(),
 /// 			Cidr:       pulumi.String("172.20.0.0/16"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		_, err = ec2.NewVpc(ctx, "test", &ec2.VpcArgs{
-/// 			Ipv4IpamPoolId:    testVpcIpamPool.ID().ToIDOutput().ToStringOutput(),
+/// 			Ipv4IpamPoolId:    testVpcIpamPool.ID(),
 /// 			Ipv4NetmaskLength: pulumi.Int(28),
 /// 		}, pulumi.DependsOn([]pulumi.Resource{
 /// 			testVpcIpamPoolCidr,
@@ -386,7 +393,7 @@ import 'vpc_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -394,26 +401,38 @@ import 'vpc_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_getregion" "current" {
+/// data "aws_region" "current" {
 /// }
 ///
-/// resource "aws_ec2_vpcipam" "test" {
+/// resource "aws_ec2_vpc_ipam" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   operating_regions {
-///     region_name = data.aws_getregion.current.region
+///     region_name = data.aws_region.current.region
 ///   }
 /// }
-/// resource "aws_ec2_vpcipampool" "test" {
+/// resource "aws_ec2_vpc_ipam_pool" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   address_family = "ipv4"
-///   ipam_scope_id  = aws_ec2_vpcipam.test.private_default_scope_id
-///   locale         = data.aws_getregion.current.region
+///   ipam_scope_id  = aws_ec2_vpc_ipam.test.private_default_scope_id
+///   locale         = data.aws_region.current.region
 /// }
-/// resource "aws_ec2_vpcipampoolcidr" "test" {
-///   ipam_pool_id = aws_ec2_vpcipampool.test.id
+/// resource "aws_ec2_vpc_ipam_pool_cidr" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   ipam_pool_id = aws_ec2_vpc_ipam_pool.test.id
 ///   cidr         = "172.20.0.0/16"
 /// }
 /// resource "aws_ec2_vpc" "test" {
-///   depends_on          = [aws_ec2_vpcipampoolcidr.test]
-///   ipv4_ipam_pool_id   = aws_ec2_vpcipampool.test.id
+///   depends_on = [aws_ec2_vpc_ipam_pool_cidr.test]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   ipv4_ipam_pool_id   = aws_ec2_vpc_ipam_pool.test.id
 ///   ipv4_netmask_length = 28
 /// }
 /// ```
@@ -573,6 +592,8 @@ class Vpc extends pulumi.CustomResource {
   late final pulumi.Output<int?> ipv6NetmaskLength;
   /// ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `aws.ec2.MainRouteTableAssociation`.
   late final pulumi.Output<String> mainRouteTableId;
+  /// Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `networkFirewallAssociation` below.
+  late final pulumi.Output<List<VpcNetworkFirewallAssociation>> networkFirewallAssociations;
   /// ID of the AWS account that owns the VPC.
   late final pulumi.Output<String> ownerId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -594,7 +615,7 @@ class Vpc extends pulumi.CustomResource {
           'aws:ec2/vpc:Vpc',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     assignGeneratedIpv6CidrBlock = registerOutput<bool?>('assignGeneratedIpv6CidrBlock');
@@ -615,6 +636,7 @@ class Vpc extends pulumi.CustomResource {
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
     mainRouteTableId = registerOutput<String>('mainRouteTableId');
+    networkFirewallAssociations = registerOutput<List<VpcNetworkFirewallAssociation>>('networkFirewallAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcNetworkFirewallAssociation>(guardedValue, (value) => VpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); });
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
@@ -664,6 +686,7 @@ class Vpc extends pulumi.CustomResource {
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
     mainRouteTableId = registerOutput<String>('mainRouteTableId');
+    networkFirewallAssociations = registerOutput<List<VpcNetworkFirewallAssociation>>('networkFirewallAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcNetworkFirewallAssociation>(guardedValue, (value) => VpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); });
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
@@ -698,6 +721,7 @@ class Vpc extends pulumi.CustomResource {
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
     mainRouteTableId = registerOutput<String>('mainRouteTableId');
+    networkFirewallAssociations = registerOutput<List<VpcNetworkFirewallAssociation>>('networkFirewallAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcNetworkFirewallAssociation>(guardedValue, (value) => VpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); });
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });

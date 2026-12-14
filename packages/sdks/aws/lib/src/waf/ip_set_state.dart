@@ -5,17 +5,17 @@ import 'ip_set_ip_set_descriptor.dart';
 
 /// Input properties used for looking up and filtering IpSet resources.
 class IpSetState {
-  /// The ARN of the WAF IPSet.
+  /// ARN of the WAF IPSet.
   final pulumi.Input<String?>? arn;
-  /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+  /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
   final pulumi.Input<List<IpSetIpSetDescriptor>?>? ipSetDescriptors;
-  /// The name or description of the IPSet.
+  /// Name or description of the IPSet.
   final pulumi.Input<String?>? name;
 
   /// Creates a new [IpSetState].
-  /// [arn] The ARN of the WAF IPSet.
-  /// [ipSetDescriptors] One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
-  /// [name] The name or description of the IPSet.
+  /// [arn] ARN of the WAF IPSet.
+  /// [ipSetDescriptors] One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
+  /// [name] Name or description of the IPSet.
   const IpSetState({
     this.arn,
     this.ipSetDescriptors,

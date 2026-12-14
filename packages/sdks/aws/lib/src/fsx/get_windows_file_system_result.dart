@@ -28,7 +28,6 @@ class GetWindowsFileSystemResult {
   final List<GetWindowsFileSystemDiskIopsConfiguration>? diskIopsConfigurations;
   /// DNS name for the file system (e.g. `fs-12345678.corp.example.com`).
   final String? dnsName;
-  /// Identifier of the file system (e.g. `fs-12345678`).
   final String? id;
   /// ARN for the KMS Key to encrypt the file system at rest.
   final String? kmsKeyId;
@@ -74,7 +73,7 @@ class GetWindowsFileSystemResult {
   /// [deploymentType] File system deployment type.
   /// [diskIopsConfigurations] SSD IOPS configuration for the file system.
   /// [dnsName] DNS name for the file system (e.g. `fs-12345678.corp.example.com`).
-  /// [id] Identifier of the file system (e.g. `fs-12345678`).
+  /// [id] Optional.
   /// [kmsKeyId] ARN for the KMS Key to encrypt the file system at rest.
   /// [networkInterfaceIds] Set of network interface identifiers for the file system.
   /// [networkType] Network type (`IPV4` or `DUAL`).

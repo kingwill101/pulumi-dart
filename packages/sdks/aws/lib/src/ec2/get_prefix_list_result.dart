@@ -10,7 +10,6 @@ class GetPrefixListResult {
   final List<GetPrefixListFilter>? filters;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
-  /// Name of the selected prefix list.
   final String? name;
   final String? prefixListId;
   final String? region;
@@ -19,7 +18,7 @@ class GetPrefixListResult {
   /// [cidrBlocks] List of CIDR blocks for the AWS service associated with the prefix list.
   /// [filters] Optional.
   /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Name of the selected prefix list.
+  /// [name] Optional.
   /// [prefixListId] Optional.
   /// [region] Optional.
   const GetPrefixListResult({

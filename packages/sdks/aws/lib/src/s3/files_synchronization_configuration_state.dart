@@ -14,7 +14,7 @@ class FilesSynchronizationConfigurationState {
   ///
   /// The following arguments are optional:
   final pulumi.Input<List<FilesSynchronizationConfigurationImportDataRule>?>? importDataRules;
-  /// Latest synchronization configuration version number.
+  /// Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
   final pulumi.Input<int?>? latestVersionNumber;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -23,7 +23,7 @@ class FilesSynchronizationConfigurationState {
   /// [expirationDataRules] Expiration data rule configuration. See `expirationDataRule` below.
   /// [fileSystemId] File system ID. Changing this value forces replacement.
   /// [importDataRules] One or more import data rules. See `importDataRule` below.
-  /// [latestVersionNumber] Latest synchronization configuration version number.
+  /// [latestVersionNumber] Version number of the synchronization configuration. If omitted, the service assigns it and the value is exported after apply.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const FilesSynchronizationConfigurationState({
     this.expirationDataRules,

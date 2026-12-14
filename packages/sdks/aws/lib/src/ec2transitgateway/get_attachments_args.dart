@@ -12,12 +12,13 @@ class GetAttachmentsArgs {
   final pulumi.Input<List<GetAttachmentsFilter>?>? filters;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
+  /// Map of tags, each pair of which must exactly match a pair on the desired transit gateway attachments.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [GetAttachmentsArgs].
   /// [filters] One or more configuration blocks containing name-values filters. Detailed below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Optional.
+  /// [tags] Map of tags, each pair of which must exactly match a pair on the desired transit gateway attachments.
   const GetAttachmentsArgs({
     this.filters,
     this.region,

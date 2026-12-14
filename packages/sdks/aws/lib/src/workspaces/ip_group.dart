@@ -123,7 +123,7 @@ import 'ip_group_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -131,7 +131,10 @@ import 'ip_group_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_workspaces_ipgroup" "contractors" {
+/// resource "aws_workspaces_ip_group" "contractors" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   rules {
 ///     source      = "150.24.14.0/24"
 ///     description = "NY"
@@ -216,17 +219,17 @@ import 'ip_group_state.dart';
 /// $ pulumi import aws:workspaces/ipGroup:IpGroup example wsipg-488lrtl3k
 /// ```
 class IpGroup extends pulumi.CustomResource {
-  /// The description of the IP group.
+  /// Description of the IP group.
   late final pulumi.Output<String?> description;
-  /// The name of the IP group.
+  /// Name of the IP group.
   late final pulumi.Output<String> name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   /// One or more pairs specifying the IP group rule (in CIDR format) from which web requests originate.
   late final pulumi.Output<List<IpGroupRule>?> rules;
-  /// A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags assigned to the WorkSpaces IP group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [IpGroup].
@@ -241,7 +244,7 @@ class IpGroup extends pulumi.CustomResource {
           'aws:workspaces/ipGroup:IpGroup',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');

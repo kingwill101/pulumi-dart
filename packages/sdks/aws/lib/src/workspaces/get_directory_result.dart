@@ -14,6 +14,7 @@ class GetDirectoryResult {
   final List<GetDirectoryActiveDirectoryConfig>? activeDirectoryConfigs;
   /// Directory alias.
   final String? alias;
+  /// Configuration of certificate-based authentication (CBA) integration.
   final List<GetDirectoryCertificateBasedAuthProperty>? certificateBasedAuthProperties;
   /// User name for the service account.
   final String? customerUserName;
@@ -33,34 +34,35 @@ class GetDirectoryResult {
   final String? region;
   /// Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
   final String? registrationCode;
+  /// Configuration of SAML authentication integration.
   final List<GetDirectorySamlProperty>? samlProperties;
-  /// The permissions to enable or disable self-service capabilities.
+  /// Permissions to enable or disable self-service capabilities.
   final List<GetDirectorySelfServicePermission>? selfServicePermissions;
   /// Identifiers of the subnets where the directory resides.
   final List<String>? subnetIds;
-  /// A map of tags assigned to the WorkSpaces directory.
+  /// Map of tags assigned to the WorkSpaces directory.
   final Map<String, String>? tags;
   /// Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
   final String? tenancy;
-  /// The user identity type for the WorkSpaces directory.
+  /// User identity type for the WorkSpaces directory.
   final String? userIdentityType;
-  /// Specifies which devices and operating systems users can use to access their WorkSpaces.
+  /// Devices and operating systems that users can use to access their WorkSpaces.
   final List<GetDirectoryWorkspaceAccessProperty>? workspaceAccessProperties;
-  /// The default properties that are used for creating WorkSpaces.
+  /// Default properties that are used for creating WorkSpaces.
   final List<GetDirectoryWorkspaceCreationProperty>? workspaceCreationProperties;
-  /// The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+  /// Description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
   final String? workspaceDirectoryDescription;
-  /// The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+  /// Name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
   final String? workspaceDirectoryName;
-  /// The identifier of the security group that is assigned to new WorkSpaces.
+  /// Identifier of the security group that is assigned to new WorkSpaces.
   final String? workspaceSecurityGroupId;
-  /// The type of WorkSpaces directory.
+  /// Type of WorkSpaces directory.
   final String? workspaceType;
 
   /// Creates a new [GetDirectoryResult].
   /// [activeDirectoryConfigs] Configuration for Active Directory integration when `workspaceType` is set to `POOLS`.
   /// [alias] Directory alias.
-  /// [certificateBasedAuthProperties] Optional.
+  /// [certificateBasedAuthProperties] Configuration of certificate-based authentication (CBA) integration.
   /// [customerUserName] User name for the service account.
   /// [directoryId] Optional.
   /// [directoryName] Name of the directory.
@@ -71,18 +73,18 @@ class GetDirectoryResult {
   /// [ipGroupIds] Identifiers of the IP access control groups associated with the directory.
   /// [region] Optional.
   /// [registrationCode] Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
-  /// [samlProperties] Optional.
-  /// [selfServicePermissions] The permissions to enable or disable self-service capabilities.
+  /// [samlProperties] Configuration of SAML authentication integration.
+  /// [selfServicePermissions] Permissions to enable or disable self-service capabilities.
   /// [subnetIds] Identifiers of the subnets where the directory resides.
-  /// [tags] A map of tags assigned to the WorkSpaces directory.
+  /// [tags] Map of tags assigned to the WorkSpaces directory.
   /// [tenancy] Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
-  /// [userIdentityType] The user identity type for the WorkSpaces directory.
-  /// [workspaceAccessProperties] Specifies which devices and operating systems users can use to access their WorkSpaces.
-  /// [workspaceCreationProperties] The default properties that are used for creating WorkSpaces.
-  /// [workspaceDirectoryDescription] The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
-  /// [workspaceDirectoryName] The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
-  /// [workspaceSecurityGroupId] The identifier of the security group that is assigned to new WorkSpaces.
-  /// [workspaceType] The type of WorkSpaces directory.
+  /// [userIdentityType] User identity type for the WorkSpaces directory.
+  /// [workspaceAccessProperties] Devices and operating systems that users can use to access their WorkSpaces.
+  /// [workspaceCreationProperties] Default properties that are used for creating WorkSpaces.
+  /// [workspaceDirectoryDescription] Description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+  /// [workspaceDirectoryName] Name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+  /// [workspaceSecurityGroupId] Identifier of the security group that is assigned to new WorkSpaces.
+  /// [workspaceType] Type of WorkSpaces directory.
   const GetDirectoryResult({
     this.activeDirectoryConfigs,
     this.alias,

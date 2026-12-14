@@ -29,6 +29,8 @@ class DefaultSubnetState {
   final pulumi.Input<bool?>? ipv6Native;
   final pulumi.Input<bool?>? mapCustomerOwnedIpOnLaunch;
   final pulumi.Input<bool?>? mapPublicIpOnLaunch;
+  /// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+  final pulumi.Input<String?>? networkFirewallConnectivityType;
   final pulumi.Input<String?>? outpostArn;
   final pulumi.Input<String?>? ownerId;
   final pulumi.Input<String?>? privateDnsHostnameTypeOnLaunch;
@@ -57,6 +59,7 @@ class DefaultSubnetState {
   /// [ipv6Native] Optional.
   /// [mapCustomerOwnedIpOnLaunch] Optional.
   /// [mapPublicIpOnLaunch] Optional.
+  /// [networkFirewallConnectivityType] Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
   /// [outpostArn] Optional.
   /// [ownerId] Optional.
   /// [privateDnsHostnameTypeOnLaunch] Optional.
@@ -82,6 +85,7 @@ class DefaultSubnetState {
     this.ipv6Native,
     this.mapCustomerOwnedIpOnLaunch,
     this.mapPublicIpOnLaunch,
+    this.networkFirewallConnectivityType,
     this.outpostArn,
     this.ownerId,
     this.privateDnsHostnameTypeOnLaunch,
@@ -110,6 +114,7 @@ class DefaultSubnetState {
       'ipv6Native': ?ipv6Native,
       'mapCustomerOwnedIpOnLaunch': ?mapCustomerOwnedIpOnLaunch,
       'mapPublicIpOnLaunch': ?mapPublicIpOnLaunch,
+      'networkFirewallConnectivityType': ?networkFirewallConnectivityType,
       'outpostArn': ?outpostArn,
       'ownerId': ?ownerId,
       'privateDnsHostnameTypeOnLaunch': ?privateDnsHostnameTypeOnLaunch,
@@ -139,6 +144,7 @@ class DefaultSubnetState {
       ipv6Native: (() { final guardedValue = map['ipv6Native']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
       mapCustomerOwnedIpOnLaunch: (() { final guardedValue = map['mapCustomerOwnedIpOnLaunch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
       mapPublicIpOnLaunch: (() { final guardedValue = map['mapPublicIpOnLaunch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+      networkFirewallConnectivityType: (() { final guardedValue = map['networkFirewallConnectivityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       outpostArn: (() { final guardedValue = map['outpostArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       privateDnsHostnameTypeOnLaunch: (() { final guardedValue = map['privateDnsHostnameTypeOnLaunch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),

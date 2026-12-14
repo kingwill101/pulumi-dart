@@ -102,7 +102,7 @@ import 'byte_match_set_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -110,9 +110,12 @@ import 'byte_match_set_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_wafregional_bytematchset" "byte_set" {
+/// resource "aws_wafregional_byte_match_set" "byte_set" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   byte_match_tuples {
-///     field_to_match = {
+///     field_to_match {
 ///       type = "HEADER"
 ///       data = "referer"
 ///     }
@@ -187,9 +190,9 @@ import 'byte_match_set_state.dart';
 /// $ pulumi import aws:wafregional/byteMatchSet:ByteMatchSet byte_set a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc
 /// ```
 class ByteMatchSet extends pulumi.CustomResource {
-  /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+  /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
   late final pulumi.Output<List<ByteMatchSetByteMatchTuple>?> byteMatchTuples;
-  /// The name or description of the ByteMatchSet.
+  /// Name or description of the ByteMatchSet.
   late final pulumi.Output<String> name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
@@ -206,7 +209,7 @@ class ByteMatchSet extends pulumi.CustomResource {
           'aws:wafregional/byteMatchSet:ByteMatchSet',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     byteMatchTuples = registerOutput<List<ByteMatchSetByteMatchTuple>?>('byteMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ByteMatchSetByteMatchTuple>(guardedValue, (value) => ByteMatchSetByteMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
     this.name = registerOutput<String>('name');

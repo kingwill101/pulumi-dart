@@ -5,12 +5,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class IpSetIpSetDescriptor {
   /// Type of the IP address - `IPV4` or `IPV6`.
   final pulumi.Input<String> type;
-  /// An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+  /// IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
   final pulumi.Input<String> value;
 
   /// Creates a new [IpSetIpSetDescriptor].
   /// [type] Type of the IP address - `IPV4` or `IPV6`.
-  /// [value] An IPv4 or IPv6 address specified via CIDR notationE.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`
+  /// [value] IPv4 or IPv6 address specified via CIDR notation. E.g., `192.0.2.44/32` or `1111:0000:0000:0000:0000:0000:0000:0000/64`.
   const IpSetIpSetDescriptor({
     required this.type,
     required this.value,

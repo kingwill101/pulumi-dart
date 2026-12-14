@@ -12,22 +12,20 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionAddressFields?>? addressFields;
   /// Name of the field in the request payload that contains your customer's email. See below.
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionEmailField?>? emailField;
-  /// Details about your login page password field. See below.
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPasswordField?>? passwordField;
-  /// Payload type for your login endpoint, either JSON or form encoded.
+  /// Payload type for inspection, either JSON or FORM_ENCODED.
   final pulumi.Input<String> payloadType;
   /// Names of the fields in the request payload that contain your customer's primary phone number. See below.
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionPhoneNumberFields?>? phoneNumberFields;
-  /// Details about your login page username field. See below.
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspectionUsernameField?>? usernameField;
 
   /// Creates a new [WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection].
   /// [addressFields] Names of the fields in the request payload that contain your customer's primary physical address. See below.
   /// [emailField] Name of the field in the request payload that contains your customer's email. See below.
-  /// [passwordField] Details about your login page password field. See below.
-  /// [payloadType] Payload type for your login endpoint, either JSON or form encoded.
+  /// [passwordField] Optional.
+  /// [payloadType] Payload type for inspection, either JSON or FORM_ENCODED.
   /// [phoneNumberFields] Names of the fields in the request payload that contain your customer's primary phone number. See below.
-  /// [usernameField] Details about your login page username field. See below.
+  /// [usernameField] Optional.
   const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection({
     this.addressFields,
     this.emailField,

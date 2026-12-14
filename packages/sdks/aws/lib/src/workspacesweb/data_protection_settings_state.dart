@@ -13,13 +13,13 @@ class DataProtectionSettingsState {
   final pulumi.Input<String?>? customerManagedKey;
   /// ARN of the data protection settings resource.
   final pulumi.Input<String?>? dataProtectionSettingsArn;
-  /// The description of the data protection settings.
+  /// Description of the data protection settings.
   final pulumi.Input<String?>? description;
-  /// The display name of the data protection settings.
+  /// Display name of the data protection settings.
   ///
   /// The following arguments are optional:
   final pulumi.Input<String?>? displayName;
-  /// The inline redaction configuration of the data protection settings. Detailed below.
+  /// Inline redaction configuration of the data protection settings. Detailed below.
   final pulumi.Input<DataProtectionSettingsInlineRedactionConfiguration?>? inlineRedactionConfiguration;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -33,9 +33,9 @@ class DataProtectionSettingsState {
   /// [associatedPortalArns] List of web portal ARNs that this data protection settings resource is associated with.
   /// [customerManagedKey] ARN of the customer managed KMS key.
   /// [dataProtectionSettingsArn] ARN of the data protection settings resource.
-  /// [description] The description of the data protection settings.
-  /// [displayName] The display name of the data protection settings.
-  /// [inlineRedactionConfiguration] The inline redaction configuration of the data protection settings. Detailed below.
+  /// [description] Description of the data protection settings.
+  /// [displayName] Display name of the data protection settings.
+  /// [inlineRedactionConfiguration] Inline redaction configuration of the data protection settings. Detailed below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.

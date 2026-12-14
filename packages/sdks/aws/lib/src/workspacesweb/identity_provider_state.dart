@@ -6,8 +6,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class IdentityProviderState {
   /// ARN of the identity provider.
   final pulumi.Input<String?>? identityProviderArn;
-  /// Identity provider details. The following list describes the provider detail keys for each identity provider type:
-  /// * For Google and Login with Amazon:
+  /// Identity provider details. The keys depend on `identityProviderType`: `Google` and `LoginWithAmazon` use `clientId`, `clientSecret`, and `authorizeScopes`. `Facebook` uses `clientId`, `clientSecret`, `authorizeScopes`, and `apiVersion`. `SignInWithApple` uses `clientId`, `teamId`, `keyId`, `privateKey`, and `authorizeScopes`. `OIDC` uses `clientId`, `clientSecret`, `attributesRequestMethod`, `oidcIssuer`, and `authorizeScopes`, plus `authorizeUrl`, `tokenUrl`, `attributesUrl`, and `jwksUri` if they aren't available from the discovery URL in `oidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
   final pulumi.Input<Map<String, String>?>? identityProviderDetails;
   /// Identity provider name.
   final pulumi.Input<String?>? identityProviderName;
@@ -26,7 +25,7 @@ class IdentityProviderState {
 
   /// Creates a new [IdentityProviderState].
   /// [identityProviderArn] ARN of the identity provider.
-  /// [identityProviderDetails] Identity provider details. The following list describes the provider detail keys for each identity provider type:
+  /// [identityProviderDetails] Identity provider details. The keys depend on `identityProviderType`: `Google` and `LoginWithAmazon` use `clientId`, `clientSecret`, and `authorizeScopes`. `Facebook` uses `clientId`, `clientSecret`, `authorizeScopes`, and `apiVersion`. `SignInWithApple` uses `clientId`, `teamId`, `keyId`, `privateKey`, and `authorizeScopes`. `OIDC` uses `clientId`, `clientSecret`, `attributesRequestMethod`, `oidcIssuer`, and `authorizeScopes`, plus `authorizeUrl`, `tokenUrl`, `attributesUrl`, and `jwksUri` if they aren't available from the discovery URL in `oidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
   /// [identityProviderName] Identity provider name.
   /// [identityProviderType] Identity provider type. Valid values: `SAML`, `Facebook`, `Google`, `LoginWithAmazon`, `SignInWithApple`, `OIDC`.
   /// [portalArn] ARN of the web portal. Forces replacement if changed.

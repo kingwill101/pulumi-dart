@@ -3,14 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class IpGroupRule {
-  /// The description of the IP group.
+  /// Description of the IP rule.
   final pulumi.Input<String?>? description;
-  /// The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+  /// IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
   final pulumi.Input<String> source;
 
   /// Creates a new [IpGroupRule].
-  /// [description] The description of the IP group.
-  /// [source] The IP address range, in CIDR notation, e.g., `10.0.0.0/16`
+  /// [description] Description of the IP rule.
+  /// [source] IP address range, in CIDR notation, e.g., `10.0.0.0/16`.
   const IpGroupRule({
     this.description,
     required this.source,

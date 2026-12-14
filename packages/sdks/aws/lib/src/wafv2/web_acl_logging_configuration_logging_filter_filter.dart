@@ -6,14 +6,14 @@ import 'web_acl_logging_configuration_logging_filter_filter_condition.dart';
 class WebAclLoggingConfigurationLoggingFilterFilter {
   /// Parameter that determines how to handle logs that meet the conditions and requirements of the filter. The valid values for `behavior` are `KEEP` or `DROP`.
   final pulumi.Input<String> behavior;
-  /// Match condition(s) for the filter. See Condition below for more details.
+  /// Match condition(s) for the filter. See `condition` Block below for more details.
   final pulumi.Input<List<WebAclLoggingConfigurationLoggingFilterFilterCondition>> conditions;
   /// Logic to apply to the filtering conditions. You can specify that a log must match all conditions or at least one condition in order to satisfy the filter. Valid values for `requirement` are `MEETS_ALL` or `MEETS_ANY`.
   final pulumi.Input<String> requirement;
 
   /// Creates a new [WebAclLoggingConfigurationLoggingFilterFilter].
   /// [behavior] Parameter that determines how to handle logs that meet the conditions and requirements of the filter. The valid values for `behavior` are `KEEP` or `DROP`.
-  /// [conditions] Match condition(s) for the filter. See Condition below for more details.
+  /// [conditions] Match condition(s) for the filter. See `condition` Block below for more details.
   /// [requirement] Logic to apply to the filtering conditions. You can specify that a log must match all conditions or at least one condition in order to satisfy the filter. Valid values for `requirement` are `MEETS_ALL` or `MEETS_ANY`.
   const WebAclLoggingConfigurationLoggingFilterFilter({
     required this.behavior,

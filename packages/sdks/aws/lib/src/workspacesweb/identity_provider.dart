@@ -94,7 +94,7 @@ import 'identity_provider_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -103,9 +103,15 @@ import 'identity_provider_state.dart';
 /// }
 ///
 /// resource "aws_workspacesweb_portal" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   display_name = "example"
 /// }
-/// resource "aws_workspacesweb_identityprovider" "example" {
+/// resource "aws_workspacesweb_identity_provider" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   identity_provider_name = "example-saml"
 ///   identity_provider_type = "SAML"
 ///   portal_arn             = aws_workspacesweb_portal.example.portal_arn
@@ -273,7 +279,7 @@ import 'identity_provider_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -282,9 +288,15 @@ import 'identity_provider_state.dart';
 /// }
 ///
 /// resource "aws_workspacesweb_portal" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   display_name = "test"
 /// }
-/// resource "aws_workspacesweb_identityprovider" "test" {
+/// resource "aws_workspacesweb_identity_provider" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   identity_provider_name = "test-updated"
 ///   identity_provider_type = "OIDC"
 ///   portal_arn             = aws_workspacesweb_portal.test.portal_arn
@@ -372,8 +384,7 @@ import 'identity_provider_state.dart';
 class IdentityProvider extends pulumi.CustomResource {
   /// ARN of the identity provider.
   late final pulumi.Output<String> identityProviderArn;
-  /// Identity provider details. The following list describes the provider detail keys for each identity provider type:
-  /// * For Google and Login with Amazon:
+  /// Identity provider details. The keys depend on `identityProviderType`: `Google` and `LoginWithAmazon` use `clientId`, `clientSecret`, and `authorizeScopes`. `Facebook` uses `clientId`, `clientSecret`, `authorizeScopes`, and `apiVersion`. `SignInWithApple` uses `clientId`, `teamId`, `keyId`, `privateKey`, and `authorizeScopes`. `OIDC` uses `clientId`, `clientSecret`, `attributesRequestMethod`, `oidcIssuer`, and `authorizeScopes`, plus `authorizeUrl`, `tokenUrl`, `attributesUrl`, and `jwksUri` if they aren't available from the discovery URL in `oidcIssuer`. `SAML` uses `MetadataFile` or `MetadataURL`, and optionally `IDPSignout` (boolean), `IDPInit` (boolean), `RequestSigningAlgorithm` (string, only `rsa-sha256`), and `EncryptedResponses` (boolean).
   late final pulumi.Output<Map<String, String>> identityProviderDetails;
   /// Identity provider name.
   late final pulumi.Output<String> identityProviderName;
@@ -402,7 +413,7 @@ class IdentityProvider extends pulumi.CustomResource {
           'aws:workspacesweb/identityProvider:IdentityProvider',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     identityProviderArn = registerOutput<String>('identityProviderArn');
     identityProviderDetails = registerOutput<Map<String, String>>('identityProviderDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });

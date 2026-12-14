@@ -13,7 +13,7 @@ class GetRegexPatternSetResult {
   final String? id;
   final String? name;
   final String? region;
-  /// One or more blocks of regular expression patterns that AWS WAF is searching for. See Regular Expression below for details.
+  /// One or more blocks of regular expression patterns that AWS WAF is searching for. See `regularExpression` Block below for details.
   final List<GetRegexPatternSetRegularExpression>? regularExpressions;
   final String? scope;
 
@@ -23,7 +23,7 @@ class GetRegexPatternSetResult {
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [name] Optional.
   /// [region] Optional.
-  /// [regularExpressions] One or more blocks of regular expression patterns that AWS WAF is searching for. See Regular Expression below for details.
+  /// [regularExpressions] One or more blocks of regular expression patterns that AWS WAF is searching for. See `regularExpression` Block below for details.
   /// [scope] Optional.
   const GetRegexPatternSetResult({
     this.arn,

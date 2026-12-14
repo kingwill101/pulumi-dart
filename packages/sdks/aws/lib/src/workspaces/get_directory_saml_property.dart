@@ -3,14 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetDirectorySamlProperty {
+  /// Relay state parameter name supported by the SAML 2.0 identity provider (IdP).
   final pulumi.Input<String> relayStateParameterName;
+  /// Status of SAML 2.0 authentication.
   final pulumi.Input<String> status;
+  /// SAML 2.0 identity provider (IdP) user access URL.
   final pulumi.Input<String> userAccessUrl;
 
   /// Creates a new [GetDirectorySamlProperty].
-  /// [relayStateParameterName] Required.
-  /// [status] Required.
-  /// [userAccessUrl] Required.
+  /// [relayStateParameterName] Relay state parameter name supported by the SAML 2.0 identity provider (IdP).
+  /// [status] Status of SAML 2.0 authentication.
+  /// [userAccessUrl] SAML 2.0 identity provider (IdP) user access URL.
   const GetDirectorySamlProperty({
     required this.relayStateParameterName,
     required this.status,

@@ -5,14 +5,14 @@ import 'user_settings_cookie_synchronization_configuration_allowlist.dart';
 import 'user_settings_cookie_synchronization_configuration_blocklist.dart';
 
 class UserSettingsCookieSynchronizationConfiguration {
-  /// List of cookie specifications that are allowed to be synchronized to the remote browser.
+  /// List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
   final pulumi.Input<List<UserSettingsCookieSynchronizationConfigurationAllowlist>?>? allowlists;
-  /// List of cookie specifications that are blocked from being synchronized to the remote browser.
+  /// List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
   final pulumi.Input<List<UserSettingsCookieSynchronizationConfigurationBlocklist>?>? blocklists;
 
   /// Creates a new [UserSettingsCookieSynchronizationConfiguration].
-  /// [allowlists] List of cookie specifications that are allowed to be synchronized to the remote browser.
-  /// [blocklists] List of cookie specifications that are blocked from being synchronized to the remote browser.
+  /// [allowlists] List of cookie specifications that are allowed to be synchronized to the remote browser. See `allowlist` Block below.
+  /// [blocklists] List of cookie specifications that are blocked from being synchronized to the remote browser. See `blocklist` Block below.
   const UserSettingsCookieSynchronizationConfiguration({
     this.allowlists,
     this.blocklists,

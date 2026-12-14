@@ -98,14 +98,14 @@ import 'gateway_association_state.dart';
 /// 			return err
 /// 		}
 /// 		exampleVpnGateway, err := ec2.NewVpnGateway(ctx, "example", &ec2.VpnGatewayArgs{
-/// 			VpcId: exampleVpc.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId: exampleVpc.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		_, err = directconnect.NewGatewayAssociation(ctx, "example", &directconnect.GatewayAssociationArgs{
-/// 			DxGatewayId:         example.ID().ToIDOutput().ToStringOutput(),
-/// 			AssociatedGatewayId: exampleVpnGateway.ID().ToIDOutput().ToStringOutput(),
+/// 			DxGatewayId:         example.ID(),
+/// 			AssociatedGatewayId: exampleVpnGateway.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -115,7 +115,7 @@ import 'gateway_association_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -124,18 +124,30 @@ import 'gateway_association_state.dart';
 /// }
 ///
 /// resource "aws_directconnect_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name            = "example"
 ///   amazon_side_asn = "64512"
 /// }
 /// resource "aws_ec2_vpc" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block = "10.255.255.0/28"
 /// }
-/// resource "aws_ec2_vpngateway" "example" {
+/// resource "aws_ec2_vpn_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id = aws_ec2_vpc.example.id
 /// }
-/// resource "aws_directconnect_gatewayassociation" "example" {
+/// resource "aws_directconnect_gateway_association" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   dx_gateway_id         = aws_directconnect_gateway.example.id
-///   associated_gateway_id = aws_ec2_vpngateway.example.id
+///   associated_gateway_id = aws_ec2_vpn_gateway.example.id
 /// }
 /// ```
 /// ```java
@@ -301,8 +313,8 @@ import 'gateway_association_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = directconnect.NewGatewayAssociation(ctx, "example", &directconnect.GatewayAssociationArgs{
-/// 			DxGatewayId:         example.ID().ToIDOutput().ToStringOutput(),
-/// 			AssociatedGatewayId: exampleTransitGateway.ID().ToIDOutput().ToStringOutput(),
+/// 			DxGatewayId:         example.ID(),
+/// 			AssociatedGatewayId: exampleTransitGateway.ID(),
 /// 			AllowedPrefixes: pulumi.StringArray{
 /// 				pulumi.String("10.255.255.0/30"),
 /// 				pulumi.String("10.255.255.8/30"),
@@ -316,7 +328,7 @@ import 'gateway_association_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -325,14 +337,23 @@ import 'gateway_association_state.dart';
 /// }
 ///
 /// resource "aws_directconnect_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name            = "example"
 ///   amazon_side_asn = "64512"
 /// }
-/// resource "aws_ec2transitgateway_transitgateway" "example" {
+/// resource "aws_ec2transitgateway_transit_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 /// }
-/// resource "aws_directconnect_gatewayassociation" "example" {
+/// resource "aws_directconnect_gateway_association" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   dx_gateway_id         = aws_directconnect_gateway.example.id
-///   associated_gateway_id = aws_ec2transitgateway_transitgateway.example.id
+///   associated_gateway_id = aws_ec2transitgateway_transit_gateway.example.id
 ///   allowed_prefixes      = ["10.255.255.0/30", "10.255.255.8/30"]
 /// }
 /// ```
@@ -501,14 +522,14 @@ import 'gateway_association_state.dart';
 /// 			return err
 /// 		}
 /// 		exampleVpnGateway, err := ec2.NewVpnGateway(ctx, "example", &ec2.VpnGatewayArgs{
-/// 			VpcId: exampleVpc.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId: exampleVpc.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		_, err = directconnect.NewGatewayAssociation(ctx, "example", &directconnect.GatewayAssociationArgs{
-/// 			DxGatewayId:         example.ID().ToIDOutput().ToStringOutput(),
-/// 			AssociatedGatewayId: exampleVpnGateway.ID().ToIDOutput().ToStringOutput(),
+/// 			DxGatewayId:         example.ID(),
+/// 			AssociatedGatewayId: exampleVpnGateway.ID(),
 /// 			AllowedPrefixes: pulumi.StringArray{
 /// 				pulumi.String("210.52.109.0/24"),
 /// 				pulumi.String("175.45.176.0/22"),
@@ -522,7 +543,7 @@ import 'gateway_association_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -531,18 +552,30 @@ import 'gateway_association_state.dart';
 /// }
 ///
 /// resource "aws_directconnect_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name            = "example"
 ///   amazon_side_asn = "64512"
 /// }
 /// resource "aws_ec2_vpc" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block = "10.255.255.0/28"
 /// }
-/// resource "aws_ec2_vpngateway" "example" {
+/// resource "aws_ec2_vpn_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id = aws_ec2_vpc.example.id
 /// }
-/// resource "aws_directconnect_gatewayassociation" "example" {
+/// resource "aws_directconnect_gateway_association" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   dx_gateway_id         = aws_directconnect_gateway.example.id
-///   associated_gateway_id = aws_ec2_vpngateway.example.id
+///   associated_gateway_id = aws_ec2_vpn_gateway.example.id
 ///   allowed_prefixes      = ["210.52.109.0/24", "175.45.176.0/22"]
 /// }
 /// ```
@@ -626,6 +659,312 @@ import 'gateway_association_state.dart';
 /// ```
 ///
 ///
+/// ### Cross-Account VPN Gateway Association
+///
+/// This example creates a VPN Gateway in one AWS account (the proposer), creates a Direct Connect Gateway in a second AWS account (the accepter), proposes the association from the first account with an `aws.directconnect.GatewayAssociationProposal` resource, and accepts the proposal in the second account.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const proposer = aws.getCallerIdentity({});
+/// // Proposer's side: create the VPN Gateway and propose the association.
+/// const example = new aws.ec2.Vpc("example", {cidrBlock: "10.255.255.0/28"});
+/// const exampleVpnGateway = new aws.ec2.VpnGateway("example", {vpcId: example.id});
+/// // Accepter's side: create the Direct Connect Gateway and accept the proposal.
+/// const exampleGateway = new aws.directconnect.Gateway("example", {
+///     name: "example",
+///     amazonSideAsn: "64512",
+/// });
+/// const exampleGatewayAssociationProposal = new aws.directconnect.GatewayAssociationProposal("example", {
+///     dxGatewayId: exampleGateway.id,
+///     dxGatewayOwnerAccountId: exampleGateway.ownerAccountId,
+///     associatedGatewayId: exampleVpnGateway.id,
+/// });
+/// const exampleGatewayAssociation = new aws.directconnect.GatewayAssociation("example", {
+///     proposalId: exampleGatewayAssociationProposal.id,
+///     dxGatewayId: exampleGateway.id,
+///     associatedGatewayOwnerAccountId: proposer.then(proposer => proposer.accountId),
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// proposer = aws.get_caller_identity()
+/// # Proposer's side: create the VPN Gateway and propose the association.
+/// example = aws.ec2.Vpc("example", cidr_block="10.255.255.0/28")
+/// example_vpn_gateway = aws.ec2.VpnGateway("example", vpc_id=example.id)
+/// # Accepter's side: create the Direct Connect Gateway and accept the proposal.
+/// example_gateway = aws.directconnect.Gateway("example",
+///     name="example",
+///     amazon_side_asn="64512")
+/// example_gateway_association_proposal = aws.directconnect.GatewayAssociationProposal("example",
+///     dx_gateway_id=example_gateway.id,
+///     dx_gateway_owner_account_id=example_gateway.owner_account_id,
+///     associated_gateway_id=example_vpn_gateway.id)
+/// example_gateway_association = aws.directconnect.GatewayAssociation("example",
+///     proposal_id=example_gateway_association_proposal.id,
+///     dx_gateway_id=example_gateway.id,
+///     associated_gateway_owner_account_id=proposer.account_id)
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var proposer = Aws.GetCallerIdentity.Invoke();
+///
+///     // Proposer's side: create the VPN Gateway and propose the association.
+///     var example = new Aws.Ec2.Vpc("example", new()
+///     {
+///         CidrBlock = "10.255.255.0/28",
+///     });
+///
+///     var exampleVpnGateway = new Aws.Ec2.VpnGateway("example", new()
+///     {
+///         VpcId = example.Id,
+///     });
+///
+///     // Accepter's side: create the Direct Connect Gateway and accept the proposal.
+///     var exampleGateway = new Aws.DirectConnect.Gateway("example", new()
+///     {
+///         Name = "example",
+///         AmazonSideAsn = "64512",
+///     });
+///
+///     var exampleGatewayAssociationProposal = new Aws.DirectConnect.GatewayAssociationProposal("example", new()
+///     {
+///         DxGatewayId = exampleGateway.Id,
+///         DxGatewayOwnerAccountId = exampleGateway.OwnerAccountId,
+///         AssociatedGatewayId = exampleVpnGateway.Id,
+///     });
+///
+///     var exampleGatewayAssociation = new Aws.DirectConnect.GatewayAssociation("example", new()
+///     {
+///         ProposalId = exampleGatewayAssociationProposal.Id,
+///         DxGatewayId = exampleGateway.Id,
+///         AssociatedGatewayOwnerAccountId = proposer.Apply(getCallerIdentityResult => getCallerIdentityResult.AccountId),
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/directconnect"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		proposer, err := aws.GetCallerIdentity(ctx, &aws.GetCallerIdentityArgs{}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		// Proposer's side: create the VPN Gateway and propose the association.
+/// 		example, err := ec2.NewVpc(ctx, "example", &ec2.VpcArgs{
+/// 			CidrBlock: pulumi.String("10.255.255.0/28"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleVpnGateway, err := ec2.NewVpnGateway(ctx, "example", &ec2.VpnGatewayArgs{
+/// 			VpcId: example.ID(),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		// Accepter's side: create the Direct Connect Gateway and accept the proposal.
+/// 		exampleGateway, err := directconnect.NewGateway(ctx, "example", &directconnect.GatewayArgs{
+/// 			Name:          pulumi.String("example"),
+/// 			AmazonSideAsn: pulumi.String("64512"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleGatewayAssociationProposal, err := directconnect.NewGatewayAssociationProposal(ctx, "example", &directconnect.GatewayAssociationProposalArgs{
+/// 			DxGatewayId:             exampleGateway.ID(),
+/// 			DxGatewayOwnerAccountId: exampleGateway.OwnerAccountId,
+/// 			AssociatedGatewayId:     exampleVpnGateway.ID(),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = directconnect.NewGatewayAssociation(ctx, "example", &directconnect.GatewayAssociationArgs{
+/// 			ProposalId:                      exampleGatewayAssociationProposal.ID(),
+/// 			DxGatewayId:                     exampleGateway.ID(),
+/// 			AssociatedGatewayOwnerAccountId: pulumi.String(proposer.AccountId),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// data "aws_caller_identity" "proposer" {
+/// }
+///
+/// # Proposer's side: create the VPN Gateway and propose the association.
+/// resource "aws_ec2_vpc" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   cidr_block = "10.255.255.0/28"
+/// }
+/// resource "aws_ec2_vpn_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   vpc_id = aws_ec2_vpc.example.id
+/// }
+/// resource "aws_directconnect_gateway_association_proposal" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   dx_gateway_id               = aws_directconnect_gateway.example.id
+///   dx_gateway_owner_account_id = aws_directconnect_gateway.example.owner_account_id
+///   associated_gateway_id       = aws_ec2_vpn_gateway.example.id
+/// }
+/// # Accepter's side: create the Direct Connect Gateway and accept the proposal.
+/// resource "aws_directconnect_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name            = "example"
+///   amazon_side_asn = "64512"
+/// }
+/// resource "aws_directconnect_gateway_association" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   proposal_id                         = aws_directconnect_gateway_association_proposal.example.id
+///   dx_gateway_id                       = aws_directconnect_gateway.example.id
+///   associated_gateway_owner_account_id = data.aws_caller_identity.proposer.account_id
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.AwsFunctions;
+/// import com.pulumi.aws.inputs.GetCallerIdentityArgs;
+/// import com.pulumi.aws.ec2.Vpc;
+/// import com.pulumi.aws.ec2.VpcArgs;
+/// import com.pulumi.aws.ec2.VpnGateway;
+/// import com.pulumi.aws.ec2.VpnGatewayArgs;
+/// import com.pulumi.aws.directconnect.Gateway;
+/// import com.pulumi.aws.directconnect.GatewayArgs;
+/// import com.pulumi.aws.directconnect.GatewayAssociationProposal;
+/// import com.pulumi.aws.directconnect.GatewayAssociationProposalArgs;
+/// import com.pulumi.aws.directconnect.GatewayAssociation;
+/// import com.pulumi.aws.directconnect.GatewayAssociationArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         final var proposer = AwsFunctions.getCallerIdentity(GetCallerIdentityArgs.builder()
+///             .build());
+///
+///         // Proposer's side: create the VPN Gateway and propose the association.
+///         var example = new Vpc("example", VpcArgs.builder()
+///             .cidrBlock("10.255.255.0/28")
+///             .build());
+///
+///         var exampleVpnGateway = new VpnGateway("exampleVpnGateway", VpnGatewayArgs.builder()
+///             .vpcId(example.id())
+///             .build());
+///
+///         // Accepter's side: create the Direct Connect Gateway and accept the proposal.
+///         var exampleGateway = new Gateway("exampleGateway", GatewayArgs.builder()
+///             .name("example")
+///             .amazonSideAsn("64512")
+///             .build());
+///
+///         var exampleGatewayAssociationProposal = new GatewayAssociationProposal("exampleGatewayAssociationProposal", GatewayAssociationProposalArgs.builder()
+///             .dxGatewayId(exampleGateway.id())
+///             .dxGatewayOwnerAccountId(exampleGateway.ownerAccountId())
+///             .associatedGatewayId(exampleVpnGateway.id())
+///             .build());
+///
+///         var exampleGatewayAssociation = new GatewayAssociation("exampleGatewayAssociation", GatewayAssociationArgs.builder()
+///             .proposalId(exampleGatewayAssociationProposal.id())
+///             .dxGatewayId(exampleGateway.id())
+///             .associatedGatewayOwnerAccountId(proposer.accountId())
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   # Proposer's side: create the VPN Gateway and propose the association.
+///   example:
+///     type: aws:ec2:Vpc
+///     properties:
+///       cidrBlock: 10.255.255.0/28
+///   exampleVpnGateway:
+///     type: aws:ec2:VpnGateway
+///     name: example
+///     properties:
+///       vpcId: ${example.id}
+///   exampleGatewayAssociationProposal:
+///     type: aws:directconnect:GatewayAssociationProposal
+///     name: example
+///     properties:
+///       dxGatewayId: ${exampleGateway.id}
+///       dxGatewayOwnerAccountId: ${exampleGateway.ownerAccountId}
+///       associatedGatewayId: ${exampleVpnGateway.id}
+///   # Accepter's side: create the Direct Connect Gateway and accept the proposal.
+///   exampleGateway:
+///     type: aws:directconnect:Gateway
+///     name: example
+///     properties:
+///       name: example
+///       amazonSideAsn: '64512'
+///   exampleGatewayAssociation:
+///     type: aws:directconnect:GatewayAssociation
+///     name: example
+///     properties:
+///       proposalId: ${exampleGatewayAssociationProposal.id}
+///       dxGatewayId: ${exampleGateway.id}
+///       associatedGatewayOwnerAccountId: ${proposer.accountId}
+/// variables:
+///   proposer:
+///     fn::invoke:
+///       function: aws:getCallerIdentity
+///       arguments: {}
+/// ```
+///
+///
 /// ## Import
 ///
 /// Using `pulumi import`, import Direct Connect gateway associations using `dxGatewayId` together with `associatedGatewayId`. For example:
@@ -674,7 +1013,7 @@ class GatewayAssociation extends pulumi.CustomResource {
           'aws:directconnect/gatewayAssociation:GatewayAssociation',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     allowedPrefixes = registerOutput<List<String>>('allowedPrefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     associatedGatewayId = registerOutput<String>('associatedGatewayId');

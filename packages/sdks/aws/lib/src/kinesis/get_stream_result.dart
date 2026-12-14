@@ -20,7 +20,6 @@ class GetStreamResult {
   final String? kmsKeyId;
   /// Maximum size for a single data record in KiB.
   final int? maxRecordSizeInKib;
-  /// Name of the Kinesis Stream.
   final String? name;
   /// List of shard IDs in the OPEN state. See [Shard State](https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-after-resharding.html#kinesis-using-sdk-java-resharding-data-routing) for more.
   final List<String>? openShards;
@@ -46,7 +45,7 @@ class GetStreamResult {
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [kmsKeyId] Identifier for the customer-managed KMS key to use for encryption. This can be a Key ID (UUID), a Key ARN, an Alias Name (prefixed with `alias/`), or an Alias ARN.
   /// [maxRecordSizeInKib] Maximum size for a single data record in KiB.
-  /// [name] Name of the Kinesis Stream.
+  /// [name] Optional.
   /// [openShards] List of shard IDs in the OPEN state. See [Shard State](https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-after-resharding.html#kinesis-using-sdk-java-resharding-data-routing) for more.
   /// [region] Optional.
   /// [retentionPeriod] Length of time (in hours) data records are accessible after they are added to the stream.

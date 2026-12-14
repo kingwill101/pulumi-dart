@@ -4,20 +4,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'data_protection_settings_inline_redaction_configuration_inline_redaction_pattern.dart';
 
 class DataProtectionSettingsInlineRedactionConfiguration {
-  /// The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+  /// Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
   final pulumi.Input<int?>? globalConfidenceLevel;
-  /// The global enforced URL configuration for the inline redaction configuration.
+  /// Global enforced URL configuration for the inline redaction configuration.
   final pulumi.Input<List<String>?>? globalEnforcedUrls;
-  /// The global exempt URL configuration for the inline redaction configuration.
+  /// Global exempt URL configuration for the inline redaction configuration.
   final pulumi.Input<List<String>?>? globalExemptUrls;
-  /// The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+  /// Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
   final pulumi.Input<List<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern>> inlineRedactionPatterns;
 
   /// Creates a new [DataProtectionSettingsInlineRedactionConfiguration].
-  /// [globalConfidenceLevel] The global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
-  /// [globalEnforcedUrls] The global enforced URL configuration for the inline redaction configuration.
-  /// [globalExemptUrls] The global exempt URL configuration for the inline redaction configuration.
-  /// [inlineRedactionPatterns] The inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
+  /// [globalConfidenceLevel] Global confidence level for the inline redaction configuration. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
+  /// [globalEnforcedUrls] Global enforced URL configuration for the inline redaction configuration.
+  /// [globalExemptUrls] Global exempt URL configuration for the inline redaction configuration.
+  /// [inlineRedactionPatterns] Inline redaction patterns to be enabled for the inline redaction configuration. Detailed below.
   const DataProtectionSettingsInlineRedactionConfiguration({
     this.globalConfidenceLevel,
     this.globalEnforcedUrls,

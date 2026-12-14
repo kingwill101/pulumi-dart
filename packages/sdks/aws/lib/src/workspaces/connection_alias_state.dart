@@ -5,27 +5,27 @@ import 'connection_alias_timeouts.dart';
 
 /// Input properties used for looking up and filtering ConnectionAlias resources.
 class ConnectionAliasState {
-  /// The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+  /// Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
   final pulumi.Input<String?>? connectionString;
-  /// The identifier of the Amazon Web Services account that owns the connection alias.
+  /// Identifier of the Amazon Web Services account that owns the connection alias.
   final pulumi.Input<String?>? ownerAccountId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// The current state of the connection alias.
+  /// Current state of the connection alias.
   final pulumi.Input<String?>? state;
-  /// A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
   final pulumi.Input<ConnectionAliasTimeouts?>? timeouts;
 
   /// Creates a new [ConnectionAliasState].
-  /// [connectionString] The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
-  /// [ownerAccountId] The identifier of the Amazon Web Services account that owns the connection alias.
+  /// [connectionString] Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+  /// [ownerAccountId] Identifier of the Amazon Web Services account that owns the connection alias.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [state] The current state of the connection alias.
-  /// [tags] A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [state] Current state of the connection alias.
+  /// [tags] Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   /// [timeouts] Optional.
   const ConnectionAliasState({
     this.connectionString,

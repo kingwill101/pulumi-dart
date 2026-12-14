@@ -49,6 +49,12 @@ class GetObjectResult {
   final String? lastModified;
   /// Map of metadata stored with the object in S3. Keys are always returned in lowercase.
   final Map<String, String>? metadata;
+  /// Whether this object has an active event hold. Valid values are `ON` and `OFF`.
+  final String? objectLockEventHold;
+  /// Number of days the object remains protected after its event hold is released.
+  final int? objectLockEventHoldDurationDays;
+  /// Number of years the object remains protected after its event hold is released.
+  final int? objectLockEventHoldDurationYears;
   /// Whether this object has an active [legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds). This field is only returned if you have permission to view an object's legal hold status.
   final String? objectLockLegalHoldStatus;
   /// Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) currently in place for this object.
@@ -65,7 +71,6 @@ class GetObjectResult {
   final String? storageClass;
   /// Map of tags assigned to the object.
   final Map<String, String>? tags;
-  /// Latest version ID of the object returned.
   final String? versionId;
   /// If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata.
   final String? websiteRedirectLocation;
@@ -96,6 +101,9 @@ class GetObjectResult {
   /// [key] Optional.
   /// [lastModified] Last modified date of the object in RFC1123 format (e.g., `Mon, 02 Jan 2006 15:04:05 MST`)
   /// [metadata] Map of metadata stored with the object in S3. Keys are always returned in lowercase.
+  /// [objectLockEventHold] Whether this object has an active event hold. Valid values are `ON` and `OFF`.
+  /// [objectLockEventHoldDurationDays] Number of days the object remains protected after its event hold is released.
+  /// [objectLockEventHoldDurationYears] Number of years the object remains protected after its event hold is released.
   /// [objectLockLegalHoldStatus] Whether this object has an active [legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds). This field is only returned if you have permission to view an object's legal hold status.
   /// [objectLockMode] Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) currently in place for this object.
   /// [objectLockRetainUntilDate] Date and time when this object's object lock will expire.
@@ -105,7 +113,7 @@ class GetObjectResult {
   /// [sseKmsKeyId] If present, specifies the ID of the KMS master encryption key that was used for the object.
   /// [storageClass] [Storage class](http://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html) information of the object. Available for all objects except for `Standard` storage class objects.
   /// [tags] Map of tags assigned to the object.
-  /// [versionId] Latest version ID of the object returned.
+  /// [versionId] Optional.
   /// [websiteRedirectLocation] If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata.
   const GetObjectResult({
     this.arn,
@@ -133,6 +141,9 @@ class GetObjectResult {
     this.key,
     this.lastModified,
     this.metadata,
+    this.objectLockEventHold,
+    this.objectLockEventHoldDurationDays,
+    this.objectLockEventHoldDurationYears,
     this.objectLockLegalHoldStatus,
     this.objectLockMode,
     this.objectLockRetainUntilDate,
@@ -173,6 +184,9 @@ class GetObjectResult {
       'key': ?key,
       'lastModified': ?lastModified,
       'metadata': ?metadata,
+      'objectLockEventHold': ?objectLockEventHold,
+      'objectLockEventHoldDurationDays': ?objectLockEventHoldDurationDays,
+      'objectLockEventHoldDurationYears': ?objectLockEventHoldDurationYears,
       'objectLockLegalHoldStatus': ?objectLockLegalHoldStatus,
       'objectLockMode': ?objectLockMode,
       'objectLockRetainUntilDate': ?objectLockRetainUntilDate,
@@ -214,6 +228,9 @@ class GetObjectResult {
       key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return guardedValue as String; })(),
       lastModified: (() { final guardedValue = map['lastModified']; if (guardedValue == null) return null; return guardedValue as String; })(),
       metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+      objectLockEventHold: (() { final guardedValue = map['objectLockEventHold']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      objectLockEventHoldDurationDays: (() { final guardedValue = map['objectLockEventHoldDurationDays']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+      objectLockEventHoldDurationYears: (() { final guardedValue = map['objectLockEventHoldDurationYears']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
       objectLockLegalHoldStatus: (() { final guardedValue = map['objectLockLegalHoldStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
       objectLockMode: (() { final guardedValue = map['objectLockMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
       objectLockRetainUntilDate: (() { final guardedValue = map['objectLockRetainUntilDate']; if (guardedValue == null) return null; return guardedValue as String; })(),

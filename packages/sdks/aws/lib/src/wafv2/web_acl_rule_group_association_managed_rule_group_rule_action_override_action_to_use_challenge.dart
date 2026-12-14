@@ -4,11 +4,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'web_acl_rule_group_association_managed_rule_group_rule_action_override_action_to_use_challenge_custom_request_handling.dart';
 
 class WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallenge {
-  /// Custom handling for challenge requests. See below.
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallengeCustomRequestHandling?>? customRequestHandling;
 
   /// Creates a new [WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallenge].
-  /// [customRequestHandling] Custom handling for challenge requests. See below.
+  /// [customRequestHandling] Optional.
   const WebAclRuleGroupAssociationManagedRuleGroupRuleActionOverrideActionToUseChallenge({
     this.customRequestHandling,
   });

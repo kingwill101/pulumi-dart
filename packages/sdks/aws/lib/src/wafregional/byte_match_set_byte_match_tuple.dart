@@ -4,22 +4,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'byte_match_set_byte_match_tuple_field_to_match.dart';
 
 class ByteMatchSetByteMatchTuple {
-  /// Settings for the ByteMatchTuple. FieldToMatch documented below.
+  /// Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
   final pulumi.Input<ByteMatchSetByteMatchTupleFieldToMatch> fieldToMatch;
   /// Within the portion of a web request that you want to search.
   final pulumi.Input<String> positionalConstraint;
-  /// The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+  /// Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
   final pulumi.Input<String?>? targetString;
-  /// The formatting way for web request.
-  ///
-  /// FieldToMatch(field_to_match) support following:
+  /// Formatting way for web request.
   final pulumi.Input<String> textTransformation;
 
   /// Creates a new [ByteMatchSetByteMatchTuple].
-  /// [fieldToMatch] Settings for the ByteMatchTuple. FieldToMatch documented below.
+  /// [fieldToMatch] Settings for the ByteMatchTuple. See `fieldToMatch` Block below for details.
   /// [positionalConstraint] Within the portion of a web request that you want to search.
-  /// [targetString] The value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
-  /// [textTransformation] The formatting way for web request.
+  /// [targetString] Value that you want AWS WAF to search for. The maximum length of the value is 50 bytes.
+  /// [textTransformation] Formatting way for web request.
   const ByteMatchSetByteMatchTuple({
     required this.fieldToMatch,
     required this.positionalConstraint,

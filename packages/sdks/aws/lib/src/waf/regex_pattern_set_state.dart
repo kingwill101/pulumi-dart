@@ -4,17 +4,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering RegexPatternSet resources.
 class RegexPatternSetState {
-  /// ARN
+  /// ARN.
   final pulumi.Input<String?>? arn;
-  /// The name or description of the Regex Pattern Set.
+  /// Name or description of the Regex Pattern Set.
   final pulumi.Input<String?>? name;
-  /// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+  /// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
   final pulumi.Input<List<String>?>? regexPatternStrings;
 
   /// Creates a new [RegexPatternSetState].
-  /// [arn] ARN
-  /// [name] The name or description of the Regex Pattern Set.
-  /// [regexPatternStrings] A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+  /// [arn] ARN.
+  /// [name] Name or description of the Regex Pattern Set.
+  /// [regexPatternStrings] List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
   const RegexPatternSetState({
     this.arn,
     this.name,
