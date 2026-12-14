@@ -24,7 +24,7 @@ class WebAclRuleGroupAssociationArgs {
   /// Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
   final pulumi.Input<String> ruleName;
   final pulumi.Input<WebAclRuleGroupAssociationTimeouts?>? timeouts;
-  /// Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+  /// Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
   final pulumi.Input<WebAclRuleGroupAssociationVisibilityConfig?>? visibilityConfig;
   /// ARN of the Web ACL to associate the Rule Group with.
   ///
@@ -39,7 +39,7 @@ class WebAclRuleGroupAssociationArgs {
   /// [ruleGroupReference] Custom Rule Group reference configuration. One of `ruleGroupReference` or `managedRuleGroup` is required. Conflicts with `managedRuleGroup`. See below.
   /// [ruleName] Name of the rule to create in the Web ACL that references the rule group. Must be between 1 and 128 characters.
   /// [timeouts] Optional.
-  /// [visibilityConfig] Defines and enables Amazon CloudWatch metrics and web request sample collection. See below.
+  /// [visibilityConfig] Configuration for Amazon CloudWatch metrics and web request sample collection. See below.
   /// [webAclArn] ARN of the Web ACL to associate the Rule Group with.
   const WebAclRuleGroupAssociationArgs({
     this.managedRuleGroup,

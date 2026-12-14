@@ -90,7 +90,7 @@ import 'sql_injection_match_set_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -98,9 +98,12 @@ import 'sql_injection_match_set_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_waf_sqlinjectionmatchset" "sql_injection_match_set" {
+/// resource "aws_waf_sql_injection_match_set" "sql_injection_match_set" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   sql_injection_match_tuples {
-///     field_to_match = {
+///     field_to_match {
 ///       type = "QUERY_STRING"
 ///     }
 ///     text_transformation = "URL_DECODE"
@@ -168,9 +171,9 @@ import 'sql_injection_match_set_state.dart';
 class SqlInjectionMatchSet extends pulumi.CustomResource {
   /// ARN of the SQL injection match set.
   late final pulumi.Output<String> arn;
-  /// The name or description of the SQL Injection Match Set.
+  /// Name or description of the SQL Injection Match Set.
   late final pulumi.Output<String> name;
-  /// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+  /// Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
   late final pulumi.Output<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?> sqlInjectionMatchTuples;
 
   /// Creates a new [SqlInjectionMatchSet].
@@ -185,7 +188,7 @@ class SqlInjectionMatchSet extends pulumi.CustomResource {
           'aws:waf/sqlInjectionMatchSet:SqlInjectionMatchSet',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');

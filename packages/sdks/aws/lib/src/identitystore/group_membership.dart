@@ -6,6 +6,8 @@ import 'group_membership_state.dart';
 ///
 /// ## Example Usage
 ///
+/// ### Basic Usage
+///
 ///
 /// ```typescript
 /// import * as pulumi from "@pulumi/pulumi";
@@ -140,7 +142,7 @@ import 'group_membership_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -148,25 +150,34 @@ import 'group_membership_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_ssoadmin_getinstances" "example" {
+/// data "aws_ssoadmin_instances" "example" {
 /// }
 ///
 /// resource "aws_identitystore_user" "example" {
-///   name = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name {
 ///     family_name = "Doe"
 ///     given_name  = "John"
 ///   }
-///   identity_store_id = data.aws_ssoadmin_getinstances.example.identity_store_ids[0]
+///   identity_store_id = data.aws_ssoadmin_instances.example.identity_store_ids[0]
 ///   display_name      = "John Doe"
 ///   user_name         = "john.doe@example.com"
 /// }
 /// resource "aws_identitystore_group" "example" {
-///   identity_store_id = data.aws_ssoadmin_getinstances.example.identity_store_ids[0]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   identity_store_id = data.aws_ssoadmin_instances.example.identity_store_ids[0]
 ///   display_name      = "MyGroup"
 ///   description       = "Some group name"
 /// }
-/// resource "aws_identitystore_groupmembership" "example" {
-///   identity_store_id = data.aws_ssoadmin_getinstances.example.identity_store_ids[0]
+/// resource "aws_identitystore_group_membership" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   identity_store_id = data.aws_ssoadmin_instances.example.identity_store_ids[0]
 ///   group_id          = aws_identitystore_group.example.group_id
 ///   member_id         = aws_identitystore_user.example.user_id
 /// }
@@ -263,19 +274,32 @@ import 'group_membership_state.dart';
 ///
 /// ## Import
 ///
+/// ### Identity Schema
+///
+/// #### Required
+///
+/// * `identityStoreId` (String) ID of the Identity Store.
+/// * `membershipId` (String) ID of the group membership.
+///
+/// #### Optional
+///
+/// * `accountId` (String) AWS Account where this resource is managed.
+/// * `region` (String) Region where this resource is managed.
+///
+///
 /// Using `pulumi import`, import `aws.identitystore.GroupMembership` using the `identity_store_id/membership_id`. For example:
 ///
 /// ```sh
 /// $ pulumi import aws:identitystore/groupMembership:GroupMembership example d-0000000000/00000000-0000-0000-0000-000000000000
 /// ```
 class GroupMembership extends pulumi.CustomResource {
-  /// The identifier for a group in the Identity Store.
+  /// Identifier for a group in the Identity Store.
   late final pulumi.Output<String> groupId;
   /// Identity Store ID associated with the Single Sign-On Instance.
   late final pulumi.Output<String> identityStoreId;
-  /// The identifier for a user in the Identity Store.
+  /// Identifier for a user in the Identity Store.
   late final pulumi.Output<String> memberId;
-  /// The identifier of the newly created group membership in the Identity Store.
+  /// Identifier of the newly created group membership in the Identity Store.
   late final pulumi.Output<String> membershipId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
@@ -292,7 +316,7 @@ class GroupMembership extends pulumi.CustomResource {
           'aws:identitystore/groupMembership:GroupMembership',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     groupId = registerOutput<String>('groupId');
     identityStoreId = registerOutput<String>('identityStoreId');

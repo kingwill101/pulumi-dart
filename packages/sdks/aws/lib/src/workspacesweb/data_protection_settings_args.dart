@@ -12,13 +12,13 @@ class DataProtectionSettingsArgs {
   final pulumi.Input<Map<String, String>?>? additionalEncryptionContext;
   /// ARN of the customer managed KMS key.
   final pulumi.Input<String?>? customerManagedKey;
-  /// The description of the data protection settings.
+  /// Description of the data protection settings.
   final pulumi.Input<String?>? description;
-  /// The display name of the data protection settings.
+  /// Display name of the data protection settings.
   ///
   /// The following arguments are optional:
   final pulumi.Input<String> displayName;
-  /// The inline redaction configuration of the data protection settings. Detailed below.
+  /// Inline redaction configuration of the data protection settings. Detailed below.
   final pulumi.Input<DataProtectionSettingsInlineRedactionConfiguration?>? inlineRedactionConfiguration;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -28,9 +28,9 @@ class DataProtectionSettingsArgs {
   /// Creates a new [DataProtectionSettingsArgs].
   /// [additionalEncryptionContext] Additional encryption context for the data protection settings.
   /// [customerManagedKey] ARN of the customer managed KMS key.
-  /// [description] The description of the data protection settings.
-  /// [displayName] The display name of the data protection settings.
-  /// [inlineRedactionConfiguration] The inline redaction configuration of the data protection settings. Detailed below.
+  /// [description] Description of the data protection settings.
+  /// [displayName] Display name of the data protection settings.
+  /// [inlineRedactionConfiguration] Inline redaction configuration of the data protection settings. Detailed below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const DataProtectionSettingsArgs({

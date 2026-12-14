@@ -4,11 +4,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'web_acl_logging_configuration_redacted_fields_field_to_match.dart';
 
 class WebAclLoggingConfigurationRedactedFields {
-  /// Set of configuration blocks for fields to redact. Detailed below.
+  /// Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
   final pulumi.Input<List<WebAclLoggingConfigurationRedactedFieldsFieldToMatch>> fieldToMatches;
 
   /// Creates a new [WebAclLoggingConfigurationRedactedFields].
-  /// [fieldToMatches] Set of configuration blocks for fields to redact. Detailed below.
+  /// [fieldToMatches] Set of configuration blocks for fields to redact. See `fieldToMatch` Block below for details.
   const WebAclLoggingConfigurationRedactedFields({
     required this.fieldToMatches,
   });

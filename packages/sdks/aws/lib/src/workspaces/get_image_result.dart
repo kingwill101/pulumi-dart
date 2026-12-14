@@ -3,29 +3,30 @@
 
 /// Result data returned by getImage.
 class GetImageResult {
-  /// The description of the image.
+  /// Description of the image.
   final String? description;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
   final String? imageId;
-  /// The name of the image.
+  /// Name of the image.
   final String? name;
+  /// Operating system that the image is running. Valid values are `WINDOWS` and `LINUX`.
   final String? operatingSystemType;
   final String? region;
-  /// Specifies whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to DEDICATED. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+  /// Whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to `DEDICATED`. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
   final String? requiredTenancy;
-  /// The status of the image.
+  /// Status of the image.
   final String? state;
 
   /// Creates a new [GetImageResult].
-  /// [description] The description of the image.
+  /// [description] Description of the image.
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [imageId] Optional.
-  /// [name] The name of the image.
-  /// [operatingSystemType] Optional.
+  /// [name] Name of the image.
+  /// [operatingSystemType] Operating system that the image is running. Valid values are `WINDOWS` and `LINUX`.
   /// [region] Optional.
-  /// [requiredTenancy] Specifies whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to DEDICATED. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
-  /// [state] The status of the image.
+  /// [requiredTenancy] Whether the image is running on dedicated hardware. When Bring Your Own License (BYOL) is enabled, this value is set to `DEDICATED`. For more information, see [Bring Your Own Windows Desktop Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+  /// [state] Status of the image.
   const GetImageResult({
     this.description,
     this.id,

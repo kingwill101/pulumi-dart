@@ -117,7 +117,7 @@ import 'regex_match_set_state.dart';
 /// 						Data: pulumi.String("User-Agent"),
 /// 						Type: pulumi.String("HEADER"),
 /// 					},
-/// 					RegexPatternSetId:  exampleRegexPatternSet.ID().ToIDOutput().ToStringOutput(),
+/// 					RegexPatternSetId:  exampleRegexPatternSet.ID(),
 /// 					TextTransformation: pulumi.String("NONE"),
 /// 				},
 /// 			},
@@ -131,7 +131,7 @@ import 'regex_match_set_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -139,18 +139,24 @@ import 'regex_match_set_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_waf_regexmatchset" "example" {
-///   regex_match_tuples {
-///     field_to_match = {
+/// resource "aws_waf_regex_match_set" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   regex_match_tuple {
+///     field_to_match {
 ///       data = "User-Agent"
 ///       type = "HEADER"
 ///     }
-///     regex_pattern_set_id = aws_waf_regexpatternset.example.id
+///     regex_pattern_set_id = aws_waf_regex_pattern_set.example.id
 ///     text_transformation  = "NONE"
 ///   }
 ///   name = "example"
 /// }
-/// resource "aws_waf_regexpatternset" "example" {
+/// resource "aws_waf_regex_pattern_set" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                  = "example"
 ///   regex_pattern_strings = ["one", "two"]
 /// }
@@ -233,11 +239,11 @@ import 'regex_match_set_state.dart';
 /// $ pulumi import aws:waf/regexMatchSet:RegexMatchSet example a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc
 /// ```
 class RegexMatchSet extends pulumi.CustomResource {
-  /// ARN
+  /// ARN.
   late final pulumi.Output<String> arn;
-  /// The name or description of the Regex Match Set.
+  /// Name or description of the Regex Match Set.
   late final pulumi.Output<String> name;
-  /// The regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See below.
+  /// Regular expression pattern to search for in web requests, the location in requests to search, and other settings. See `regexMatchTuple` Block below for details.
   late final pulumi.Output<List<RegexMatchSetRegexMatchTuple>?> regexMatchTuples;
 
   /// Creates a new [RegexMatchSet].
@@ -252,7 +258,7 @@ class RegexMatchSet extends pulumi.CustomResource {
           'aws:waf/regexMatchSet:RegexMatchSet',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');

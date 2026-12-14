@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'vpc_network_firewall_association.dart';
 
 /// Input properties used for looking up and filtering Vpc resources.
 class VpcState {
@@ -42,6 +43,8 @@ class VpcState {
   final pulumi.Input<int?>? ipv6NetmaskLength;
   /// ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `aws.ec2.MainRouteTableAssociation`.
   final pulumi.Input<String?>? mainRouteTableId;
+  /// Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `networkFirewallAssociation` below.
+  final pulumi.Input<List<VpcNetworkFirewallAssociation>?>? networkFirewallAssociations;
   /// ID of the AWS account that owns the VPC.
   final pulumi.Input<String?>? ownerId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -71,6 +74,7 @@ class VpcState {
   /// [ipv6IpamPoolId] IPAM Pool ID for a IPv6 pool. Conflicts with `assignGeneratedIpv6CidrBlock`.
   /// [ipv6NetmaskLength] Netmask length to request from IPAM Pool. Conflicts with `ipv6CidrBlock`. This can be omitted if IPAM pool as a `allocationDefaultNetmaskLength` set. Valid values are from `44` to `60` in increments of 4.
   /// [mainRouteTableId] ID of the main route table associated with this VPC. Note that you can change a VPC's main route table by using an `aws.ec2.MainRouteTableAssociation`.
+  /// [networkFirewallAssociations] Automated Internet Firewall that inspects traffic between the VPC and its internet gateway or egress-only internet gateway. AWS Network Security Manager manages the firewall. Empty if the VPC doesn't have one. See `networkFirewallAssociation` below.
   /// [ownerId] ID of the AWS account that owns the VPC.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
@@ -95,6 +99,7 @@ class VpcState {
     this.ipv6IpamPoolId,
     this.ipv6NetmaskLength,
     this.mainRouteTableId,
+    this.networkFirewallAssociations,
     this.ownerId,
     this.region,
     this.tags,
@@ -122,6 +127,7 @@ class VpcState {
       'ipv6IpamPoolId': ?ipv6IpamPoolId,
       'ipv6NetmaskLength': ?ipv6NetmaskLength,
       'mainRouteTableId': ?mainRouteTableId,
+      'networkFirewallAssociations': ?pulumi.Input.mapOptionalInputValue<List<VpcNetworkFirewallAssociation>, List<Map<String, dynamic>>>(networkFirewallAssociations, (value) => pulumi.Input.encodeList<VpcNetworkFirewallAssociation, Map<String, dynamic>>(value, (value) => value.toMap())),
       'ownerId': ?ownerId,
       'region': ?region,
       'tags': ?tags,
@@ -150,6 +156,7 @@ class VpcState {
       ipv6IpamPoolId: (() { final guardedValue = map['ipv6IpamPoolId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       ipv6NetmaskLength: (() { final guardedValue = map['ipv6NetmaskLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       mainRouteTableId: (() { final guardedValue = map['mainRouteTableId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      networkFirewallAssociations: (() { final guardedValue = map['networkFirewallAssociations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VpcNetworkFirewallAssociation>(guardedValue, (value) => VpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>()))); })(),
       ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),

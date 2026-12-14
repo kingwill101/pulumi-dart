@@ -64,6 +64,8 @@ class GetInstanceResult {
   final String? monitoringRoleArn;
   /// If the DB instance is a Multi-AZ deployment.
   final bool? multiAz;
+  /// Whether the DB instance uses the multi-tenant configuration of the Oracle CDB architecture.
+  final bool? multiTenant;
   /// Network type of the DB instance.
   final String? networkType;
   /// Provides the list of option group memberships for this DB instance.
@@ -79,6 +81,8 @@ class GetInstanceResult {
   final String? region;
   /// Identifier of the source DB that this is a replica of.
   final String? replicateSourceDb;
+  /// Identifier of the source Multi-AZ DB cluster that this is a replica of.
+  final String? replicateSourceDbCluster;
   /// RDS Resource ID of this instance.
   final String? resourceId;
   /// Whether the DB instance is encrypted.
@@ -126,6 +130,7 @@ class GetInstanceResult {
   /// [monitoringInterval] Interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB instance.
   /// [monitoringRoleArn] ARN for the IAM role that permits RDS to send Enhanced Monitoring metrics to CloudWatch Logs.
   /// [multiAz] If the DB instance is a Multi-AZ deployment.
+  /// [multiTenant] Whether the DB instance uses the multi-tenant configuration of the Oracle CDB architecture.
   /// [networkType] Network type of the DB instance.
   /// [optionGroupMemberships] Provides the list of option group memberships for this DB instance.
   /// [port] Database endpoint port, primarily used by an Aurora DB cluster. For a conventional RDS DB instance, the `dbInstancePort` is typically the preferred choice.
@@ -134,6 +139,7 @@ class GetInstanceResult {
   /// [publiclyAccessible] Accessibility options for the DB instance.
   /// [region] Optional.
   /// [replicateSourceDb] Identifier of the source DB that this is a replica of.
+  /// [replicateSourceDbCluster] Identifier of the source Multi-AZ DB cluster that this is a replica of.
   /// [resourceId] RDS Resource ID of this instance.
   /// [storageEncrypted] Whether the DB instance is encrypted.
   /// [storageThroughput] Storage throughput value for the DB instance.
@@ -173,6 +179,7 @@ class GetInstanceResult {
     this.monitoringInterval,
     this.monitoringRoleArn,
     this.multiAz,
+    this.multiTenant,
     this.networkType,
     this.optionGroupMemberships,
     this.port,
@@ -181,6 +188,7 @@ class GetInstanceResult {
     this.publiclyAccessible,
     this.region,
     this.replicateSourceDb,
+    this.replicateSourceDbCluster,
     this.resourceId,
     this.storageEncrypted,
     this.storageThroughput,
@@ -223,6 +231,7 @@ class GetInstanceResult {
       'monitoringInterval': ?monitoringInterval,
       'monitoringRoleArn': ?monitoringRoleArn,
       'multiAz': ?multiAz,
+      'multiTenant': ?multiTenant,
       'networkType': ?networkType,
       'optionGroupMemberships': ?optionGroupMemberships,
       'port': ?port,
@@ -231,6 +240,7 @@ class GetInstanceResult {
       'publiclyAccessible': ?publiclyAccessible,
       'region': ?region,
       'replicateSourceDb': ?replicateSourceDb,
+      'replicateSourceDbCluster': ?replicateSourceDbCluster,
       'resourceId': ?resourceId,
       'storageEncrypted': ?storageEncrypted,
       'storageThroughput': ?storageThroughput,
@@ -274,6 +284,7 @@ class GetInstanceResult {
       monitoringInterval: (() { final guardedValue = map['monitoringInterval']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
       monitoringRoleArn: (() { final guardedValue = map['monitoringRoleArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
       multiAz: (() { final guardedValue = map['multiAz']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+      multiTenant: (() { final guardedValue = map['multiTenant']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       networkType: (() { final guardedValue = map['networkType']; if (guardedValue == null) return null; return guardedValue as String; })(),
       optionGroupMemberships: (() { final guardedValue = map['optionGroupMemberships']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
       port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
@@ -282,6 +293,7 @@ class GetInstanceResult {
       publiclyAccessible: (() { final guardedValue = map['publiclyAccessible']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
       replicateSourceDb: (() { final guardedValue = map['replicateSourceDb']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      replicateSourceDbCluster: (() { final guardedValue = map['replicateSourceDbCluster']; if (guardedValue == null) return null; return guardedValue as String; })(),
       resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       storageEncrypted: (() { final guardedValue = map['storageEncrypted']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       storageThroughput: (() { final guardedValue = map['storageThroughput']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),

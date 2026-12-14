@@ -7,7 +7,6 @@ class GetClusterSnapshotResult {
   final int? allocatedStorage;
   /// List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
   final List<String>? availabilityZones;
-  /// DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
   final String? dbClusterIdentifier;
   /// ARN for the DB Cluster Snapshot.
   final String? dbClusterSnapshotArn;
@@ -37,7 +36,6 @@ class GetClusterSnapshotResult {
   final String? status;
   /// Whether the DB cluster snapshot is encrypted.
   final bool? storageEncrypted;
-  /// Map of tags for the resource.
   final Map<String, String>? tags;
   /// VPC ID associated with the DB cluster snapshot.
   final String? vpcId;
@@ -45,7 +43,7 @@ class GetClusterSnapshotResult {
   /// Creates a new [GetClusterSnapshotResult].
   /// [allocatedStorage] Allocated storage size in gigabytes (GB).
   /// [availabilityZones] List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
-  /// [dbClusterIdentifier] DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
+  /// [dbClusterIdentifier] Optional.
   /// [dbClusterSnapshotArn] ARN for the DB Cluster Snapshot.
   /// [dbClusterSnapshotIdentifier] Optional.
   /// [engine] Name of the database engine.
@@ -63,7 +61,7 @@ class GetClusterSnapshotResult {
   /// [sourceDbClusterSnapshotArn] DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
   /// [status] Status of this DB Cluster Snapshot.
   /// [storageEncrypted] Whether the DB cluster snapshot is encrypted.
-  /// [tags] Map of tags for the resource.
+  /// [tags] Optional.
   /// [vpcId] VPC ID associated with the DB cluster snapshot.
   const GetClusterSnapshotResult({
     this.allocatedStorage,

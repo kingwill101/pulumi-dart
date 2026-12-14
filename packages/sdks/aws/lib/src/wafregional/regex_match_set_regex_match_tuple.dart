@@ -4,20 +4,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'regex_match_set_regex_match_tuple_field_to_match.dart';
 
 class RegexMatchSetRegexMatchTuple {
-  /// The part of a web request that you want to search, such as a specified header or a query string.
+  /// Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
   final pulumi.Input<RegexMatchSetRegexMatchTupleFieldToMatch> fieldToMatch;
-  /// The ID of a Regex Pattern Set.
+  /// ID of a Regex Pattern Set.
   final pulumi.Input<String> regexPatternSetId;
-  /// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
-  /// e.g., `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`.
-  /// See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation)
-  /// for all supported values.
+  /// Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
   final pulumi.Input<String> textTransformation;
 
   /// Creates a new [RegexMatchSetRegexMatchTuple].
-  /// [fieldToMatch] The part of a web request that you want to search, such as a specified header or a query string.
-  /// [regexPatternSetId] The ID of a Regex Pattern Set.
-  /// [textTransformation] Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF.
+  /// [fieldToMatch] Part of a web request that you want to search, such as a specified header or a query string. See `fieldToMatch` Block below for details.
+  /// [regexPatternSetId] ID of a Regex Pattern Set.
+  /// [textTransformation] Text transformations used to eliminate unusual formatting that attackers use in web requests in an effort to bypass AWS WAF. For example, `CMD_LINE`, `HTML_ENTITY_DECODE` or `NONE`. See [docs](http://docs.aws.amazon.com/waf/latest/APIReference/API_ByteMatchTuple.html#WAF-Type-ByteMatchTuple-TextTransformation) for all supported values.
   const RegexMatchSetRegexMatchTuple({
     required this.fieldToMatch,
     required this.regexPatternSetId,

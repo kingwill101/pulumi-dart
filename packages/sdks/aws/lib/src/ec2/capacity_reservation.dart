@@ -70,7 +70,7 @@ import 'capacity_reservation_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -78,7 +78,10 @@ import 'capacity_reservation_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_capacityreservation" "default" {
+/// resource "aws_ec2_capacity_reservation" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   instance_type     = "t2.micro"
 ///   instance_platform = "Linux/UNIX"
 ///   availability_zone = "eu-west-1a"
@@ -107,8 +110,8 @@ import 'capacity_reservation_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var default_ = new CapacityReservation("default", CapacityReservationArgs.builder()
-///             .instanceType("t2.micro")
-///             .instancePlatform("Linux/UNIX")
+///             .instanceType(com.pulumi.aws.ec2_InstanceType.enums.InstanceType.T2_Micro)
+///             .instancePlatform(com.pulumi.aws.ec2_InstancePlatform.enums.InstancePlatform.LinuxUnix)
 ///             .availabilityZone("eu-west-1a")
 ///             .instanceCount(1)
 ///             .build());
@@ -183,7 +186,7 @@ class CapacityReservation extends pulumi.CustomResource {
           'aws:ec2/capacityReservation:CapacityReservation',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     availabilityZone = registerOutput<String>('availabilityZone');

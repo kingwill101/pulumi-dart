@@ -11,13 +11,13 @@ class GetDirectoryArgs {
   final pulumi.Input<String> directoryId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// A map of tags assigned to the WorkSpaces directory.
+  /// Map of tags assigned to the WorkSpaces directory.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [GetDirectoryArgs].
   /// [directoryId] Directory identifier for registration in WorkSpaces service.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags assigned to the WorkSpaces directory.
+  /// [tags] Map of tags assigned to the WorkSpaces directory.
   const GetDirectoryArgs({
     required this.directoryId,
     this.region,

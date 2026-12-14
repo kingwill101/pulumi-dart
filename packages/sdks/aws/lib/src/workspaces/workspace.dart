@@ -154,7 +154,7 @@ import 'workspace_workspace_properties.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -162,15 +162,18 @@ import 'workspace_workspace_properties.dart';
 ///   }
 /// }
 ///
-/// data "aws_workspaces_getbundle" "valueWindows10" {
+/// data "aws_workspaces_bundle" "valueWindows10" {
 ///   bundle_id = "wsb-bh8rsxt14"
 /// }
-/// data "aws_kms_getkey" "workspaces" {
+/// data "aws_kms_key" "workspaces" {
 ///   key_id = "alias/aws/workspaces"
 /// }
 ///
 /// resource "aws_workspaces_workspace" "example" {
-///   workspace_properties = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   workspace_properties {
 ///     compute_type_name                         = "VALUE"
 ///     user_volume_size_gib                      = 10
 ///     root_volume_size_gib                      = 80
@@ -178,11 +181,11 @@ import 'workspace_workspace_properties.dart';
 ///     running_mode_auto_stop_timeout_in_minutes = 60
 ///   }
 ///   directory_id                   = exampleAwsWorkspacesDirectory.id
-///   bundle_id                      = data.aws_workspaces_getbundle.valueWindows10.id
+///   bundle_id                      = data.aws_workspaces_bundle.valueWindows10.id
 ///   user_name                      = "john.doe"
 ///   root_volume_encryption_enabled = true
 ///   user_volume_encryption_enabled = true
-///   volume_encryption_key          = data.aws_kms_getkey.workspaces.arn
+///   volume_encryption_key          = data.aws_kms_key.workspaces.arn
 ///   tags = {
 ///     "Department" = "IT"
 ///   }
@@ -230,7 +233,7 @@ import 'workspace_workspace_properties.dart';
 ///                 .runningMode("AUTO_STOP")
 ///                 .runningModeAutoStopTimeoutInMinutes(60)
 ///                 .build())
-///             .directoryId(exampleAwsWorkspacesDirectory.id())
+///             .directoryId(exampleAwsWorkspacesDirectory.get("id"))
 ///             .bundleId(valueWindows10.id())
 ///             .userName("john.doe")
 ///             .rootVolumeEncryptionEnabled(true)
@@ -283,31 +286,31 @@ import 'workspace_workspace_properties.dart';
 /// $ pulumi import aws:workspaces/workspace:Workspace example ws-9z9zmbkhv
 /// ```
 class Workspace extends pulumi.CustomResource {
-  /// The ID of the bundle for the WorkSpace.
+  /// ID of the bundle for the WorkSpace.
   late final pulumi.Output<String> bundleId;
-  /// The name of the WorkSpace, as seen by the operating system.
+  /// Name of the WorkSpace, as seen by the operating system.
   late final pulumi.Output<String> computerName;
-  /// The ID of the directory for the WorkSpace.
+  /// ID of the directory for the WorkSpace.
   late final pulumi.Output<String> directoryId;
-  /// The IP address of the WorkSpace.
+  /// IP address of the WorkSpace.
   late final pulumi.Output<String> ipAddress;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// Indicates whether the data stored on the root volume is encrypted.
+  /// Whether the data stored on the root volume is encrypted.
   late final pulumi.Output<bool?> rootVolumeEncryptionEnabled;
-  /// The operational state of the WorkSpace.
+  /// Operational state of the WorkSpace.
   late final pulumi.Output<String> state;
-  /// The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
-  /// The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+  /// User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
   late final pulumi.Output<String> userName;
-  /// Indicates whether the data stored on the user volume is encrypted.
+  /// Whether the data stored on the user volume is encrypted.
   late final pulumi.Output<bool?> userVolumeEncryptionEnabled;
-  /// The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+  /// ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
   late final pulumi.Output<String?> volumeEncryptionKey;
-  /// The WorkSpace properties.
+  /// WorkSpace properties. Defined below.
   late final pulumi.Output<WorkspaceWorkspaceProperties> workspaceProperties;
 
   /// Creates a new [Workspace].
@@ -322,7 +325,7 @@ class Workspace extends pulumi.CustomResource {
           'aws:workspaces/workspace:Workspace',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     bundleId = registerOutput<String>('bundleId');
     computerName = registerOutput<String>('computerName');

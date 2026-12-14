@@ -57,7 +57,7 @@ import 'channel_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -66,6 +66,9 @@ import 'channel_state.dart';
 /// }
 ///
 /// resource "aws_ivs_channel" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name = "channel-1"
 /// }
 /// ```
@@ -106,6 +109,222 @@ import 'channel_state.dart';
 /// ```
 ///
 ///
+/// ### With Recording Configuration
+///
+/// This example records broadcasts from the channel to an S3 bucket. To start streaming, configure streaming software with the channel's `ingestEndpoint` and the stream key from the `aws.ivs.getStreamKey` data source.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const example = new aws.s3.Bucket("example", {bucketPrefix: "example-ivs-recordings-"});
+/// const exampleRecordingConfiguration = new aws.ivs.RecordingConfiguration("example", {
+///     destinationConfiguration: {
+///         s3: {
+///             bucketName: example.id,
+///         },
+///     },
+///     name: "example",
+/// });
+/// const exampleChannel = new aws.ivs.Channel("example", {
+///     name: "example",
+///     recordingConfigurationArn: exampleRecordingConfiguration.arn,
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// example = aws.s3.Bucket("example", bucket_prefix="example-ivs-recordings-")
+/// example_recording_configuration = aws.ivs.RecordingConfiguration("example",
+///     destination_configuration={
+///         "s3": {
+///             "bucket_name": example.id,
+///         },
+///     },
+///     name="example")
+/// example_channel = aws.ivs.Channel("example",
+///     name="example",
+///     recording_configuration_arn=example_recording_configuration.arn)
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var example = new Aws.S3.Bucket("example", new()
+///     {
+///         BucketPrefix = "example-ivs-recordings-",
+///     });
+///
+///     var exampleRecordingConfiguration = new Aws.Ivs.RecordingConfiguration("example", new()
+///     {
+///         DestinationConfiguration = new Aws.Ivs.Inputs.RecordingConfigurationDestinationConfigurationArgs
+///         {
+///             S3 = new Aws.Ivs.Inputs.RecordingConfigurationDestinationConfigurationS3Args
+///             {
+///                 BucketName = example.Id,
+///             },
+///         },
+///         Name = "example",
+///     });
+///
+///     var exampleChannel = new Aws.Ivs.Channel("example", new()
+///     {
+///         Name = "example",
+///         RecordingConfigurationArn = exampleRecordingConfiguration.Arn,
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ivs"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/s3"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		example, err := s3.NewBucket(ctx, "example", &s3.BucketArgs{
+/// 			BucketPrefix: pulumi.String("example-ivs-recordings-"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleRecordingConfiguration, err := ivs.NewRecordingConfiguration(ctx, "example", &ivs.RecordingConfigurationArgs{
+/// 			DestinationConfiguration: &ivs.RecordingConfigurationDestinationConfigurationArgs{
+/// 				S3: &ivs.RecordingConfigurationDestinationConfigurationS3Args{
+/// 					BucketName: example.ID(),
+/// 				},
+/// 			},
+/// 			Name: pulumi.String("example"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = ivs.NewChannel(ctx, "example", &ivs.ChannelArgs{
+/// 			Name:                      pulumi.String("example"),
+/// 			RecordingConfigurationArn: exampleRecordingConfiguration.Arn,
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// resource "aws_s3_bucket" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   bucket_prefix = "example-ivs-recordings-"
+/// }
+/// resource "aws_ivs_recording_configuration" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   destination_configuration {
+///     s3 {
+///       bucket_name = aws_s3_bucket.example.id
+///     }
+///   }
+///   name = "example"
+/// }
+/// resource "aws_ivs_channel" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name                        = "example"
+///   recording_configuration_arn = aws_ivs_recording_configuration.example.arn
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.s3.Bucket;
+/// import com.pulumi.aws.s3.BucketArgs;
+/// import com.pulumi.aws.ivs.RecordingConfiguration;
+/// import com.pulumi.aws.ivs.RecordingConfigurationArgs;
+/// import com.pulumi.aws.ivs.inputs.RecordingConfigurationDestinationConfigurationArgs;
+/// import com.pulumi.aws.ivs.inputs.RecordingConfigurationDestinationConfigurationS3Args;
+/// import com.pulumi.aws.ivs.Channel;
+/// import com.pulumi.aws.ivs.ChannelArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var example = new Bucket("example", BucketArgs.builder()
+///             .bucketPrefix("example-ivs-recordings-")
+///             .build());
+///
+///         var exampleRecordingConfiguration = new RecordingConfiguration("exampleRecordingConfiguration", RecordingConfigurationArgs.builder()
+///             .destinationConfiguration(RecordingConfigurationDestinationConfigurationArgs.builder()
+///                 .s3(RecordingConfigurationDestinationConfigurationS3Args.builder()
+///                     .bucketName(example.id())
+///                     .build())
+///                 .build())
+///             .name("example")
+///             .build());
+///
+///         var exampleChannel = new Channel("exampleChannel", ChannelArgs.builder()
+///             .name("example")
+///             .recordingConfigurationArn(exampleRecordingConfiguration.arn())
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   example:
+///     type: aws:s3:Bucket
+///     properties:
+///       bucketPrefix: example-ivs-recordings-
+///   exampleRecordingConfiguration:
+///     type: aws:ivs:RecordingConfiguration
+///     name: example
+///     properties:
+///       destinationConfiguration:
+///         s3:
+///           bucketName: ${example.id}
+///       name: example
+///   exampleChannel:
+///     type: aws:ivs:Channel
+///     name: example
+///     properties:
+///       name: example
+///       recordingConfigurationArn: ${exampleRecordingConfiguration.arn}
+/// ```
+///
+///
 /// ## Import
 ///
 /// ### Identity Schema
@@ -141,7 +360,7 @@ class Channel extends pulumi.CustomResource {
   late final pulumi.Output<Map<String, String>?> tags;
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
-  /// Channel type, which determines the allowable resolution and bitrate. Valid values: `STANDARD`, `BASIC`.
+  /// Channel type, which determines the allowable resolution and bitrate. Valid values: `STANDARD`, `BASIC`, `ADVANCED_SD`, `ADVANCED_HD`.
   late final pulumi.Output<String> type;
 
   /// Creates a new [Channel].
@@ -156,7 +375,7 @@ class Channel extends pulumi.CustomResource {
           'aws:ivs/channel:Channel',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     authorized = registerOutput<bool>('authorized');

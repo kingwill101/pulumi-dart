@@ -4,14 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'web_acl_logging_configuration_redacted_fields.dart';
 
 class WebAclLoggingConfiguration {
-  /// ARN of Kinesis Firehose Delivery Stream
+  /// ARN of Kinesis Firehose Delivery Stream.
   final pulumi.Input<String> logDestination;
-  /// Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+  /// Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
   final pulumi.Input<WebAclLoggingConfigurationRedactedFields?>? redactedFields;
 
   /// Creates a new [WebAclLoggingConfiguration].
-  /// [logDestination] ARN of Kinesis Firehose Delivery Stream
-  /// [redactedFields] Configuration block containing parts of the request that you want redacted from the logs. Detailed below.
+  /// [logDestination] ARN of Kinesis Firehose Delivery Stream.
+  /// [redactedFields] Configuration block containing parts of the request that you want redacted from the logs. See `redactedFields` Block below for details.
   const WebAclLoggingConfiguration({
     required this.logDestination,
     this.redactedFields,

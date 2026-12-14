@@ -126,7 +126,7 @@ import 'rate_based_rule_state.dart';
 /// 		_, err = waf.NewRateBasedRule(ctx, "wafrule", &waf.RateBasedRuleArgs{
 /// 			Predicates: waf.RateBasedRulePredicateArray{
 /// 				&waf.RateBasedRulePredicateArgs{
-/// 					DataId:  ipset.ID().ToIDOutput().ToStringOutput(),
+/// 					DataId:  ipset.ID(),
 /// 					Negated: pulumi.Bool(false),
 /// 					Type:    pulumi.String("IPMatch"),
 /// 				},
@@ -146,7 +146,7 @@ import 'rate_based_rule_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -154,17 +154,23 @@ import 'rate_based_rule_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_waf_ipset" "ipset" {
+/// resource "aws_waf_ip_set" "ipset" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   ip_set_descriptors {
 ///     type  = "IPV4"
 ///     value = "192.0.7.0/24"
 ///   }
 ///   name = "tfIPSet"
 /// }
-/// resource "aws_waf_ratebasedrule" "wafrule" {
-///   depends_on = [aws_waf_ipset.ipset]
+/// resource "aws_waf_rate_based_rule" "wafrule" {
+///   depends_on = [aws_waf_ip_set.ipset]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   predicates {
-///     data_id = aws_waf_ipset.ipset.id
+///     data_id = aws_waf_ip_set.ipset.id
 ///     negated = false
 ///     type    = "IPMatch"
 ///   }
@@ -259,21 +265,21 @@ import 'rate_based_rule_state.dart';
 /// $ pulumi import aws:waf/rateBasedRule:RateBasedRule wafrule a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc
 /// ```
 class RateBasedRule extends pulumi.CustomResource {
-  /// ARN
+  /// ARN.
   late final pulumi.Output<String> arn;
-  /// The name or description for the Amazon CloudWatch metric of this rule.
+  /// Name or description for the Amazon CloudWatch metric of this rule.
   late final pulumi.Output<String> metricName;
-  /// The name or description of the rule.
+  /// Name or description of the rule.
   late final pulumi.Output<String> name;
-  /// The objects to include in a rule (documented below).
+  /// Objects to include in a rule. See `predicates` Block below for details.
   late final pulumi.Output<List<RateBasedRulePredicate>?> predicates;
   /// Valid value is IP.
   late final pulumi.Output<String> rateKey;
-  /// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+  /// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
   late final pulumi.Output<int> rateLimit;
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [RateBasedRule].
@@ -288,7 +294,7 @@ class RateBasedRule extends pulumi.CustomResource {
           'aws:waf/rateBasedRule:RateBasedRule',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     metricName = registerOutput<String>('metricName');

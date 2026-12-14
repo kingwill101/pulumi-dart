@@ -59,7 +59,7 @@ import 'key_pair_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -67,7 +67,10 @@ import 'key_pair_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_lightsail_keypair" "example" {
+/// resource "aws_lightsail_key_pair" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name = "example"
 /// }
 /// ```
@@ -166,7 +169,7 @@ import 'key_pair_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -174,7 +177,10 @@ import 'key_pair_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_lightsail_keypair" "example" {
+/// resource "aws_lightsail_key_pair" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name    = "example"
 ///   pgp_key = "keybase:keybaseusername"
 /// }
@@ -291,7 +297,7 @@ import 'key_pair_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -302,7 +308,10 @@ import 'key_pair_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_lightsail_keypair" "example" {
+/// resource "aws_lightsail_key_pair" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name       = "example"
 ///   public_key = file("~/.ssh/id_rsa.pub")
 /// }
@@ -375,7 +384,7 @@ class KeyPair extends pulumi.CustomResource {
   late final pulumi.Output<String?> pgpKey;
   /// Private key, base64 encoded. This is only populated when creating a new key, and when no `pgpKey` is provided.
   late final pulumi.Output<String> privateKey;
-  /// Public key material. This public key will be imported into Lightsail.
+  /// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
   late final pulumi.Output<String> publicKey;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
@@ -398,7 +407,7 @@ class KeyPair extends pulumi.CustomResource {
           'aws:lightsail/keyPair:KeyPair',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
           additionalSecretOutputs: const ['privateKey'],
         ) {
     arn = registerOutput<String>('arn');

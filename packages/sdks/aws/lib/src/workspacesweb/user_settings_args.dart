@@ -13,21 +13,21 @@ class UserSettingsArgs {
   final pulumi.Input<Map<String, String>?>? additionalEncryptionContext;
   /// Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
   final pulumi.Input<UserSettingsCookieSynchronizationConfiguration?>? cookieSynchronizationConfiguration;
-  /// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
   final pulumi.Input<String> copyAllowed;
   /// ARN of the customer managed KMS key.
   final pulumi.Input<String?>? customerManagedKey;
-  /// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
   final pulumi.Input<String?>? deepLinkAllowed;
   /// Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
   final pulumi.Input<int?>? disconnectTimeoutInMinutes;
-  /// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
   final pulumi.Input<String> downloadAllowed;
   /// Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
   final pulumi.Input<int?>? idleDisconnectTimeoutInMinutes;
-  /// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
   final pulumi.Input<String> pasteAllowed;
-  /// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
   final pulumi.Input<String> printAllowed;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -35,7 +35,7 @@ class UserSettingsArgs {
   final pulumi.Input<Map<String, String>?>? tags;
   /// Configuration of the toolbar. Detailed below.
   final pulumi.Input<UserSettingsToolbarConfiguration?>? toolbarConfiguration;
-  /// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
   ///
   /// The following arguments are optional:
   final pulumi.Input<String> uploadAllowed;
@@ -43,18 +43,18 @@ class UserSettingsArgs {
   /// Creates a new [UserSettingsArgs].
   /// [additionalEncryptionContext] Additional encryption context for the user settings.
   /// [cookieSynchronizationConfiguration] Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
-  /// [copyAllowed] Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+  /// [copyAllowed] Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
   /// [customerManagedKey] ARN of the customer managed KMS key.
-  /// [deepLinkAllowed] Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+  /// [deepLinkAllowed] Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
   /// [disconnectTimeoutInMinutes] Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
-  /// [downloadAllowed] Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+  /// [downloadAllowed] Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
   /// [idleDisconnectTimeoutInMinutes] Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
-  /// [pasteAllowed] Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
-  /// [printAllowed] Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+  /// [pasteAllowed] Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+  /// [printAllowed] Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [toolbarConfiguration] Configuration of the toolbar. Detailed below.
-  /// [uploadAllowed] Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+  /// [uploadAllowed] Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
   const UserSettingsArgs({
     this.additionalEncryptionContext,
     this.cookieSynchronizationConfiguration,

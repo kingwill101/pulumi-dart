@@ -8,11 +8,11 @@ import 'rule_predicate.dart';
 /// {@endtemplate}
 /// {@macro pulumi_wafregional_rule_rule_args_doc}
 class RuleArgs {
-  /// The name or description for the Amazon CloudWatch metric of this rule.
+  /// Name or description for the Amazon CloudWatch metric of this rule.
   final pulumi.Input<String> metricName;
-  /// The name or description of the rule.
+  /// Name or description of the rule.
   final pulumi.Input<String?>? name;
-  /// The objects to include in a rule (documented below).
+  /// Objects to include in a rule. See `predicate` Block below for details.
   final pulumi.Input<List<RulePredicate>?>? predicates;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -20,9 +20,9 @@ class RuleArgs {
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [RuleArgs].
-  /// [metricName] The name or description for the Amazon CloudWatch metric of this rule.
-  /// [name] The name or description of the rule.
-  /// [predicates] The objects to include in a rule (documented below).
+  /// [metricName] Name or description for the Amazon CloudWatch metric of this rule.
+  /// [name] Name or description of the rule.
+  /// [predicates] Objects to include in a rule. See `predicate` Block below for details.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const RuleArgs({

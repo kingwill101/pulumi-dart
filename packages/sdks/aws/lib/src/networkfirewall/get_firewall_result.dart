@@ -4,6 +4,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_firewall_availability_zone_mapping.dart';
 import 'get_firewall_encryption_configuration.dart';
 import 'get_firewall_firewall_status.dart';
+import 'get_firewall_igw_firewall_configuration.dart';
 import 'get_firewall_subnet_mapping.dart';
 
 /// Result data returned by getFirewall.
@@ -28,8 +29,11 @@ class GetFirewallResult {
   final bool? firewallPolicyChangeProtection;
   /// Nested list of information about the current status of the firewall.
   final List<GetFirewallFirewallStatus>? firewallStatuses;
+  final String? firewallType;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
+  /// Internet gateway firewall settings. Only set for internet gateway firewalls.
+  final List<GetFirewallIgwFirewallConfiguration>? igwFirewallConfigurations;
   /// Descriptive name of the firewall.
   final String? name;
   final String? region;
@@ -59,7 +63,9 @@ class GetFirewallResult {
   /// [firewallPolicyArn] ARN of the VPC Firewall policy.
   /// [firewallPolicyChangeProtection] A flag indicating whether the firewall is protected against a change to the firewall policy association.
   /// [firewallStatuses] Nested list of information about the current status of the firewall.
+  /// [firewallType] Optional.
   /// [id] The provider-assigned unique ID for this managed resource.
+  /// [igwFirewallConfigurations] Internet gateway firewall settings. Only set for internet gateway firewalls.
   /// [name] Descriptive name of the firewall.
   /// [region] Optional.
   /// [subnetChangeProtection] A flag indicating whether the firewall is protected against changes to the subnet associations.
@@ -80,7 +86,9 @@ class GetFirewallResult {
     this.firewallPolicyArn,
     this.firewallPolicyChangeProtection,
     this.firewallStatuses,
+    this.firewallType,
     this.id,
+    this.igwFirewallConfigurations,
     this.name,
     this.region,
     this.subnetChangeProtection,
@@ -104,7 +112,9 @@ class GetFirewallResult {
       'firewallPolicyArn': ?firewallPolicyArn,
       'firewallPolicyChangeProtection': ?firewallPolicyChangeProtection,
       'firewallStatuses': ?(() { final guardedValue = firewallStatuses; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetFirewallFirewallStatus, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'firewallType': ?firewallType,
       'id': ?id,
+      'igwFirewallConfigurations': ?(() { final guardedValue = igwFirewallConfigurations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetFirewallIgwFirewallConfiguration, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
       'name': ?name,
       'region': ?region,
       'subnetChangeProtection': ?subnetChangeProtection,
@@ -129,7 +139,9 @@ class GetFirewallResult {
       firewallPolicyArn: (() { final guardedValue = map['firewallPolicyArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
       firewallPolicyChangeProtection: (() { final guardedValue = map['firewallPolicyChangeProtection']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       firewallStatuses: (() { final guardedValue = map['firewallStatuses']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetFirewallFirewallStatus>(guardedValue, (value) => GetFirewallFirewallStatus.fromMap((value as Map).cast<String, dynamic>())); })(),
+      firewallType: (() { final guardedValue = map['firewallType']; if (guardedValue == null) return null; return guardedValue as String; })(),
       id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      igwFirewallConfigurations: (() { final guardedValue = map['igwFirewallConfigurations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetFirewallIgwFirewallConfiguration>(guardedValue, (value) => GetFirewallIgwFirewallConfiguration.fromMap((value as Map).cast<String, dynamic>())); })(),
       name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
       region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
       subnetChangeProtection: (() { final guardedValue = map['subnetChangeProtection']; if (guardedValue == null) return null; return guardedValue as bool; })(),

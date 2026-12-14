@@ -5,26 +5,26 @@ import 'rule_group_activated_rule.dart';
 
 /// Input properties used for looking up and filtering RuleGroup resources.
 class RuleGroupState {
-  /// A list of activated rules, see below
+  /// Set of activated rules. See `activatedRule` Block below for details.
   final pulumi.Input<List<RuleGroupActivatedRule>?>? activatedRules;
-  /// The ARN of the WAF rule group.
+  /// ARN of the WAF rule group.
   final pulumi.Input<String?>? arn;
-  /// A friendly name for the metrics from the rule group
+  /// Friendly name for the metrics from the rule group.
   final pulumi.Input<String?>? metricName;
-  /// Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+  /// Name of the rule group.
   final pulumi.Input<String?>? name;
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
 
   /// Creates a new [RuleGroupState].
-  /// [activatedRules] A list of activated rules, see below
-  /// [arn] The ARN of the WAF rule group.
-  /// [metricName] A friendly name for the metrics from the rule group
-  /// [name] Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+  /// [activatedRules] Set of activated rules. See `activatedRule` Block below for details.
+  /// [arn] ARN of the WAF rule group.
+  /// [metricName] Friendly name for the metrics from the rule group.
+  /// [name] Name of the rule group.
   /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   const RuleGroupState({
     this.activatedRules,
     this.arn,

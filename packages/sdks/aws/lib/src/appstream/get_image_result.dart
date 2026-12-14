@@ -11,7 +11,7 @@ class GetImageResult {
   final List<GetImageApplication>? applications;
   /// Version of the AppStream 2.0 agent to use for instances that are launched from this image. Has a maximum length of 100 characters.
   final String? appstreamAgentVersion;
-  /// ARN of the image.
+  /// ARN of the application.
   final String? arn;
   /// ARN of the image from which the image was created.
   final String? baseImageArn;
@@ -45,7 +45,7 @@ class GetImageResult {
   /// Creates a new [GetImageResult].
   /// [applications] Application object that contains the following:
   /// [appstreamAgentVersion] Version of the AppStream 2.0 agent to use for instances that are launched from this image. Has a maximum length of 100 characters.
-  /// [arn] ARN of the image.
+  /// [arn] ARN of the application.
   /// [baseImageArn] ARN of the image from which the image was created.
   /// [createdTime] Time at which this image was created.
   /// [description] Description of image.

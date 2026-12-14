@@ -8,7 +8,7 @@ import 'trust_store_certificate.dart';
 /// {@endtemplate}
 /// {@macro pulumi_workspacesweb_trust_store_trust_store_args_doc}
 class TrustStoreArgs {
-  /// Set of certificates to include in the trust store. See Certificate below.
+  /// Set of certificates to include in the trust store. See `certificate` Block below.
   final pulumi.Input<List<TrustStoreCertificate>?>? certificates;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -16,7 +16,7 @@ class TrustStoreArgs {
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [TrustStoreArgs].
-  /// [certificates] Set of certificates to include in the trust store. See Certificate below.
+  /// [certificates] Set of certificates to include in the trust store. See `certificate` Block below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const TrustStoreArgs({

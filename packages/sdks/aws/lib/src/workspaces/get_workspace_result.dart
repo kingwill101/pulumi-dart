@@ -15,15 +15,14 @@ class GetWorkspaceResult {
   /// IP address of the WorkSpace.
   final String? ipAddress;
   final String? region;
-  /// Indicates whether the data stored on the root volume is encrypted.
+  /// Whether the data stored on the root volume is encrypted.
   final bool? rootVolumeEncryptionEnabled;
   /// Operational state of the WorkSpace.
   final String? state;
   /// Tags for the WorkSpace.
   final Map<String, String>? tags;
   final String? userName;
-  /// Indicates whether the data stored on the user volume
-  /// is encrypted.
+  /// Whether the data stored on the user volume is encrypted.
   final bool? userVolumeEncryptionEnabled;
   /// Symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
   final String? volumeEncryptionKey;
@@ -38,11 +37,11 @@ class GetWorkspaceResult {
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [ipAddress] IP address of the WorkSpace.
   /// [region] Optional.
-  /// [rootVolumeEncryptionEnabled] Indicates whether the data stored on the root volume is encrypted.
+  /// [rootVolumeEncryptionEnabled] Whether the data stored on the root volume is encrypted.
   /// [state] Operational state of the WorkSpace.
   /// [tags] Tags for the WorkSpace.
   /// [userName] Optional.
-  /// [userVolumeEncryptionEnabled] Indicates whether the data stored on the user volume
+  /// [userVolumeEncryptionEnabled] Whether the data stored on the user volume is encrypted.
   /// [volumeEncryptionKey] Symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
   /// [workspaceId] Optional.
   /// [workspaceProperties] WorkSpace properties.

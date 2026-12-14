@@ -100,7 +100,7 @@ import 'managed_policy_attachment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -108,17 +108,23 @@ import 'managed_policy_attachment_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_ssoadmin_getinstances" "example" {
+/// data "aws_ssoadmin_instances" "example" {
 /// }
 ///
-/// resource "aws_ssoadmin_permissionset" "example" {
+/// resource "aws_ssoadmin_permission_set" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name         = "Example"
-///   instance_arn = data.aws_ssoadmin_getinstances.example.arns[0]
+///   instance_arn = data.aws_ssoadmin_instances.example.arns[0]
 /// }
-/// resource "aws_ssoadmin_managedpolicyattachment" "example" {
-///   instance_arn       = data.aws_ssoadmin_getinstances.example.arns[0]
+/// resource "aws_ssoadmin_managed_policy_attachment" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   instance_arn       = data.aws_ssoadmin_instances.example.arns[0]
 ///   managed_policy_arn = "arn:aws:iam::aws:policy/AlexaForBusinessDeviceSetup"
-///   permission_set_arn = aws_ssoadmin_permissionset.example.arn
+///   permission_set_arn = aws_ssoadmin_permission_set.example.arn
 /// }
 /// ```
 /// ```java
@@ -350,7 +356,7 @@ import 'managed_policy_attachment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -358,31 +364,43 @@ import 'managed_policy_attachment_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_ssoadmin_getinstances" "example" {
+/// data "aws_ssoadmin_instances" "example" {
 /// }
 ///
-/// resource "aws_ssoadmin_permissionset" "example" {
+/// resource "aws_ssoadmin_permission_set" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name         = "Example"
-///   instance_arn = data.aws_ssoadmin_getinstances.example.arns[0]
+///   instance_arn = data.aws_ssoadmin_instances.example.arns[0]
 /// }
 /// resource "aws_identitystore_group" "example" {
-///   identity_store_id = data.aws_ssoadmin_getinstances.example.identity_store_ids[0]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   identity_store_id = data.aws_ssoadmin_instances.example.identity_store_ids[0]
 ///   display_name      = "Admin"
 ///   description       = "Admin Group"
 /// }
-/// resource "aws_ssoadmin_accountassignment" "example" {
-///   instance_arn       = data.aws_ssoadmin_getinstances.example.arns[0]
-///   permission_set_arn = aws_ssoadmin_permissionset.example.arn
+/// resource "aws_ssoadmin_account_assignment" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   instance_arn       = data.aws_ssoadmin_instances.example.arns[0]
+///   permission_set_arn = aws_ssoadmin_permission_set.example.arn
 ///   principal_id       = aws_identitystore_group.example.group_id
 ///   principal_type     = "GROUP"
 ///   target_id          = "123456789012"
 ///   target_type        = "AWS_ACCOUNT"
 /// }
-/// resource "aws_ssoadmin_managedpolicyattachment" "example" {
-///   depends_on         = [aws_ssoadmin_accountassignment.example]
-///   instance_arn       = data.aws_ssoadmin_getinstances.example.arns[0]
+/// resource "aws_ssoadmin_managed_policy_attachment" "example" {
+///   depends_on = [aws_ssoadmin_account_assignment.example]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   instance_arn       = data.aws_ssoadmin_instances.example.arns[0]
 ///   managed_policy_arn = "arn:aws:iam::aws:policy/AlexaForBusinessDeviceSetup"
-///   permission_set_arn = aws_ssoadmin_permissionset.example.arn
+///   permission_set_arn = aws_ssoadmin_permission_set.example.arn
 /// }
 /// ```
 /// ```java
@@ -494,6 +512,20 @@ import 'managed_policy_attachment_state.dart';
 ///
 /// ## Import
 ///
+/// ### Identity Schema
+///
+/// #### Required
+///
+/// * `instanceArn` (String) ARN of the SSO Instance.
+/// * `managedPolicyArn` (String) ARN of the IAM Managed Policy.
+/// * `permissionSetArn` (String) ARN of the Permission Set.
+///
+/// #### Optional
+///
+/// * `accountId` (String) AWS Account where this resource is managed.
+/// * `region` (String) Region where this resource is managed.
+///
+///
 /// Using `pulumi import`, import SSO Managed Policy Attachments using the `managedPolicyArn`, `permissionSetArn`, and `instanceArn` separated by a comma (`,`). For example:
 ///
 /// ```sh
@@ -523,7 +555,7 @@ class ManagedPolicyAttachment extends pulumi.CustomResource {
           'aws:ssoadmin/managedPolicyAttachment:ManagedPolicyAttachment',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     instanceArn = registerOutput<String>('instanceArn');
     managedPolicyArn = registerOutput<String>('managedPolicyArn');

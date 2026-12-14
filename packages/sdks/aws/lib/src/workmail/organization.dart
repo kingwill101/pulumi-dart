@@ -58,7 +58,7 @@ import 'organization_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -67,6 +67,9 @@ import 'organization_timeouts.dart';
 /// }
 ///
 /// resource "aws_workmail_organization" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   organization_alias = "example-org"
 /// }
 /// ```
@@ -159,9 +162,9 @@ class Organization extends pulumi.CustomResource {
   late final pulumi.Output<String> region;
   /// State of the organization.
   late final pulumi.Output<String> state;
-  /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<OrganizationTimeouts?> timeouts;
 
@@ -177,7 +180,7 @@ class Organization extends pulumi.CustomResource {
           'aws:workmail/organization:Organization',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     completedDate = registerOutput<String>('completedDate');

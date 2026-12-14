@@ -88,7 +88,7 @@ import 'bucket_objectv2_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -99,10 +99,13 @@ import 'bucket_objectv2_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_s3_bucketobjectv2" "object" {
+/// resource "aws_s3_bucket_objectv2" "object" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = "your_bucket_name"
 ///   key    = "new_object_key"
-///   source = fileAsset("path/to/file")
+///   source = fileasset("path/to/file")
 ///   etag   = filemd5("path/to/file")
 /// }
 /// ```
@@ -260,7 +263,7 @@ import 'bucket_objectv2_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = s3.NewBucketAcl(ctx, "example", &s3.BucketAclArgs{
-/// 			Bucket: examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket: examplebucket.ID(),
 /// 			Acl:    pulumi.String("private"),
 /// 		})
 /// 		if err != nil {
@@ -268,7 +271,7 @@ import 'bucket_objectv2_state.dart';
 /// 		}
 /// 		_, err = s3.NewBucketObjectv2(ctx, "example", &s3.BucketObjectv2Args{
 /// 			Key:      pulumi.String("someobject"),
-/// 			Bucket:   examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket:   examplebucket.ID(),
 /// 			Source:   pulumi.NewFileAsset("index.html"),
 /// 			KmsKeyId: examplekms.Arn,
 /// 		})
@@ -280,7 +283,7 @@ import 'bucket_objectv2_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -289,20 +292,32 @@ import 'bucket_objectv2_state.dart';
 /// }
 ///
 /// resource "aws_kms_key" "examplekms" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   description             = "KMS key 1"
 ///   deletion_window_in_days = 7
 /// }
 /// resource "aws_s3_bucket" "examplebucket" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = "examplebuckettftest"
 /// }
-/// resource "aws_s3_bucketacl" "example" {
+/// resource "aws_s3_bucket_acl" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = aws_s3_bucket.examplebucket.id
 ///   acl    = "private"
 /// }
-/// resource "aws_s3_bucketobjectv2" "example" {
+/// resource "aws_s3_bucket_objectv2" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   key        = "someobject"
 ///   bucket     = aws_s3_bucket.examplebucket.id
-///   source     = fileAsset("index.html")
+///   source     = fileasset("index.html")
 ///   kms_key_id = aws_kms_key.examplekms.arn
 /// }
 /// ```
@@ -465,7 +480,7 @@ import 'bucket_objectv2_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = s3.NewBucketAcl(ctx, "example", &s3.BucketAclArgs{
-/// 			Bucket: examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket: examplebucket.ID(),
 /// 			Acl:    pulumi.String("private"),
 /// 		})
 /// 		if err != nil {
@@ -473,7 +488,7 @@ import 'bucket_objectv2_state.dart';
 /// 		}
 /// 		_, err = s3.NewBucketObjectv2(ctx, "example", &s3.BucketObjectv2Args{
 /// 			Key:                  pulumi.String("someobject"),
-/// 			Bucket:               examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket:               examplebucket.ID(),
 /// 			Source:               pulumi.NewFileAsset("index.html"),
 /// 			ServerSideEncryption: pulumi.String("aws:kms"),
 /// 		})
@@ -485,7 +500,7 @@ import 'bucket_objectv2_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -494,16 +509,25 @@ import 'bucket_objectv2_state.dart';
 /// }
 ///
 /// resource "aws_s3_bucket" "examplebucket" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = "examplebuckettftest"
 /// }
-/// resource "aws_s3_bucketacl" "example" {
+/// resource "aws_s3_bucket_acl" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = aws_s3_bucket.examplebucket.id
 ///   acl    = "private"
 /// }
-/// resource "aws_s3_bucketobjectv2" "example" {
+/// resource "aws_s3_bucket_objectv2" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   key                    = "someobject"
 ///   bucket                 = aws_s3_bucket.examplebucket.id
-///   source                 = fileAsset("index.html")
+///   source                 = fileasset("index.html")
 ///   server_side_encryption = "aws:kms"
 /// }
 /// ```
@@ -654,7 +678,7 @@ import 'bucket_objectv2_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = s3.NewBucketAcl(ctx, "example", &s3.BucketAclArgs{
-/// 			Bucket: examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket: examplebucket.ID(),
 /// 			Acl:    pulumi.String("private"),
 /// 		})
 /// 		if err != nil {
@@ -662,7 +686,7 @@ import 'bucket_objectv2_state.dart';
 /// 		}
 /// 		_, err = s3.NewBucketObjectv2(ctx, "example", &s3.BucketObjectv2Args{
 /// 			Key:                  pulumi.String("someobject"),
-/// 			Bucket:               examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket:               examplebucket.ID(),
 /// 			Source:               pulumi.NewFileAsset("index.html"),
 /// 			ServerSideEncryption: pulumi.String("AES256"),
 /// 		})
@@ -674,7 +698,7 @@ import 'bucket_objectv2_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -683,16 +707,25 @@ import 'bucket_objectv2_state.dart';
 /// }
 ///
 /// resource "aws_s3_bucket" "examplebucket" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = "examplebuckettftest"
 /// }
-/// resource "aws_s3_bucketacl" "example" {
+/// resource "aws_s3_bucket_acl" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = aws_s3_bucket.examplebucket.id
 ///   acl    = "private"
 /// }
-/// resource "aws_s3_bucketobjectv2" "example" {
+/// resource "aws_s3_bucket_objectv2" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   key                    = "someobject"
 ///   bucket                 = aws_s3_bucket.examplebucket.id
-///   source                 = fileAsset("index.html")
+///   source                 = fileasset("index.html")
 ///   server_side_encryption = "AES256"
 /// }
 /// ```
@@ -888,7 +921,7 @@ import 'bucket_objectv2_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = s3.NewBucketAcl(ctx, "example", &s3.BucketAclArgs{
-/// 			Bucket: examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket: examplebucket.ID(),
 /// 			Acl:    pulumi.String("private"),
 /// 		})
 /// 		if err != nil {
@@ -898,14 +931,14 @@ import 'bucket_objectv2_state.dart';
 /// 			VersioningConfiguration: &s3.BucketVersioningVersioningConfigurationArgs{
 /// 				Status: pulumi.String("Enabled"),
 /// 			},
-/// 			Bucket: examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket: examplebucket.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		_, err = s3.NewBucketObjectv2(ctx, "examplebucket_object", &s3.BucketObjectv2Args{
 /// 			Key:                       pulumi.String("someobject"),
-/// 			Bucket:                    examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket:                    examplebucket.ID(),
 /// 			Source:                    pulumi.NewFileAsset("important.txt"),
 /// 			ObjectLockLegalHoldStatus: pulumi.String("ON"),
 /// 			ObjectLockMode:            pulumi.String("GOVERNANCE"),
@@ -922,7 +955,7 @@ import 'bucket_objectv2_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -931,24 +964,36 @@ import 'bucket_objectv2_state.dart';
 /// }
 ///
 /// resource "aws_s3_bucket" "examplebucket" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket              = "examplebuckettftest"
 ///   object_lock_enabled = true
 /// }
-/// resource "aws_s3_bucketacl" "example" {
+/// resource "aws_s3_bucket_acl" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = aws_s3_bucket.examplebucket.id
 ///   acl    = "private"
 /// }
-/// resource "aws_s3_bucketversioning" "example" {
-///   versioning_configuration = {
+/// resource "aws_s3_bucket_versioning" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   versioning_configuration {
 ///     status = "Enabled"
 ///   }
 ///   bucket = aws_s3_bucket.examplebucket.id
 /// }
-/// resource "aws_s3_bucketobjectv2" "examplebucket_object" {
-///   depends_on                    = [aws_s3_bucketversioning.example]
+/// resource "aws_s3_bucket_objectv2" "examplebucket_object" {
+///   depends_on = [aws_s3_bucket_versioning.example]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   key                           = "someobject"
 ///   bucket                        = aws_s3_bucket.examplebucket.id
-///   source                        = fileAsset("important.txt")
+///   source                        = fileasset("important.txt")
 ///   object_lock_legal_hold_status = "ON"
 ///   object_lock_mode              = "GOVERNANCE"
 ///   object_lock_retain_until_date = "2021-12-31T23:59:60Z"
@@ -1155,7 +1200,7 @@ import 'bucket_objectv2_state.dart';
 /// 				},
 /// 			},
 /// 			Key:    pulumi.String("someobject"),
-/// 			Bucket: examplebucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket: examplebucket.ID(),
 /// 			Source: pulumi.NewFileAsset("important.txt"),
 /// 			Tags: pulumi.StringMap{
 /// 				"Env": pulumi.String("test"),
@@ -1169,7 +1214,7 @@ import 'bucket_objectv2_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1178,9 +1223,15 @@ import 'bucket_objectv2_state.dart';
 /// }
 ///
 /// resource "aws_s3_bucket" "examplebucket" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = "examplebuckettftest"
 /// }
-/// resource "aws_s3_bucketobjectv2" "examplebucket_object" {
+/// resource "aws_s3_bucket_objectv2" "examplebucket_object" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   override_provider = {
 ///     default_tags = {
 ///       tags = {}
@@ -1188,7 +1239,7 @@ import 'bucket_objectv2_state.dart';
 ///   }
 ///   key    = "someobject"
 ///   bucket = aws_s3_bucket.examplebucket.id
-///   source = fileAsset("important.txt")
+///   source = fileasset("important.txt")
 ///   tags = {
 ///     "Env" = "test"
 ///   }
@@ -1304,7 +1355,7 @@ class BucketObjectv2 extends pulumi.CustomResource {
   late final pulumi.Output<bool> bucketKeyEnabled;
   /// Caching behavior along the request/reply chain Read [w3c cacheControl](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9) for further details.
   late final pulumi.Output<String?> cacheControl;
-  /// Algorithm used to create the checksum for the object. If a value is specified and the object is encrypted with KMS, you must have permission to use the `kms:Decrypt` action. Valid values: `CRC32`, `CRC32C`, `CRC64NVME`, `SHA1`, `SHA256`.
+  /// Algorithm used to create the checksum for the object. If a value is specified and the object is encrypted with KMS, you must have permission to use the `kms:Decrypt` action. Valid values: `CRC32`, `CRC32C`, `CRC64NVME`, `SHA1`, `SHA256`, `SHA512`. Validation also accepts `MD5`, `XXHASH64`, `XXHASH3`, and `XXHASH128`, but the AWS SDK for Go does not currently calculate these checksums for uploads.
   late final pulumi.Output<String?> checksumAlgorithm;
   /// Base64-encoded, 32-bit CRC32 checksum of the object.
   late final pulumi.Output<String> checksumCrc32;
@@ -1328,7 +1379,7 @@ class BucketObjectv2 extends pulumi.CustomResource {
   late final pulumi.Output<String?> contentLanguage;
   /// Standard MIME type describing the format of the object data, e.g., application/octet-stream. All Valid MIME Types are valid for this input.
   late final pulumi.Output<String> contentType;
-  /// Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kmsKeyId` or `serverSideEncryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `sourceHash` instead).
+  /// Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kmsKeyId` or `serverSideEncryption = "aws:kms"`, also if an object is larger than 16 MB, the AWS Management Console will upload or copy that object as a Multipart Upload, and therefore the ETag will not be an MD5 digest (see `sourceHash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
   late final pulumi.Output<String> etag;
   /// Whether to allow the object to be deleted by removing any legal hold on any object version. Default is `false`. This value should be set to `true` only if the bucket has S3 object lock enabled.
   late final pulumi.Output<bool?> forceDestroy;
@@ -1340,12 +1391,18 @@ class BucketObjectv2 extends pulumi.CustomResource {
   late final pulumi.Output<String> kmsKeyId;
   /// Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
   late final pulumi.Output<Map<String, String>?> metadata;
+  /// Event hold status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`.
+  late final pulumi.Output<String> objectLockEventHold;
+  /// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+  late final pulumi.Output<int> objectLockEventHoldDurationDays;
+  /// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+  late final pulumi.Output<int> objectLockEventHoldDurationYears;
   /// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status that you want to apply to the specified object. Valid values are `ON` and `OFF`.
   late final pulumi.Output<String?> objectLockLegalHoldStatus;
   /// Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
   late final pulumi.Output<String?> objectLockMode;
   /// Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
-  late final pulumi.Output<String?> objectLockRetainUntilDate;
+  late final pulumi.Output<String> objectLockRetainUntilDate;
   /// Override provider-level configuration options. See `overrideProvider` Block below for more details.
   late final pulumi.Output<BucketObjectv2OverrideProvider?> overrideProvider;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
@@ -1366,6 +1423,8 @@ class BucketObjectv2 extends pulumi.CustomResource {
   late final pulumi.Output<String> versionId;
   /// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
   ///
+  /// &gt; **NOTE:** While an event hold is active, S3 reports `objectLockRetainUntilDate` as the later of the configured date and the current time plus the event hold duration, advancing it as time passes, and freezes it when the hold is released. A configured date is therefore a minimum rather than an exact value, and is optional. Once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored — including after release — so the date can be raised but not lowered through this resource. Omit the duration arguments when setting `objectLockEventHold` to `OFF`. Objects created in a bucket with a `defaultEventHold` inherit an active event hold even when these arguments are not configured.
+  ///
   /// &gt; **Note:** If no content is provided through `source`, `content` or `contentBase64`, then the object will be empty.
   ///
   /// &gt; **Note:** If you specify `contentEncoding` you are responsible for encoding the body appropriately. `source`, `content`, and `contentBase64` all expect already encoded/compressed bytes.
@@ -1385,7 +1444,7 @@ class BucketObjectv2 extends pulumi.CustomResource {
           'aws:s3/bucketObjectv2:BucketObjectv2',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     acl = registerOutput<String>('acl');
     arn = registerOutput<String>('arn');
@@ -1409,9 +1468,12 @@ class BucketObjectv2 extends pulumi.CustomResource {
     key = registerOutput<String>('key');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    objectLockEventHold = registerOutput<String>('objectLockEventHold');
+    objectLockEventHoldDurationDays = registerOutput<int>('objectLockEventHoldDurationDays');
+    objectLockEventHoldDurationYears = registerOutput<int>('objectLockEventHoldDurationYears');
     objectLockLegalHoldStatus = registerOutput<String?>('objectLockLegalHoldStatus');
     objectLockMode = registerOutput<String?>('objectLockMode');
-    objectLockRetainUntilDate = registerOutput<String?>('objectLockRetainUntilDate');
+    objectLockRetainUntilDate = registerOutput<String>('objectLockRetainUntilDate');
     overrideProvider = registerOutput<BucketObjectv2OverrideProvider?>('overrideProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketObjectv2OverrideProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     region = registerOutput<String>('region');
     serverSideEncryption = registerOutput<String>('serverSideEncryption');
@@ -1470,9 +1532,12 @@ class BucketObjectv2 extends pulumi.CustomResource {
     key = registerOutput<String>('key');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    objectLockEventHold = registerOutput<String>('objectLockEventHold');
+    objectLockEventHoldDurationDays = registerOutput<int>('objectLockEventHoldDurationDays');
+    objectLockEventHoldDurationYears = registerOutput<int>('objectLockEventHoldDurationYears');
     objectLockLegalHoldStatus = registerOutput<String?>('objectLockLegalHoldStatus');
     objectLockMode = registerOutput<String?>('objectLockMode');
-    objectLockRetainUntilDate = registerOutput<String?>('objectLockRetainUntilDate');
+    objectLockRetainUntilDate = registerOutput<String>('objectLockRetainUntilDate');
     overrideProvider = registerOutput<BucketObjectv2OverrideProvider?>('overrideProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketObjectv2OverrideProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     region = registerOutput<String>('region');
     serverSideEncryption = registerOutput<String>('serverSideEncryption');
@@ -1516,9 +1581,12 @@ class BucketObjectv2 extends pulumi.CustomResource {
     key = registerOutput<String>('key');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    objectLockEventHold = registerOutput<String>('objectLockEventHold');
+    objectLockEventHoldDurationDays = registerOutput<int>('objectLockEventHoldDurationDays');
+    objectLockEventHoldDurationYears = registerOutput<int>('objectLockEventHoldDurationYears');
     objectLockLegalHoldStatus = registerOutput<String?>('objectLockLegalHoldStatus');
     objectLockMode = registerOutput<String?>('objectLockMode');
-    objectLockRetainUntilDate = registerOutput<String?>('objectLockRetainUntilDate');
+    objectLockRetainUntilDate = registerOutput<String>('objectLockRetainUntilDate');
     overrideProvider = registerOutput<BucketObjectv2OverrideProvider?>('overrideProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketObjectv2OverrideProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     region = registerOutput<String>('region');
     serverSideEncryption = registerOutput<String>('serverSideEncryption');

@@ -78,7 +78,7 @@ import 'default_subnet_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -86,7 +86,10 @@ import 'default_subnet_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_defaultsubnet" "default_az1" {
+/// resource "aws_ec2_default_subnet" "default_az1" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   availability_zone = "us-west-2a"
 ///   tags = {
 ///     "Name" = "Default subnet for us-west-2a"
@@ -167,6 +170,8 @@ class DefaultSubnet extends pulumi.CustomResource {
   late final pulumi.Output<bool?> ipv6Native;
   late final pulumi.Output<bool?> mapCustomerOwnedIpOnLaunch;
   late final pulumi.Output<bool?> mapPublicIpOnLaunch;
+  /// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+  late final pulumi.Output<String> networkFirewallConnectivityType;
   late final pulumi.Output<String> outpostArn;
   late final pulumi.Output<String> ownerId;
   late final pulumi.Output<String> privateDnsHostnameTypeOnLaunch;
@@ -189,7 +194,7 @@ class DefaultSubnet extends pulumi.CustomResource {
           'aws:ec2/defaultSubnet:DefaultSubnet',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     assignIpv6AddressOnCreation = registerOutput<bool?>('assignIpv6AddressOnCreation');
@@ -208,6 +213,7 @@ class DefaultSubnet extends pulumi.CustomResource {
     ipv6Native = registerOutput<bool?>('ipv6Native');
     mapCustomerOwnedIpOnLaunch = registerOutput<bool?>('mapCustomerOwnedIpOnLaunch');
     mapPublicIpOnLaunch = registerOutput<bool?>('mapPublicIpOnLaunch');
+    networkFirewallConnectivityType = registerOutput<String>('networkFirewallConnectivityType');
     outpostArn = registerOutput<String>('outpostArn');
     ownerId = registerOutput<String>('ownerId');
     privateDnsHostnameTypeOnLaunch = registerOutput<String>('privateDnsHostnameTypeOnLaunch');
@@ -258,6 +264,7 @@ class DefaultSubnet extends pulumi.CustomResource {
     ipv6Native = registerOutput<bool?>('ipv6Native');
     mapCustomerOwnedIpOnLaunch = registerOutput<bool?>('mapCustomerOwnedIpOnLaunch');
     mapPublicIpOnLaunch = registerOutput<bool?>('mapPublicIpOnLaunch');
+    networkFirewallConnectivityType = registerOutput<String>('networkFirewallConnectivityType');
     outpostArn = registerOutput<String>('outpostArn');
     ownerId = registerOutput<String>('ownerId');
     privateDnsHostnameTypeOnLaunch = registerOutput<String>('privateDnsHostnameTypeOnLaunch');
@@ -293,6 +300,7 @@ class DefaultSubnet extends pulumi.CustomResource {
     ipv6Native = registerOutput<bool?>('ipv6Native');
     mapCustomerOwnedIpOnLaunch = registerOutput<bool?>('mapCustomerOwnedIpOnLaunch');
     mapPublicIpOnLaunch = registerOutput<bool?>('mapPublicIpOnLaunch');
+    networkFirewallConnectivityType = registerOutput<String>('networkFirewallConnectivityType');
     outpostArn = registerOutput<String>('outpostArn');
     ownerId = registerOutput<String>('ownerId');
     privateDnsHostnameTypeOnLaunch = registerOutput<String>('privateDnsHostnameTypeOnLaunch');

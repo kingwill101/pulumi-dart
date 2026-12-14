@@ -58,7 +58,7 @@ import 'connection_alias_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -66,7 +66,10 @@ import 'connection_alias_timeouts.dart';
 ///   }
 /// }
 ///
-/// resource "aws_workspaces_connectionalias" "example" {
+/// resource "aws_workspaces_connection_alias" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   connection_string = "testdomain.test"
 /// }
 /// ```
@@ -115,17 +118,17 @@ import 'connection_alias_timeouts.dart';
 /// $ pulumi import aws:workspaces/connectionAlias:ConnectionAlias example rft-8012925589
 /// ```
 class ConnectionAlias extends pulumi.CustomResource {
-  /// The connection string specified for the connection alias. The connection string must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
+  /// Connection string specified for the connection alias. Must be in the form of a fully qualified domain name (FQDN), such as www.example.com.
   late final pulumi.Output<String> connectionString;
-  /// The identifier of the Amazon Web Services account that owns the connection alias.
+  /// Identifier of the Amazon Web Services account that owns the connection alias.
   late final pulumi.Output<String> ownerAccountId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// The current state of the connection alias.
+  /// Current state of the connection alias.
   late final pulumi.Output<String> state;
-  /// A map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags assigned to the WorkSpaces Connection Alias. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ConnectionAliasTimeouts?> timeouts;
 
@@ -141,7 +144,7 @@ class ConnectionAlias extends pulumi.CustomResource {
           'aws:workspaces/connectionAlias:ConnectionAlias',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     connectionString = registerOutput<String>('connectionString');
     ownerAccountId = registerOutput<String>('ownerAccountId');

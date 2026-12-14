@@ -3,18 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch {
-  /// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-  /// If `type` is any other value, omit this field.
+  /// When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
   final pulumi.Input<String?>? data;
-  /// The part of the web request that you want AWS WAF to search for a specified string.
-  /// e.g., `HEADER`, `METHOD` or `BODY`.
-  /// See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html)
-  /// for all supported values.
+  /// Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html) for all supported values.
   final pulumi.Input<String> type;
 
   /// Creates a new [SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch].
-  /// [data] When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`.
-  /// [type] The part of the web request that you want AWS WAF to search for a specified string.
+  /// [data] When `type` is `HEADER`, enter the name of the header that you want to search, e.g., `User-Agent` or `Referer`. If `type` is any other value, omit this field.
+  /// [type] Part of the web request that you want AWS WAF to search for a specified string. For example, `HEADER`, `METHOD` or `BODY`. See [docs](https://docs.aws.amazon.com/waf/latest/APIReference/API_regional_FieldToMatch.html) for all supported values.
   const SqlInjectionMatchSetSqlInjectionMatchTupleFieldToMatch({
     this.data,
     required this.type,

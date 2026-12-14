@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class WebAclRuleOverrideAction {
-  /// valid values are: `NONE` or `COUNT`
+  /// valid values are: `NONE` or `COUNT`.
   final pulumi.Input<String> type;
 
   /// Creates a new [WebAclRuleOverrideAction].
-  /// [type] valid values are: `NONE` or `COUNT`
+  /// [type] valid values are: `NONE` or `COUNT`.
   const WebAclRuleOverrideAction({
     required this.type,
   });

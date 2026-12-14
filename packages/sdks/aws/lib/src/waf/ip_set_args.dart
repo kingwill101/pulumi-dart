@@ -8,14 +8,14 @@ import 'ip_set_ip_set_descriptor.dart';
 /// {@endtemplate}
 /// {@macro pulumi_waf_ip_set_ip_set_args_doc}
 class IpSetArgs {
-  /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
+  /// One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
   final pulumi.Input<List<IpSetIpSetDescriptor>?>? ipSetDescriptors;
-  /// The name or description of the IPSet.
+  /// Name or description of the IPSet.
   final pulumi.Input<String?>? name;
 
   /// Creates a new [IpSetArgs].
-  /// [ipSetDescriptors] One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate.
-  /// [name] The name or description of the IPSet.
+  /// [ipSetDescriptors] One or more pairs specifying the IP address type (IPV4 or IPV6) and the IP address range (in CIDR format) from which web requests originate. See `ipSetDescriptors` Block below for details.
+  /// [name] Name or description of the IPSet.
   const IpSetArgs({
     this.ipSetDescriptors,
     this.name,

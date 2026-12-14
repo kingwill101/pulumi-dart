@@ -15,7 +15,6 @@ class GetVpcIpamResult {
   final String? description;
   /// If private GUA is enabled.
   final bool? enablePrivateGua;
-  /// ID of the IPAM resource.
   final String? id;
   /// Region that the IPAM exists in.
   final String? ipamRegion;
@@ -49,7 +48,7 @@ class GetVpcIpamResult {
   /// [defaultResourceDiscoveryId] Default resource discovery ID.
   /// [description] Description for the IPAM.
   /// [enablePrivateGua] If private GUA is enabled.
-  /// [id] ID of the IPAM resource.
+  /// [id] Optional.
   /// [ipamRegion] Region that the IPAM exists in.
   /// [meteredAccount] AWS account that is charged for active IP addresses managed in IPAM.
   /// [operatingRegions] Regions that the IPAM is configured to operate in.

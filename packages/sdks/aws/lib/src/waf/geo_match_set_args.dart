@@ -8,14 +8,14 @@ import 'geo_match_set_geo_match_constraint.dart';
 /// {@endtemplate}
 /// {@macro pulumi_waf_geo_match_set_geo_match_set_args_doc}
 class GeoMatchSetArgs {
-  /// The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
+  /// GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
   final pulumi.Input<List<GeoMatchSetGeoMatchConstraint>?>? geoMatchConstraints;
-  /// The name or description of the GeoMatchSet.
+  /// Name or description of the GeoMatchSet.
   final pulumi.Input<String?>? name;
 
   /// Creates a new [GeoMatchSetArgs].
-  /// [geoMatchConstraints] The GeoMatchConstraint objects which contain the country that you want AWS WAF to search for.
-  /// [name] The name or description of the GeoMatchSet.
+  /// [geoMatchConstraints] GeoMatchConstraint objects that contain the country for AWS WAF to search for. See `geoMatchConstraint` Block below for details.
+  /// [name] Name or description of the GeoMatchSet.
   const GeoMatchSetArgs({
     this.geoMatchConstraints,
     this.name,

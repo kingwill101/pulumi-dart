@@ -19,13 +19,13 @@ import 'firewall_transit_gateway_attachment_accepter_timeouts.dart';
 /// import * as pulumi from "@pulumi/pulumi";
 /// import * as aws from "@pulumi/aws";
 ///
-/// const example = new aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", {transitGatewayAttachmentId: exampleAwsNetworkfirewallFirewall.firewallStatus[0].transitGatewayAttachmentSyncState[0].attachmentId});
+/// const example = new aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", {transitGatewayAttachmentId: exampleAwsNetworkfirewallFirewall.firewallStatus[0].transitGatewayAttachmentSyncStates[0].attachmentId});
 /// ```
 /// ```python
 /// import pulumi
 /// import pulumi_aws as aws
 ///
-/// example = aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", transit_gateway_attachment_id=example_aws_networkfirewall_firewall["firewallStatus"][0]["transitGatewayAttachmentSyncState"][0]["attachmentId"])
+/// example = aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", transit_gateway_attachment_id=example_aws_networkfirewall_firewall["firewallStatus"][0]["transitGatewayAttachmentSyncStates"][0]["attachmentId"])
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -37,7 +37,7 @@ import 'firewall_transit_gateway_attachment_accepter_timeouts.dart';
 /// {
 ///     var example = new Aws.NetworkFirewall.FirewallTransitGatewayAttachmentAccepter("example", new()
 ///     {
-///         TransitGatewayAttachmentId = exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncState[0].AttachmentId,
+///         TransitGatewayAttachmentId = exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncStates[0].AttachmentId,
 ///     });
 ///
 /// });
@@ -53,7 +53,7 @@ import 'firewall_transit_gateway_attachment_accepter_timeouts.dart';
 /// func main() {
 /// 	pulumi.Run(func(ctx *pulumi.Context) error {
 /// 		_, err := networkfirewall.NewFirewallTransitGatewayAttachmentAccepter(ctx, "example", &networkfirewall.FirewallTransitGatewayAttachmentAccepterArgs{
-/// 			TransitGatewayAttachmentId: pulumi.Any(exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncState[0].AttachmentId),
+/// 			TransitGatewayAttachmentId: pulumi.Any(exampleAwsNetworkfirewallFirewall.FirewallStatus[0].TransitGatewayAttachmentSyncStates[0].AttachmentId),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -63,7 +63,7 @@ import 'firewall_transit_gateway_attachment_accepter_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -71,8 +71,11 @@ import 'firewall_transit_gateway_attachment_accepter_timeouts.dart';
 ///   }
 /// }
 ///
-/// resource "aws_networkfirewall_firewalltransitgatewayattachmentaccepter" "example" {
-///   transit_gateway_attachment_id = exampleAwsNetworkfirewallFirewall.firewallStatus[0].transitGatewayAttachmentSyncState[0].attachmentId
+/// resource "aws_networkfirewall_firewall_transit_gateway_attachment_accepter" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   transit_gateway_attachment_id = exampleAwsNetworkfirewallFirewall.firewallStatus[0].transitGatewayAttachmentSyncStates[0].attachmentId
 /// }
 /// ```
 /// ```java
@@ -97,7 +100,7 @@ import 'firewall_transit_gateway_attachment_accepter_timeouts.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example = new FirewallTransitGatewayAttachmentAccepter("example", FirewallTransitGatewayAttachmentAccepterArgs.builder()
-///             .transitGatewayAttachmentId(exampleAwsNetworkfirewallFirewall.firewallStatus()[0].transitGatewayAttachmentSyncState()[0].attachmentId())
+///             .transitGatewayAttachmentId(exampleAwsNetworkfirewallFirewall.get("firewallStatus")[0].get("transitGatewayAttachmentSyncStates")[0].get("attachmentId"))
 ///             .build());
 ///
 ///     }
@@ -108,11 +111,11 @@ import 'firewall_transit_gateway_attachment_accepter_timeouts.dart';
 ///   example:
 ///     type: aws:networkfirewall:FirewallTransitGatewayAttachmentAccepter
 ///     properties:
-///       transitGatewayAttachmentId: ${exampleAwsNetworkfirewallFirewall.firewallStatus[0].transitGatewayAttachmentSyncState[0].attachmentId}
+///       transitGatewayAttachmentId: ${exampleAwsNetworkfirewallFirewall.firewallStatus[0].transitGatewayAttachmentSyncStates[0].attachmentId}
 /// ```
 ///
 ///
-/// A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+/// For an example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, create a Network Firewall attached to the Transit Gateway in the second account, and accept the attachment, see the `aws.networkfirewall.Firewall` resource.
 ///
 /// ## Import
 ///
@@ -140,7 +143,7 @@ class FirewallTransitGatewayAttachmentAccepter extends pulumi.CustomResource {
           'aws:networkfirewall/firewallTransitGatewayAttachmentAccepter:FirewallTransitGatewayAttachmentAccepter',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.56.0').merge(options),
         ) {
     region = registerOutput<String>('region');
     timeouts = registerOutput<FirewallTransitGatewayAttachmentAccepterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallTransitGatewayAttachmentAccepterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });

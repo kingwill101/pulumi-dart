@@ -10,12 +10,12 @@ import 'size_constraint_set_size_constraint.dart';
 class SizeConstraintSetArgs {
   /// Name or description of the Size Constraint Set.
   final pulumi.Input<String?>? name;
-  /// Parts of web requests that you want to inspect the size of.
+  /// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
   final pulumi.Input<List<SizeConstraintSetSizeConstraint>?>? sizeConstraints;
 
   /// Creates a new [SizeConstraintSetArgs].
   /// [name] Name or description of the Size Constraint Set.
-  /// [sizeConstraints] Parts of web requests that you want to inspect the size of.
+  /// [sizeConstraints] Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
   const SizeConstraintSetArgs({
     this.name,
     this.sizeConstraints,
