@@ -56,7 +56,7 @@ import 'stateful_set_status.dart';
 ///             app: "nginx",
 ///         },
 ///     },
-///     serviceName: service.metadata.apply(metadata => metadata?.name),
+///     serviceName: service.metadata.name,
 ///     template: {
 ///         metadata: {
 ///             labels: {
@@ -99,65 +99,65 @@ import 'stateful_set_status.dart';
 /// import pulumi_kubernetes as kubernetes
 ///
 /// service = kubernetes.core.v1.Service("service",
-///     metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///         labels={
+///     metadata={
+///         "labels": {
 ///             "app": "nginx",
 ///         },
-///     ),
-///     spec=kubernetes.core.v1.ServiceSpecArgs(
-///         cluster_ip="None",
-///         ports=[kubernetes.core.v1.ServicePortArgs(
-///             name="web",
-///             port=80,
-///         )],
-///         selector={
+///     },
+///     spec={
+///         "cluster_ip": "None",
+///         "ports": [{
+///             "name": "web",
+///             "port": 80,
+///         }],
+///         "selector": {
 ///             "app": "nginx",
 ///         },
-///     ))
-/// statefulset = kubernetes.apps.v1.StatefulSet("statefulset", spec=kubernetes.apps.v1.StatefulSetSpecArgs(
-///     replicas=3,
-///     selector=kubernetes.meta.v1.LabelSelectorArgs(
-///         match_labels={
+///     })
+/// statefulset = kubernetes.apps.v1.StatefulSet("statefulset", spec={
+///     "replicas": 3,
+///     "selector": {
+///         "match_labels": {
 ///             "app": "nginx",
 ///         },
-///     ),
-///     service_name=service.metadata.name,
-///     template=kubernetes.core.v1.PodTemplateSpecArgs(
-///         metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///             labels={
+///     },
+///     "service_name": service.metadata.name,
+///     "template": {
+///         "metadata": {
+///             "labels": {
 ///                 "app": "nginx",
 ///             },
-///         ),
-///         spec=kubernetes.core.v1.PodSpecArgs(
-///             containers=[kubernetes.core.v1.ContainerArgs(
-///                 image="nginx:stable-alpine3.17-slim",
-///                 name="nginx",
-///                 ports=[kubernetes.core.v1.ContainerPortArgs(
-///                     container_port=80,
-///                     name="web",
-///                 )],
-///                 volume_mounts=[kubernetes.core.v1.VolumeMountArgs(
-///                     mount_path="/usr/share/nginx/html",
-///                     name="www",
-///                 )],
-///             )],
-///             termination_grace_period_seconds=10,
-///         ),
-///     ),
-///     volume_claim_templates=[kubernetes.core.v1.PersistentVolumeClaimArgs(
-///         metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///             name="www",
-///         ),
-///         spec=kubernetes.core.v1.PersistentVolumeClaimSpecArgs(
-///             access_modes=["ReadWriteOnce"],
-///             resources=kubernetes.core.v1.ResourceRequirementsArgs(
-///                 requests={
+///         },
+///         "spec": {
+///             "containers": [{
+///                 "image": "nginx:stable-alpine3.17-slim",
+///                 "name": "nginx",
+///                 "ports": [{
+///                     "container_port": 80,
+///                     "name": "web",
+///                 }],
+///                 "volume_mounts": [{
+///                     "mount_path": "/usr/share/nginx/html",
+///                     "name": "www",
+///                 }],
+///             }],
+///             "termination_grace_period_seconds": 10,
+///         },
+///     },
+///     "volume_claim_templates": [{
+///         "metadata": {
+///             "name": "www",
+///         },
+///         "spec": {
+///             "access_modes": ["ReadWriteOnce"],
+///             "resources": {
+///                 "requests": {
 ///                     "storage": "1Gi",
 ///                 },
-///             ),
-///         ),
-///     )],
-/// ))
+///             },
+///         },
+///     }],
+/// })
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -206,7 +206,7 @@ import 'stateful_set_status.dart';
 ///                     { "app", "nginx" },
 ///                 },
 ///             },
-///             ServiceName = service.Metadata.Apply(metadata => metadata?.Name),
+///             ServiceName = service.Metadata.Apply(metadata => metadata.Name),
 ///             Template = new Kubernetes.Types.Inputs.Core.V1.PodTemplateSpecArgs
 ///             {
 ///                 Metadata = new Kubernetes.Types.Inputs.Meta.V1.ObjectMetaArgs
@@ -245,7 +245,7 @@ import 'stateful_set_status.dart';
 ///                     TerminationGracePeriodSeconds = 10,
 ///                 },
 ///             },
-///             VolumeClaimTemplates = new[]
+///             VolumeClaimTemplates =
 ///             {
 ///                 new Kubernetes.Types.Inputs.Core.V1.PersistentVolumeClaimArgs
 ///                 {
@@ -259,7 +259,7 @@ import 'stateful_set_status.dart';
 ///                         {
 ///                             "ReadWriteOnce",
 ///                         },
-///                         Resources = new Kubernetes.Types.Inputs.Core.V1.ResourceRequirementsArgs
+///                         Resources = new Kubernetes.Types.Inputs.Core.V1.VolumeResourceRequirementsArgs
 ///                         {
 ///                             Requests =
 ///                             {
@@ -317,9 +317,7 @@ import 'stateful_set_status.dart';
 /// 						"app": pulumi.String("nginx"),
 /// 					},
 /// 				},
-/// 				ServiceName: service.Metadata.ApplyT(func(metadata metav1.ObjectMeta) (*string, error) {
-/// 					return &metadata.Name, nil
-/// 				}).(pulumi.StringPtrOutput),
+/// 				ServiceName: service.Metadata.Name(),
 /// 				Template: &corev1.PodTemplateSpecArgs{
 /// 					Metadata: &metav1.ObjectMetaArgs{
 /// 						Labels: pulumi.StringMap{
@@ -348,17 +346,17 @@ import 'stateful_set_status.dart';
 /// 						TerminationGracePeriodSeconds: pulumi.Int(10),
 /// 					},
 /// 				},
-/// 				VolumeClaimTemplates: []corev1.PersistentVolumeClaimTypeArgs{
-/// 					{
-/// 						Metadata: {
+/// 				VolumeClaimTemplates: corev1.PersistentVolumeClaimTypeArray{
+/// 					&corev1.PersistentVolumeClaimTypeArgs{
+/// 						Metadata: &metav1.ObjectMetaArgs{
 /// 							Name: pulumi.String("www"),
 /// 						},
-/// 						Spec: {
+/// 						Spec: &corev1.PersistentVolumeClaimSpecArgs{
 /// 							AccessModes: pulumi.StringArray{
 /// 								pulumi.String("ReadWriteOnce"),
 /// 							},
-/// 							Resources: {
-/// 								Requests: {
+/// 							Resources: &corev1.VolumeResourceRequirementsArgs{
+/// 								Requests: pulumi.StringMap{
 /// 									"storage": pulumi.String("1Gi"),
 /// 								},
 /// 							},
@@ -384,14 +382,21 @@ import 'stateful_set_status.dart';
 /// import com.pulumi.kubernetes.core_v1.ServiceArgs;
 /// import com.pulumi.kubernetes.meta_v1.inputs.ObjectMetaArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.ServiceSpecArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.ServicePortArgs;
 /// import com.pulumi.kubernetes.apps_v1.StatefulSet;
 /// import com.pulumi.kubernetes.apps_v1.StatefulSetArgs;
 /// import com.pulumi.kubernetes.apps_v1.inputs.StatefulSetSpecArgs;
 /// import com.pulumi.kubernetes.meta_v1.inputs.LabelSelectorArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.PodTemplateSpecArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.PodSpecArgs;
-/// import java.util.List;
+/// import com.pulumi.kubernetes.core_v1.inputs.ContainerArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.ContainerPortArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.VolumeMountArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.PersistentVolumeClaimArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.PersistentVolumeClaimSpecArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.VolumeResourceRequirementsArgs;
 /// import java.util.ArrayList;
+/// import java.util.Arrays;
 /// import java.util.Map;
 /// import java.io.File;
 /// import java.nio.file.Files;
@@ -423,7 +428,7 @@ import 'stateful_set_status.dart';
 ///                 .selector(LabelSelectorArgs.builder()
 ///                     .matchLabels(Map.of("app", "nginx"))
 ///                     .build())
-///                 .serviceName(service.metadata().applyValue(metadata -> metadata.name()))
+///                 .serviceName(service.metadata().applyValue(_metadata -> _metadata.name()))
 ///                 .template(PodTemplateSpecArgs.builder()
 ///                     .metadata(ObjectMetaArgs.builder()
 ///                         .labels(Map.of("app", "nginx"))
@@ -450,7 +455,7 @@ import 'stateful_set_status.dart';
 ///                         .build())
 ///                     .spec(PersistentVolumeClaimSpecArgs.builder()
 ///                         .accessModes("ReadWriteOnce")
-///                         .resources(ResourceRequirementsArgs.builder()
+///                         .resources(VolumeResourceRequirementsArgs.builder()
 ///                             .requests(Map.of("storage", "1Gi"))
 ///                             .build())
 ///                         .build())
@@ -514,7 +519,7 @@ import 'stateful_set_status.dart';
 /// runtime: yaml
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     kubernetes = {
 ///       source = "pulumi/kubernetes"
@@ -523,9 +528,12 @@ import 'stateful_set_status.dart';
 /// }
 ///
 /// resource "kubernetes_core_v1_service" "service" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   metadata = {
 ///     labels = {
-///       app = "nginx"
+///       "app" = "nginx"
 ///     }
 ///   }
 ///   spec = {
@@ -535,24 +543,26 @@ import 'stateful_set_status.dart';
 ///       port = 80
 ///     }]
 ///     selector = {
-///       app = "nginx"
+///       "app" = "nginx"
 ///     }
 ///   }
 /// }
-///
 /// resource "kubernetes_apps_v1_stateful_set" "statefulset" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   spec = {
 ///     replicas = 3
 ///     selector = {
 ///       match_labels = {
-///         app = "nginx"
+///         "app" = "nginx"
 ///       }
 ///     }
 ///     service_name = kubernetes_core_v1_service.service.metadata.name
 ///     template = {
 ///       metadata = {
 ///         labels = {
-///           app = "nginx"
+///           "app" = "nginx"
 ///         }
 ///       }
 ///       spec = {
@@ -579,7 +589,7 @@ import 'stateful_set_status.dart';
 ///         access_modes = ["ReadWriteOnce"]
 ///         resources = {
 ///           requests = {
-///             storage = "1Gi"
+///             "storage" = "1Gi"
 ///           }
 ///         }
 ///       }
@@ -624,7 +634,7 @@ import 'stateful_set_status.dart';
 ///                 app: "nginx",
 ///             },
 ///         },
-///         serviceName: service.metadata.apply(metadata => metadata?.name),
+///         serviceName: service.metadata.name,
 ///         template: {
 ///             metadata: {
 ///                 labels: {
@@ -668,70 +678,70 @@ import 'stateful_set_status.dart';
 /// import pulumi_kubernetes as kubernetes
 ///
 /// service = kubernetes.core.v1.Service("service",
-///     metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///         labels={
+///     metadata={
+///         "labels": {
 ///             "app": "nginx",
 ///         },
-///         name="nginx",
-///     ),
-///     spec=kubernetes.core.v1.ServiceSpecArgs(
-///         cluster_ip="None",
-///         ports=[kubernetes.core.v1.ServicePortArgs(
-///             name="web",
-///             port=80,
-///         )],
-///         selector={
+///         "name": "nginx",
+///     },
+///     spec={
+///         "cluster_ip": "None",
+///         "ports": [{
+///             "name": "web",
+///             "port": 80,
+///         }],
+///         "selector": {
 ///             "app": "nginx",
 ///         },
-///     ))
+///     })
 /// statefulset = kubernetes.apps.v1.StatefulSet("statefulset",
-///     metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///         name="web",
-///     ),
-///     spec=kubernetes.apps.v1.StatefulSetSpecArgs(
-///         replicas=3,
-///         selector=kubernetes.meta.v1.LabelSelectorArgs(
-///             match_labels={
+///     metadata={
+///         "name": "web",
+///     },
+///     spec={
+///         "replicas": 3,
+///         "selector": {
+///             "match_labels": {
 ///                 "app": "nginx",
 ///             },
-///         ),
-///         service_name=service.metadata.name,
-///         template=kubernetes.core.v1.PodTemplateSpecArgs(
-///             metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///                 labels={
+///         },
+///         "service_name": service.metadata.name,
+///         "template": {
+///             "metadata": {
+///                 "labels": {
 ///                     "app": "nginx",
 ///                 },
-///             ),
-///             spec=kubernetes.core.v1.PodSpecArgs(
-///                 containers=[kubernetes.core.v1.ContainerArgs(
-///                     image="nginx:stable-alpine3.17-slim",
-///                     name="nginx",
-///                     ports=[kubernetes.core.v1.ContainerPortArgs(
-///                         container_port=80,
-///                         name="web",
-///                     )],
-///                     volume_mounts=[kubernetes.core.v1.VolumeMountArgs(
-///                         mount_path="/usr/share/nginx/html",
-///                         name="www",
-///                     )],
-///                 )],
-///                 termination_grace_period_seconds=10,
-///             ),
-///         ),
-///         volume_claim_templates=[kubernetes.core.v1.PersistentVolumeClaimArgs(
-///             metadata=kubernetes.meta.v1.ObjectMetaArgs(
-///                 name="www",
-///             ),
-///             spec=kubernetes.core.v1.PersistentVolumeClaimSpecArgs(
-///                 access_modes=["ReadWriteOnce"],
-///                 resources=kubernetes.core.v1.ResourceRequirementsArgs(
-///                     requests={
+///             },
+///             "spec": {
+///                 "containers": [{
+///                     "image": "nginx:stable-alpine3.17-slim",
+///                     "name": "nginx",
+///                     "ports": [{
+///                         "container_port": 80,
+///                         "name": "web",
+///                     }],
+///                     "volume_mounts": [{
+///                         "mount_path": "/usr/share/nginx/html",
+///                         "name": "www",
+///                     }],
+///                 }],
+///                 "termination_grace_period_seconds": 10,
+///             },
+///         },
+///         "volume_claim_templates": [{
+///             "metadata": {
+///                 "name": "www",
+///             },
+///             "spec": {
+///                 "access_modes": ["ReadWriteOnce"],
+///                 "resources": {
+///                     "requests": {
 ///                         "storage": "1Gi",
 ///                     },
-///                 ),
-///             ),
-///         )],
-///     ))
+///                 },
+///             },
+///         }],
+///     })
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -785,7 +795,7 @@ import 'stateful_set_status.dart';
 ///                     { "app", "nginx" },
 ///                 },
 ///             },
-///             ServiceName = service.Metadata.Apply(metadata => metadata?.Name),
+///             ServiceName = service.Metadata.Apply(metadata => metadata.Name),
 ///             Template = new Kubernetes.Types.Inputs.Core.V1.PodTemplateSpecArgs
 ///             {
 ///                 Metadata = new Kubernetes.Types.Inputs.Meta.V1.ObjectMetaArgs
@@ -824,7 +834,7 @@ import 'stateful_set_status.dart';
 ///                     TerminationGracePeriodSeconds = 10,
 ///                 },
 ///             },
-///             VolumeClaimTemplates = new[]
+///             VolumeClaimTemplates =
 ///             {
 ///                 new Kubernetes.Types.Inputs.Core.V1.PersistentVolumeClaimArgs
 ///                 {
@@ -838,7 +848,7 @@ import 'stateful_set_status.dart';
 ///                         {
 ///                             "ReadWriteOnce",
 ///                         },
-///                         Resources = new Kubernetes.Types.Inputs.Core.V1.ResourceRequirementsArgs
+///                         Resources = new Kubernetes.Types.Inputs.Core.V1.VolumeResourceRequirementsArgs
 ///                         {
 ///                             Requests =
 ///                             {
@@ -900,9 +910,7 @@ import 'stateful_set_status.dart';
 /// 						"app": pulumi.String("nginx"),
 /// 					},
 /// 				},
-/// 				ServiceName: service.Metadata.ApplyT(func(metadata metav1.ObjectMeta) (*string, error) {
-/// 					return &metadata.Name, nil
-/// 				}).(pulumi.StringPtrOutput),
+/// 				ServiceName: service.Metadata.Name(),
 /// 				Template: &corev1.PodTemplateSpecArgs{
 /// 					Metadata: &metav1.ObjectMetaArgs{
 /// 						Labels: pulumi.StringMap{
@@ -931,17 +939,17 @@ import 'stateful_set_status.dart';
 /// 						TerminationGracePeriodSeconds: pulumi.Int(10),
 /// 					},
 /// 				},
-/// 				VolumeClaimTemplates: []corev1.PersistentVolumeClaimTypeArgs{
-/// 					{
-/// 						Metadata: {
+/// 				VolumeClaimTemplates: corev1.PersistentVolumeClaimTypeArray{
+/// 					&corev1.PersistentVolumeClaimTypeArgs{
+/// 						Metadata: &metav1.ObjectMetaArgs{
 /// 							Name: pulumi.String("www"),
 /// 						},
-/// 						Spec: {
+/// 						Spec: &corev1.PersistentVolumeClaimSpecArgs{
 /// 							AccessModes: pulumi.StringArray{
 /// 								pulumi.String("ReadWriteOnce"),
 /// 							},
-/// 							Resources: {
-/// 								Requests: {
+/// 							Resources: &corev1.VolumeResourceRequirementsArgs{
+/// 								Requests: pulumi.StringMap{
 /// 									"storage": pulumi.String("1Gi"),
 /// 								},
 /// 							},
@@ -967,14 +975,21 @@ import 'stateful_set_status.dart';
 /// import com.pulumi.kubernetes.core_v1.ServiceArgs;
 /// import com.pulumi.kubernetes.meta_v1.inputs.ObjectMetaArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.ServiceSpecArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.ServicePortArgs;
 /// import com.pulumi.kubernetes.apps_v1.StatefulSet;
 /// import com.pulumi.kubernetes.apps_v1.StatefulSetArgs;
 /// import com.pulumi.kubernetes.apps_v1.inputs.StatefulSetSpecArgs;
 /// import com.pulumi.kubernetes.meta_v1.inputs.LabelSelectorArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.PodTemplateSpecArgs;
 /// import com.pulumi.kubernetes.core_v1.inputs.PodSpecArgs;
-/// import java.util.List;
+/// import com.pulumi.kubernetes.core_v1.inputs.ContainerArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.ContainerPortArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.VolumeMountArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.PersistentVolumeClaimArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.PersistentVolumeClaimSpecArgs;
+/// import com.pulumi.kubernetes.core_v1.inputs.VolumeResourceRequirementsArgs;
 /// import java.util.ArrayList;
+/// import java.util.Arrays;
 /// import java.util.Map;
 /// import java.io.File;
 /// import java.nio.file.Files;
@@ -1010,7 +1025,7 @@ import 'stateful_set_status.dart';
 ///                 .selector(LabelSelectorArgs.builder()
 ///                     .matchLabels(Map.of("app", "nginx"))
 ///                     .build())
-///                 .serviceName(service.metadata().applyValue(metadata -> metadata.name()))
+///                 .serviceName(service.metadata().applyValue(_metadata -> _metadata.name()))
 ///                 .template(PodTemplateSpecArgs.builder()
 ///                     .metadata(ObjectMetaArgs.builder()
 ///                         .labels(Map.of("app", "nginx"))
@@ -1037,7 +1052,7 @@ import 'stateful_set_status.dart';
 ///                         .build())
 ///                     .spec(PersistentVolumeClaimSpecArgs.builder()
 ///                         .accessModes("ReadWriteOnce")
-///                         .resources(ResourceRequirementsArgs.builder()
+///                         .resources(VolumeResourceRequirementsArgs.builder()
 ///                             .requests(Map.of("storage", "1Gi"))
 ///                             .build())
 ///                         .build())
@@ -1104,7 +1119,7 @@ import 'stateful_set_status.dart';
 /// runtime: yaml
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     kubernetes = {
 ///       source = "pulumi/kubernetes"
@@ -1113,9 +1128,12 @@ import 'stateful_set_status.dart';
 /// }
 ///
 /// resource "kubernetes_core_v1_service" "service" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   metadata = {
 ///     labels = {
-///       app = "nginx"
+///       "app" = "nginx"
 ///     }
 ///     name = "nginx"
 ///   }
@@ -1126,12 +1144,14 @@ import 'stateful_set_status.dart';
 ///       port = 80
 ///     }]
 ///     selector = {
-///       app = "nginx"
+///       "app" = "nginx"
 ///     }
 ///   }
 /// }
-///
 /// resource "kubernetes_apps_v1_stateful_set" "statefulset" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   metadata = {
 ///     name = "web"
 ///   }
@@ -1139,14 +1159,14 @@ import 'stateful_set_status.dart';
 ///     replicas = 3
 ///     selector = {
 ///       match_labels = {
-///         app = "nginx"
+///         "app" = "nginx"
 ///       }
 ///     }
 ///     service_name = kubernetes_core_v1_service.service.metadata.name
 ///     template = {
 ///       metadata = {
 ///         labels = {
-///           app = "nginx"
+///           "app" = "nginx"
 ///         }
 ///       }
 ///       spec = {
@@ -1173,7 +1193,7 @@ import 'stateful_set_status.dart';
 ///         access_modes = ["ReadWriteOnce"]
 ///         resources = {
 ///           requests = {
-///             storage = "1Gi"
+///             "storage" = "1Gi"
 ///           }
 ///         }
 ///       }
