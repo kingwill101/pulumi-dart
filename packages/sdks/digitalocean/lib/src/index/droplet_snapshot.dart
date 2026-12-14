@@ -98,14 +98,14 @@ import 'droplet_snapshot_state.dart';
 /// 			return err
 /// 		}
 /// 		web_snapshot, err := digitalocean.NewDropletSnapshot(ctx, "web-snapshot", &digitalocean.DropletSnapshotArgs{
-/// 			DropletId: web.ID().ToIDOutput().ToStringOutput(),
+/// 			DropletId: web.ID(),
 /// 			Name:      pulumi.String("web-snapshot-01"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		_, err = digitalocean.NewDroplet(ctx, "from-snapshot", &digitalocean.DropletArgs{
-/// 			Image:  web_snapshot.ID().ToIDOutput().ToStringOutput(),
+/// 			Image:  web_snapshot.ID(),
 /// 			Name:   pulumi.String("web-02"),
 /// 			Region: pulumi.String(digitalocean.RegionNYC3),
 /// 			Size:   pulumi.String(digitalocean.DropletSlugDropletS2VCPU4GB),
@@ -118,7 +118,7 @@ import 'droplet_snapshot_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -127,17 +127,26 @@ import 'droplet_snapshot_state.dart';
 /// }
 ///
 /// resource "digitalocean_droplet" "web" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name   = "web-01"
 ///   size   = "s-1vcpu-1gb"
 ///   image  = "ubuntu-22-04-x64"
 ///   region = "nyc3"
 /// }
-/// resource "digitalocean_dropletsnapshot" "web-snapshot" {
+/// resource "digitalocean_droplet_snapshot" "web-snapshot" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   droplet_id = digitalocean_droplet.web.id
 ///   name       = "web-snapshot-01"
 /// }
 /// resource "digitalocean_droplet" "from-snapshot" {
-///   image  = digitalocean_dropletsnapshot.web-snapshot.id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   image  = digitalocean_droplet_snapshot.web-snapshot.id
 ///   name   = "web-02"
 ///   region = "nyc3"
 ///   size   = "s-2vcpu-4gb"
@@ -168,9 +177,9 @@ import 'droplet_snapshot_state.dart';
 ///     public static void stack(Context ctx) {
 ///         var web = new Droplet("web", DropletArgs.builder()
 ///             .name("web-01")
-///             .size("s-1vcpu-1gb")
+///             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS1VCPU1GB)
 ///             .image("ubuntu-22-04-x64")
-///             .region("nyc3")
+///             .region(com.pulumi.digitalocean.enums.Region.NYC3)
 ///             .build());
 ///
 ///         var web_snapshot = new DropletSnapshot("web-snapshot", DropletSnapshotArgs.builder()
@@ -181,8 +190,8 @@ import 'droplet_snapshot_state.dart';
 ///         var from_snapshot = new Droplet("from-snapshot", DropletArgs.builder()
 ///             .image(web_snapshot.id())
 ///             .name("web-02")
-///             .region("nyc3")
-///             .size("s-2vcpu-4gb")
+///             .region(com.pulumi.digitalocean.enums.Region.NYC3)
+///             .size(com.pulumi.digitalocean.enums.DropletSlug.DropletS2VCPU4GB)
 ///             .build());
 ///
 ///     }
@@ -245,13 +254,13 @@ class DropletSnapshot extends pulumi.CustomResource {
           'digitalocean:index/dropletSnapshot:DropletSnapshot',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
+          pulumi.CustomResourceOptions(version: '4.87.0').merge(options),
         ) {
     createdAt = registerOutput<String>('createdAt');
     dropletId = registerOutput<String>('dropletId');
     minDiskSize = registerOutput<int>('minDiskSize');
     this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>>('regions');
+    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     size = registerOutput<double>('size');
   }
 
@@ -260,11 +269,12 @@ class DropletSnapshot extends pulumi.CustomResource {
     String name,
     pulumi.Input<String> id, {
     DropletSnapshotState? state,
+    pulumi.CustomResourceOptions? options,
   }) {
     return DropletSnapshot._get(
       name,
       state: state?.toMap(),
-      options: pulumi.CustomResourceOptions(id: id),
+      options: pulumi.CustomResourceOptions(id: id).merge(options),
     );
   }
 
@@ -282,7 +292,24 @@ class DropletSnapshot extends pulumi.CustomResource {
     dropletId = registerOutput<String>('dropletId');
     minDiskSize = registerOutput<int>('minDiskSize');
     this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>>('regions');
+    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    size = registerOutput<double>('size');
+  }
+
+  /// Creates a typed reference to an existing [DropletSnapshot] resource.
+  DropletSnapshot.reference(String urn)
+    : super(
+        'digitalocean:index/dropletSnapshot:DropletSnapshot',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+        isResourceReference: true,
+      ) {
+    createdAt = registerOutput<String>('createdAt');
+    dropletId = registerOutput<String>('dropletId');
+    minDiskSize = registerOutput<int>('minDiskSize');
+    this.name = registerOutput<String>('name');
+    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     size = registerOutput<double>('size');
   }
 }
