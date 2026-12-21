@@ -2,7 +2,9 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'floating_ip_assignment_args.dart';
 import 'floating_ip_assignment_state.dart';
 
-/// Provides a Hetzner Cloud Floating IP Assignment to assign a Floating IP to a Hetzner Cloud Server. Deleting a Floating IP Assignment will unassign the Floating IP from the Server.
+/// Provides a Hetzner Cloud Floating IP Assignment resource.
+///
+/// See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 ///
 /// ## Example Usage
 ///
@@ -11,36 +13,44 @@ import 'floating_ip_assignment_state.dart';
 /// import * as pulumi from "@pulumi/pulumi";
 /// import * as hcloud from "@pulumi/hcloud";
 ///
-/// const node1 = new hcloud.Server("node1", {
-///     name: "node1",
-///     image: "debian-12",
+/// const mainServer = new hcloud.Server("main", {
+///     name: "server",
+///     image: "ubuntu-24.04",
 ///     serverType: "cx23",
-///     location: "fsn1",
+///     location: "hel1",
 /// });
-/// const master = new hcloud.FloatingIp("master", {
+/// const mainFloatingIp = new hcloud.FloatingIp("main", {
+///     name: "floating-ip",
 ///     type: "ipv4",
-///     homeLocation: "nbg1",
+///     homeLocation: "hel1",
+///     labels: {
+///         key: "value",
+///     },
 /// });
 /// const main = new hcloud.FloatingIpAssignment("main", {
-///     floatingIpId: master.id.apply(x =>Number(x)),
-///     serverId: node1.id.apply(x =>Number(x)),
+///     floatingIpId: mainFloatingIp.id.apply(x =>Number(x)),
+///     serverId: mainServer.id.apply(x =>Number(x)),
 /// });
 /// ```
 /// ```python
 /// import pulumi
 /// import pulumi_hcloud as hcloud
 ///
-/// node1 = hcloud.Server("node1",
-///     name="node1",
-///     image="debian-12",
+/// main_server = hcloud.Server("main",
+///     name="server",
+///     image="ubuntu-24.04",
 ///     server_type="cx23",
-///     location="fsn1")
-/// master = hcloud.FloatingIp("master",
+///     location="hel1")
+/// main_floating_ip = hcloud.FloatingIp("main",
+///     name="floating-ip",
 ///     type="ipv4",
-///     home_location="nbg1")
+///     home_location="hel1",
+///     labels={
+///         "key": "value",
+///     })
 /// main = hcloud.FloatingIpAssignment("main",
-///     floating_ip_id=master.id.apply(lambda x: int(x)),
-///     server_id=node1.id.apply(lambda x: int(x)))
+///     floating_ip_id=main_floating_ip.id.apply(lambda x: int(x)),
+///     server_id=main_server.id.apply(lambda x: int(x)))
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -50,24 +60,29 @@ import 'floating_ip_assignment_state.dart';
 ///
 /// return await Deployment.RunAsync(() =>
 /// {
-///     var node1 = new HCloud.Server("node1", new()
+///     var mainServer = new HCloud.Server("main", new()
 ///     {
-///         Name = "node1",
-///         Image = "debian-12",
+///         Name = "server",
+///         Image = "ubuntu-24.04",
 ///         ServerType = "cx23",
-///         Location = "fsn1",
+///         Location = "hel1",
 ///     });
 ///
-///     var master = new HCloud.FloatingIp("master", new()
+///     var mainFloatingIp = new HCloud.FloatingIp("main", new()
 ///     {
+///         Name = "floating-ip",
 ///         Type = "ipv4",
-///         HomeLocation = "nbg1",
+///         HomeLocation = "hel1",
+///         Labels =
+///         {
+///             { "key", "value" },
+///         },
 ///     });
 ///
 ///     var main = new HCloud.FloatingIpAssignment("main", new()
 ///     {
-///         FloatingIpId = master.Id,
-///         ServerId = node1.Id,
+///         FloatingIpId = mainFloatingIp.Id.Apply(x => int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
+///         ServerId = mainServer.Id.Apply(x => int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
 ///     });
 ///
 /// });
@@ -76,31 +91,37 @@ import 'floating_ip_assignment_state.dart';
 /// package main
 ///
 /// import (
+/// 	"strconv"
+///
 /// 	"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud"
 /// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 /// )
 ///
 /// func main() {
 /// 	pulumi.Run(func(ctx *pulumi.Context) error {
-/// 		node1, err := hcloud.NewServer(ctx, "node1", &hcloud.ServerArgs{
-/// 			Name:       pulumi.String("node1"),
-/// 			Image:      pulumi.String("debian-12"),
+/// 		mainServer, err := hcloud.NewServer(ctx, "main", &hcloud.ServerArgs{
+/// 			Name:       pulumi.String("server"),
+/// 			Image:      pulumi.String("ubuntu-24.04"),
 /// 			ServerType: pulumi.String("cx23"),
-/// 			Location:   pulumi.String("fsn1"),
+/// 			Location:   pulumi.String("hel1"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
-/// 		master, err := hcloud.NewFloatingIp(ctx, "master", &hcloud.FloatingIpArgs{
+/// 		mainFloatingIp, err := hcloud.NewFloatingIp(ctx, "main", &hcloud.FloatingIpArgs{
+/// 			Name:         pulumi.String("floating-ip"),
 /// 			Type:         pulumi.String("ipv4"),
-/// 			HomeLocation: pulumi.String("nbg1"),
+/// 			HomeLocation: pulumi.String("hel1"),
+/// 			Labels: pulumi.StringMap{
+/// 				"key": pulumi.String("value"),
+/// 			},
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		_, err = hcloud.NewFloatingIpAssignment(ctx, "main", &hcloud.FloatingIpAssignmentArgs{
-/// 			FloatingIpId: master.ID(),
-/// 			ServerId:     node1.ID(),
+/// 			FloatingIpId: mainFloatingIp.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
+/// 			ServerId:     mainServer.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -110,7 +131,7 @@ import 'floating_ip_assignment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     hcloud = {
 ///       source = "pulumi/hcloud"
@@ -118,19 +139,32 @@ import 'floating_ip_assignment_state.dart';
 ///   }
 /// }
 ///
-/// resource "hcloud_floatingipassignment" "main" {
-///   floating_ip_id = hcloud_floatingip.master.id
-///   server_id      = hcloud_server.node1.id
+/// resource "hcloud_floating_ip_assignment" "main" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   floating_ip_id = hcloud_floating_ip.main.id
+///   server_id      = hcloud_server.main.id
 /// }
-/// resource "hcloud_server" "node1" {
-///   name        = "node1"
-///   image       = "debian-12"
+/// resource "hcloud_server" "main" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name        = "server"
+///   image       = "ubuntu-24.04"
 ///   server_type = "cx23"
-///   location    = "fsn1"
+///   location    = "hel1"
 /// }
-/// resource "hcloud_floatingip" "master" {
+/// resource "hcloud_floating_ip" "main" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name          = "floating-ip"
 ///   type          = "ipv4"
-///   home_location = "nbg1"
+///   home_location = "hel1"
+///   labels = {
+///     "key" = "value"
+///   }
 /// }
 /// ```
 /// ```java
@@ -158,21 +192,23 @@ import 'floating_ip_assignment_state.dart';
 ///     }
 ///
 ///     public static void stack(Context ctx) {
-///         var node1 = new Server("node1", ServerArgs.builder()
-///             .name("node1")
-///             .image("debian-12")
+///         var mainServer = new Server("mainServer", ServerArgs.builder()
+///             .name("server")
+///             .image("ubuntu-24.04")
 ///             .serverType("cx23")
-///             .location("fsn1")
+///             .location("hel1")
 ///             .build());
 ///
-///         var master = new FloatingIp("master", FloatingIpArgs.builder()
+///         var mainFloatingIp = new FloatingIp("mainFloatingIp", FloatingIpArgs.builder()
+///             .name("floating-ip")
 ///             .type("ipv4")
-///             .homeLocation("nbg1")
+///             .homeLocation("hel1")
+///             .labels(Map.of("key", "value"))
 ///             .build());
 ///
 ///         var main = new FloatingIpAssignment("main", FloatingIpAssignmentArgs.builder()
-///             .floatingIpId(master.id())
-///             .serverId(node1.id())
+///             .floatingIpId(mainFloatingIp.id())
+///             .serverId(mainServer.id())
 ///             .build());
 ///
 ///     }
@@ -183,26 +219,31 @@ import 'floating_ip_assignment_state.dart';
 ///   main:
 ///     type: hcloud:FloatingIpAssignment
 ///     properties:
-///       floatingIpId: ${master.id}
-///       serverId: ${node1.id}
-///   node1:
+///       floatingIpId: ${mainFloatingIp.id}
+///       serverId: ${mainServer.id}
+///   mainServer:
 ///     type: hcloud:Server
+///     name: main
 ///     properties:
-///       name: node1
-///       image: debian-12
+///       name: server
+///       image: ubuntu-24.04
 ///       serverType: cx23
-///       location: fsn1
-///   master:
+///       location: hel1
+///   mainFloatingIp:
 ///     type: hcloud:FloatingIp
+///     name: main
 ///     properties:
+///       name: floating-ip
 ///       type: ipv4
-///       homeLocation: nbg1
+///       homeLocation: hel1
+///       labels:
+///         key: value
 /// ```
 ///
 ///
 /// ## Import
 ///
-/// Floating IP Assignments can be imported using the `floatingIpId`:
+/// The `pulumi import` command can be used, for example:
 ///
 /// ```sh
 /// $ pulumi import hcloud:index/floatingIpAssignment:FloatingIpAssignment example "$FLOATING_IP_ID"
@@ -210,7 +251,7 @@ import 'floating_ip_assignment_state.dart';
 class FloatingIpAssignment extends pulumi.CustomResource {
   /// ID of the Floating IP.
   late final pulumi.Output<int> floatingIpId;
-  /// Server to assign the Floating IP to.
+  /// ID of the Server the Floating IP is assigned to.
   late final pulumi.Output<int> serverId;
 
   /// Creates a new [FloatingIpAssignment].
@@ -225,7 +266,7 @@ class FloatingIpAssignment extends pulumi.CustomResource {
           'hcloud:index/floatingIpAssignment:FloatingIpAssignment',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
+          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
         ) {
     floatingIpId = registerOutput<int>('floatingIpId');
     serverId = registerOutput<int>('serverId');
@@ -236,11 +277,12 @@ class FloatingIpAssignment extends pulumi.CustomResource {
     String name,
     pulumi.Input<String> id, {
     FloatingIpAssignmentState? state,
+    pulumi.CustomResourceOptions? options,
   }) {
     return FloatingIpAssignment._get(
       name,
       state: state?.toMap(),
-      options: pulumi.CustomResourceOptions(id: id),
+      options: pulumi.CustomResourceOptions(id: id).merge(options),
     );
   }
 
@@ -254,6 +296,19 @@ class FloatingIpAssignment extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
           options ?? pulumi.CustomResourceOptions(),
         ) {
+    floatingIpId = registerOutput<int>('floatingIpId');
+    serverId = registerOutput<int>('serverId');
+  }
+
+  /// Creates a typed reference to an existing [FloatingIpAssignment] resource.
+  FloatingIpAssignment.reference(String urn)
+    : super(
+        'hcloud:index/floatingIpAssignment:FloatingIpAssignment',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+        isResourceReference: true,
+      ) {
     floatingIpId = registerOutput<int>('floatingIpId');
     serverId = registerOutput<int>('serverId');
   }
