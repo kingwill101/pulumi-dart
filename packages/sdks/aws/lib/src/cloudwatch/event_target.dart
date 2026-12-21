@@ -28,12 +28,14 @@ import 'event_target_state.dart';
 ///
 /// ### Kinesis Usage
 ///
+/// EventBridge needs an IAM role with permission to put records into the Kinesis stream.
+///
 ///
 /// ```typescript
 /// import * as pulumi from "@pulumi/pulumi";
 /// import * as aws from "@pulumi/aws";
 ///
-/// const console = new aws.cloudwatch.EventRule("console", {
+/// const exampleEventRule = new aws.cloudwatch.EventRule("example", {
 ///     name: "capture-ec2-scaling-events",
 ///     description: "Capture all EC2 scaling events",
 ///     eventPattern: JSON.stringify({
@@ -46,26 +48,46 @@ import 'event_target_state.dart';
 ///         ],
 ///     }),
 /// });
-/// const testStream = new aws.kinesis.Stream("test_stream", {
+/// const exampleStream = new aws.kinesis.Stream("example", {
 ///     streamModeDetails: {
 ///         streamMode: "ON_DEMAND",
 ///     },
-///     name: "pulumi-kinesis-test",
+///     name: "pulumi-kinesis-example",
 /// });
-/// const yada = new aws.cloudwatch.EventTarget("yada", {
-///     runCommandTargets: [
-///         {
-///             key: "tag:Name",
-///             values: ["FooBar"],
-///         },
-///         {
-///             key: "InstanceIds",
-///             values: ["i-162058cd308bffec2"],
-///         },
-///     ],
-///     targetId: "Yada",
-///     rule: console.name,
-///     arn: testStream.arn,
+/// const eventBusInvokeKinesisTrust = aws.iam.getPolicyDocument({
+///     statements: [{
+///         principals: [{
+///             type: "Service",
+///             identifiers: ["events.amazonaws.com"],
+///         }],
+///         effect: "Allow",
+///         actions: ["sts:AssumeRole"],
+///     }],
+/// });
+/// const eventBusInvokeKinesisRole = new aws.iam.Role("event_bus_invoke_kinesis", {
+///     name: "event-bus-invoke-kinesis",
+///     assumeRolePolicy: eventBusInvokeKinesisTrust.then(eventBusInvokeKinesisTrust => eventBusInvokeKinesisTrust.json),
+/// });
+/// const example = new aws.cloudwatch.EventTarget("example", {
+///     targetId: "example-target",
+///     rule: exampleEventRule.name,
+///     arn: exampleStream.arn,
+///     roleArn: eventBusInvokeKinesisRole.arn,
+/// });
+/// const eventBusInvokeKinesis = aws.iam.getPolicyDocumentOutput({
+///     statements: [{
+///         effect: "Allow",
+///         actions: [
+///             "kinesis:PutRecord",
+///             "kinesis:PutRecords",
+///         ],
+///         resources: [exampleStream.arn],
+///     }],
+/// });
+/// const eventBusInvokeKinesisRolePolicy = new aws.iam.RolePolicy("event_bus_invoke_kinesis", {
+///     name: "event-bus-invoke-kinesis",
+///     role: eventBusInvokeKinesisRole.id,
+///     policy: eventBusInvokeKinesis.json,
 /// });
 /// ```
 /// ```python
@@ -73,7 +95,7 @@ import 'event_target_state.dart';
 /// import json
 /// import pulumi_aws as aws
 ///
-/// console = aws.cloudwatch.EventRule("console",
+/// example_event_rule = aws.cloudwatch.EventRule("example",
 ///     name="capture-ec2-scaling-events",
 ///     description="Capture all EC2 scaling events",
 ///     event_pattern=json.dumps({
@@ -85,25 +107,39 @@ import 'event_target_state.dart';
 ///             "EC2 Instance Terminate Unsuccessful",
 ///         ],
 ///     }))
-/// test_stream = aws.kinesis.Stream("test_stream",
+/// example_stream = aws.kinesis.Stream("example",
 ///     stream_mode_details={
 ///         "stream_mode": "ON_DEMAND",
 ///     },
-///     name="pulumi-kinesis-test")
-/// yada = aws.cloudwatch.EventTarget("yada",
-///     run_command_targets=[
-///         {
-///             "key": "tag:Name",
-///             "values": ["FooBar"],
-///         },
-///         {
-///             "key": "InstanceIds",
-///             "values": ["i-162058cd308bffec2"],
-///         },
+///     name="pulumi-kinesis-example")
+/// event_bus_invoke_kinesis_trust = aws.iam.get_policy_document(statements=[{
+///     "principals": [{
+///         "type": "Service",
+///         "identifiers": ["events.amazonaws.com"],
+///     }],
+///     "effect": "Allow",
+///     "actions": ["sts:AssumeRole"],
+/// }])
+/// event_bus_invoke_kinesis_role = aws.iam.Role("event_bus_invoke_kinesis",
+///     name="event-bus-invoke-kinesis",
+///     assume_role_policy=event_bus_invoke_kinesis_trust.json)
+/// example = aws.cloudwatch.EventTarget("example",
+///     target_id="example-target",
+///     rule=example_event_rule.name,
+///     arn=example_stream.arn,
+///     role_arn=event_bus_invoke_kinesis_role.arn)
+/// event_bus_invoke_kinesis = aws.iam.get_policy_document_output(statements=[{
+///     "effect": "Allow",
+///     "actions": [
+///         "kinesis:PutRecord",
+///         "kinesis:PutRecords",
 ///     ],
-///     target_id="Yada",
-///     rule=console.name,
-///     arn=test_stream.arn)
+///     "resources": [example_stream.arn],
+/// }])
+/// event_bus_invoke_kinesis_role_policy = aws.iam.RolePolicy("event_bus_invoke_kinesis",
+///     name="event-bus-invoke-kinesis",
+///     role=event_bus_invoke_kinesis_role.id,
+///     policy=event_bus_invoke_kinesis.json)
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -114,7 +150,7 @@ import 'event_target_state.dart';
 ///
 /// return await Deployment.RunAsync(() =>
 /// {
-///     var console = new Aws.CloudWatch.EventRule("console", new()
+///     var exampleEventRule = new Aws.CloudWatch.EventRule("example", new()
 ///     {
 ///         Name = "capture-ec2-scaling-events",
 ///         Description = "Capture all EC2 scaling events",
@@ -134,39 +170,80 @@ import 'event_target_state.dart';
 ///         }),
 ///     });
 ///
-///     var testStream = new Aws.Kinesis.Stream("test_stream", new()
+///     var exampleStream = new Aws.Kinesis.Stream("example", new()
 ///     {
 ///         StreamModeDetails = new Aws.Kinesis.Inputs.StreamStreamModeDetailsArgs
 ///         {
 ///             StreamMode = "ON_DEMAND",
 ///         },
-///         Name = "pulumi-kinesis-test",
+///         Name = "pulumi-kinesis-example",
 ///     });
 ///
-///     var yada = new Aws.CloudWatch.EventTarget("yada", new()
+///     var eventBusInvokeKinesisTrust = Aws.Iam.GetPolicyDocument.Invoke(new()
 ///     {
-///         RunCommandTargets = new[]
+///         Statements = new[]
 ///         {
-///             new Aws.CloudWatch.Inputs.EventTargetRunCommandTargetArgs
+///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
 ///             {
-///                 Key = "tag:Name",
-///                 Values = new[]
+///                 Principals = new[]
 ///                 {
-///                     "FooBar",
+///                     new Aws.Iam.Inputs.GetPolicyDocumentStatementPrincipalInputArgs
+///                     {
+///                         Type = "Service",
+///                         Identifiers = new[]
+///                         {
+///                             "events.amazonaws.com",
+///                         },
+///                     },
 ///                 },
-///             },
-///             new Aws.CloudWatch.Inputs.EventTargetRunCommandTargetArgs
-///             {
-///                 Key = "InstanceIds",
-///                 Values = new[]
+///                 Effect = "Allow",
+///                 Actions = new[]
 ///                 {
-///                     "i-162058cd308bffec2",
+///                     "sts:AssumeRole",
 ///                 },
 ///             },
 ///         },
-///         TargetId = "Yada",
-///         Rule = console.Name,
-///         Arn = testStream.Arn,
+///     });
+///
+///     var eventBusInvokeKinesisRole = new Aws.Iam.Role("event_bus_invoke_kinesis", new()
+///     {
+///         Name = "event-bus-invoke-kinesis",
+///         AssumeRolePolicy = eventBusInvokeKinesisTrust.Apply(getPolicyDocumentResult => getPolicyDocumentResult.Json),
+///     });
+///
+///     var example = new Aws.CloudWatch.EventTarget("example", new()
+///     {
+///         TargetId = "example-target",
+///         Rule = exampleEventRule.Name,
+///         Arn = exampleStream.Arn,
+///         RoleArn = eventBusInvokeKinesisRole.Arn,
+///     });
+///
+///     var eventBusInvokeKinesis = Aws.Iam.GetPolicyDocument.Invoke(new()
+///     {
+///         Statements = new[]
+///         {
+///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+///             {
+///                 Effect = "Allow",
+///                 Actions = new[]
+///                 {
+///                     "kinesis:PutRecord",
+///                     "kinesis:PutRecords",
+///                 },
+///                 Resources = new[]
+///                 {
+///                     exampleStream.Arn,
+///                 },
+///             },
+///         },
+///     });
+///
+///     var eventBusInvokeKinesisRolePolicy = new Aws.Iam.RolePolicy("event_bus_invoke_kinesis", new()
+///     {
+///         Name = "event-bus-invoke-kinesis",
+///         Role = eventBusInvokeKinesisRole.Id,
+///         Policy = eventBusInvokeKinesis.Apply(getPolicyDocumentResult => getPolicyDocumentResult.Json),
 ///     });
 ///
 /// });
@@ -178,6 +255,7 @@ import 'event_target_state.dart';
 /// 	"encoding/json"
 ///
 /// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/cloudwatch"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
 /// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/kinesis"
 /// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 /// )
@@ -199,7 +277,7 @@ import 'event_target_state.dart';
 /// 			return err
 /// 		}
 /// 		json0 := string(tmpJSON0)
-/// 		console, err := cloudwatch.NewEventRule(ctx, "console", &cloudwatch.EventRuleArgs{
+/// 		exampleEventRule, err := cloudwatch.NewEventRule(ctx, "example", &cloudwatch.EventRuleArgs{
 /// 			Name:         pulumi.String("capture-ec2-scaling-events"),
 /// 			Description:  pulumi.String("Capture all EC2 scaling events"),
 /// 			EventPattern: pulumi.String(json0),
@@ -207,33 +285,70 @@ import 'event_target_state.dart';
 /// 		if err != nil {
 /// 			return err
 /// 		}
-/// 		testStream, err := kinesis.NewStream(ctx, "test_stream", &kinesis.StreamArgs{
+/// 		exampleStream, err := kinesis.NewStream(ctx, "example", &kinesis.StreamArgs{
 /// 			StreamModeDetails: &kinesis.StreamStreamModeDetailsArgs{
 /// 				StreamMode: pulumi.String("ON_DEMAND"),
 /// 			},
-/// 			Name: pulumi.String("pulumi-kinesis-test"),
+/// 			Name: pulumi.String("pulumi-kinesis-example"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
-/// 		_, err = cloudwatch.NewEventTarget(ctx, "yada", &cloudwatch.EventTargetArgs{
-/// 			RunCommandTargets: cloudwatch.EventTargetRunCommandTargetArray{
-/// 				&cloudwatch.EventTargetRunCommandTargetArgs{
-/// 					Key: pulumi.String("tag:Name"),
-/// 					Values: pulumi.StringArray{
-/// 						pulumi.String("FooBar"),
+/// 		eventBusInvokeKinesisTrust, err := iam.GetPolicyDocument(ctx, &iam.GetPolicyDocumentArgs{
+/// 			Statements: []iam.GetPolicyDocumentStatement{
+/// 				{
+/// 					Principals: []iam.GetPolicyDocumentStatementPrincipal{
+/// 						{
+/// 							Type: "Service",
+/// 							Identifiers: []string{
+/// 								"events.amazonaws.com",
+/// 							},
+/// 						},
 /// 					},
-/// 				},
-/// 				&cloudwatch.EventTargetRunCommandTargetArgs{
-/// 					Key: pulumi.String("InstanceIds"),
-/// 					Values: pulumi.StringArray{
-/// 						pulumi.String("i-162058cd308bffec2"),
+/// 					Effect: pulumi.StringRef("Allow"),
+/// 					Actions: []string{
+/// 						"sts:AssumeRole",
 /// 					},
 /// 				},
 /// 			},
-/// 			TargetId: pulumi.String("Yada"),
-/// 			Rule:     console.Name,
-/// 			Arn:      testStream.Arn,
+/// 		}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		eventBusInvokeKinesisRole, err := iam.NewRole(ctx, "event_bus_invoke_kinesis", &iam.RoleArgs{
+/// 			Name:             pulumi.String("event-bus-invoke-kinesis"),
+/// 			AssumeRolePolicy: pulumi.String(eventBusInvokeKinesisTrust.Json),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = cloudwatch.NewEventTarget(ctx, "example", &cloudwatch.EventTargetArgs{
+/// 			TargetId: pulumi.String("example-target"),
+/// 			Rule:     exampleEventRule.Name,
+/// 			Arn:      exampleStream.Arn,
+/// 			RoleArn:  eventBusInvokeKinesisRole.Arn,
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		eventBusInvokeKinesis := iam.GetPolicyDocumentOutput(ctx, iam.GetPolicyDocumentOutputArgs{
+/// 			Statements: iam.GetPolicyDocumentStatementArray{
+/// 				&iam.GetPolicyDocumentStatementArgs{
+/// 					Effect: pulumi.String("Allow"),
+/// 					Actions: pulumi.StringArray{
+/// 						pulumi.String("kinesis:PutRecord"),
+/// 						pulumi.String("kinesis:PutRecords"),
+/// 					},
+/// 					Resources: pulumi.StringArray{
+/// 						exampleStream.Arn,
+/// 					},
+/// 				},
+/// 			},
+/// 		}, nil)
+/// 		_, err = iam.NewRolePolicy(ctx, "event_bus_invoke_kinesis", &iam.RolePolicyArgs{
+/// 			Name:   pulumi.String("event-bus-invoke-kinesis"),
+/// 			Role:   eventBusInvokeKinesisRole.ID(),
+/// 			Policy: eventBusInvokeKinesis.Json(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -243,7 +358,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -251,20 +366,37 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_cloudwatch_eventtarget" "yada" {
-///   run_command_targets {
-///     key    = "tag:Name"
-///     values = ["FooBar"]
+/// data "aws_iam_policy_document" "eventBusInvokeKinesisTrust" {
+///   statement {
+///     principals {
+///       type        = "Service"
+///       identifiers = ["events.amazonaws.com"]
+///     }
+///     effect  = "Allow"
+///     actions = ["sts:AssumeRole"]
 ///   }
-///   run_command_targets {
-///     key    = "InstanceIds"
-///     values = ["i-162058cd308bffec2"]
-///   }
-///   target_id = "Yada"
-///   rule      = aws_cloudwatch_eventrule.console.name
-///   arn       = aws_kinesis_stream.test_stream.arn
 /// }
-/// resource "aws_cloudwatch_eventrule" "console" {
+/// data "aws_iam_policy_document" "eventBusInvokeKinesis" {
+///   statement {
+///     effect    = "Allow"
+///     actions   = ["kinesis:PutRecord", "kinesis:PutRecords"]
+///     resources = [aws_kinesis_stream.example.arn]
+///   }
+/// }
+///
+/// resource "aws_cloudwatch_event_target" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   target_id = "example-target"
+///   rule      = aws_cloudwatch_event_rule.example.name
+///   arn       = aws_kinesis_stream.example.arn
+///   role_arn  = aws_iam_role.event_bus_invoke_kinesis.arn
+/// }
+/// resource "aws_cloudwatch_event_rule" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "capture-ec2-scaling-events"
 ///   description = "Capture all EC2 scaling events"
 ///   event_pattern = jsonencode({
@@ -272,11 +404,29 @@ import 'event_target_state.dart';
 ///     "detail-type" = ["EC2 Instance Launch Successful", "EC2 Instance Terminate Successful", "EC2 Instance Launch Unsuccessful", "EC2 Instance Terminate Unsuccessful"]
 ///   })
 /// }
-/// resource "aws_kinesis_stream" "test_stream" {
-///   stream_mode_details = {
+/// resource "aws_kinesis_stream" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   stream_mode_details {
 ///     stream_mode = "ON_DEMAND"
 ///   }
-///   name = "pulumi-kinesis-test"
+///   name = "pulumi-kinesis-example"
+/// }
+/// resource "aws_iam_role" "event_bus_invoke_kinesis" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name               = "event-bus-invoke-kinesis"
+///   assume_role_policy = data.aws_iam_policy_document.eventBusInvokeKinesisTrust.json
+/// }
+/// resource "aws_iam_role_policy" "event_bus_invoke_kinesis" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name   = "event-bus-invoke-kinesis"
+///   role   = aws_iam_role.event_bus_invoke_kinesis.id
+///   policy = data.aws_iam_policy_document.eventBusInvokeKinesis.json
 /// }
 /// ```
 /// ```java
@@ -290,9 +440,16 @@ import 'event_target_state.dart';
 /// import com.pulumi.aws.kinesis.Stream;
 /// import com.pulumi.aws.kinesis.StreamArgs;
 /// import com.pulumi.aws.kinesis.inputs.StreamStreamModeDetailsArgs;
+/// import com.pulumi.aws.iam.IamFunctions;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentArgs;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementArgs;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementPrincipalArgs;
+/// import com.pulumi.aws.iam.Role;
+/// import com.pulumi.aws.iam.RoleArgs;
 /// import com.pulumi.aws.cloudwatch.EventTarget;
 /// import com.pulumi.aws.cloudwatch.EventTargetArgs;
-/// import com.pulumi.aws.cloudwatch.inputs.EventTargetRunCommandTargetArgs;
+/// import com.pulumi.aws.iam.RolePolicy;
+/// import com.pulumi.aws.iam.RolePolicyArgs;
 /// import static com.pulumi.codegen.internal.Serialization.*;
 /// import java.util.ArrayList;
 /// import java.util.Arrays;
@@ -307,7 +464,7 @@ import 'event_target_state.dart';
 ///     }
 ///
 ///     public static void stack(Context ctx) {
-///         var console = new EventRule("console", EventRuleArgs.builder()
+///         var exampleEventRule = new EventRule("exampleEventRule", EventRuleArgs.builder()
 ///             .name("capture-ec2-scaling-events")
 ///             .description("Capture all EC2 scaling events")
 ///             .eventPattern(serializeJson(
@@ -322,26 +479,50 @@ import 'event_target_state.dart';
 ///                 )))
 ///             .build());
 ///
-///         var testStream = new Stream("testStream", StreamArgs.builder()
+///         var exampleStream = new Stream("exampleStream", StreamArgs.builder()
 ///             .streamModeDetails(StreamStreamModeDetailsArgs.builder()
 ///                 .streamMode("ON_DEMAND")
 ///                 .build())
-///             .name("pulumi-kinesis-test")
+///             .name("pulumi-kinesis-example")
 ///             .build());
 ///
-///         var yada = new EventTarget("yada", EventTargetArgs.builder()
-///             .runCommandTargets(
-///                 EventTargetRunCommandTargetArgs.builder()
-///                     .key("tag:Name")
-///                     .values("FooBar")
-///                     .build(),
-///                 EventTargetRunCommandTargetArgs.builder()
-///                     .key("InstanceIds")
-///                     .values("i-162058cd308bffec2")
+///         final var eventBusInvokeKinesisTrust = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+///             .statements(GetPolicyDocumentStatementArgs.builder()
+///                 .principals(GetPolicyDocumentStatementPrincipalArgs.builder()
+///                     .type("Service")
+///                     .identifiers("events.amazonaws.com")
 ///                     .build())
-///             .targetId("Yada")
-///             .rule(console.name())
-///             .arn(testStream.arn())
+///                 .effect("Allow")
+///                 .actions("sts:AssumeRole")
+///                 .build())
+///             .build());
+///
+///         var eventBusInvokeKinesisRole = new Role("eventBusInvokeKinesisRole", RoleArgs.builder()
+///             .name("event-bus-invoke-kinesis")
+///             .assumeRolePolicy(eventBusInvokeKinesisTrust.json())
+///             .build());
+///
+///         var example = new EventTarget("example", EventTargetArgs.builder()
+///             .targetId("example-target")
+///             .rule(exampleEventRule.name())
+///             .arn(exampleStream.arn())
+///             .roleArn(eventBusInvokeKinesisRole.arn())
+///             .build());
+///
+///         final var eventBusInvokeKinesis = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+///             .statements(GetPolicyDocumentStatementArgs.builder()
+///                 .effect("Allow")
+///                 .actions(
+///                     "kinesis:PutRecord",
+///                     "kinesis:PutRecords")
+///                 .resources(exampleStream.arn())
+///                 .build())
+///             .build());
+///
+///         var eventBusInvokeKinesisRolePolicy = new RolePolicy("eventBusInvokeKinesisRolePolicy", RolePolicyArgs.builder()
+///             .name("event-bus-invoke-kinesis")
+///             .role(eventBusInvokeKinesisRole.id())
+///             .policy(eventBusInvokeKinesis.applyValue(_eventBusInvokeKinesis -> _eventBusInvokeKinesis.json()))
 ///             .build());
 ///
 ///     }
@@ -349,21 +530,16 @@ import 'event_target_state.dart';
 /// ```
 /// ```yaml
 /// resources:
-///   yada:
+///   example:
 ///     type: aws:cloudwatch:EventTarget
 ///     properties:
-///       runCommandTargets:
-///         - key: tag:Name
-///           values:
-///             - FooBar
-///         - key: InstanceIds
-///           values:
-///             - i-162058cd308bffec2
-///       targetId: Yada
-///       rule: ${console.name}
-///       arn: ${testStream.arn}
-///   console:
+///       targetId: example-target
+///       rule: ${exampleEventRule.name}
+///       arn: ${exampleStream.arn}
+///       roleArn: ${eventBusInvokeKinesisRole.arn}
+///   exampleEventRule:
 ///     type: aws:cloudwatch:EventRule
+///     name: example
 ///     properties:
 ///       name: capture-ec2-scaling-events
 ///       description: Capture all EC2 scaling events
@@ -376,13 +552,50 @@ import 'event_target_state.dart';
 ///             - EC2 Instance Terminate Successful
 ///             - EC2 Instance Launch Unsuccessful
 ///             - EC2 Instance Terminate Unsuccessful
-///   testStream:
+///   exampleStream:
 ///     type: aws:kinesis:Stream
-///     name: test_stream
+///     name: example
 ///     properties:
 ///       streamModeDetails:
 ///         streamMode: ON_DEMAND
-///       name: pulumi-kinesis-test
+///       name: pulumi-kinesis-example
+///   eventBusInvokeKinesisRole:
+///     type: aws:iam:Role
+///     name: event_bus_invoke_kinesis
+///     properties:
+///       name: event-bus-invoke-kinesis
+///       assumeRolePolicy: ${eventBusInvokeKinesisTrust.json}
+///   eventBusInvokeKinesisRolePolicy:
+///     type: aws:iam:RolePolicy
+///     name: event_bus_invoke_kinesis
+///     properties:
+///       name: event-bus-invoke-kinesis
+///       role: ${eventBusInvokeKinesisRole.id}
+///       policy: ${eventBusInvokeKinesis.json}
+/// variables:
+///   eventBusInvokeKinesisTrust:
+///     fn::invoke:
+///       function: aws:iam:getPolicyDocument
+///       arguments:
+///         statements:
+///           - principals:
+///               - type: Service
+///                 identifiers:
+///                   - events.amazonaws.com
+///             effect: Allow
+///             actions:
+///               - sts:AssumeRole
+///   eventBusInvokeKinesis:
+///     fn::invoke:
+///       function: aws:iam:getPolicyDocument
+///       arguments:
+///         statements:
+///           - effect: Allow
+///             actions:
+///               - kinesis:PutRecord
+///               - kinesis:PutRecords
+///             resources:
+///               - ${exampleStream.arn}
 /// ```
 ///
 ///
@@ -833,7 +1046,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -841,8 +1054,8 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_iam_getpolicydocument" "ssmLifecycleTrust" {
-///   statements {
+/// data "aws_iam_policy_document" "ssmLifecycleTrust" {
+///   statement {
 ///     principals {
 ///       type        = "Service"
 ///       identifiers = ["events.amazonaws.com"]
@@ -850,9 +1063,9 @@ import 'event_target_state.dart';
 ///     actions = ["sts:AssumeRole"]
 ///   }
 /// }
-/// data "aws_iam_getpolicydocument" "ssmLifecycle" {
-///   statements {
-///     conditions {
+/// data "aws_iam_policy_document" "ssmLifecycle" {
+///   statement {
+///     condition {
 ///       test     = "StringEquals"
 ///       variable = "ec2:ResourceTag/Terminate"
 ///       values   = ["*"]
@@ -861,7 +1074,7 @@ import 'event_target_state.dart';
 ///     actions   = ["ssm:SendCommand"]
 ///     resources = ["arn:aws:ec2:eu-west-1:1234567890:instance/*"]
 ///   }
-///   statements {
+///   statement {
 ///     effect    = "Allow"
 ///     actions   = ["ssm:SendCommand"]
 ///     resources = [aws_ssm_document.stop_instance.arn]
@@ -869,18 +1082,30 @@ import 'event_target_state.dart';
 /// }
 ///
 /// resource "aws_iam_role" "ssm_lifecycle" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = "SSMLifecycle"
-///   assume_role_policy = data.aws_iam_getpolicydocument.ssmLifecycleTrust.json
+///   assume_role_policy = data.aws_iam_policy_document.ssmLifecycleTrust.json
 /// }
 /// resource "aws_iam_policy" "ssm_lifecycle" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name   = "SSMLifecycle"
-///   policy = data.aws_iam_getpolicydocument.ssmLifecycle.json
+///   policy = data.aws_iam_policy_document.ssmLifecycle.json
 /// }
-/// resource "aws_iam_rolepolicyattachment" "ssm_lifecycle" {
+/// resource "aws_iam_role_policy_attachment" "ssm_lifecycle" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   policy_arn = aws_iam_policy.ssm_lifecycle.arn
 ///   role       = aws_iam_role.ssm_lifecycle.name
 /// }
 /// resource "aws_ssm_document" "stop_instance" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name          = "stop_instance"
 ///   document_type = "Command"
 ///   content = jsonencode({
@@ -897,19 +1122,25 @@ import 'event_target_state.dart';
 ///     }
 ///   })
 /// }
-/// resource "aws_cloudwatch_eventrule" "stop_instances" {
+/// resource "aws_cloudwatch_event_rule" "stop_instances" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                = "StopInstance"
 ///   description         = "Stop instances nightly"
 ///   schedule_expression = "cron(0 0 * * ? *)"
 /// }
-/// resource "aws_cloudwatch_eventtarget" "stop_instances" {
+/// resource "aws_cloudwatch_event_target" "stop_instances" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   run_command_targets {
 ///     key    = "tag:Terminate"
 ///     values = ["midnight"]
 ///   }
 ///   target_id = "StopInstance"
 ///   arn       = aws_ssm_document.stop_instance.arn
-///   rule      = aws_cloudwatch_eventrule.stop_instances.name
+///   rule      = aws_cloudwatch_event_rule.stop_instances.name
 ///   role_arn  = aws_iam_role.ssm_lifecycle.arn
 /// }
 /// ```
@@ -1248,7 +1479,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1256,12 +1487,18 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_cloudwatch_eventrule" "stop_instances" {
+/// resource "aws_cloudwatch_event_rule" "stop_instances" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                = "StopInstance"
 ///   description         = "Stop instances nightly"
 ///   schedule_expression = "cron(0 0 * * ? *)"
 /// }
-/// resource "aws_cloudwatch_eventtarget" "stop_instances" {
+/// resource "aws_cloudwatch_event_target" "stop_instances" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   run_command_targets {
 ///     key    = "tag:Terminate"
 ///     values = ["midnight"]
@@ -1269,7 +1506,7 @@ import 'event_target_state.dart';
 ///   target_id = "StopInstance"
 ///   arn       ="arn:aws:ssm:${awsRegion}::document/AWS-RunShellScript"
 ///   input     = "{\"commands\":[\"halt\"]}"
-///   rule      = aws_cloudwatch_eventrule.stop_instances.name
+///   rule      = aws_cloudwatch_event_rule.stop_instances.name
 ///   role_arn  = ssmLifecycle.arn
 /// }
 /// ```
@@ -1312,7 +1549,7 @@ import 'event_target_state.dart';
 ///             .arn(String.format("arn:aws:ssm:%s::document/AWS-RunShellScript", awsRegion))
 ///             .input("{\"commands\":[\"halt\"]}")
 ///             .rule(stopInstances.name())
-///             .roleArn(ssmLifecycle.arn())
+///             .roleArn(ssmLifecycle.get("arn"))
 ///             .build());
 ///
 ///     }
@@ -1643,8 +1880,8 @@ import 'event_target_state.dart';
 /// 					Actions: []string{
 /// 						"ecs:RunTask",
 /// 					},
-/// 					Resources: pulumi.StringArray{
-/// 						invokeReplace.Result,
+/// 					Resources: []string{
+/// 						*string(invokeReplace.Result),
 /// 					},
 /// 				},
 /// 			},
@@ -1654,7 +1891,7 @@ import 'event_target_state.dart';
 /// 		}
 /// 		_, err = iam.NewRolePolicy(ctx, "ecs_events_run_task_with_any_role", &iam.RolePolicyArgs{
 /// 			Name:   pulumi.String("ecs_events_run_task_with_any_role"),
-/// 			Role:   ecsEvents.ID().ToIDOutput().ToStringOutput(),
+/// 			Role:   ecsEvents.ID(),
 /// 			Policy: pulumi.String(ecsEventsRunTaskWithAnyRole.Json),
 /// 		})
 /// 		if err != nil {
@@ -1694,7 +1931,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1705,8 +1942,8 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_iam_getpolicydocument" "assumeRole" {
-///   statements {
+/// data "aws_iam_policy_document" "assumeRole" {
+///   statement {
 ///     principals {
 ///       type        = "Service"
 ///       identifiers = ["events.amazonaws.com"]
@@ -1715,13 +1952,13 @@ import 'event_target_state.dart';
 ///     actions = ["sts:AssumeRole"]
 ///   }
 /// }
-/// data "aws_iam_getpolicydocument" "ecsEventsRunTaskWithAnyRole" {
-///   statements {
+/// data "aws_iam_policy_document" "ecsEventsRunTaskWithAnyRole" {
+///   statement {
 ///     effect    = "Allow"
 ///     actions   = ["iam:PassRole"]
 ///     resources = ["*"]
 ///   }
-///   statements {
+///   statement {
 ///     effect    = "Allow"
 ///     actions   = ["ecs:RunTask"]
 ///     resources = [replace(taskName.arn, "/:\\d+$/", ":*")]
@@ -1729,16 +1966,25 @@ import 'event_target_state.dart';
 /// }
 ///
 /// resource "aws_iam_role" "ecs_events" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = "ecs_events"
-///   assume_role_policy = data.aws_iam_getpolicydocument.assumeRole.json
+///   assume_role_policy = data.aws_iam_policy_document.assumeRole.json
 /// }
-/// resource "aws_iam_rolepolicy" "ecs_events_run_task_with_any_role" {
+/// resource "aws_iam_role_policy" "ecs_events_run_task_with_any_role" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name   = "ecs_events_run_task_with_any_role"
 ///   role   = aws_iam_role.ecs_events.id
-///   policy = data.aws_iam_getpolicydocument.ecsEventsRunTaskWithAnyRole.json
+///   policy = data.aws_iam_policy_document.ecsEventsRunTaskWithAnyRole.json
 /// }
-/// resource "aws_cloudwatch_eventtarget" "ecs_scheduled_task" {
-///   ecs_target = {
+/// resource "aws_cloudwatch_event_target" "ecs_scheduled_task" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   ecs_target {
 ///     task_count          = 1
 ///     task_definition_arn = taskName.arn
 ///   }
@@ -1814,7 +2060,7 @@ import 'event_target_state.dart';
 ///                     .effect("Allow")
 ///                     .actions("ecs:RunTask")
 ///                     .resources(StdFunctions.replace(ReplaceArgs.builder()
-///                         .text(taskName.arn())
+///                         .text(taskName.get("arn"))
 ///                         .search("/:\\d+$/")
 ///                         .replace(":*")
 ///                         .build()).result())
@@ -1830,11 +2076,11 @@ import 'event_target_state.dart';
 ///         var ecsScheduledTask = new EventTarget("ecsScheduledTask", EventTargetArgs.builder()
 ///             .ecsTarget(EventTargetEcsTargetArgs.builder()
 ///                 .taskCount(1)
-///                 .taskDefinitionArn(taskName.arn())
+///                 .taskDefinitionArn(taskName.get("arn"))
 ///                 .build())
 ///             .targetId("run-scheduled-task-every-hour")
-///             .arn(clusterName.arn())
-///             .rule(everyHour.name())
+///             .arn(clusterName.get("arn"))
+///             .rule(everyHour.get("name"))
 ///             .roleArn(ecsEvents.arn())
 ///             .input(serializeJson(
 ///                 jsonObject(
@@ -2033,7 +2279,7 @@ import 'event_target_state.dart';
 /// 		}
 /// 		exampleStage, err := apigateway.NewStage(ctx, "example", &apigateway.StageArgs{
 /// 			RestApi:    pulumi.Any(exampleAwsApiGatewayRestApi.Id),
-/// 			Deployment: exampleDeployment.ID().ToIDOutput().ToStringOutput(),
+/// 			Deployment: exampleDeployment.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -2060,7 +2306,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -2068,8 +2314,11 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_cloudwatch_eventtarget" "example" {
-///   http_target = {
+/// resource "aws_cloudwatch_event_target" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   http_target {
 ///     query_string_parameters = {
 ///       "Body" = "$.detail.body"
 ///     }
@@ -2078,14 +2327,23 @@ import 'event_target_state.dart';
 ///     }
 ///   }
 ///   arn  ="${aws_apigateway_stage.example.execution_arn}/GET"
-///   rule = aws_cloudwatch_eventrule.example.name
+///   rule = aws_cloudwatch_event_rule.example.name
 /// }
-/// resource "aws_cloudwatch_eventrule" "example" {
+/// resource "aws_cloudwatch_event_rule" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 /// }
 /// resource "aws_apigateway_deployment" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   rest_api = exampleAwsApiGatewayRestApi.id
 /// }
 /// resource "aws_apigateway_stage" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   rest_api   = exampleAwsApiGatewayRestApi.id
 ///   deployment = aws_apigateway_deployment.example.id
 /// }
@@ -2120,11 +2378,11 @@ import 'event_target_state.dart';
 ///         var exampleEventRule = new EventRule("exampleEventRule");
 ///
 ///         var exampleDeployment = new Deployment("exampleDeployment", DeploymentArgs.builder()
-///             .restApi(exampleAwsApiGatewayRestApi.id())
+///             .restApi(exampleAwsApiGatewayRestApi.get("id"))
 ///             .build());
 ///
 ///         var exampleStage = new Stage("exampleStage", StageArgs.builder()
-///             .restApi(exampleAwsApiGatewayRestApi.id())
+///             .restApi(exampleAwsApiGatewayRestApi.get("id"))
 ///             .deployment(exampleDeployment.id())
 ///             .build());
 ///
@@ -2432,7 +2690,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -2440,8 +2698,8 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_iam_getpolicydocument" "assumeRole" {
-///   statements {
+/// data "aws_iam_policy_document" "assumeRole" {
+///   statement {
 ///     principals {
 ///       type        = "Service"
 ///       identifiers = ["events.amazonaws.com"]
@@ -2450,8 +2708,8 @@ import 'event_target_state.dart';
 ///     actions = ["sts:AssumeRole"]
 ///   }
 /// }
-/// data "aws_iam_getpolicydocument" "eventBusInvokeRemoteEventBus" {
-///   statements {
+/// data "aws_iam_policy_document" "eventBusInvokeRemoteEventBus" {
+///   statement {
 ///     effect    = "Allow"
 ///     actions   = ["events:PutEvents"]
 ///     resources = ["arn:aws:events:eu-west-1:1234567890:event-bus/My-Event-Bus"]
@@ -2459,26 +2717,41 @@ import 'event_target_state.dart';
 /// }
 ///
 /// resource "aws_iam_role" "event_bus_invoke_remote_event_bus" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = "event-bus-invoke-remote-event-bus"
-///   assume_role_policy = data.aws_iam_getpolicydocument.assumeRole.json
+///   assume_role_policy = data.aws_iam_policy_document.assumeRole.json
 /// }
 /// resource "aws_iam_policy" "event_bus_invoke_remote_event_bus" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name   = "event_bus_invoke_remote_event_bus"
-///   policy = data.aws_iam_getpolicydocument.eventBusInvokeRemoteEventBus.json
+///   policy = data.aws_iam_policy_document.eventBusInvokeRemoteEventBus.json
 /// }
-/// resource "aws_iam_rolepolicyattachment" "event_bus_invoke_remote_event_bus" {
+/// resource "aws_iam_role_policy_attachment" "event_bus_invoke_remote_event_bus" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   role       = aws_iam_role.event_bus_invoke_remote_event_bus.name
 ///   policy_arn = aws_iam_policy.event_bus_invoke_remote_event_bus.arn
 /// }
-/// resource "aws_cloudwatch_eventrule" "stop_instances" {
+/// resource "aws_cloudwatch_event_rule" "stop_instances" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                = "StopInstance"
 ///   description         = "Stop instances nightly"
 ///   schedule_expression = "cron(0 0 * * ? *)"
 /// }
-/// resource "aws_cloudwatch_eventtarget" "stop_instances" {
+/// resource "aws_cloudwatch_event_target" "stop_instances" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   target_id = "StopInstance"
 ///   arn       = "arn:aws:events:eu-west-1:1234567890:event-bus/My-Event-Bus"
-///   rule      = aws_cloudwatch_eventrule.stop_instances.name
+///   rule      = aws_cloudwatch_event_rule.stop_instances.name
 ///   role_arn  = aws_iam_role.event_bus_invoke_remote_event_bus.arn
 /// }
 /// ```
@@ -2734,7 +3007,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -2742,18 +3015,30 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_cloudwatch_eventtarget" "example" {
-///   input_transformer = {
+/// resource "aws_cloudwatch_event_target" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   input_transformer {
 ///     input_paths = {
 ///       "instance" = "$.detail.instance"
 ///       "status"   = "$.detail.status"
 ///     }
-///     input_template = "{\n  \\\"instance_id\\\": <instance>,\n  \\\"instance_status\\\": <status>\n}\n"
+///     input_template = <<EOF
+/// {
+///   \"instance_id\": <instance>,
+///   \"instance_status\": <status>
+/// }
+/// EOF
+///
 ///   }
 ///   arn  = exampleAwsLambdaFunction.arn
-///   rule = aws_cloudwatch_eventrule.example.name
+///   rule = aws_cloudwatch_event_rule.example.name
 /// }
-/// resource "aws_cloudwatch_eventrule" "example" {
+/// resource "aws_cloudwatch_event_rule" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 /// }
 /// ```
 /// ```java
@@ -2794,7 +3079,7 @@ import 'event_target_state.dart';
 /// }
 ///                 """)
 ///                 .build())
-///             .arn(exampleAwsLambdaFunction.arn())
+///             .arn(exampleAwsLambdaFunction.get("arn"))
 ///             .rule(exampleEventRule.name())
 ///             .build());
 ///
@@ -2919,7 +3204,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -2927,8 +3212,11 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_cloudwatch_eventtarget" "example" {
-///   input_transformer = {
+/// resource "aws_cloudwatch_event_target" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   input_transformer {
 ///     input_paths = {
 ///       "instance" = "$.detail.instance"
 ///       "status"   = "$.detail.status"
@@ -2936,9 +3224,12 @@ import 'event_target_state.dart';
 ///     input_template = "\"<instance> is in state <status>\""
 ///   }
 ///   arn  = exampleAwsLambdaFunction.arn
-///   rule = aws_cloudwatch_eventrule.example.name
+///   rule = aws_cloudwatch_event_rule.example.name
 /// }
-/// resource "aws_cloudwatch_eventrule" "example" {
+/// resource "aws_cloudwatch_event_rule" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 /// }
 /// ```
 /// ```java
@@ -2974,7 +3265,7 @@ import 'event_target_state.dart';
 ///                 ))
 ///                 .inputTemplate("\"<instance> is in state <status>\"")
 ///                 .build())
-///             .arn(exampleAwsLambdaFunction.arn())
+///             .arn(exampleAwsLambdaFunction.get("arn"))
 ///             .rule(exampleEventRule.name())
 ///             .build());
 ///
@@ -3343,7 +3634,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -3351,20 +3642,20 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_iam_getpolicydocument" "exampleLogPolicy" {
-///   statements {
+/// data "aws_iam_policy_document" "exampleLogPolicy" {
+///   statement {
 ///     principals {
 ///       type        = "Service"
 ///       identifiers = ["events.amazonaws.com", "delivery.logs.amazonaws.com"]
 ///     }
 ///     effect    = "Allow"
 ///     actions   = ["logs:CreateLogStream"]
-///     resources = ["${aws_cloudwatch_loggroup.example.arn}:*"]
+///     resources = ["${aws_cloudwatch_log_group.example.arn}:*"]
 ///   }
-///   statements {
-///     conditions {
+///   statement {
+///     condition {
 ///       test     = "ArnEquals"
-///       values   = [aws_cloudwatch_eventrule.example.arn]
+///       values   = [aws_cloudwatch_event_rule.example.arn]
 ///       variable = "aws:SourceArn"
 ///     }
 ///     principals {
@@ -3373,19 +3664,28 @@ import 'event_target_state.dart';
 ///     }
 ///     effect    = "Allow"
 ///     actions   = ["logs:PutLogEvents"]
-///     resources = ["${aws_cloudwatch_loggroup.example.arn}:*:*"]
+///     resources = ["${aws_cloudwatch_log_group.example.arn}:*:*"]
 ///   }
 /// }
 ///
-/// resource "aws_cloudwatch_loggroup" "example" {
+/// resource "aws_cloudwatch_log_group" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name              = "/aws/events/guardduty/logs"
 ///   retention_in_days = 1
 /// }
-/// resource "aws_cloudwatch_logresourcepolicy" "example" {
-///   policy_document = data.aws_iam_getpolicydocument.exampleLogPolicy.json
+/// resource "aws_cloudwatch_log_resource_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   policy_document = data.aws_iam_policy_document.exampleLogPolicy.json
 ///   policy_name     = "guardduty-log-publishing-policy"
 /// }
-/// resource "aws_cloudwatch_eventrule" "example" {
+/// resource "aws_cloudwatch_event_rule" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "guard-duty_event_rule"
 ///   description = "GuardDuty Findings"
 ///   event_pattern = jsonencode({
@@ -3395,9 +3695,12 @@ import 'event_target_state.dart';
 ///     "Environment" = "example"
 ///   }
 /// }
-/// resource "aws_cloudwatch_eventtarget" "example" {
-///   rule = aws_cloudwatch_eventrule.example.name
-///   arn  = aws_cloudwatch_loggroup.example.arn
+/// resource "aws_cloudwatch_event_target" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rule = aws_cloudwatch_event_rule.example.name
+///   arn  = aws_cloudwatch_log_group.example.arn
 /// }
 /// ```
 /// ```java
@@ -3981,7 +4284,7 @@ import 'event_target_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -3992,8 +4295,8 @@ import 'event_target_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_iam_getpolicydocument" "appsyncMutationRoleTrust" {
-///   statements {
+/// data "aws_iam_policy_document" "appsyncMutationRoleTrust" {
+///   statement {
 ///     principals {
 ///       type        = "Service"
 ///       identifiers = ["events.amazonaws.com"]
@@ -4001,49 +4304,94 @@ import 'event_target_state.dart';
 ///     actions = ["sts:AssumeRole"]
 ///   }
 /// }
-/// data "aws_iam_getpolicydocument" "appsyncMutationRolePolicyDocument" {
-///   statements {
+/// data "aws_iam_policy_document" "appsyncMutationRolePolicyDocument" {
+///   statement {
 ///     actions   = ["appsync:GraphQL"]
 ///     effect    = "Allow"
-///     resources = [aws_appsync_graphqlapi.graphql-api.arn]
+///     resources = [aws_appsync_graph_q_l_api.graphql-api.arn]
 ///   }
 /// }
 ///
-/// resource "aws_cloudwatch_eventrule" "invoke_appsync_mutation" {
+/// resource "aws_cloudwatch_event_rule" "invoke_appsync_mutation" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                = "invoke-appsync-mutation"
 ///   description         = "schedule_batch_test"
 ///   schedule_expression = "rate(5 minutes)"
 /// }
-/// resource "aws_cloudwatch_eventtarget" "invoke_appsync_mutation" {
-///   input_transformer = {
+/// resource "aws_cloudwatch_event_target" "invoke_appsync_mutation" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   input_transformer {
 ///     input_paths = {
 ///       "input" = "$.detail.input"
 ///     }
-///     input_template = "      {\n        \\\"input\\\": <input>\n      }\n"
+///     input_template = <<EOF
+///       {
+///         \"input\": <input>
+///       }
+/// EOF
+///
 ///   }
-///   appsync_target = {
+///   appsync_target {
 ///     graphql_operation = "mutation TestMutation($input:MutationInput!){testMutation(input: $input) {test}}"
 ///   }
-///   arn      = replace(aws_appsync_graphqlapi.graphql-api.arn, "apis", "endpoints/graphql-api")
-///   rule     = aws_cloudwatch_eventrule.invoke_appsync_mutation.name
+///   arn      = replace(aws_appsync_graph_q_l_api.graphql-api.arn, "apis", "endpoints/graphql-api")
+///   rule     = aws_cloudwatch_event_rule.invoke_appsync_mutation.name
 ///   role_arn = aws_iam_role.appsync_mutation_role.arn
 /// }
 /// resource "aws_iam_role" "appsync_mutation_role" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = "appsync-mutation-role"
-///   assume_role_policy = data.aws_iam_getpolicydocument.appsyncMutationRoleTrust.json
+///   assume_role_policy = data.aws_iam_policy_document.appsyncMutationRoleTrust.json
 /// }
 /// resource "aws_iam_policy" "appsync_mutation_role_policy" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name   = "appsync-mutation-role-policy"
-///   policy = data.aws_iam_getpolicydocument.appsyncMutationRolePolicyDocument.json
+///   policy = data.aws_iam_policy_document.appsyncMutationRolePolicyDocument.json
 /// }
-/// resource "aws_iam_rolepolicyattachment" "appsync_mutation_role_attachment" {
+/// resource "aws_iam_role_policy_attachment" "appsync_mutation_role_attachment" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   policy_arn = aws_iam_policy.appsync_mutation_role_policy.arn
 ///   role       = aws_iam_role.appsync_mutation_role.name
 /// }
-/// resource "aws_appsync_graphqlapi" "graphql-api" {
+/// resource "aws_appsync_graph_q_l_api" "graphql-api" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                = "api"
 ///   authentication_type = "AWS_IAM"
-///   schema              = "    schema {\n      mutation: Mutation\n      query: Query\n    }\n\n    type Query {\n      testQuery: String\n    }\n\n    type Mutation {\n      testMutation(input: MutationInput!): TestMutationResult\n    }\n\n    type TestMutationResult {\n      test: String\n    }\n\n    input MutationInput {\n      testInput: String\n    }\n"
+///   schema              = <<EOF
+///     schema {
+///       mutation: Mutation
+///       query: Query
+///     }
+///
+///     type Query {
+///       testQuery: String
+///     }
+///
+///     type Mutation {
+///       testMutation(input: MutationInput!): TestMutationResult
+///     }
+///
+///     type TestMutationResult {
+///       test: String
+///     }
+///
+///     input MutationInput {
+///       testInput: String
+///     }
+/// EOF
+///
 /// }
 /// ```
 /// ```java
@@ -4356,7 +4704,7 @@ class EventTarget extends pulumi.CustomResource {
           'aws:cloudwatch/eventTarget:EventTarget',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     appsyncTarget = registerOutput<EventTargetAppsyncTarget?>('appsyncTarget', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventTargetAppsyncTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     arn = registerOutput<String>('arn');

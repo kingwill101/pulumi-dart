@@ -154,7 +154,7 @@ import 'integration_tls_config.dart';
 /// 			return err
 /// 		}
 /// 		myDemoResource, err := apigateway.NewResource(ctx, "MyDemoResource", &apigateway.ResourceArgs{
-/// 			RestApi:  myDemoAPI.ID().ToIDOutput().ToStringOutput(),
+/// 			RestApi:  myDemoAPI.ID(),
 /// 			ParentId: myDemoAPI.RootResourceId,
 /// 			PathPart: pulumi.String("mydemoresource"),
 /// 		})
@@ -162,8 +162,8 @@ import 'integration_tls_config.dart';
 /// 			return err
 /// 		}
 /// 		myDemoMethod, err := apigateway.NewMethod(ctx, "MyDemoMethod", &apigateway.MethodArgs{
-/// 			RestApi:       myDemoAPI.ID().ToIDOutput().ToStringOutput(),
-/// 			ResourceId:    myDemoResource.ID().ToIDOutput().ToStringOutput(),
+/// 			RestApi:       myDemoAPI.ID(),
+/// 			ResourceId:    myDemoResource.ID(),
 /// 			HttpMethod:    pulumi.String("GET"),
 /// 			Authorization: pulumi.String("NONE"),
 /// 		})
@@ -171,8 +171,8 @@ import 'integration_tls_config.dart';
 /// 			return err
 /// 		}
 /// 		_, err = apigateway.NewIntegration(ctx, "MyDemoIntegration", &apigateway.IntegrationArgs{
-/// 			RestApi:    myDemoAPI.ID().ToIDOutput().ToStringOutput(),
-/// 			ResourceId: myDemoResource.ID().ToIDOutput().ToStringOutput(),
+/// 			RestApi:    myDemoAPI.ID(),
+/// 			ResourceId: myDemoResource.ID(),
 /// 			HttpMethod: myDemoMethod.HttpMethod,
 /// 			Type:       pulumi.String("MOCK"),
 /// 			CacheKeyParameters: pulumi.StringArray{
@@ -195,7 +195,7 @@ import 'integration_tls_config.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -203,23 +203,35 @@ import 'integration_tls_config.dart';
 ///   }
 /// }
 ///
-/// resource "aws_apigateway_restapi" "MyDemoAPI" {
+/// resource "aws_apigateway_rest_api" "MyDemoAPI" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "MyDemoAPI"
 ///   description = "This is my API for demonstration purposes"
 /// }
 /// resource "aws_apigateway_resource" "MyDemoResource" {
-///   rest_api  = aws_apigateway_restapi.MyDemoAPI.id
-///   parent_id = aws_apigateway_restapi.MyDemoAPI.root_resource_id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api  = aws_apigateway_rest_api.MyDemoAPI.id
+///   parent_id = aws_apigateway_rest_api.MyDemoAPI.root_resource_id
 ///   path_part = "mydemoresource"
 /// }
 /// resource "aws_apigateway_method" "MyDemoMethod" {
-///   rest_api      = aws_apigateway_restapi.MyDemoAPI.id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api      = aws_apigateway_rest_api.MyDemoAPI.id
 ///   resource_id   = aws_apigateway_resource.MyDemoResource.id
 ///   http_method   = "GET"
 ///   authorization = "NONE"
 /// }
 /// resource "aws_apigateway_integration" "MyDemoIntegration" {
-///   rest_api             = aws_apigateway_restapi.MyDemoAPI.id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api             = aws_apigateway_rest_api.MyDemoAPI.id
 ///   resource_id          = aws_apigateway_resource.MyDemoResource.id
 ///   http_method          = aws_apigateway_method.MyDemoMethod.http_method
 ///   type                 = "MOCK"
@@ -230,7 +242,12 @@ import 'integration_tls_config.dart';
 ///     "integration.request.header.X-Authorization" = "'static'"
 ///   }
 ///   request_templates = {
-///     "application/xml" = "{\n   \\\"body\\\" : $input.json('$')\n}\n"
+///     "application/xml" = <<EOF
+/// {
+///    \"body\" : $input.json('$')
+/// }
+/// EOF
+///
 ///   }
 /// }
 /// ```
@@ -618,14 +635,14 @@ import 'integration_tls_config.dart';
 /// 		resource, err := apigateway.NewResource(ctx, "resource", &apigateway.ResourceArgs{
 /// 			PathPart: pulumi.String("resource"),
 /// 			ParentId: api.RootResourceId,
-/// 			RestApi:  api.ID().ToIDOutput().ToStringOutput(),
+/// 			RestApi:  api.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		method, err := apigateway.NewMethod(ctx, "method", &apigateway.MethodArgs{
-/// 			RestApi:       api.ID().ToIDOutput().ToStringOutput(),
-/// 			ResourceId:    resource.ID().ToIDOutput().ToStringOutput(),
+/// 			RestApi:       api.ID(),
+/// 			ResourceId:    resource.ID(),
 /// 			HttpMethod:    pulumi.String("GET"),
 /// 			Authorization: pulumi.String("NONE"),
 /// 		})
@@ -679,8 +696,8 @@ import 'integration_tls_config.dart';
 /// 			return err
 /// 		}
 /// 		_, err = apigateway.NewIntegration(ctx, "integration", &apigateway.IntegrationArgs{
-/// 			RestApi:               api.ID().ToIDOutput().ToStringOutput(),
-/// 			ResourceId:            resource.ID().ToIDOutput().ToStringOutput(),
+/// 			RestApi:               api.ID(),
+/// 			ResourceId:            resource.ID(),
 /// 			HttpMethod:            method.HttpMethod,
 /// 			IntegrationHttpMethod: pulumi.String("POST"),
 /// 			Type:                  pulumi.String("AWS_PROXY"),
@@ -710,7 +727,7 @@ import 'integration_tls_config.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -721,14 +738,14 @@ import 'integration_tls_config.dart';
 ///   }
 /// }
 ///
-/// data "aws_getcalleridentity" "current" {
+/// data "aws_caller_identity" "current" {
 /// }
-/// data "aws_getregion" "currentGetRegion" {
+/// data "aws_region" "currentGetRegion" {
 /// }
-/// data "aws_getpartition" "currentGetPartition" {
+/// data "aws_partition" "currentGetPartition" {
 /// }
-/// data "aws_iam_getpolicydocument" "assumeRole" {
-///   statements {
+/// data "aws_iam_policy_document" "assumeRole" {
+///   statement {
 ///     principals {
 ///       type        = "Service"
 ///       identifiers = ["lambda.amazonaws.com"]
@@ -739,22 +756,34 @@ import 'integration_tls_config.dart';
 /// }
 ///
 /// # API Gateway
-/// resource "aws_apigateway_restapi" "api" {
+/// resource "aws_apigateway_rest_api" "api" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name = "myapi"
 /// }
 /// resource "aws_apigateway_resource" "resource" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   path_part = "resource"
-///   parent_id = aws_apigateway_restapi.api.root_resource_id
-///   rest_api  = aws_apigateway_restapi.api.id
+///   parent_id = aws_apigateway_rest_api.api.root_resource_id
+///   rest_api  = aws_apigateway_rest_api.api.id
 /// }
 /// resource "aws_apigateway_method" "method" {
-///   rest_api      = aws_apigateway_restapi.api.id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api      = aws_apigateway_rest_api.api.id
 ///   resource_id   = aws_apigateway_resource.resource.id
 ///   http_method   = "GET"
 ///   authorization = "NONE"
 /// }
 /// resource "aws_apigateway_integration" "integration" {
-///   rest_api                = aws_apigateway_restapi.api.id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api                = aws_apigateway_rest_api.api.id
 ///   resource_id             = aws_apigateway_resource.resource.id
 ///   http_method             = aws_apigateway_method.method.http_method
 ///   integration_http_method = "POST"
@@ -763,23 +792,32 @@ import 'integration_tls_config.dart';
 /// }
 /// # Lambda
 /// resource "aws_lambda_permission" "apigw_lambda" {
-///   statement_id = "AllowExecutionFromAPIGateway"
-///   action       = "lambda:InvokeFunction"
-///   function     = aws_lambda_function.lambda.name
-///   principal    = "apigateway.amazonaws.com"
-///   source_arn   ="arn:${data.aws_getpartition.currentGetPartition.partition}:execute-api:${data.aws_getregion.currentGetRegion.region}:${data.aws_getcalleridentity.current.account_id}:${aws_apigateway_restapi.api.id}/*/${aws_apigateway_method.method.http_method}${aws_apigateway_resource.resource.path}"
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   statement_id  = "AllowExecutionFromAPIGateway"
+///   action        = "lambda:InvokeFunction"
+///   function_name = aws_lambda_function.lambda.function_name
+///   principal     = "apigateway.amazonaws.com"
+///   source_arn    ="arn:${data.aws_partition.currentGetPartition.partition}:execute-api:${data.aws_region.currentGetRegion.region}:${data.aws_caller_identity.current.account_id}:${aws_apigateway_rest_api.api.id}/*/${aws_apigateway_method.method.http_method}${aws_apigateway_resource.resource.path}"
 /// }
 /// resource "aws_lambda_function" "lambda" {
-///   code             = fileArchive("lambda.zip")
-///   name             = "mylambda"
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   filename         = filearchive("lambda.zip")
+///   function_name    = "mylambda"
 ///   role             = aws_iam_role.role.arn
 ///   handler          = "lambda.lambda_handler"
 ///   runtime          = "python3.12"
 ///   source_code_hash = filebase64sha256("lambda.zip")
 /// }
 /// resource "aws_iam_role" "role" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = "myrole"
-///   assume_role_policy = data.aws_iam_getpolicydocument.assumeRole.json
+///   assume_role_policy = data.aws_iam_policy_document.assumeRole.json
 /// }
 /// # IAM
 /// ```
@@ -876,7 +914,7 @@ import 'integration_tls_config.dart';
 ///             .name("mylambda")
 ///             .role(role.arn())
 ///             .handler("lambda.lambda_handler")
-///             .runtime("python3.12")
+///             .runtime(com.pulumi.aws.lambda.enums.Runtime.Python3d12)
 ///             .sourceCodeHash(StdFunctions.filebase64sha256(Filebase64sha256Args.builder()
 ///                 .input("lambda.zip")
 ///                 .build()).result())
@@ -1081,7 +1119,7 @@ import 'integration_tls_config.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1090,6 +1128,9 @@ import 'integration_tls_config.dart';
 /// }
 ///
 /// resource "aws_apigateway_integration" "integration" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   rest_api                = api.id
 ///   resource_id             = resource.id
 ///   http_method             = method.httpMethod
@@ -1122,12 +1163,12 @@ import 'integration_tls_config.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var integration = new Integration("integration", IntegrationArgs.builder()
-///             .restApi(api.id())
-///             .resourceId(resource.id())
-///             .httpMethod(method.httpMethod())
+///             .restApi(api.get("id"))
+///             .resourceId(resource.get("id"))
+///             .httpMethod(method.get("httpMethod"))
 ///             .integrationHttpMethod("POST")
 ///             .type("AWS_PROXY")
-///             .uri(lambda.responseStreamingInvokeArn())
+///             .uri(lambda.get("responseStreamingInvokeArn"))
 ///             .responseTransferMode("STREAM")
 ///             .timeoutMilliseconds(900000)
 ///             .build());
@@ -1378,7 +1419,7 @@ import 'integration_tls_config.dart';
 /// 			return err
 /// 		}
 /// 		testResource, err := apigateway.NewResource(ctx, "test", &apigateway.ResourceArgs{
-/// 			RestApi:  testRestApi.ID().ToIDOutput().ToStringOutput(),
+/// 			RestApi:  testRestApi.ID(),
 /// 			ParentId: testRestApi.RootResourceId,
 /// 			PathPart: pulumi.String("test"),
 /// 		})
@@ -1386,8 +1427,8 @@ import 'integration_tls_config.dart';
 /// 			return err
 /// 		}
 /// 		testMethod, err := apigateway.NewMethod(ctx, "test", &apigateway.MethodArgs{
-/// 			RestApi:       testRestApi.ID().ToIDOutput().ToStringOutput(),
-/// 			ResourceId:    testResource.ID().ToIDOutput().ToStringOutput(),
+/// 			RestApi:       testRestApi.ID(),
+/// 			ResourceId:    testResource.ID(),
 /// 			HttpMethod:    pulumi.String("GET"),
 /// 			Authorization: pulumi.String("NONE"),
 /// 			RequestModels: pulumi.StringMap{
@@ -1398,8 +1439,8 @@ import 'integration_tls_config.dart';
 /// 			return err
 /// 		}
 /// 		_, err = apigateway.NewIntegration(ctx, "test", &apigateway.IntegrationArgs{
-/// 			RestApi:    testRestApi.ID().ToIDOutput().ToStringOutput(),
-/// 			ResourceId: testResource.ID().ToIDOutput().ToStringOutput(),
+/// 			RestApi:    testRestApi.ID(),
+/// 			ResourceId: testResource.ID(),
 /// 			HttpMethod: testMethod.HttpMethod,
 /// 			RequestTemplates: pulumi.StringMap{
 /// 				"application/json": pulumi.String(""),
@@ -1415,7 +1456,7 @@ import 'integration_tls_config.dart';
 /// 			PassthroughBehavior:   pulumi.String("WHEN_NO_MATCH"),
 /// 			ContentHandling:       pulumi.String("CONVERT_TO_TEXT"),
 /// 			ConnectionType:        pulumi.String("VPC_LINK"),
-/// 			ConnectionId:          testVpcLink.ID().ToIDOutput().ToStringOutput(),
+/// 			ConnectionId:          testVpcLink.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -1425,7 +1466,7 @@ import 'integration_tls_config.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1433,26 +1474,41 @@ import 'integration_tls_config.dart';
 ///   }
 /// }
 ///
-/// resource "aws_lb_loadbalancer" "test" {
+/// resource "aws_lb_load_balancer" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = var.name
 ///   internal           = true
 ///   load_balancer_type = "network"
 ///   subnets            = [var.subnetId]
 /// }
-/// resource "aws_apigateway_vpclink" "test" {
+/// resource "aws_apigateway_vpc_link" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name       = var.name
-///   target_arn = aws_lb_loadbalancer.test.arn
+///   target_arn = aws_lb_load_balancer.test.arn
 /// }
-/// resource "aws_apigateway_restapi" "test" {
+/// resource "aws_apigateway_rest_api" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name = var.name
 /// }
 /// resource "aws_apigateway_resource" "test" {
-///   rest_api  = aws_apigateway_restapi.test.id
-///   parent_id = aws_apigateway_restapi.test.root_resource_id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api  = aws_apigateway_rest_api.test.id
+///   parent_id = aws_apigateway_rest_api.test.root_resource_id
 ///   path_part = "test"
 /// }
 /// resource "aws_apigateway_method" "test" {
-///   rest_api      = aws_apigateway_restapi.test.id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api      = aws_apigateway_rest_api.test.id
 ///   resource_id   = aws_apigateway_resource.test.id
 ///   http_method   = "GET"
 ///   authorization = "NONE"
@@ -1461,7 +1517,10 @@ import 'integration_tls_config.dart';
 ///   }
 /// }
 /// resource "aws_apigateway_integration" "test" {
-///   rest_api    = aws_apigateway_restapi.test.id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api    = aws_apigateway_rest_api.test.id
 ///   resource_id = aws_apigateway_resource.test.id
 ///   http_method = aws_apigateway_method.test.http_method
 ///   request_templates = {
@@ -1478,11 +1537,13 @@ import 'integration_tls_config.dart';
 ///   passthrough_behavior    = "WHEN_NO_MATCH"
 ///   content_handling        = "CONVERT_TO_TEXT"
 ///   connection_type         = "VPC_LINK"
-///   connection_id           = aws_apigateway_vpclink.test.id
+///   connection_id           = aws_apigateway_vpc_link.test.id
 /// }
 /// variable "name" {
+///   type = any
 /// }
 /// variable "subnetId" {
+///   type = any
 /// }
 /// ```
 /// ```java
@@ -1517,8 +1578,8 @@ import 'integration_tls_config.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         final var config = ctx.config();
-///         final var name = config.require("name");
-///         final var subnetId = config.require("subnetId");
+///         final var name = config.requireObject("name", com.pulumi.core.TypeShape.map(String.class, Object.class));
+///         final var subnetId = config.requireObject("subnetId", com.pulumi.core.TypeShape.map(String.class, Object.class));
 ///         var test = new LoadBalancer("test", LoadBalancerArgs.builder()
 ///             .name(name)
 ///             .internal(true)
@@ -1897,7 +1958,7 @@ import 'integration_tls_config.dart';
 /// return err
 /// }
 /// exampleResource, err := apigateway.NewResource(ctx, "example", &apigateway.ResourceArgs{
-/// RestApi: exampleRestApi.ID().ToIDOutput().ToStringOutput(),
+/// RestApi: exampleRestApi.ID(),
 /// ParentId: exampleRestApi.RootResourceId,
 /// PathPart: pulumi.String("example"),
 /// })
@@ -1905,8 +1966,8 @@ import 'integration_tls_config.dart';
 /// return err
 /// }
 /// exampleMethod, err := apigateway.NewMethod(ctx, "example", &apigateway.MethodArgs{
-/// RestApi: exampleRestApi.ID().ToIDOutput().ToStringOutput(),
-/// ResourceId: exampleResource.ID().ToIDOutput().ToStringOutput(),
+/// RestApi: exampleRestApi.ID(),
+/// ResourceId: exampleResource.ID(),
 /// HttpMethod: pulumi.String("GET"),
 /// Authorization: pulumi.String("NONE"),
 /// })
@@ -1914,13 +1975,13 @@ import 'integration_tls_config.dart';
 /// return err
 /// }
 /// _, err = apigateway.NewIntegration(ctx, "example", &apigateway.IntegrationArgs{
-/// RestApi: exampleRestApi.ID().ToIDOutput().ToStringOutput(),
-/// ResourceId: exampleResource.ID().ToIDOutput().ToStringOutput(),
+/// RestApi: exampleRestApi.ID(),
+/// ResourceId: exampleResource.ID(),
 /// HttpMethod: exampleMethod.HttpMethod,
 /// IntegrationHttpMethod: pulumi.String("GET"),
 /// Type: pulumi.String("HTTP_PROXY"),
 /// ConnectionType: pulumi.String("VPC_LINK"),
-/// ConnectionId: example.ID().ToIDOutput().ToStringOutput(),
+/// ConnectionId: example.ID(),
 /// IntegrationTarget: exampleLoadBalancer.Arn,
 /// Uri: pulumi.String("http://example.com"),
 /// })
@@ -1939,7 +2000,7 @@ import 'integration_tls_config.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1947,12 +2008,18 @@ import 'integration_tls_config.dart';
 ///   }
 /// }
 ///
-/// resource "aws_apigatewayv2_vpclink" "example" {
+/// resource "aws_apigatewayv2_vpc_link" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = "example"
 ///   security_group_ids = [exampleAwsSecurityGroup.id]
 ///   subnet_ids         = exampleAwsSubnet[*].id
 /// }
-/// resource "aws_lb_loadbalancer" "example" {
+/// resource "aws_lb_load_balancer" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = "example-alb"
 ///   internal           = true
 ///   load_balancer_type = "application"
@@ -1960,41 +2027,56 @@ import 'integration_tls_config.dart';
 ///   subnets            = exampleAwsSubnet[*].id
 /// }
 /// resource "aws_lb_listener" "example" {
-///   default_actions {
-///     fixed_response = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   default_action {
+///     fixed_response {
 ///       content_type = "text/plain"
 ///       message_body = "OK"
 ///       status_code  = "200"
 ///     }
 ///     type = "fixed-response"
 ///   }
-///   load_balancer_arn = aws_lb_loadbalancer.example.arn
+///   load_balancer_arn = aws_lb_load_balancer.example.arn
 ///   port              = "80"
 ///   protocol          = "HTTP"
 /// }
-/// resource "aws_apigateway_restapi" "example" {
+/// resource "aws_apigateway_rest_api" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name = "example"
 /// }
 /// resource "aws_apigateway_resource" "example" {
-///   rest_api  = aws_apigateway_restapi.example.id
-///   parent_id = aws_apigateway_restapi.example.root_resource_id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api  = aws_apigateway_rest_api.example.id
+///   parent_id = aws_apigateway_rest_api.example.root_resource_id
 ///   path_part = "example"
 /// }
 /// resource "aws_apigateway_method" "example" {
-///   rest_api      = aws_apigateway_restapi.example.id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api      = aws_apigateway_rest_api.example.id
 ///   resource_id   = aws_apigateway_resource.example.id
 ///   http_method   = "GET"
 ///   authorization = "NONE"
 /// }
 /// resource "aws_apigateway_integration" "example" {
-///   rest_api                = aws_apigateway_restapi.example.id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api                = aws_apigateway_rest_api.example.id
 ///   resource_id             = aws_apigateway_resource.example.id
 ///   http_method             = aws_apigateway_method.example.http_method
 ///   integration_http_method = "GET"
 ///   type                    = "HTTP_PROXY"
 ///   connection_type         = "VPC_LINK"
-///   connection_id           = aws_apigatewayv2_vpclink.example.id
-///   integration_target      = aws_lb_loadbalancer.example.arn
+///   connection_id           = aws_apigatewayv2_vpc_link.example.id
+///   integration_target      = aws_lb_load_balancer.example.arn
 ///   uri                     = "http://example.com"
 /// }
 /// ```
@@ -2035,16 +2117,16 @@ import 'integration_tls_config.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new VpcLink("example", VpcLinkArgs.builder()
 ///             .name("example")
-///             .securityGroupIds(exampleAwsSecurityGroup.id())
-///             .subnetIds(exampleAwsSubnet.stream().map(element -> element.id()).collect(toList()))
+///             .securityGroupIds(exampleAwsSecurityGroup.get("id"))
+///             .subnetIds(exampleAwsSubnet.stream().map(element -> element.get("id")).collect(toList()))
 ///             .build());
 ///
 ///         var exampleLoadBalancer = new LoadBalancer("exampleLoadBalancer", LoadBalancerArgs.builder()
 ///             .name("example-alb")
 ///             .internal(true)
 ///             .loadBalancerType("application")
-///             .securityGroups(exampleAwsSecurityGroup.id())
-///             .subnets(exampleAwsSubnet.stream().map(element -> element.id()).collect(toList()))
+///             .securityGroups(exampleAwsSecurityGroup.get("id"))
+///             .subnets(exampleAwsSubnet.stream().map(element -> element.get("id")).collect(toList()))
 ///             .build());
 ///
 ///         var exampleListener = new Listener("exampleListener", ListenerArgs.builder()
@@ -2092,6 +2174,958 @@ import 'integration_tls_config.dart';
 ///
 ///     }
 /// }
+/// ```
+///
+///
+/// ### AWS Service Integration (S3 Proxy)
+///
+/// This example proxies `GET /{key}` requests to `GetObject` on an S3 bucket. An integration of type `AWS` calls an AWS service API directly using the IAM role in `credentials`. The `Content-Type` header is passed through from S3, and S3 `4xx` errors are mapped to a `400` response with `selectionPattern`.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const current = aws.getPartition({});
+/// const currentGetRegion = aws.getRegion({});
+/// const example = new aws.s3.Bucket("example", {bucket: "example"});
+/// const assumeRole = aws.iam.getPolicyDocument({
+///     statements: [{
+///         principals: [{
+///             type: "Service",
+///             identifiers: ["apigateway.amazonaws.com"],
+///         }],
+///         effect: "Allow",
+///         actions: ["sts:AssumeRole"],
+///     }],
+/// });
+/// const exampleRole = new aws.iam.Role("example", {
+///     name: "example-api-gateway-s3",
+///     assumeRolePolicy: assumeRole.then(assumeRole => assumeRole.json),
+/// });
+/// const s3Read = aws.iam.getPolicyDocumentOutput({
+///     statements: [{
+///         effect: "Allow",
+///         actions: ["s3:GetObject"],
+///         resources: [pulumi.interpolate`${example.arn}/*`],
+///     }],
+/// });
+/// const exampleRolePolicy = new aws.iam.RolePolicy("example", {
+///     name: "s3-read",
+///     role: exampleRole.id,
+///     policy: s3Read.json,
+/// });
+/// const exampleRestApi = new aws.apigateway.RestApi("example", {name: "example"});
+/// const exampleResource = new aws.apigateway.Resource("example", {
+///     restApi: exampleRestApi.id,
+///     parentId: exampleRestApi.rootResourceId,
+///     pathPart: "{key}",
+/// });
+/// const exampleMethod = new aws.apigateway.Method("example", {
+///     restApi: exampleRestApi.id,
+///     resourceId: exampleResource.id,
+///     httpMethod: "GET",
+///     authorization: "AWS_IAM",
+///     requestParameters: {
+///         "method.request.path.key": true,
+///     },
+/// });
+/// const exampleIntegration = new aws.apigateway.Integration("example", {
+///     restApi: exampleRestApi.id,
+///     resourceId: exampleResource.id,
+///     httpMethod: exampleMethod.httpMethod,
+///     type: "AWS",
+///     integrationHttpMethod: "GET",
+///     uri: pulumi.all([current, currentGetRegion, example.bucket]).apply(([current, currentGetRegion, bucket]) => `arn:${current.partition}:apigateway:${currentGetRegion.region}:s3:path/${bucket}/{key}`),
+///     credentials: exampleRole.arn,
+///     requestParameters: {
+///         "integration.request.path.key": "method.request.path.key",
+///     },
+/// });
+/// const ok = new aws.apigateway.MethodResponse("ok", {
+///     restApi: exampleRestApi.id,
+///     resourceId: exampleResource.id,
+///     httpMethod: exampleMethod.httpMethod,
+///     statusCode: "200",
+///     responseParameters: {
+///         "method.response.header.Content-Type": true,
+///     },
+/// });
+/// const clientError = new aws.apigateway.MethodResponse("client_error", {
+///     restApi: exampleRestApi.id,
+///     resourceId: exampleResource.id,
+///     httpMethod: exampleMethod.httpMethod,
+///     statusCode: "400",
+/// });
+/// const okIntegrationResponse = new aws.apigateway.IntegrationResponse("ok", {
+///     restApi: exampleRestApi.id,
+///     resourceId: exampleResource.id,
+///     httpMethod: exampleMethod.httpMethod,
+///     statusCode: ok.statusCode,
+///     responseParameters: {
+///         "method.response.header.Content-Type": "integration.response.header.Content-Type",
+///     },
+/// }, {
+///     dependsOn: [exampleIntegration],
+/// });
+/// const clientErrorIntegrationResponse = new aws.apigateway.IntegrationResponse("client_error", {
+///     restApi: exampleRestApi.id,
+///     resourceId: exampleResource.id,
+///     httpMethod: exampleMethod.httpMethod,
+///     statusCode: clientError.statusCode,
+///     selectionPattern: "4\\d{2}",
+/// }, {
+///     dependsOn: [exampleIntegration],
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// current = aws.get_partition()
+/// current_get_region = aws.get_region()
+/// example = aws.s3.Bucket("example", bucket="example")
+/// assume_role = aws.iam.get_policy_document(statements=[{
+///     "principals": [{
+///         "type": "Service",
+///         "identifiers": ["apigateway.amazonaws.com"],
+///     }],
+///     "effect": "Allow",
+///     "actions": ["sts:AssumeRole"],
+/// }])
+/// example_role = aws.iam.Role("example",
+///     name="example-api-gateway-s3",
+///     assume_role_policy=assume_role.json)
+/// s3_read = aws.iam.get_policy_document_output(statements=[{
+///     "effect": "Allow",
+///     "actions": ["s3:GetObject"],
+///     "resources": [example.arn.apply(lambda arn: f"{arn}/*")],
+/// }])
+/// example_role_policy = aws.iam.RolePolicy("example",
+///     name="s3-read",
+///     role=example_role.id,
+///     policy=s3_read.json)
+/// example_rest_api = aws.apigateway.RestApi("example", name="example")
+/// example_resource = aws.apigateway.Resource("example",
+///     rest_api=example_rest_api.id,
+///     parent_id=example_rest_api.root_resource_id,
+///     path_part="{key}")
+/// example_method = aws.apigateway.Method("example",
+///     rest_api=example_rest_api.id,
+///     resource_id=example_resource.id,
+///     http_method="GET",
+///     authorization="AWS_IAM",
+///     request_parameters={
+///         "method.request.path.key": True,
+///     })
+/// example_integration = aws.apigateway.Integration("example",
+///     rest_api=example_rest_api.id,
+///     resource_id=example_resource.id,
+///     http_method=example_method.http_method,
+///     type="AWS",
+///     integration_http_method="GET",
+///     uri=example.bucket.apply(lambda bucket: f"arn:{current.partition}:apigateway:{current_get_region.region}:s3:path/{bucket}/{{key}}"),
+///     credentials=example_role.arn,
+///     request_parameters={
+///         "integration.request.path.key": "method.request.path.key",
+///     })
+/// ok = aws.apigateway.MethodResponse("ok",
+///     rest_api=example_rest_api.id,
+///     resource_id=example_resource.id,
+///     http_method=example_method.http_method,
+///     status_code="200",
+///     response_parameters={
+///         "method.response.header.Content-Type": True,
+///     })
+/// client_error = aws.apigateway.MethodResponse("client_error",
+///     rest_api=example_rest_api.id,
+///     resource_id=example_resource.id,
+///     http_method=example_method.http_method,
+///     status_code="400")
+/// ok_integration_response = aws.apigateway.IntegrationResponse("ok",
+///     rest_api=example_rest_api.id,
+///     resource_id=example_resource.id,
+///     http_method=example_method.http_method,
+///     status_code=ok.status_code,
+///     response_parameters={
+///         "method.response.header.Content-Type": "integration.response.header.Content-Type",
+///     },
+///     opts = pulumi.ResourceOptions(depends_on=[example_integration]))
+/// client_error_integration_response = aws.apigateway.IntegrationResponse("client_error",
+///     rest_api=example_rest_api.id,
+///     resource_id=example_resource.id,
+///     http_method=example_method.http_method,
+///     status_code=client_error.status_code,
+///     selection_pattern="4\\d{2}",
+///     opts = pulumi.ResourceOptions(depends_on=[example_integration]))
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var current = Aws.GetPartition.Invoke();
+///
+///     var currentGetRegion = Aws.GetRegion.Invoke();
+///
+///     var example = new Aws.S3.Bucket("example", new()
+///     {
+///         BucketName = "example",
+///     });
+///
+///     var assumeRole = Aws.Iam.GetPolicyDocument.Invoke(new()
+///     {
+///         Statements = new[]
+///         {
+///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+///             {
+///                 Principals = new[]
+///                 {
+///                     new Aws.Iam.Inputs.GetPolicyDocumentStatementPrincipalInputArgs
+///                     {
+///                         Type = "Service",
+///                         Identifiers = new[]
+///                         {
+///                             "apigateway.amazonaws.com",
+///                         },
+///                     },
+///                 },
+///                 Effect = "Allow",
+///                 Actions = new[]
+///                 {
+///                     "sts:AssumeRole",
+///                 },
+///             },
+///         },
+///     });
+///
+///     var exampleRole = new Aws.Iam.Role("example", new()
+///     {
+///         Name = "example-api-gateway-s3",
+///         AssumeRolePolicy = assumeRole.Apply(getPolicyDocumentResult => getPolicyDocumentResult.Json),
+///     });
+///
+///     var s3Read = Aws.Iam.GetPolicyDocument.Invoke(new()
+///     {
+///         Statements = new[]
+///         {
+///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+///             {
+///                 Effect = "Allow",
+///                 Actions = new[]
+///                 {
+///                     "s3:GetObject",
+///                 },
+///                 Resources = new[]
+///                 {
+///                     $"{example.Arn}/*",
+///                 },
+///             },
+///         },
+///     });
+///
+///     var exampleRolePolicy = new Aws.Iam.RolePolicy("example", new()
+///     {
+///         Name = "s3-read",
+///         Role = exampleRole.Id,
+///         Policy = s3Read.Apply(getPolicyDocumentResult => getPolicyDocumentResult.Json),
+///     });
+///
+///     var exampleRestApi = new Aws.ApiGateway.RestApi("example", new()
+///     {
+///         Name = "example",
+///     });
+///
+///     var exampleResource = new Aws.ApiGateway.Resource("example", new()
+///     {
+///         RestApi = exampleRestApi.Id,
+///         ParentId = exampleRestApi.RootResourceId,
+///         PathPart = "{key}",
+///     });
+///
+///     var exampleMethod = new Aws.ApiGateway.Method("example", new()
+///     {
+///         RestApi = exampleRestApi.Id,
+///         ResourceId = exampleResource.Id,
+///         HttpMethod = "GET",
+///         Authorization = "AWS_IAM",
+///         RequestParameters =
+///         {
+///             { "method.request.path.key", true },
+///         },
+///     });
+///
+///     var exampleIntegration = new Aws.ApiGateway.Integration("example", new()
+///     {
+///         RestApi = exampleRestApi.Id,
+///         ResourceId = exampleResource.Id,
+///         HttpMethod = exampleMethod.HttpMethod,
+///         Type = "AWS",
+///         IntegrationHttpMethod = "GET",
+///         Uri = Output.Tuple(current, currentGetRegion, example.BucketName).Apply(values =>
+///         {
+///             var current = values.Item1;
+///             var currentGetRegion = values.Item2;
+///             var bucket = values.Item3;
+///             return $"arn:{current.Apply(getPartitionResult => getPartitionResult.Partition)}:apigateway:{currentGetRegion.Apply(getRegionResult => getRegionResult.Region)}:s3:path/{bucket}/{{key}}";
+///         }),
+///         Credentials = exampleRole.Arn,
+///         RequestParameters =
+///         {
+///             { "integration.request.path.key", "method.request.path.key" },
+///         },
+///     });
+///
+///     var ok = new Aws.ApiGateway.MethodResponse("ok", new()
+///     {
+///         RestApi = exampleRestApi.Id,
+///         ResourceId = exampleResource.Id,
+///         HttpMethod = exampleMethod.HttpMethod,
+///         StatusCode = "200",
+///         ResponseParameters =
+///         {
+///             { "method.response.header.Content-Type", true },
+///         },
+///     });
+///
+///     var clientError = new Aws.ApiGateway.MethodResponse("client_error", new()
+///     {
+///         RestApi = exampleRestApi.Id,
+///         ResourceId = exampleResource.Id,
+///         HttpMethod = exampleMethod.HttpMethod,
+///         StatusCode = "400",
+///     });
+///
+///     var okIntegrationResponse = new Aws.ApiGateway.IntegrationResponse("ok", new()
+///     {
+///         RestApi = exampleRestApi.Id,
+///         ResourceId = exampleResource.Id,
+///         HttpMethod = exampleMethod.HttpMethod,
+///         StatusCode = ok.StatusCode,
+///         ResponseParameters =
+///         {
+///             { "method.response.header.Content-Type", "integration.response.header.Content-Type" },
+///         },
+///     }, new CustomResourceOptions
+///     {
+///         DependsOn =
+///         {
+///             exampleIntegration,
+///         },
+///     });
+///
+///     var clientErrorIntegrationResponse = new Aws.ApiGateway.IntegrationResponse("client_error", new()
+///     {
+///         RestApi = exampleRestApi.Id,
+///         ResourceId = exampleResource.Id,
+///         HttpMethod = exampleMethod.HttpMethod,
+///         StatusCode = clientError.StatusCode,
+///         SelectionPattern = "4\\d{2}",
+///     }, new CustomResourceOptions
+///     {
+///         DependsOn =
+///         {
+///             exampleIntegration,
+///         },
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"fmt"
+///
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/apigateway"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/s3"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		current, err := aws.GetPartition(ctx, &aws.GetPartitionArgs{}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		currentGetRegion, err := aws.GetRegion(ctx, &aws.GetRegionArgs{}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		example, err := s3.NewBucket(ctx, "example", &s3.BucketArgs{
+/// 			Bucket: pulumi.String("example"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		assumeRole, err := iam.GetPolicyDocument(ctx, &iam.GetPolicyDocumentArgs{
+/// 			Statements: []iam.GetPolicyDocumentStatement{
+/// 				{
+/// 					Principals: []iam.GetPolicyDocumentStatementPrincipal{
+/// 						{
+/// 							Type: "Service",
+/// 							Identifiers: []string{
+/// 								"apigateway.amazonaws.com",
+/// 							},
+/// 						},
+/// 					},
+/// 					Effect: pulumi.StringRef("Allow"),
+/// 					Actions: []string{
+/// 						"sts:AssumeRole",
+/// 					},
+/// 				},
+/// 			},
+/// 		}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleRole, err := iam.NewRole(ctx, "example", &iam.RoleArgs{
+/// 			Name:             pulumi.String("example-api-gateway-s3"),
+/// 			AssumeRolePolicy: pulumi.String(assumeRole.Json),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		s3Read := iam.GetPolicyDocumentOutput(ctx, iam.GetPolicyDocumentOutputArgs{
+/// 			Statements: iam.GetPolicyDocumentStatementArray{
+/// 				&iam.GetPolicyDocumentStatementArgs{
+/// 					Effect: pulumi.String("Allow"),
+/// 					Actions: pulumi.StringArray{
+/// 						pulumi.String("s3:GetObject"),
+/// 					},
+/// 					Resources: pulumi.StringArray{
+/// 						example.Arn.ApplyT(func(arn string) (string, error) {
+/// 							return fmt.Sprintf("%v/*", arn), nil
+/// 						}).(pulumi.StringOutput),
+/// 					},
+/// 				},
+/// 			},
+/// 		}, nil)
+/// 		_, err = iam.NewRolePolicy(ctx, "example", &iam.RolePolicyArgs{
+/// 			Name:   pulumi.String("s3-read"),
+/// 			Role:   exampleRole.ID(),
+/// 			Policy: s3Read.Json(),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleRestApi, err := apigateway.NewRestApi(ctx, "example", &apigateway.RestApiArgs{
+/// 			Name: pulumi.String("example"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleResource, err := apigateway.NewResource(ctx, "example", &apigateway.ResourceArgs{
+/// 			RestApi:  exampleRestApi.ID(),
+/// 			ParentId: exampleRestApi.RootResourceId,
+/// 			PathPart: pulumi.String("{key}"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleMethod, err := apigateway.NewMethod(ctx, "example", &apigateway.MethodArgs{
+/// 			RestApi:       exampleRestApi.ID(),
+/// 			ResourceId:    exampleResource.ID(),
+/// 			HttpMethod:    pulumi.String("GET"),
+/// 			Authorization: pulumi.String("AWS_IAM"),
+/// 			RequestParameters: pulumi.BoolMap{
+/// 				"method.request.path.key": pulumi.Bool(true),
+/// 			},
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleIntegration, err := apigateway.NewIntegration(ctx, "example", &apigateway.IntegrationArgs{
+/// 			RestApi:               exampleRestApi.ID(),
+/// 			ResourceId:            exampleResource.ID(),
+/// 			HttpMethod:            exampleMethod.HttpMethod,
+/// 			Type:                  pulumi.String("AWS"),
+/// 			IntegrationHttpMethod: pulumi.String("GET"),
+/// 			Uri: example.Bucket.ApplyT(func(bucket string) (string, error) {
+/// 				return fmt.Sprintf("arn:%v:apigateway:%v:s3:path/%v/{key}", current.Partition, currentGetRegion.Region, bucket), nil
+/// 			}).(pulumi.StringOutput),
+/// 			Credentials: exampleRole.Arn,
+/// 			RequestParameters: pulumi.StringMap{
+/// 				"integration.request.path.key": pulumi.String("method.request.path.key"),
+/// 			},
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		ok, err := apigateway.NewMethodResponse(ctx, "ok", &apigateway.MethodResponseArgs{
+/// 			RestApi:    exampleRestApi.ID(),
+/// 			ResourceId: exampleResource.ID(),
+/// 			HttpMethod: exampleMethod.HttpMethod,
+/// 			StatusCode: pulumi.String("200"),
+/// 			ResponseParameters: pulumi.BoolMap{
+/// 				"method.response.header.Content-Type": pulumi.Bool(true),
+/// 			},
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		clientError, err := apigateway.NewMethodResponse(ctx, "client_error", &apigateway.MethodResponseArgs{
+/// 			RestApi:    exampleRestApi.ID(),
+/// 			ResourceId: exampleResource.ID(),
+/// 			HttpMethod: exampleMethod.HttpMethod,
+/// 			StatusCode: pulumi.String("400"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = apigateway.NewIntegrationResponse(ctx, "ok", &apigateway.IntegrationResponseArgs{
+/// 			RestApi:    exampleRestApi.ID(),
+/// 			ResourceId: exampleResource.ID(),
+/// 			HttpMethod: exampleMethod.HttpMethod,
+/// 			StatusCode: ok.StatusCode,
+/// 			ResponseParameters: pulumi.StringMap{
+/// 				"method.response.header.Content-Type": pulumi.String("integration.response.header.Content-Type"),
+/// 			},
+/// 		}, pulumi.DependsOn([]pulumi.Resource{
+/// 			exampleIntegration,
+/// 		}))
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = apigateway.NewIntegrationResponse(ctx, "client_error", &apigateway.IntegrationResponseArgs{
+/// 			RestApi:          exampleRestApi.ID(),
+/// 			ResourceId:       exampleResource.ID(),
+/// 			HttpMethod:       exampleMethod.HttpMethod,
+/// 			StatusCode:       clientError.StatusCode,
+/// 			SelectionPattern: pulumi.String("4\\d{2}"),
+/// 		}, pulumi.DependsOn([]pulumi.Resource{
+/// 			exampleIntegration,
+/// 		}))
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// data "aws_partition" "current" {
+/// }
+/// data "aws_region" "currentGetRegion" {
+/// }
+/// data "aws_iam_policy_document" "assumeRole" {
+///   statement {
+///     principals {
+///       type        = "Service"
+///       identifiers = ["apigateway.amazonaws.com"]
+///     }
+///     effect  = "Allow"
+///     actions = ["sts:AssumeRole"]
+///   }
+/// }
+/// data "aws_iam_policy_document" "s3Read" {
+///   statement {
+///     effect    = "Allow"
+///     actions   = ["s3:GetObject"]
+///     resources = ["${aws_s3_bucket.example.arn}/*"]
+///   }
+/// }
+///
+/// resource "aws_s3_bucket" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   bucket = "example"
+/// }
+/// resource "aws_iam_role" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name               = "example-api-gateway-s3"
+///   assume_role_policy = data.aws_iam_policy_document.assumeRole.json
+/// }
+/// resource "aws_iam_role_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name   = "s3-read"
+///   role   = aws_iam_role.example.id
+///   policy = data.aws_iam_policy_document.s3Read.json
+/// }
+/// resource "aws_apigateway_rest_api" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name = "example"
+/// }
+/// resource "aws_apigateway_resource" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api  = aws_apigateway_rest_api.example.id
+///   parent_id = aws_apigateway_rest_api.example.root_resource_id
+///   path_part = "{key}"
+/// }
+/// resource "aws_apigateway_method" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api      = aws_apigateway_rest_api.example.id
+///   resource_id   = aws_apigateway_resource.example.id
+///   http_method   = "GET"
+///   authorization = "AWS_IAM"
+///   request_parameters = {
+///     "method.request.path.key" = true
+///   }
+/// }
+/// resource "aws_apigateway_integration" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api                = aws_apigateway_rest_api.example.id
+///   resource_id             = aws_apigateway_resource.example.id
+///   http_method             = aws_apigateway_method.example.http_method
+///   type                    = "AWS"
+///   integration_http_method = "GET"
+///   uri                     ="arn:${data.aws_partition.current.partition}:apigateway:${data.aws_region.currentGetRegion.region}:s3:path/${aws_s3_bucket.example.bucket}/{key}"
+///   credentials             = aws_iam_role.example.arn
+///   request_parameters = {
+///     "integration.request.path.key" = "method.request.path.key"
+///   }
+/// }
+/// resource "aws_apigateway_method_response" "ok" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api    = aws_apigateway_rest_api.example.id
+///   resource_id = aws_apigateway_resource.example.id
+///   http_method = aws_apigateway_method.example.http_method
+///   status_code = "200"
+///   response_parameters = {
+///     "method.response.header.Content-Type" = true
+///   }
+/// }
+/// resource "aws_apigateway_method_response" "client_error" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api    = aws_apigateway_rest_api.example.id
+///   resource_id = aws_apigateway_resource.example.id
+///   http_method = aws_apigateway_method.example.http_method
+///   status_code = "400"
+/// }
+/// resource "aws_apigateway_integration_response" "ok" {
+///   depends_on = [aws_apigateway_integration.example]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api    = aws_apigateway_rest_api.example.id
+///   resource_id = aws_apigateway_resource.example.id
+///   http_method = aws_apigateway_method.example.http_method
+///   status_code = aws_apigateway_method_response.ok.status_code
+///   response_parameters = {
+///     "method.response.header.Content-Type" = "integration.response.header.Content-Type"
+///   }
+/// }
+/// resource "aws_apigateway_integration_response" "client_error" {
+///   depends_on = [aws_apigateway_integration.example]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   rest_api          = aws_apigateway_rest_api.example.id
+///   resource_id       = aws_apigateway_resource.example.id
+///   http_method       = aws_apigateway_method.example.http_method
+///   status_code       = aws_apigateway_method_response.client_error.status_code
+///   selection_pattern = "4\\d{2}"
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.AwsFunctions;
+/// import com.pulumi.aws.inputs.GetPartitionArgs;
+/// import com.pulumi.aws.inputs.GetRegionArgs;
+/// import com.pulumi.aws.s3.Bucket;
+/// import com.pulumi.aws.s3.BucketArgs;
+/// import com.pulumi.aws.iam.IamFunctions;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentArgs;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementArgs;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementPrincipalArgs;
+/// import com.pulumi.aws.iam.Role;
+/// import com.pulumi.aws.iam.RoleArgs;
+/// import com.pulumi.aws.iam.RolePolicy;
+/// import com.pulumi.aws.iam.RolePolicyArgs;
+/// import com.pulumi.aws.apigateway.RestApi;
+/// import com.pulumi.aws.apigateway.RestApiArgs;
+/// import com.pulumi.aws.apigateway.Resource;
+/// import com.pulumi.aws.apigateway.ResourceArgs;
+/// import com.pulumi.aws.apigateway.Method;
+/// import com.pulumi.aws.apigateway.MethodArgs;
+/// import com.pulumi.aws.apigateway.Integration;
+/// import com.pulumi.aws.apigateway.IntegrationArgs;
+/// import com.pulumi.aws.apigateway.MethodResponse;
+/// import com.pulumi.aws.apigateway.MethodResponseArgs;
+/// import com.pulumi.aws.apigateway.IntegrationResponse;
+/// import com.pulumi.aws.apigateway.IntegrationResponseArgs;
+/// import com.pulumi.resources.CustomResourceOptions;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         final var current = AwsFunctions.getPartition(GetPartitionArgs.builder()
+///             .build());
+///
+///         final var currentGetRegion = AwsFunctions.getRegion(GetRegionArgs.builder()
+///             .build());
+///
+///         var example = new Bucket("example", BucketArgs.builder()
+///             .bucket("example")
+///             .build());
+///
+///         final var assumeRole = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+///             .statements(GetPolicyDocumentStatementArgs.builder()
+///                 .principals(GetPolicyDocumentStatementPrincipalArgs.builder()
+///                     .type("Service")
+///                     .identifiers("apigateway.amazonaws.com")
+///                     .build())
+///                 .effect("Allow")
+///                 .actions("sts:AssumeRole")
+///                 .build())
+///             .build());
+///
+///         var exampleRole = new Role("exampleRole", RoleArgs.builder()
+///             .name("example-api-gateway-s3")
+///             .assumeRolePolicy(assumeRole.json())
+///             .build());
+///
+///         final var s3Read = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+///             .statements(GetPolicyDocumentStatementArgs.builder()
+///                 .effect("Allow")
+///                 .actions("s3:GetObject")
+///                 .resources(example.arn().applyValue(_arn -> String.format("%s/*", _arn)))
+///                 .build())
+///             .build());
+///
+///         var exampleRolePolicy = new RolePolicy("exampleRolePolicy", RolePolicyArgs.builder()
+///             .name("s3-read")
+///             .role(exampleRole.id())
+///             .policy(s3Read.applyValue(_s3Read -> _s3Read.json()))
+///             .build());
+///
+///         var exampleRestApi = new RestApi("exampleRestApi", RestApiArgs.builder()
+///             .name("example")
+///             .build());
+///
+///         var exampleResource = new Resource("exampleResource", ResourceArgs.builder()
+///             .restApi(exampleRestApi.id())
+///             .parentId(exampleRestApi.rootResourceId())
+///             .pathPart("{key}")
+///             .build());
+///
+///         var exampleMethod = new Method("exampleMethod", MethodArgs.builder()
+///             .restApi(exampleRestApi.id())
+///             .resourceId(exampleResource.id())
+///             .httpMethod("GET")
+///             .authorization("AWS_IAM")
+///             .requestParameters(Map.of("method.request.path.key", true))
+///             .build());
+///
+///         var exampleIntegration = new Integration("exampleIntegration", IntegrationArgs.builder()
+///             .restApi(exampleRestApi.id())
+///             .resourceId(exampleResource.id())
+///             .httpMethod(exampleMethod.httpMethod())
+///             .type("AWS")
+///             .integrationHttpMethod("GET")
+///             .uri(example.bucket().applyValue(_bucket -> String.format("arn:%s:apigateway:%s:s3:path/%s/{{key}}", current.partition(),currentGetRegion.region(),_bucket)))
+///             .credentials(exampleRole.arn())
+///             .requestParameters(Map.of("integration.request.path.key", "method.request.path.key"))
+///             .build());
+///
+///         var ok = new MethodResponse("ok", MethodResponseArgs.builder()
+///             .restApi(exampleRestApi.id())
+///             .resourceId(exampleResource.id())
+///             .httpMethod(exampleMethod.httpMethod())
+///             .statusCode("200")
+///             .responseParameters(Map.of("method.response.header.Content-Type", true))
+///             .build());
+///
+///         var clientError = new MethodResponse("clientError", MethodResponseArgs.builder()
+///             .restApi(exampleRestApi.id())
+///             .resourceId(exampleResource.id())
+///             .httpMethod(exampleMethod.httpMethod())
+///             .statusCode("400")
+///             .build());
+///
+///         var okIntegrationResponse = new IntegrationResponse("okIntegrationResponse", IntegrationResponseArgs.builder()
+///             .restApi(exampleRestApi.id())
+///             .resourceId(exampleResource.id())
+///             .httpMethod(exampleMethod.httpMethod())
+///             .statusCode(ok.statusCode())
+///             .responseParameters(Map.of("method.response.header.Content-Type", "integration.response.header.Content-Type"))
+///             .build(), CustomResourceOptions.builder()
+///                 .dependsOn(exampleIntegration)
+///                 .build());
+///
+///         var clientErrorIntegrationResponse = new IntegrationResponse("clientErrorIntegrationResponse", IntegrationResponseArgs.builder()
+///             .restApi(exampleRestApi.id())
+///             .resourceId(exampleResource.id())
+///             .httpMethod(exampleMethod.httpMethod())
+///             .statusCode(clientError.statusCode())
+///             .selectionPattern("4\\d{2}")
+///             .build(), CustomResourceOptions.builder()
+///                 .dependsOn(exampleIntegration)
+///                 .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   example:
+///     type: aws:s3:Bucket
+///     properties:
+///       bucket: example
+///   exampleRole:
+///     type: aws:iam:Role
+///     name: example
+///     properties:
+///       name: example-api-gateway-s3
+///       assumeRolePolicy: ${assumeRole.json}
+///   exampleRolePolicy:
+///     type: aws:iam:RolePolicy
+///     name: example
+///     properties:
+///       name: s3-read
+///       role: ${exampleRole.id}
+///       policy: ${s3Read.json}
+///   exampleRestApi:
+///     type: aws:apigateway:RestApi
+///     name: example
+///     properties:
+///       name: example
+///   exampleResource:
+///     type: aws:apigateway:Resource
+///     name: example
+///     properties:
+///       restApi: ${exampleRestApi.id}
+///       parentId: ${exampleRestApi.rootResourceId}
+///       pathPart: '{key}'
+///   exampleMethod:
+///     type: aws:apigateway:Method
+///     name: example
+///     properties:
+///       restApi: ${exampleRestApi.id}
+///       resourceId: ${exampleResource.id}
+///       httpMethod: GET
+///       authorization: AWS_IAM
+///       requestParameters:
+///         method.request.path.key: true
+///   exampleIntegration:
+///     type: aws:apigateway:Integration
+///     name: example
+///     properties:
+///       restApi: ${exampleRestApi.id}
+///       resourceId: ${exampleResource.id}
+///       httpMethod: ${exampleMethod.httpMethod}
+///       type: AWS
+///       integrationHttpMethod: GET
+///       uri: arn:${current.partition}:apigateway:${currentGetRegion.region}:s3:path/${example.bucket}/{key}
+///       credentials: ${exampleRole.arn}
+///       requestParameters:
+///         integration.request.path.key: method.request.path.key
+///   ok:
+///     type: aws:apigateway:MethodResponse
+///     properties:
+///       restApi: ${exampleRestApi.id}
+///       resourceId: ${exampleResource.id}
+///       httpMethod: ${exampleMethod.httpMethod}
+///       statusCode: '200'
+///       responseParameters:
+///         method.response.header.Content-Type: true
+///   clientError:
+///     type: aws:apigateway:MethodResponse
+///     name: client_error
+///     properties:
+///       restApi: ${exampleRestApi.id}
+///       resourceId: ${exampleResource.id}
+///       httpMethod: ${exampleMethod.httpMethod}
+///       statusCode: '400'
+///   okIntegrationResponse:
+///     type: aws:apigateway:IntegrationResponse
+///     name: ok
+///     properties:
+///       restApi: ${exampleRestApi.id}
+///       resourceId: ${exampleResource.id}
+///       httpMethod: ${exampleMethod.httpMethod}
+///       statusCode: ${ok.statusCode}
+///       responseParameters:
+///         method.response.header.Content-Type: integration.response.header.Content-Type
+///     options:
+///       dependsOn:
+///         - ${exampleIntegration}
+///   clientErrorIntegrationResponse:
+///     type: aws:apigateway:IntegrationResponse
+///     name: client_error
+///     properties:
+///       restApi: ${exampleRestApi.id}
+///       resourceId: ${exampleResource.id}
+///       httpMethod: ${exampleMethod.httpMethod}
+///       statusCode: ${clientError.statusCode}
+///       selectionPattern: 4\d{2}
+///     options:
+///       dependsOn:
+///         - ${exampleIntegration}
+/// variables:
+///   current:
+///     fn::invoke:
+///       function: aws:getPartition
+///       arguments: {}
+///   currentGetRegion:
+///     fn::invoke:
+///       function: aws:getRegion
+///       arguments: {}
+///   assumeRole:
+///     fn::invoke:
+///       function: aws:iam:getPolicyDocument
+///       arguments:
+///         statements:
+///           - principals:
+///               - type: Service
+///                 identifiers:
+///                   - apigateway.amazonaws.com
+///             effect: Allow
+///             actions:
+///               - sts:AssumeRole
+///   s3Read:
+///     fn::invoke:
+///       function: aws:iam:getPolicyDocument
+///       arguments:
+///         statements:
+///           - effect: Allow
+///             actions:
+///               - s3:GetObject
+///             resources:
+///               - ${example.arn}/*
 /// ```
 ///
 ///
@@ -2170,7 +3204,7 @@ class Integration extends pulumi.CustomResource {
           'aws:apigateway/integration:Integration',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     cacheKeyParameters = registerOutput<List<String>?>('cacheKeyParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     cacheNamespace = registerOutput<String>('cacheNamespace');

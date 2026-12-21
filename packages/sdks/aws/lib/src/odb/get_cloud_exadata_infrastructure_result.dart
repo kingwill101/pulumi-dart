@@ -38,7 +38,6 @@ class GetCloudExadataInfrastructureResult {
   final String? dbServerVersion;
   /// Display name of the Exadata infrastructure.
   final String? displayName;
-  /// Unique identifier of the Exadata infrastructure.
   final String? id;
   /// Oracle Cloud Identifier (OCID) of the last maintenance run for the Exadata infrastructure.
   final String? lastMaintenanceRunId;
@@ -103,7 +102,7 @@ class GetCloudExadataInfrastructureResult {
   /// [dbNodeStorageSizeInGbs] Size of the storage available on each database node, in gigabytes (GB).
   /// [dbServerVersion] Version of the Exadata infrastructure.
   /// [displayName] Display name of the Exadata infrastructure.
-  /// [id] Unique identifier of the Exadata infrastructure.
+  /// [id] Optional.
   /// [lastMaintenanceRunId] Oracle Cloud Identifier (OCID) of the last maintenance run for the Exadata infrastructure.
   /// [maintenanceWindows] Scheduling details of the maintenance window. Patching and system updates take place during the maintenance window.
   /// [maxCpuCount] Total number of CPU cores available on the Exadata infrastructure.

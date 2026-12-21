@@ -64,7 +64,7 @@ import 'policy_attachment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -72,7 +72,10 @@ import 'policy_attachment_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_organizations_policyattachment" "account" {
+/// resource "aws_organizations_policy_attachment" "account" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   policy_id = example.id
 ///   target_id = "123456789012"
 /// }
@@ -99,7 +102,7 @@ import 'policy_attachment_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var account = new PolicyAttachment("account", PolicyAttachmentArgs.builder()
-///             .policyId(example.id())
+///             .policyId(example.get("id"))
 ///             .targetId("123456789012")
 ///             .build());
 ///
@@ -174,7 +177,7 @@ import 'policy_attachment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -182,7 +185,10 @@ import 'policy_attachment_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_organizations_policyattachment" "root" {
+/// resource "aws_organizations_policy_attachment" "root" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   policy_id = example.id
 ///   target_id = exampleAwsOrganizationsOrganization.roots[0].id
 /// }
@@ -209,8 +215,8 @@ import 'policy_attachment_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var root = new PolicyAttachment("root", PolicyAttachmentArgs.builder()
-///             .policyId(example.id())
-///             .targetId(exampleAwsOrganizationsOrganization.roots()[0].id())
+///             .policyId(example.get("id"))
+///             .targetId(exampleAwsOrganizationsOrganization.get("roots")[0].get("id"))
 ///             .build());
 ///
 ///     }
@@ -284,7 +290,7 @@ import 'policy_attachment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -292,7 +298,10 @@ import 'policy_attachment_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_organizations_policyattachment" "unit" {
+/// resource "aws_organizations_policy_attachment" "unit" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   policy_id = example.id
 ///   target_id = exampleAwsOrganizationsOrganizationalUnit.id
 /// }
@@ -319,8 +328,8 @@ import 'policy_attachment_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var unit = new PolicyAttachment("unit", PolicyAttachmentArgs.builder()
-///             .policyId(example.id())
-///             .targetId(exampleAwsOrganizationsOrganizationalUnit.id())
+///             .policyId(example.get("id"))
+///             .targetId(exampleAwsOrganizationsOrganizationalUnit.get("id"))
 ///             .build());
 ///
 ///     }
@@ -358,11 +367,11 @@ import 'policy_attachment_state.dart';
 /// $ pulumi import aws:organizations/policyAttachment:PolicyAttachment example 123456789012:p-12345678
 /// ```
 class PolicyAttachment extends pulumi.CustomResource {
-  /// The unique identifier (ID) of the policy that you want to attach to the target.
+  /// Unique identifier (ID) of the policy that you want to attach to the target.
   late final pulumi.Output<String> policyId;
   /// If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
   late final pulumi.Output<bool?> skipDestroy;
-  /// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+  /// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
   late final pulumi.Output<String> targetId;
 
   /// Creates a new [PolicyAttachment].
@@ -377,7 +386,7 @@ class PolicyAttachment extends pulumi.CustomResource {
           'aws:organizations/policyAttachment:PolicyAttachment',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     policyId = registerOutput<String>('policyId');
     skipDestroy = registerOutput<bool?>('skipDestroy');

@@ -6,7 +6,7 @@ import 'domain_auto_tune_options_maintenance_schedule.dart';
 class DomainAutoTuneOptions {
   /// Auto-Tune desired state for the domain. Valid values: `ENABLED` or `DISABLED`.
   final pulumi.Input<String> desiredState;
-  /// Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+  /// Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
   ///
   /// **NOTE:** Maintenance windows are deprecated and have been replaced with [off-peak windows](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html). Consequently, `maintenanceSchedule` configuration blocks cannot be specified when `useOffPeakWindow` is set to `true`.
   final pulumi.Input<List<DomainAutoTuneOptionsMaintenanceSchedule>?>? maintenanceSchedules;
@@ -17,7 +17,7 @@ class DomainAutoTuneOptions {
 
   /// Creates a new [DomainAutoTuneOptions].
   /// [desiredState] Auto-Tune desired state for the domain. Valid values: `ENABLED` or `DISABLED`.
-  /// [maintenanceSchedules] Configuration block for Auto-Tune maintenance windows. Can be specified multiple times for each maintenance window. Detailed below.
+  /// [maintenanceSchedules] Configuration block for Auto-Tune maintenance windows. Required if `rollbackOnDisable` is set to `DEFAULT_ROLLBACK`. Can be specified multiple times for each maintenance window. Detailed below.
   /// [rollbackOnDisable] Whether to roll back to default Auto-Tune settings when disabling Auto-Tune. Valid values: `DEFAULT_ROLLBACK` or `NO_ROLLBACK`.
   /// [useOffPeakWindow] Whether to schedule Auto-Tune optimizations that require blue/green deployments during the domain's configured daily off-peak window. Defaults to `false`.
   const DomainAutoTuneOptions({

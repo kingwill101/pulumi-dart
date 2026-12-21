@@ -6,12 +6,12 @@ import 'vpc_endpoint_association_vpc_endpoint_association_status_association_syn
 class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncState {
   /// Nested list describing the attachment status of the firewall's VPC Endpoint Association with a single VPC subnet.
   final pulumi.Input<List<VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment>> attachments;
-  /// The Availability Zone where the subnet is configured.
+  /// Availability Zone where the subnet is configured.
   final pulumi.Input<String> availabilityZone;
 
   /// Creates a new [VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncState].
   /// [attachments] Nested list describing the attachment status of the firewall's VPC Endpoint Association with a single VPC subnet.
-  /// [availabilityZone] The Availability Zone where the subnet is configured.
+  /// [availabilityZone] Availability Zone where the subnet is configured.
   const VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncState({
     required this.attachments,
     required this.availabilityZone,

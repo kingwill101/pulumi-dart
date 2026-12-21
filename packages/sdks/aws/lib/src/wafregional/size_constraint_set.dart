@@ -98,7 +98,7 @@ import 'size_constraint_set_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -106,9 +106,12 @@ import 'size_constraint_set_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_wafregional_sizeconstraintset" "size_constraint_set" {
+/// resource "aws_wafregional_size_constraint_set" "size_constraint_set" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   size_constraints {
-///     field_to_match = {
+///     field_to_match {
 ///       type = "BODY"
 ///     }
 ///     text_transformation = "NONE"
@@ -180,12 +183,13 @@ import 'size_constraint_set_state.dart';
 /// $ pulumi import aws:wafregional/sizeConstraintSet:SizeConstraintSet size_constraint_set a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc
 /// ```
 class SizeConstraintSet extends pulumi.CustomResource {
+  /// ARN of the WAF Size Constraint Set.
   late final pulumi.Output<String> arn;
-  /// The name or description of the Size Constraint Set.
+  /// Name or description of the Size Constraint Set.
   late final pulumi.Output<String> name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// Specifies the parts of web requests that you want to inspect the size of.
+  /// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
   late final pulumi.Output<List<SizeConstraintSetSizeConstraint>?> sizeConstraints;
 
   /// Creates a new [SizeConstraintSet].
@@ -200,7 +204,7 @@ class SizeConstraintSet extends pulumi.CustomResource {
           'aws:wafregional/sizeConstraintSet:SizeConstraintSet',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');

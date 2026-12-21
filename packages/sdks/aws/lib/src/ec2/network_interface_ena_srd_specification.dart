@@ -4,14 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'network_interface_ena_srd_specification_ena_srd_udp_specification.dart';
 
 class NetworkInterfaceEnaSrdSpecification {
-  /// Indicates whether ENA Express is enabled for the network interface.
+  /// Whether ENA Express is enabled for the network interface.
   final pulumi.Input<bool?>? enaSrdEnabled;
-  /// Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+  /// Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
   final pulumi.Input<NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification?>? enaSrdUdpSpecification;
 
   /// Creates a new [NetworkInterfaceEnaSrdSpecification].
-  /// [enaSrdEnabled] Indicates whether ENA Express is enabled for the network interface.
-  /// [enaSrdUdpSpecification] Configures ENA Express for UDP network traffic. See ENA SRD UDP Specification below for more details.
+  /// [enaSrdEnabled] Whether ENA Express is enabled for the network interface.
+  /// [enaSrdUdpSpecification] Configures ENA Express for UDP network traffic. See `enaSrdUdpSpecification` Block below for more details.
   const NetworkInterfaceEnaSrdSpecification({
     this.enaSrdEnabled,
     this.enaSrdUdpSpecification,

@@ -4,12 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_firewall_policy_firewall_policy_policy_variable_rule_variable_ip_set.dart';
 
 class GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable {
+  /// Set of IP addresses. See `ipSet` Block below.
   final pulumi.Input<List<GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariableIpSet>> ipSets;
+  /// Alphanumeric string that identifies the `ipSet`.
   final pulumi.Input<String> key;
 
   /// Creates a new [GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable].
-  /// [ipSets] Required.
-  /// [key] Required.
+  /// [ipSets] Set of IP addresses. See `ipSet` Block below.
+  /// [key] Alphanumeric string that identifies the `ipSet`.
   const GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable({
     required this.ipSets,
     required this.key,

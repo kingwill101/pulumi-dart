@@ -5,12 +5,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Input properties used for looking up and filtering UserSettingsAssociation resources.
 class UserSettingsAssociationState {
   /// ARN of the portal to associate with the user settings. Forces replacement if changed.
-  ///
-  /// The following arguments are optional:
   final pulumi.Input<String?>? portalArn;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
   /// ARN of the user settings to associate with the portal. Forces replacement if changed.
+  ///
+  /// The following arguments are optional:
   final pulumi.Input<String?>? userSettingsArn;
 
   /// Creates a new [UserSettingsAssociationState].

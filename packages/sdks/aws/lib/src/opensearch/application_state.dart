@@ -8,39 +8,39 @@ import 'application_timeouts.dart';
 
 /// Input properties used for looking up and filtering Application resources.
 class ApplicationState {
-  /// Configuration block(s) for OpenSearch application settings. See App Config below.
+  /// Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
   final pulumi.Input<List<ApplicationAppConfig>?>? appConfigs;
   /// ARN of the OpenSearch application.
   final pulumi.Input<String?>? arn;
-  /// Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+  /// Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
   final pulumi.Input<List<ApplicationDataSource>?>? dataSources;
   /// Endpoint URL of the OpenSearch application.
   final pulumi.Input<String?>? endpoint;
-  /// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+  /// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
   final pulumi.Input<ApplicationIamIdentityCenterOptions?>? iamIdentityCenterOptions;
   /// ARN of the KMS key used to encrypt the application's data at rest.
   final pulumi.Input<String?>? kmsKeyArn;
-  /// The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+  /// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
   final pulumi.Input<ApplicationTimeouts?>? timeouts;
 
   /// Creates a new [ApplicationState].
-  /// [appConfigs] Configuration block(s) for OpenSearch application settings. See App Config below.
+  /// [appConfigs] Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
   /// [arn] ARN of the OpenSearch application.
-  /// [dataSources] Configuration block(s) for data sources to link to the OpenSearch application. See Data Source below.
+  /// [dataSources] Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
   /// [endpoint] Endpoint URL of the OpenSearch application.
-  /// [iamIdentityCenterOptions] Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See IAM Identity Center Options below.
+  /// [iamIdentityCenterOptions] Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
   /// [kmsKeyArn] ARN of the KMS key used to encrypt the application's data at rest.
-  /// [name] The unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
+  /// [name] Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   /// [timeouts] Optional.
   const ApplicationState({
     this.appConfigs,

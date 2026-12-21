@@ -8,16 +8,14 @@ import 'byte_match_set_byte_match_tuple.dart';
 /// {@endtemplate}
 /// {@macro pulumi_waf_byte_match_set_byte_match_set_args_doc}
 class ByteMatchSetArgs {
-  /// Specifies the bytes (typically a string that corresponds
-  /// with ASCII characters) that you want to search for in web requests,
-  /// the location in requests that you want to search, and other settings.
+  /// Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
   final pulumi.Input<List<ByteMatchSetByteMatchTuple>?>? byteMatchTuples;
-  /// The name or description of the Byte Match Set.
+  /// Name or description of the Byte Match Set.
   final pulumi.Input<String?>? name;
 
   /// Creates a new [ByteMatchSetArgs].
-  /// [byteMatchTuples] Specifies the bytes (typically a string that corresponds
-  /// [name] The name or description of the Byte Match Set.
+  /// [byteMatchTuples] Settings for the bytes (typically a string that corresponds with ASCII characters) to search for in web requests, the location in requests to search, and other settings. See `byteMatchTuples` Block below for details.
+  /// [name] Name or description of the Byte Match Set.
   const ByteMatchSetArgs({
     this.byteMatchTuples,
     this.name,

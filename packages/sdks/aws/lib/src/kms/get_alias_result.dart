@@ -7,7 +7,6 @@ class GetAliasResult {
   final String? arn;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
-  /// Name of the alias
   final String? name;
   final String? region;
   /// ARN pointed to by the alias.
@@ -18,7 +17,7 @@ class GetAliasResult {
   /// Creates a new [GetAliasResult].
   /// [arn] ARN of the key alias.
   /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Name of the alias
+  /// [name] Optional.
   /// [region] Optional.
   /// [targetKeyArn] ARN pointed to by the alias.
   /// [targetKeyId] Key identifier pointed to by the alias.

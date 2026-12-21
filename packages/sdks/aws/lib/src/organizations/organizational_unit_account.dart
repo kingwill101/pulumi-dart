@@ -9,14 +9,14 @@ class OrganizationalUnitAccount {
   final pulumi.Input<String?>? email;
   /// Identifier of the organization unit
   final pulumi.Input<String?>? id;
-  /// The name for the organizational unit
+  /// Name for the organizational unit
   final pulumi.Input<String?>? name;
 
   /// Creates a new [OrganizationalUnitAccount].
   /// [arn] ARN of the organizational unit
   /// [email] Email of the account
   /// [id] Identifier of the organization unit
-  /// [name] The name for the organizational unit
+  /// [name] Name for the organizational unit
   const OrganizationalUnitAccount({
     this.arn,
     this.email,

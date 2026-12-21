@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo {
-  /// A list of strings. The list of segments that the `send-via` `action` uses.
+  /// List of strings. The list of segments that the `send-via` `action` uses.
   final pulumi.Input<List<String>?>? segments;
 
   /// Creates a new [GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo].
-  /// [segments] A list of strings. The list of segments that the `send-via` `action` uses.
+  /// [segments] List of strings. The list of segments that the `send-via` `action` uses.
   const GetCoreNetworkPolicyDocumentSegmentActionWhenSentTo({
     this.segments,
   });

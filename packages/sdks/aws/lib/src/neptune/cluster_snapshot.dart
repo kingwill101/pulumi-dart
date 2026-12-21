@@ -62,7 +62,7 @@ import 'cluster_snapshot_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -70,7 +70,10 @@ import 'cluster_snapshot_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_neptune_clustersnapshot" "example" {
+/// resource "aws_neptune_cluster_snapshot" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   db_cluster_identifier          = exampleAwsNeptuneCluster.id
 ///   db_cluster_snapshot_identifier = "resourcetestsnapshot1234"
 /// }
@@ -97,7 +100,7 @@ import 'cluster_snapshot_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example = new ClusterSnapshot("example", ClusterSnapshotArgs.builder()
-///             .dbClusterIdentifier(exampleAwsNeptuneCluster.id())
+///             .dbClusterIdentifier(exampleAwsNeptuneCluster.get("id"))
 ///             .dbClusterSnapshotIdentifier("resourcetestsnapshot1234")
 ///             .build());
 ///
@@ -122,17 +125,17 @@ import 'cluster_snapshot_state.dart';
 /// $ pulumi import aws:neptune/clusterSnapshot:ClusterSnapshot example my-cluster-snapshot
 /// ```
 class ClusterSnapshot extends pulumi.CustomResource {
-  /// Specifies the allocated storage size in gigabytes (GB).
+  /// Allocated storage size in gigabytes (GB).
   late final pulumi.Output<int> allocatedStorage;
   /// List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
   late final pulumi.Output<List<String>> availabilityZones;
-  /// The DB Cluster Identifier from which to take the snapshot.
+  /// DB Cluster Identifier from which to take the snapshot.
   late final pulumi.Output<String> dbClusterIdentifier;
   /// ARN for the DB Cluster Snapshot.
   late final pulumi.Output<String> dbClusterSnapshotArn;
-  /// The Identifier for the snapshot.
+  /// Identifier for the snapshot.
   late final pulumi.Output<String> dbClusterSnapshotIdentifier;
-  /// Specifies the name of the database engine.
+  /// Name of the database engine.
   late final pulumi.Output<String> engine;
   /// Version of the database engine for this DB cluster snapshot.
   late final pulumi.Output<String> engineVersion;
@@ -144,13 +147,15 @@ class ClusterSnapshot extends pulumi.CustomResource {
   late final pulumi.Output<int> port;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+  /// Type of the DB cluster snapshot.
   late final pulumi.Output<String> snapshotType;
+  /// DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
   late final pulumi.Output<String> sourceDbClusterSnapshotArn;
-  /// The status of this DB Cluster Snapshot.
+  /// Status of this DB Cluster Snapshot.
   late final pulumi.Output<String> status;
-  /// Specifies whether the DB cluster snapshot is encrypted.
+  /// Whether the DB cluster snapshot is encrypted.
   late final pulumi.Output<bool> storageEncrypted;
-  /// The VPC ID associated with the DB cluster snapshot.
+  /// VPC ID associated with the DB cluster snapshot.
   late final pulumi.Output<String> vpcId;
 
   /// Creates a new [ClusterSnapshot].
@@ -165,7 +170,7 @@ class ClusterSnapshot extends pulumi.CustomResource {
           'aws:neptune/clusterSnapshot:ClusterSnapshot',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     availabilityZones = registerOutput<List<String>>('availabilityZones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });

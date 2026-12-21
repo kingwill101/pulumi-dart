@@ -8,13 +8,13 @@ class GetCoreNetworkNetworkFunctionGroup {
   final pulumi.Input<List<String>> edgeLocations;
   /// Name of the core network segment.
   final pulumi.Input<String> name;
-  /// Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+  /// Segments associated with the network function group. See `network_function_groups.segments` Block for details.
   final pulumi.Input<List<GetCoreNetworkNetworkFunctionGroupSegment>> segments;
 
   /// Creates a new [GetCoreNetworkNetworkFunctionGroup].
   /// [edgeLocations] AWS regions where the edges are located.
   /// [name] Name of the core network segment.
-  /// [segments] Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+  /// [segments] Segments associated with the network function group. See `network_function_groups.segments` Block for details.
   const GetCoreNetworkNetworkFunctionGroup({
     required this.edgeLocations,
     required this.name,

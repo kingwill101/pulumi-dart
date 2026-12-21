@@ -4,7 +4,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering NetworkInterfaceAttachment resources.
 class NetworkInterfaceAttachmentState {
-  /// The ENI Attachment ID.
+  /// ENI Attachment ID.
   final pulumi.Input<String?>? attachmentId;
   /// Network interface index (int).
   final pulumi.Input<int?>? deviceIndex;
@@ -16,17 +16,17 @@ class NetworkInterfaceAttachmentState {
   final pulumi.Input<String?>? networkInterfaceId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// The status of the Network Interface Attachment.
+  /// Status of the Network Interface Attachment.
   final pulumi.Input<String?>? status;
 
   /// Creates a new [NetworkInterfaceAttachmentState].
-  /// [attachmentId] The ENI Attachment ID.
+  /// [attachmentId] ENI Attachment ID.
   /// [deviceIndex] Network interface index (int).
   /// [instanceId] Instance ID to attach.
   /// [networkCardIndex] Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.
   /// [networkInterfaceId] ENI ID to attach.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [status] The status of the Network Interface Attachment.
+  /// [status] Status of the Network Interface Attachment.
   const NetworkInterfaceAttachmentState({
     this.attachmentId,
     this.deviceIndex,

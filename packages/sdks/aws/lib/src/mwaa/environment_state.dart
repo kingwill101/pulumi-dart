@@ -9,7 +9,7 @@ import 'environment_network_configuration.dart';
 class EnvironmentState {
   /// Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
   final pulumi.Input<Map<String, String>?>? airflowConfigurationOptions;
-  /// Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+  /// Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
   final pulumi.Input<String?>? airflowVersion;
   /// ARN of the MWAA Environment.
   final pulumi.Input<String?>? arn;
@@ -82,7 +82,7 @@ class EnvironmentState {
 
   /// Creates a new [EnvironmentState].
   /// [airflowConfigurationOptions] Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
-  /// [airflowVersion] Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+  /// [airflowVersion] Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
   /// [arn] ARN of the MWAA Environment.
   /// [createdAt] Date and time the environment was last updated.
   /// [dagS3Path] Relative path to the DAG folder on your Amazon S3 storage bucket. For example, dags. For more information, see [Importing DAGs on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import.html).

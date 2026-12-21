@@ -8,7 +8,7 @@ class PlanWorkflow {
   final pulumi.Input<List<PlanWorkflowStep>?>? steps;
   /// Description of the workflow.
   final pulumi.Input<String?>? workflowDescription;
-  /// Action to perform. Valid values: `activate`, `deactivate`.
+  /// Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
   final pulumi.Input<String> workflowTargetAction;
   /// Target region for the workflow.
   final pulumi.Input<String?>? workflowTargetRegion;
@@ -16,7 +16,7 @@ class PlanWorkflow {
   /// Creates a new [PlanWorkflow].
   /// [steps] Steps in the workflow. See `workflow.step` Block for details.
   /// [workflowDescription] Description of the workflow.
-  /// [workflowTargetAction] Action to perform. Valid values: `activate`, `deactivate`.
+  /// [workflowTargetAction] Action to perform. Valid values: `activate`, `deactivate`, `postRecovery`.
   /// [workflowTargetRegion] Target region for the workflow.
   const PlanWorkflow({
     this.steps,

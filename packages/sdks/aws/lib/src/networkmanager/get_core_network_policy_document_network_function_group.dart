@@ -5,15 +5,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class GetCoreNetworkPolicyDocumentNetworkFunctionGroup {
   /// Optional description of the network function group.
   final pulumi.Input<String?>? description;
-  /// This identifies the network function group container.
+  /// Name of the network function group container.
   final pulumi.Input<String> name;
-  /// This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+  /// Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
   final pulumi.Input<bool> requireAttachmentAcceptance;
 
   /// Creates a new [GetCoreNetworkPolicyDocumentNetworkFunctionGroup].
   /// [description] Optional description of the network function group.
-  /// [name] This identifies the network function group container.
-  /// [requireAttachmentAcceptance] This will be either `true`, that attachment acceptance is required, or `false`, that it is not required.
+  /// [name] Name of the network function group container.
+  /// [requireAttachmentAcceptance] Whether attachment acceptance is required. Either `true`, that attachment acceptance is required, or `false`, that it is not required.
   const GetCoreNetworkPolicyDocumentNetworkFunctionGroup({
     this.description,
     required this.name,

@@ -7,7 +7,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_opensearch_domain_policy_domain_policy_args_doc}
 class DomainPolicyArgs {
-  /// IAM policy document specifying the access policies for the domain
+  /// IAM policy document specifying the access policies for the domain.
   final pulumi.Input<String> accessPolicies;
   /// Name of the domain.
   final pulumi.Input<String> domainName;
@@ -15,7 +15,7 @@ class DomainPolicyArgs {
   final pulumi.Input<String?>? region;
 
   /// Creates a new [DomainPolicyArgs].
-  /// [accessPolicies] IAM policy document specifying the access policies for the domain
+  /// [accessPolicies] IAM policy document specifying the access policies for the domain.
   /// [domainName] Name of the domain.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const DomainPolicyArgs({

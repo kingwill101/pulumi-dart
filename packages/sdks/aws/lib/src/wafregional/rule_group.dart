@@ -104,7 +104,7 @@ import 'rule_group_state.dart';
 /// 						Type: pulumi.String("COUNT"),
 /// 					},
 /// 					Priority: pulumi.Int(50),
-/// 					RuleId:   example.ID().ToIDOutput().ToStringOutput(),
+/// 					RuleId:   example.ID(),
 /// 				},
 /// 			},
 /// 			Name:       pulumi.String("example"),
@@ -118,7 +118,7 @@ import 'rule_group_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -127,12 +127,18 @@ import 'rule_group_state.dart';
 /// }
 ///
 /// resource "aws_wafregional_rule" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "example"
 ///   metric_name = "example"
 /// }
-/// resource "aws_wafregional_rulegroup" "example" {
-///   activated_rules {
-///     action = {
+/// resource "aws_wafregional_rule_group" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   activated_rule {
+///     action {
 ///       type = "COUNT"
 ///     }
 ///     priority = 50
@@ -216,19 +222,19 @@ import 'rule_group_state.dart';
 /// $ pulumi import aws:wafregional/ruleGroup:RuleGroup example a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc
 /// ```
 class RuleGroup extends pulumi.CustomResource {
-  /// A list of activated rules, see below
+  /// List of activated rules. See `activatedRule` Block below for details.
   late final pulumi.Output<List<RuleGroupActivatedRule>?> activatedRules;
-  /// The ARN of the WAF Regional Rule Group.
+  /// ARN of the WAF Regional Rule Group.
   late final pulumi.Output<String> arn;
-  /// A friendly name for the metrics from the rule group
+  /// Friendly name for the metrics from the rule group.
   late final pulumi.Output<String> metricName;
-  /// A friendly name of the rule group
+  /// Friendly name of the rule group.
   late final pulumi.Output<String> name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [RuleGroup].
@@ -243,7 +249,7 @@ class RuleGroup extends pulumi.CustomResource {
           'aws:wafregional/ruleGroup:RuleGroup',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     activatedRules = registerOutput<List<RuleGroupActivatedRule>?>('activatedRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleGroupActivatedRule>(guardedValue, (value) => RuleGroupActivatedRule.fromMap((value as Map).cast<String, dynamic>())); });
     arn = registerOutput<String>('arn');

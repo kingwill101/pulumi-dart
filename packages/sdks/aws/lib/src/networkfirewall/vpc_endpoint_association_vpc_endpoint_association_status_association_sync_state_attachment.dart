@@ -3,18 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment {
-  /// The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+  /// Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
   final pulumi.Input<String> endpointId;
+  /// Current status of the VPC endpoint association attachment.
   final pulumi.Input<String> status;
+  /// Message providing additional information about the current status of the attachment.
   final pulumi.Input<String> statusMessage;
-  /// The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+  /// Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
   final pulumi.Input<String> subnetId;
 
   /// Creates a new [VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment].
-  /// [endpointId] The identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
-  /// [status] Required.
-  /// [statusMessage] Required.
-  /// [subnetId] The unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
+  /// [endpointId] Identifier of the VPC endpoint that AWS Network Firewall has instantiated in the subnet. You use this to identify the firewall endpoint in the VPC route tables, when you redirect the VPC traffic through the endpoint.
+  /// [status] Current status of the VPC endpoint association attachment.
+  /// [statusMessage] Message providing additional information about the current status of the attachment.
+  /// [subnetId] Unique identifier of the subnet that you've specified to be used for a VPC Endpoint Association endpoint.
   const VpcEndpointAssociationVpcEndpointAssociationStatusAssociationSyncStateAttachment({
     required this.endpointId,
     required this.status,

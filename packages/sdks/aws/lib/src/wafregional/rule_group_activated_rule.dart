@@ -4,19 +4,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'rule_group_activated_rule_action.dart';
 
 class RuleGroupActivatedRule {
-  /// Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
+  /// Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
   final pulumi.Input<RuleGroupActivatedRuleAction> action;
-  /// Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+  /// Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
   final pulumi.Input<int> priority;
-  /// The ID of a rule
+  /// ID of a rule.
   final pulumi.Input<String> ruleId;
+  /// Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
   final pulumi.Input<String?>? type;
 
   /// Creates a new [RuleGroupActivatedRule].
-  /// [action] Specifies the action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule.
-  /// [priority] Specifies the order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
-  /// [ruleId] The ID of a rule
-  /// [type] Optional.
+  /// [action] Action that CloudFront or AWS WAF takes when a web request matches the conditions in the rule. See `action` Block below for details.
+  /// [priority] Order in which the rules are evaluated. Rules with a lower value are evaluated before rules with a higher value.
+  /// [ruleId] ID of a rule.
+  /// [type] Rule type, either `REGULAR`, `RATE_BASED`, or `GROUP`. Defaults to `REGULAR`.
   const RuleGroupActivatedRule({
     required this.action,
     required this.priority,

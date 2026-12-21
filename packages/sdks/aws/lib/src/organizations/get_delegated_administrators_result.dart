@@ -5,14 +5,14 @@ import 'get_delegated_administrators_delegated_administrator.dart';
 
 /// Result data returned by getDelegatedAdministrators.
 class GetDelegatedAdministratorsResult {
-  /// The list of delegated administrators in your organization, which have the following attributes:
+  /// List of delegated administrators in your organization, which have the following attributes:
   final List<GetDelegatedAdministratorsDelegatedAdministrator>? delegatedAdministrators;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
   final String? servicePrincipal;
 
   /// Creates a new [GetDelegatedAdministratorsResult].
-  /// [delegatedAdministrators] The list of delegated administrators in your organization, which have the following attributes:
+  /// [delegatedAdministrators] List of delegated administrators in your organization, which have the following attributes:
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [servicePrincipal] Optional.
   const GetDelegatedAdministratorsResult({

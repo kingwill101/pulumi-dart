@@ -60,13 +60,11 @@ class DomainState {
   final pulumi.Input<String?>? endpoint;
   /// V2 domain endpoint that works with both IPv4 and IPv6 addresses, used to submit index, search, and data upload requests.
   final pulumi.Input<String?>? endpointV2;
-  /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-  /// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-  /// Defaults to the lastest version of OpenSearch.
+  /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
   final pulumi.Input<String?>? engineVersion;
   /// Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
   final pulumi.Input<DomainIdentityCenterOptions?>? identityCenterOptions;
-  /// The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+  /// IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
   final pulumi.Input<String?>? ipAddressType;
   /// Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
   final pulumi.Input<List<DomainLogPublishingOption>?>? logPublishingOptions;
@@ -107,9 +105,9 @@ class DomainState {
   /// [encryptAtRest] Configuration block for encrypt at rest options. Only available for [certain instance types](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html). Detailed below.
   /// [endpoint] Domain-specific endpoint used to submit index, search, and data upload requests.
   /// [endpointV2] V2 domain endpoint that works with both IPv4 and IPv6 addresses, used to submit index, search, and data upload requests.
-  /// [engineVersion] Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
+  /// [engineVersion] Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
   /// [identityCenterOptions] Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
-  /// [ipAddressType] The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+  /// [ipAddressType] IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
   /// [logPublishingOptions] Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
   /// [nodeToNodeEncryption] Configuration block for node-to-node encryption options. Detailed below.
   /// [offPeakWindowOptions] Configuration to add Off Peak update options. ([documentation](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html)). Detailed below.

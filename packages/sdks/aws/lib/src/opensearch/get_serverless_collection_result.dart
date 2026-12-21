@@ -13,19 +13,20 @@ class GetServerlessCollectionResult {
   final String? dashboardEndpoint;
   /// Description of the collection.
   final String? description;
-  /// A failure code associated with the collection.
+  /// Failure code associated with the collection.
   final String? failureCode;
+  /// Failure message associated with the collection.
   final String? failureMessage;
   final String? id;
-  /// The ARN of the Amazon Web Services KMS key used to encrypt the collection.
+  /// ARN of the Amazon Web Services KMS key used to encrypt the collection.
   final String? kmsKeyArn;
   /// Date the Collection was last modified.
   final String? lastModifiedDate;
   final String? name;
   final String? region;
-  /// Indicates whether standby replicas should be used for a collection.
+  /// Whether standby replicas should be used for a collection.
   final String? standbyReplicas;
-  /// A map of tags to assign to the collection.
+  /// Map of tags assigned to the collection.
   final Map<String, String>? tags;
   /// Type of collection.
   final String? type;
@@ -36,15 +37,15 @@ class GetServerlessCollectionResult {
   /// [createdDate] Date the Collection was created.
   /// [dashboardEndpoint] Collection-specific endpoint used to access OpenSearch Dashboards.
   /// [description] Description of the collection.
-  /// [failureCode] A failure code associated with the collection.
-  /// [failureMessage] Optional.
+  /// [failureCode] Failure code associated with the collection.
+  /// [failureMessage] Failure message associated with the collection.
   /// [id] Optional.
-  /// [kmsKeyArn] The ARN of the Amazon Web Services KMS key used to encrypt the collection.
+  /// [kmsKeyArn] ARN of the Amazon Web Services KMS key used to encrypt the collection.
   /// [lastModifiedDate] Date the Collection was last modified.
   /// [name] Optional.
   /// [region] Optional.
-  /// [standbyReplicas] Indicates whether standby replicas should be used for a collection.
-  /// [tags] A map of tags to assign to the collection.
+  /// [standbyReplicas] Whether standby replicas should be used for a collection.
+  /// [tags] Map of tags assigned to the collection.
   /// [type] Type of collection.
   const GetServerlessCollectionResult({
     this.arn,

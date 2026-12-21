@@ -15,6 +15,8 @@ class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig {
   final pulumi.Input<int?>? timeoutMinutes;
   /// Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
   final pulumi.Input<PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful?>? ungraceful;
+  /// Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+  final pulumi.Input<String?>? waitElbTargetGroupHealthy;
 
   /// Creates a new [PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig].
   /// [asgs] Auto Scaling group configuration. See `asg` Block for details.
@@ -22,12 +24,14 @@ class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig {
   /// [targetPercent] Target capacity percentage.
   /// [timeoutMinutes] Timeout in minutes.
   /// [ungraceful] Ungraceful behavior configuration. See `workflow.step.ec2_asg_capacity_increase_config.ungraceful` Block for details.
+  /// [waitElbTargetGroupHealthy] Whether the step waits for instances to be healthy in the Auto Scaling group's ELB target groups before completing. Valid values: `enabled`, `disabled`.
   const PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig({
     this.asgs,
     required this.capacityMonitoringApproach,
     this.targetPercent,
     this.timeoutMinutes,
     this.ungraceful,
+    this.waitElbTargetGroupHealthy,
   });
 
   Map<String, dynamic> toMap() {
@@ -37,6 +41,7 @@ class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig {
       'targetPercent': ?targetPercent,
       'timeoutMinutes': ?timeoutMinutes,
       'ungraceful': ?pulumi.Input.mapOptionalInputValue<PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful, Map<String, dynamic>>(ungraceful, (value) => value.toMap()),
+      'waitElbTargetGroupHealthy': ?waitElbTargetGroupHealthy,
     };
   }
 
@@ -47,6 +52,7 @@ class PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfig {
       targetPercent: (() { final guardedValue = map['targetPercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       timeoutMinutes: (() { final guardedValue = map['timeoutMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       ungraceful: (() { final guardedValue = map['ungraceful']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigUngraceful.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+      waitElbTargetGroupHealthy: (() { final guardedValue = map['waitElbTargetGroupHealthy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
     );
   }
 }

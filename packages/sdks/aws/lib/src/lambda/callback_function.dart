@@ -1,5 +1,6 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'callback_function_args.dart';
+import 'function_accelerator_config.dart';
 import 'function_capacity_provider_config.dart';
 import 'function_dead_letter_config.dart';
 import 'function_durable_config.dart';
@@ -273,6 +274,8 @@ import 'function_vpc_config.dart';
 /// {{% /example %}}
 /// {{% /examples %}}
 class CallbackFunction extends pulumi.CustomResource {
+  /// Configuration block for accelerator (GPU) resource requirements. Requires a `capacityProviderConfig` that points to an accelerator (GPU) Capacity Provider. Adding or removing `acceleratorConfig` forces a new function; modifying `acceleratorMemorySize` on an existing function is updated in place. See below.
+  late final pulumi.Output<FunctionAcceleratorConfig?> acceleratorConfig;
   /// Instruction set architecture for your Lambda function. Valid values are `["x8664"]` and `["arm64"]`. Default is `["x8664"]`. Removing this attribute, function's architecture stays the same.
   late final pulumi.Output<List<String>?> architectures;
   /// ARN identifying your Lambda Function.
@@ -305,7 +308,7 @@ class CallbackFunction extends pulumi.CustomResource {
   late final pulumi.Output<String?> imageUri;
   /// ARN to be used for invoking Lambda Function from API Gateway - to be used in `aws.apigateway.Integration`'s `uri`.
   late final pulumi.Output<String?> invokeArn;
-  /// ARN of the KMS key used to encrypt environment variables. If not provided when environment variables are in use, AWS Lambda uses a default service key. If provided when environment variables are not in use, the AWS Lambda API does not save this configuration.
+  /// ARN of the KMS key used to encrypt environment variables. If not configured, Lambda uses an AWS owned key or an AWS managed key.
   late final pulumi.Output<String?> kmsKeyArn;
   /// Date this resource was last modified.
   late final pulumi.Output<String?> lastModified;
@@ -371,11 +374,11 @@ class CallbackFunction extends pulumi.CustomResource {
   late final pulumi.Output<Map<String, String>?> tagsAll;
   /// Configuration block for Tenancy. See below.
   late final pulumi.Output<FunctionTenancyConfig?> tenancyConfig;
-  /// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 900.
+  /// Amount of time your Lambda Function has to run in seconds. Defaults to 3. Valid between 1 and 5400. The maximum depends on the invocation type and form factor: up to 1800 (30 minutes) for Event Functions that run on demand, and up to 5400 (90 minutes) for asynchronous and event source mapping invocations on Lambda Managed Instances.
   late final pulumi.Output<int?> timeout;
   /// Configuration block for X-Ray tracing. See below.
   late final pulumi.Output<FunctionTracingConfig?> tracingConfig;
-  /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 5 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
+  /// Whether to apply resource level timeout values while retrying eventually consistent API operations. By default the provider uses a 10 minute timeout to allow for propagation in the Lambda service. When set to `true`, this default value is replaced with the configurable resource timeouts. Increased timeout values may be useful in highly active accounts, or regions where propagation delays are inconsistent.
   late final pulumi.Output<bool?> useResourceTimeoutForPropagation;
   /// Latest published version of your Lambda Function.
   late final pulumi.Output<String?> version;
@@ -394,8 +397,9 @@ class CallbackFunction extends pulumi.CustomResource {
           'aws:lambda/callbackFunction:CallbackFunction',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
+    acceleratorConfig = registerOutput<FunctionAcceleratorConfig?>('acceleratorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionAcceleratorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     architectures = registerOutput<List<String>?>('architectures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     arn = registerOutput<String?>('arn');
     capacityProviderConfig = registerOutput<FunctionCapacityProviderConfig?>('capacityProviderConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionCapacityProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
@@ -460,6 +464,7 @@ class CallbackFunction extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
+    acceleratorConfig = registerOutput<FunctionAcceleratorConfig?>('acceleratorConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionAcceleratorConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     architectures = registerOutput<List<String>?>('architectures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     arn = registerOutput<String?>('arn');
     capacityProviderConfig = registerOutput<FunctionCapacityProviderConfig?>('capacityProviderConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionCapacityProviderConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });

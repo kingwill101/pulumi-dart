@@ -3,10 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetCloudAutonomousVmClusterMaintenanceWindowMonth {
+  /// Name of the month.
   final pulumi.Input<String> name;
 
   /// Creates a new [GetCloudAutonomousVmClusterMaintenanceWindowMonth].
-  /// [name] Required.
+  /// [name] Name of the month.
   const GetCloudAutonomousVmClusterMaintenanceWindowMonth({
     required this.name,
   });

@@ -3,10 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride {
+  /// Action that changes the rule group from `DROP` to `ALERT`.
   final pulumi.Input<String> action;
 
   /// Creates a new [GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride].
-  /// [action] Required.
+  /// [action] Action that changes the rule group from `DROP` to `ALERT`.
   const GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride({
     required this.action,
   });

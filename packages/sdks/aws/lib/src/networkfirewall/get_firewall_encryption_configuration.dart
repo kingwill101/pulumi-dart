@@ -3,14 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetFirewallEncryptionConfiguration {
-  /// The ID of the KMS customer managed key.
+  /// ID of the KMS customer managed key.
   final pulumi.Input<String> keyId;
-  /// The type of the KMS key use by the firewall.
+  /// Type of the KMS key used by the firewall.
   final pulumi.Input<String> type;
 
   /// Creates a new [GetFirewallEncryptionConfiguration].
-  /// [keyId] The ID of the KMS customer managed key.
-  /// [type] The type of the KMS key use by the firewall.
+  /// [keyId] ID of the KMS customer managed key.
+  /// [type] Type of the KMS key used by the firewall.
   const GetFirewallEncryptionConfiguration({
     required this.keyId,
     required this.type,

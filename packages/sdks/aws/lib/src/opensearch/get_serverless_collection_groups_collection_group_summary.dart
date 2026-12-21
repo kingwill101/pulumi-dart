@@ -16,7 +16,7 @@ class GetServerlessCollectionGroupsCollectionGroupSummary {
   final pulumi.Input<String> name;
   /// Number of collections currently associated with the collection group.
   final pulumi.Input<int> numberOfCollections;
-  /// Indicates whether standby replicas are used for collections in the group.
+  /// Whether standby replicas are used for collections in the group.
   final pulumi.Input<String> standbyReplicas;
 
   /// Creates a new [GetServerlessCollectionGroupsCollectionGroupSummary].
@@ -26,7 +26,7 @@ class GetServerlessCollectionGroupsCollectionGroupSummary {
   /// [id] Unique identifier for the collection group.
   /// [name] Name of the collection group.
   /// [numberOfCollections] Number of collections currently associated with the collection group.
-  /// [standbyReplicas] Indicates whether standby replicas are used for collections in the group.
+  /// [standbyReplicas] Whether standby replicas are used for collections in the group.
   const GetServerlessCollectionGroupsCollectionGroupSummary({
     required this.arn,
     required this.capacityLimits,

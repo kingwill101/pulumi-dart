@@ -8,14 +8,14 @@ import 'sql_injection_match_set_sql_injection_match_tuple.dart';
 /// {@endtemplate}
 /// {@macro pulumi_waf_sql_injection_match_set_sql_injection_match_set_args_doc}
 class SqlInjectionMatchSetArgs {
-  /// The name or description of the SQL Injection Match Set.
+  /// Name or description of the SQL Injection Match Set.
   final pulumi.Input<String?>? name;
-  /// The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+  /// Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
   final pulumi.Input<List<SqlInjectionMatchSetSqlInjectionMatchTuple>?>? sqlInjectionMatchTuples;
 
   /// Creates a new [SqlInjectionMatchSetArgs].
-  /// [name] The name or description of the SQL Injection Match Set.
-  /// [sqlInjectionMatchTuples] The parts of web requests that you want AWS WAF to inspect for malicious SQL code and, if you want AWS WAF to inspect a header, the name of the header.
+  /// [name] Name or description of the SQL Injection Match Set.
+  /// [sqlInjectionMatchTuples] Parts of web requests for AWS WAF to inspect for malicious SQL code and, if AWS WAF inspects a header, the name of the header. See `sqlInjectionMatchTuples` Block below for details.
   const SqlInjectionMatchSetArgs({
     this.name,
     this.sqlInjectionMatchTuples,

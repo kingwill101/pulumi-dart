@@ -154,7 +154,7 @@ import 'monitor_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -163,17 +163,23 @@ import 'monitor_timeouts.dart';
 /// }
 ///
 /// resource "aws_ec2_vpc" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block = "10.0.0.0/16"
 ///   tags = {
 ///     "Name" = "example"
 ///   }
 /// }
 /// resource "aws_networkflowmonitor_monitor" "example" {
-///   local_resources {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   local_resource {
 ///     type       = "AWS::EC2::VPC"
 ///     identifier = aws_ec2_vpc.example.arn
 ///   }
-///   remote_resources {
+///   remote_resource {
 ///     type       = "AWS::EC2::VPC"
 ///     identifier = aws_ec2_vpc.example.arn
 ///   }
@@ -224,7 +230,7 @@ import 'monitor_timeouts.dart';
 ///                 .identifier(example.arn())
 ///                 .build())
 ///             .monitorName("example-monitor")
-///             .scopeArn(exampleAwsNetworkflowmonitorScope.scopeArn())
+///             .scopeArn(exampleAwsNetworkflowmonitorScope.get("scopeArn"))
 ///             .tags(Map.of("Name", "example"))
 ///             .build());
 ///
@@ -264,23 +270,23 @@ import 'monitor_timeouts.dart';
 /// $ pulumi import aws:networkflowmonitor/monitor:Monitor example example-monitor
 /// ```
 class Monitor extends pulumi.CustomResource {
-  /// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+  /// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
   late final pulumi.Output<List<MonitorLocalResource>> localResources;
   /// ARN of the monitor.
   late final pulumi.Output<String> monitorArn;
-  /// The name of the monitor. Cannot be changed after creation.
+  /// Name of the monitor. Cannot be changed after creation.
   late final pulumi.Output<String> monitorName;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+  /// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
   late final pulumi.Output<List<MonitorRemoteResource>?> remoteResources;
   /// ARN of the scope for the monitor. Cannot be changed after creation.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> scopeArn;
-  /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<MonitorTimeouts?> timeouts;
 
@@ -296,7 +302,7 @@ class Monitor extends pulumi.CustomResource {
           'aws:networkflowmonitor/monitor:Monitor',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     localResources = registerOutput<List<MonitorLocalResource>>('localResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorLocalResource>(guardedValue, (value) => MonitorLocalResource.fromMap((value as Map).cast<String, dynamic>())); });
     monitorArn = registerOutput<String>('monitorArn');

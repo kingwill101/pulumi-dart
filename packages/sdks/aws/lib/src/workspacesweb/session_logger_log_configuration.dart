@@ -4,11 +4,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'session_logger_log_configuration_s3.dart';
 
 class SessionLoggerLogConfiguration {
-  /// Configuration block for S3 log delivery. See S3 Configuration below.
+  /// Configuration block for S3 log delivery. See `s3` Block below.
   final pulumi.Input<SessionLoggerLogConfigurationS3?>? s3;
 
   /// Creates a new [SessionLoggerLogConfiguration].
-  /// [s3] Configuration block for S3 log delivery. See S3 Configuration below.
+  /// [s3] Configuration block for S3 log delivery. See `s3` Block below.
   const SessionLoggerLogConfiguration({
     this.s3,
   });

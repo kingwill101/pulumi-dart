@@ -49,13 +49,11 @@ class DomainArgs {
   final pulumi.Input<DomainEbsOptions?>? ebsOptions;
   /// Configuration block for encrypt at rest options. Only available for [certain instance types](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html). Detailed below.
   final pulumi.Input<DomainEncryptAtRest?>? encryptAtRest;
-  /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
-  /// See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains).
-  /// Defaults to the lastest version of OpenSearch.
+  /// Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
   final pulumi.Input<String?>? engineVersion;
   /// Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
   final pulumi.Input<DomainIdentityCenterOptions?>? identityCenterOptions;
-  /// The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+  /// IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
   final pulumi.Input<String?>? ipAddressType;
   /// Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
   final pulumi.Input<List<DomainLogPublishingOption>?>? logPublishingOptions;
@@ -87,9 +85,9 @@ class DomainArgs {
   /// [domainName] Name of the domain.
   /// [ebsOptions] Configuration block for EBS related options, may be required based on chosen [instance size](https://aws.amazon.com/opensearch-service/pricing/). Detailed below.
   /// [encryptAtRest] Configuration block for encrypt at rest options. Only available for [certain instance types](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html). Detailed below.
-  /// [engineVersion] Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`.
+  /// [engineVersion] Either `Elasticsearch_X.Y` or `OpenSearch_X.Y` to specify the engine version for the Amazon OpenSearch Service domain. For example, `OpenSearch_1.0` or `Elasticsearch_7.9`. See [Creating and managing Amazon OpenSearch Service domains](http://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomains). Defaults to the latest version of OpenSearch.
   /// [identityCenterOptions] Configuration block for enabling and managing IAM Identity Center integration within a domain. Detailed below.
-  /// [ipAddressType] The IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
+  /// [ipAddressType] IP address type for the endpoint. Valid values are `ipv4` and `dualstack`.
   /// [logPublishingOptions] Configuration block for publishing slow and application logs to CloudWatch Logs. This block can be declared multiple times, for each log_type, within the same resource. Detailed below.
   /// [nodeToNodeEncryption] Configuration block for node-to-node encryption options. Detailed below.
   /// [offPeakWindowOptions] Configuration to add Off Peak update options. ([documentation](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/off-peak.html)). Detailed below.

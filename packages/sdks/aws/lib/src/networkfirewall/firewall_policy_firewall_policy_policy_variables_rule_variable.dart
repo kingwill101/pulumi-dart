@@ -4,14 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'firewall_policy_firewall_policy_policy_variables_rule_variable_ip_set.dart';
 
 class FirewallPolicyFirewallPolicyPolicyVariablesRuleVariable {
-  /// A configuration block that defines a set of IP addresses. See IP Set below for details.
+  /// Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
   final pulumi.Input<FirewallPolicyFirewallPolicyPolicyVariablesRuleVariableIpSet> ipSet;
-  /// An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+  /// Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
   final pulumi.Input<String> key;
 
   /// Creates a new [FirewallPolicyFirewallPolicyPolicyVariablesRuleVariable].
-  /// [ipSet] A configuration block that defines a set of IP addresses. See IP Set below for details.
-  /// [key] An alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
+  /// [ipSet] Configuration block that defines a set of IP addresses. See `ipSet` Block below for details.
+  /// [key] Alphanumeric string to identify the `ipSet`. Valid values: `HOME_NET`
   const FirewallPolicyFirewallPolicyPolicyVariablesRuleVariable({
     required this.ipSet,
     required this.key,

@@ -66,7 +66,7 @@ import 'cluster_endpoint_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -74,7 +74,10 @@ import 'cluster_endpoint_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_neptune_clusterendpoint" "example" {
+/// resource "aws_neptune_cluster_endpoint" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cluster_identifier          = test.clusterIdentifier
 ///   cluster_endpoint_identifier = "example"
 ///   endpoint_type               = "READER"
@@ -102,7 +105,7 @@ import 'cluster_endpoint_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example = new ClusterEndpoint("example", ClusterEndpointArgs.builder()
-///             .clusterIdentifier(test.clusterIdentifier())
+///             .clusterIdentifier(test.get("clusterIdentifier"))
 ///             .clusterEndpointIdentifier("example")
 ///             .endpointType("READER")
 ///             .build());
@@ -131,13 +134,13 @@ import 'cluster_endpoint_state.dart';
 class ClusterEndpoint extends pulumi.CustomResource {
   /// Neptune Cluster Endpoint ARN.
   late final pulumi.Output<String> arn;
-  /// The identifier of the endpoint.
+  /// Identifier of the endpoint.
   late final pulumi.Output<String> clusterEndpointIdentifier;
-  /// The DB cluster identifier of the DB cluster associated with the endpoint.
+  /// DB cluster identifier of the DB cluster associated with the endpoint.
   late final pulumi.Output<String> clusterIdentifier;
-  /// The DNS address of the endpoint.
+  /// DNS address of the endpoint.
   late final pulumi.Output<String> endpoint;
-  /// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+  /// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
   late final pulumi.Output<String> endpointType;
   /// List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
   late final pulumi.Output<List<String>?> excludedMembers;
@@ -145,9 +148,9 @@ class ClusterEndpoint extends pulumi.CustomResource {
   late final pulumi.Output<String> region;
   /// List of DB instance identifiers that are part of the custom endpoint group.
   late final pulumi.Output<List<String>?> staticMembers;
-  /// A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [ClusterEndpoint].
@@ -162,7 +165,7 @@ class ClusterEndpoint extends pulumi.CustomResource {
           'aws:neptune/clusterEndpoint:ClusterEndpoint',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     clusterEndpointIdentifier = registerOutput<String>('clusterEndpointIdentifier');

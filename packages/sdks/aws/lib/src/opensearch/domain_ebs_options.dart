@@ -7,9 +7,9 @@ class DomainEbsOptions {
   final pulumi.Input<bool> ebsEnabled;
   /// Baseline input/output (I/O) performance of EBS volumes attached to data nodes. Applicable only for the GP3 and Provisioned IOPS EBS volume types.
   final pulumi.Input<int?>? iops;
-  /// Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
+  /// Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
   final pulumi.Input<int?>? throughput;
-  /// Size of EBS volumes attached to data nodes (in GiB).
+  /// Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
   final pulumi.Input<int?>? volumeSize;
   /// Type of EBS volumes attached to data nodes.
   final pulumi.Input<String?>? volumeType;
@@ -17,8 +17,8 @@ class DomainEbsOptions {
   /// Creates a new [DomainEbsOptions].
   /// [ebsEnabled] Whether EBS volumes are attached to data nodes in the domain.
   /// [iops] Baseline input/output (I/O) performance of EBS volumes attached to data nodes. Applicable only for the GP3 and Provisioned IOPS EBS volume types.
-  /// [throughput] Specifies the throughput (in MiB/s) of the EBS volumes attached to data nodes. Applicable only for the gp3 volume type.
-  /// [volumeSize] Size of EBS volumes attached to data nodes (in GiB).
+  /// [throughput] Throughput (in MiB/s) of the EBS volumes attached to data nodes. Required if `volumeType` is set to `gp3`. Applicable only for the gp3 volume type.
+  /// [volumeSize] Size of EBS volumes attached to data nodes (in GiB). Required if `ebsEnabled` is set to `true`.
   /// [volumeType] Type of EBS volumes attached to data nodes.
   const DomainEbsOptions({
     required this.ebsEnabled,

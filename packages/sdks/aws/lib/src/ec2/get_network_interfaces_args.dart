@@ -12,14 +12,13 @@ class GetNetworkInterfacesArgs {
   final pulumi.Input<List<GetNetworkInterfacesFilter>?>? filters;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// Map of tags, each pair of which must exactly match
-  /// a pair on the desired network interfaces.
+  /// Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [GetNetworkInterfacesArgs].
   /// [filters] Custom filter block as described below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags, each pair of which must exactly match
+  /// [tags] Map of tags, each pair of which must exactly match a pair on the desired network interfaces.
   const GetNetworkInterfacesArgs({
     this.filters,
     this.region,

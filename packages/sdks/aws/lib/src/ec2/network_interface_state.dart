@@ -9,13 +9,13 @@ import 'network_interface_ena_srd_specification.dart';
 class NetworkInterfaceState {
   /// ARN of the network interface.
   final pulumi.Input<String?>? arn;
-  /// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+  /// Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
   final pulumi.Input<List<NetworkInterfaceAttachment>?>? attachments;
-  /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+  /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
   final pulumi.Input<NetworkInterfaceConnectionTrackingSpecification?>? connectionTrackingSpecification;
   /// Description for the network interface.
   final pulumi.Input<String?>? description;
-  /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+  /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
   final pulumi.Input<NetworkInterfaceEnaSrdSpecification?>? enaSrdSpecification;
   /// Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
   final pulumi.Input<bool?>? enablePrimaryIpv6;
@@ -39,11 +39,13 @@ class NetworkInterfaceState {
   final pulumi.Input<List<String>?>? ipv6Prefixes;
   /// MAC address of the network interface.
   final pulumi.Input<String?>? macAddress;
+  /// ARN of the Outpost.
   final pulumi.Input<String?>? outpostArn;
   /// AWS account ID of the owner of the network interface.
   final pulumi.Input<String?>? ownerId;
   /// Private DNS name of the network interface (IPv4).
   final pulumi.Input<String?>? privateDnsName;
+  /// Primary private IP address of the network interface within the subnet.
   final pulumi.Input<String?>? privateIp;
   /// Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
   final pulumi.Input<bool?>? privateIpListEnabled;
@@ -70,10 +72,10 @@ class NetworkInterfaceState {
 
   /// Creates a new [NetworkInterfaceState].
   /// [arn] ARN of the network interface.
-  /// [attachments] Configuration block to define the attachment of the ENI. See Attachment below for more details!
-  /// [connectionTrackingSpecification] Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+  /// [attachments] Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
+  /// [connectionTrackingSpecification] Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
   /// [description] Description for the network interface.
-  /// [enaSrdSpecification] Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+  /// [enaSrdSpecification] Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
   /// [enablePrimaryIpv6] Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
   /// [interfaceType] Type of network interface to create. Set to `efa` for Elastic Fabric Adapter. Changing `interfaceType` will cause the resource to be destroyed and re-created.
   /// [ipv4PrefixCount] Number of IPv4 prefixes that AWS automatically assigns to the network interface.
@@ -85,10 +87,10 @@ class NetworkInterfaceState {
   /// [ipv6PrefixCount] Number of IPv6 prefixes that AWS automatically assigns to the network interface.
   /// [ipv6Prefixes] One or more IPv6 prefixes assigned to the network interface.
   /// [macAddress] MAC address of the network interface.
-  /// [outpostArn] Optional.
+  /// [outpostArn] ARN of the Outpost.
   /// [ownerId] AWS account ID of the owner of the network interface.
   /// [privateDnsName] Private DNS name of the network interface (IPv4).
-  /// [privateIp] Optional.
+  /// [privateIp] Primary private IP address of the network interface within the subnet.
   /// [privateIpListEnabled] Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
   /// [privateIpLists] List of private IPs to assign to the ENI in sequential order. Requires setting `privateIpListEnabled` to `true`.
   /// [privateIps] List of private IPs to assign to the ENI without regard to order.

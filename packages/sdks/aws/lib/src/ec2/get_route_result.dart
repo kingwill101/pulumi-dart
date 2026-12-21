@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+import 'get_route_igw_firewall.dart';
 
 /// Result data returned by getRoute.
 class GetRouteResult {
@@ -12,6 +14,8 @@ class GetRouteResult {
   final String? gatewayId;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
+  /// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall.
+  final List<GetRouteIgwFirewall>? igwFirewalls;
   final String? instanceId;
   final String? localGatewayId;
   final String? natGatewayId;
@@ -31,6 +35,7 @@ class GetRouteResult {
   /// [egressOnlyGatewayId] Optional.
   /// [gatewayId] Optional.
   /// [id] The provider-assigned unique ID for this managed resource.
+  /// [igwFirewalls] Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall.
   /// [instanceId] Optional.
   /// [localGatewayId] Optional.
   /// [natGatewayId] Optional.
@@ -49,6 +54,7 @@ class GetRouteResult {
     this.egressOnlyGatewayId,
     this.gatewayId,
     this.id,
+    this.igwFirewalls,
     this.instanceId,
     this.localGatewayId,
     this.natGatewayId,
@@ -70,6 +76,7 @@ class GetRouteResult {
       'egressOnlyGatewayId': ?egressOnlyGatewayId,
       'gatewayId': ?gatewayId,
       'id': ?id,
+      'igwFirewalls': ?(() { final guardedValue = igwFirewalls; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetRouteIgwFirewall, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
       'instanceId': ?instanceId,
       'localGatewayId': ?localGatewayId,
       'natGatewayId': ?natGatewayId,
@@ -92,6 +99,7 @@ class GetRouteResult {
       egressOnlyGatewayId: (() { final guardedValue = map['egressOnlyGatewayId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       gatewayId: (() { final guardedValue = map['gatewayId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      igwFirewalls: (() { final guardedValue = map['igwFirewalls']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetRouteIgwFirewall>(guardedValue, (value) => GetRouteIgwFirewall.fromMap((value as Map).cast<String, dynamic>())); })(),
       instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       localGatewayId: (() { final guardedValue = map['localGatewayId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       natGatewayId: (() { final guardedValue = map['natGatewayId']; if (guardedValue == null) return null; return guardedValue as String; })(),

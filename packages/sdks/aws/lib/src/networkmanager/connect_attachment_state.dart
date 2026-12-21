@@ -25,7 +25,7 @@ class ConnectAttachmentState {
   final pulumi.Input<String?>? ownerAccountId;
   /// Attachment resource ARN.
   final pulumi.Input<String?>? resourceArn;
-  /// The routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+  /// Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
   final pulumi.Input<String?>? routingPolicyLabel;
   /// Name of the segment attachment.
   final pulumi.Input<String?>? segmentName;
@@ -51,7 +51,7 @@ class ConnectAttachmentState {
   /// [options] Options block. See options for more information.
   /// [ownerAccountId] ID of the attachment account owner.
   /// [resourceArn] Attachment resource ARN.
-  /// [routingPolicyLabel] The routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+  /// [routingPolicyLabel] Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
   /// [segmentName] Name of the segment attachment.
   /// [state] State of the attachment.
   /// [tags] Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.

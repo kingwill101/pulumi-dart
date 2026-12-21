@@ -6,12 +6,12 @@ import 'get_firewall_firewall_status_sync_state_attachment.dart';
 class GetFirewallFirewallStatusSyncState {
   /// Nested list describing the attachment status of the firewall's association with a single VPC subnet.
   final pulumi.Input<List<GetFirewallFirewallStatusSyncStateAttachment>> attachments;
-  /// The Availability Zone where the subnet is configured.
+  /// Availability Zone where the subnet is configured.
   final pulumi.Input<String> availabilityZone;
 
   /// Creates a new [GetFirewallFirewallStatusSyncState].
   /// [attachments] Nested list describing the attachment status of the firewall's association with a single VPC subnet.
-  /// [availabilityZone] The Availability Zone where the subnet is configured.
+  /// [availabilityZone] Availability Zone where the subnet is configured.
   const GetFirewallFirewallStatusSyncState({
     required this.attachments,
     required this.availabilityZone,

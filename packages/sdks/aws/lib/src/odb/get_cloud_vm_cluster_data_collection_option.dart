@@ -3,14 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetCloudVmClusterDataCollectionOption {
+  /// Whether diagnostic events are enabled for the VM cluster.
   final pulumi.Input<bool> isDiagnosticsEventsEnabled;
+  /// Whether health monitoring is enabled for the VM cluster.
   final pulumi.Input<bool> isHealthMonitoringEnabled;
+  /// Whether incident logs are enabled for the VM cluster.
   final pulumi.Input<bool> isIncidentLogsEnabled;
 
   /// Creates a new [GetCloudVmClusterDataCollectionOption].
-  /// [isDiagnosticsEventsEnabled] Required.
-  /// [isHealthMonitoringEnabled] Required.
-  /// [isIncidentLogsEnabled] Required.
+  /// [isDiagnosticsEventsEnabled] Whether diagnostic events are enabled for the VM cluster.
+  /// [isHealthMonitoringEnabled] Whether health monitoring is enabled for the VM cluster.
+  /// [isIncidentLogsEnabled] Whether incident logs are enabled for the VM cluster.
   const GetCloudVmClusterDataCollectionOption({
     required this.isDiagnosticsEventsEnabled,
     required this.isHealthMonitoringEnabled,

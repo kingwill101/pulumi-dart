@@ -32,6 +32,8 @@ class PlanArgs {
   final pulumi.Input<List<String>> regions;
   /// Configuration for automated execution reports. See `reportConfiguration` Block for details.
   final pulumi.Input<List<PlanReportConfiguration>?>? reportConfigurations;
+  /// Whether to enable service quota checks for the plan.
+  final pulumi.Input<bool?>? serviceQuotaChecksEnabled;
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
   final pulumi.Input<PlanTimeouts?>? timeouts;
@@ -53,6 +55,7 @@ class PlanArgs {
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [regions] List of AWS regions involved in the plan. Must contain at least 2 regions.
   /// [reportConfigurations] Configuration for automated execution reports. See `reportConfiguration` Block for details.
+  /// [serviceQuotaChecksEnabled] Whether to enable service quota checks for the plan.
   /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [timeouts] Optional.
   /// [triggers] Triggers that can initiate the plan execution. See `triggers` Block for details.
@@ -68,6 +71,7 @@ class PlanArgs {
     this.region,
     required this.regions,
     this.reportConfigurations,
+    this.serviceQuotaChecksEnabled,
     this.tags,
     this.timeouts,
     this.triggers,
@@ -86,6 +90,7 @@ class PlanArgs {
       'region': ?region,
       'regions': regions,
       'reportConfigurations': ?pulumi.Input.mapOptionalInputValue<List<PlanReportConfiguration>, List<Map<String, dynamic>>>(reportConfigurations, (value) => pulumi.Input.encodeList<PlanReportConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'serviceQuotaChecksEnabled': ?serviceQuotaChecksEnabled,
       'tags': ?tags,
       'timeouts': ?pulumi.Input.mapOptionalInputValue<PlanTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
       'triggers': ?pulumi.Input.mapOptionalInputValue<List<PlanTrigger>, List<Map<String, dynamic>>>(triggers, (value) => pulumi.Input.encodeList<PlanTrigger, Map<String, dynamic>>(value, (value) => value.toMap())),
@@ -105,6 +110,7 @@ class PlanArgs {
       region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       regions: pulumi.Input.fromValue((map['regions'] as List).cast<String>()),
       reportConfigurations: (() { final guardedValue = map['reportConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<PlanReportConfiguration>(guardedValue, (value) => PlanReportConfiguration.fromMap((value as Map).cast<String, dynamic>()))); })(),
+      serviceQuotaChecksEnabled: (() { final guardedValue = map['serviceQuotaChecksEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
       tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
       timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       triggers: (() { final guardedValue = map['triggers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<PlanTrigger>(guardedValue, (value) => PlanTrigger.fromMap((value as Map).cast<String, dynamic>()))); })(),

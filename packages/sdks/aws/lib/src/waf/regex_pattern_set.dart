@@ -75,7 +75,7 @@ import 'regex_pattern_set_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -83,7 +83,10 @@ import 'regex_pattern_set_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_waf_regexpatternset" "example" {
+/// resource "aws_waf_regex_pattern_set" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                  = "my_waf_regex_pattern_set"
 ///   regex_pattern_strings = ["one", "two"]
 /// }
@@ -139,11 +142,11 @@ import 'regex_pattern_set_state.dart';
 /// $ pulumi import aws:waf/regexPatternSet:RegexPatternSet example a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc
 /// ```
 class RegexPatternSet extends pulumi.CustomResource {
-  /// ARN
+  /// ARN.
   late final pulumi.Output<String> arn;
-  /// The name or description of the Regex Pattern Set.
+  /// Name or description of the Regex Pattern Set.
   late final pulumi.Output<String> name;
-  /// A list of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
+  /// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
   late final pulumi.Output<List<String>?> regexPatternStrings;
 
   /// Creates a new [RegexPatternSet].
@@ -158,7 +161,7 @@ class RegexPatternSet extends pulumi.CustomResource {
           'aws:waf/regexPatternSet:RegexPatternSet',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');

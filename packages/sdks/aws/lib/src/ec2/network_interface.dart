@@ -101,7 +101,7 @@ import 'network_interface_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -109,7 +109,10 @@ import 'network_interface_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_networkinterface" "test" {
+/// resource "aws_ec2_network_interface" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   attachments {
 ///     instance     = testAwsInstance.id
 ///     device_index = 1
@@ -143,12 +146,12 @@ import 'network_interface_state.dart';
 ///     public static void stack(Context ctx) {
 ///         var test = new NetworkInterface("test", NetworkInterfaceArgs.builder()
 ///             .attachments(NetworkInterfaceAttachmentArgs.builder()
-///                 .instance(testAwsInstance.id())
+///                 .instance(testAwsInstance.get("id"))
 ///                 .deviceIndex(1)
 ///                 .build())
-///             .subnetId(publicA.id())
+///             .subnetId(publicA.get("id"))
 ///             .privateIps("10.0.0.50")
-///             .securityGroups(web.id())
+///             .securityGroups(web.get("id"))
 ///             .build());
 ///
 ///     }
@@ -209,13 +212,13 @@ import 'network_interface_state.dart';
 class NetworkInterface extends pulumi.CustomResource {
   /// ARN of the network interface.
   late final pulumi.Output<String> arn;
-  /// Configuration block to define the attachment of the ENI. See Attachment below for more details!
+  /// Configuration block to define the attachment of the ENI. See `attachment` Block below for more details!
   late final pulumi.Output<List<NetworkInterfaceAttachment>> attachments;
-  /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See Connection Tracking Specification below for more details.
+  /// Configures the [connection tracking timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) for the network interface. See `connectionTrackingSpecification` Block below for more details.
   late final pulumi.Output<NetworkInterfaceConnectionTrackingSpecification> connectionTrackingSpecification;
   /// Description for the network interface.
   late final pulumi.Output<String?> description;
-  /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See ENA SRD Specification below for more details.
+  /// Configures ENA Express for the network interface. The ENI must be attached to an instance to configure ENA Express. See `enaSrdSpecification` Block below for more details.
   late final pulumi.Output<NetworkInterfaceEnaSrdSpecification?> enaSrdSpecification;
   /// Enables assigning a primary IPv6 Global Unicast Address (GUA) to the network interface (ENI) in dual-stack or IPv6-only subnets. This ensures the instance attached to the ENI retains a consistent IPv6 address. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains assigned until the instance is terminated or the ENI is detached. Enabling and subsequent disabling forces recreation of the ENI.
   late final pulumi.Output<bool> enablePrimaryIpv6;
@@ -239,11 +242,13 @@ class NetworkInterface extends pulumi.CustomResource {
   late final pulumi.Output<List<String>> ipv6Prefixes;
   /// MAC address of the network interface.
   late final pulumi.Output<String> macAddress;
+  /// ARN of the Outpost.
   late final pulumi.Output<String> outpostArn;
   /// AWS account ID of the owner of the network interface.
   late final pulumi.Output<String> ownerId;
   /// Private DNS name of the network interface (IPv4).
   late final pulumi.Output<String> privateDnsName;
+  /// Primary private IP address of the network interface within the subnet.
   late final pulumi.Output<String> privateIp;
   /// Whether `privateIpList` is allowed and controls the IPs to assign to the ENI and `privateIps` and `privateIpsCount` become read-only. Default is `false`.
   late final pulumi.Output<bool?> privateIpListEnabled;
@@ -280,7 +285,7 @@ class NetworkInterface extends pulumi.CustomResource {
           'aws:ec2/networkInterface:NetworkInterface',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     attachments = registerOutput<List<NetworkInterfaceAttachment>>('attachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkInterfaceAttachment>(guardedValue, (value) => NetworkInterfaceAttachment.fromMap((value as Map).cast<String, dynamic>())); });

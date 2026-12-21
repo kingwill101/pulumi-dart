@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class TelemetryPipelineConfiguration {
-  /// The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+  /// Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
   final pulumi.Input<String> body;
 
   /// Creates a new [TelemetryPipelineConfiguration].
-  /// [body] The pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
+  /// [body] Pipeline configuration body. This is a YAML-encoded string defining the pipeline source, optional processors, and sinks.
   const TelemetryPipelineConfiguration({
     required this.body,
   });

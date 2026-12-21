@@ -88,7 +88,7 @@ import 'subnet_group_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -96,7 +96,10 @@ import 'subnet_group_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_neptune_subnetgroup" "default" {
+/// resource "aws_neptune_subnet_group" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name       = "main"
 ///   subnet_ids = [frontend.id, backend.id]
 ///   tags = {
@@ -128,8 +131,8 @@ import 'subnet_group_state.dart';
 ///         var default_ = new SubnetGroup("default", SubnetGroupArgs.builder()
 ///             .name("main")
 ///             .subnetIds(
-///                 frontend.id(),
-///                 backend.id())
+///                 frontend.get("id"),
+///                 backend.get("id"))
 ///             .tags(Map.of("Name", "My neptune subnet group"))
 ///             .build());
 ///
@@ -158,21 +161,21 @@ import 'subnet_group_state.dart';
 /// $ pulumi import aws:neptune/subnetGroup:SubnetGroup default production-subnet-group
 /// ```
 class SubnetGroup extends pulumi.CustomResource {
-  /// The ARN of the neptune subnet group.
+  /// ARN of the neptune subnet group.
   late final pulumi.Output<String> arn;
-  /// The description of the neptune subnet group. Defaults to "Managed by Pulumi".
+  /// Description of the neptune subnet group. Defaults to "Managed by Pulumi".
   late final pulumi.Output<String> description;
-  /// The name of the neptune subnet group. If omitted, this provider will assign a random, unique name.
+  /// Name of the neptune subnet group. If omitted, the provider will assign a random, unique name.
   late final pulumi.Output<String> name;
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// A list of VPC subnet IDs.
+  /// List of VPC subnet IDs.
   late final pulumi.Output<List<String>> subnetIds;
-  /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [SubnetGroup].
@@ -187,7 +190,7 @@ class SubnetGroup extends pulumi.CustomResource {
           'aws:neptune/subnetGroup:SubnetGroup',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String>('description');

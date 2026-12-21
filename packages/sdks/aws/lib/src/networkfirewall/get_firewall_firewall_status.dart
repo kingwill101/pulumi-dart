@@ -10,7 +10,7 @@ class GetFirewallFirewallStatus {
   final pulumi.Input<List<GetFirewallFirewallStatusCapacityUsageSummary>> capacityUsageSummaries;
   /// Summary of sync states for all availability zones in which the firewall is configured.
   final pulumi.Input<String> configurationSyncStateSummary;
-  /// The current status of the firewall endpoint instantiation in the subnet.
+  /// Current status of the firewall endpoint instantiation in the subnet.
   final pulumi.Input<String> status;
   /// Set of subnets configured for use by the firewall.
   final pulumi.Input<List<GetFirewallFirewallStatusSyncState>> syncStates;
@@ -20,7 +20,7 @@ class GetFirewallFirewallStatus {
   /// Creates a new [GetFirewallFirewallStatus].
   /// [capacityUsageSummaries] Aggregated count of all resources used by reference sets in a firewall.
   /// [configurationSyncStateSummary] Summary of sync states for all availability zones in which the firewall is configured.
-  /// [status] The current status of the firewall endpoint instantiation in the subnet.
+  /// [status] Current status of the firewall endpoint instantiation in the subnet.
   /// [syncStates] Set of subnets configured for use by the firewall.
   /// [transitGatewayAttachmentSyncStates] Set of transit gateway configured for use by the firewall.
   const GetFirewallFirewallStatus({

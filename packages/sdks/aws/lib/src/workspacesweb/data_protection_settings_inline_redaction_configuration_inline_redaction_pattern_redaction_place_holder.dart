@@ -3,14 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder {
-  /// The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+  /// Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
   final pulumi.Input<String?>? redactionPlaceHolderText;
-  /// The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+  /// Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
   final pulumi.Input<String> redactionPlaceHolderType;
 
   /// Creates a new [DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder].
-  /// [redactionPlaceHolderText] The redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
-  /// [redactionPlaceHolderType] The redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
+  /// [redactionPlaceHolderText] Redaction placeholder text that will replace the redacted text in session for the custom text redaction placeholder type.
+  /// [redactionPlaceHolderType] Redaction placeholder type that will replace the redacted text in session. Currently, only `CustomText` is supported.
   const DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder({
     this.redactionPlaceHolderText,
     required this.redactionPlaceHolderType,

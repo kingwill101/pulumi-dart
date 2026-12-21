@@ -5,14 +5,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser {
   /// GID of the file system user.
   final pulumi.Input<int> gid;
-  /// List of secondary GIDs for the file system user..
+  /// List of secondary GIDs for the file system user.
   final pulumi.Input<List<int>?>? secondaryGids;
   /// UID of the file system user.
   final pulumi.Input<int> uid;
 
   /// Creates a new [S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser].
   /// [gid] GID of the file system user.
-  /// [secondaryGids] List of secondary GIDs for the file system user..
+  /// [secondaryGids] List of secondary GIDs for the file system user.
   /// [uid] UID of the file system user.
   const S3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentityPosixUser({
     required this.gid,

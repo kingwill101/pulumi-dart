@@ -3,14 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration {
-  /// ARN of the KMS key to use for backup encryption.
   final pulumi.Input<String?>? kmsKeyArn;
-  /// AWS region for backup storage.
+  /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
 
   /// Creates a new [CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration].
-  /// [kmsKeyArn] ARN of the KMS key to use for backup encryption.
-  /// [region] AWS region for backup storage.
+  /// [kmsKeyArn] Optional.
+  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration({
     this.kmsKeyArn,
     this.region,

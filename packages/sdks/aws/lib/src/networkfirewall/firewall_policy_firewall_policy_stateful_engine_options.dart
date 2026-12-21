@@ -4,17 +4,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'firewall_policy_firewall_policy_stateful_engine_options_flow_timeouts.dart';
 
 class FirewallPolicyFirewallPolicyStatefulEngineOptions {
-  /// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
+  /// Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
   final pulumi.Input<FirewallPolicyFirewallPolicyStatefulEngineOptionsFlowTimeouts?>? flowTimeouts;
-  /// Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+  /// How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
   final pulumi.Input<String?>? ruleOrder;
-  /// Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+  /// How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
   final pulumi.Input<String?>? streamExceptionPolicy;
 
   /// Creates a new [FirewallPolicyFirewallPolicyStatefulEngineOptions].
-  /// [flowTimeouts] Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.
-  /// [ruleOrder] Indicates how to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
-  /// [streamExceptionPolicy] Describes how to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
+  /// [flowTimeouts] Amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle. See `flowTimeouts` Block below for details.
+  /// [ruleOrder] How to manage the order of stateful rule evaluation for the policy. Default value: `DEFAULT_ACTION_ORDER`. Valid values: `DEFAULT_ACTION_ORDER`, `STRICT_ORDER`.
+  /// [streamExceptionPolicy] How to treat traffic which has broken midstream. Default value: `DROP`. Valid values: `DROP`, `CONTINUE`, `REJECT`.
   const FirewallPolicyFirewallPolicyStatefulEngineOptions({
     this.flowTimeouts,
     this.ruleOrder,

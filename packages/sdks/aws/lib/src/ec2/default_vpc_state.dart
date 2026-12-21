@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'default_vpc_network_firewall_association.dart';
 
 /// Input properties used for looking up and filtering DefaultVpc resources.
 class DefaultVpcState {
@@ -26,6 +27,8 @@ class DefaultVpcState {
   final pulumi.Input<String?>? ipv6IpamPoolId;
   final pulumi.Input<int?>? ipv6NetmaskLength;
   final pulumi.Input<String?>? mainRouteTableId;
+  /// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `aws.ec2.Vpc` for its attributes.
+  final pulumi.Input<List<DefaultVpcNetworkFirewallAssociation>?>? networkFirewallAssociations;
   final pulumi.Input<String?>? ownerId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
   final pulumi.Input<String?>? region;
@@ -52,6 +55,7 @@ class DefaultVpcState {
   /// [ipv6IpamPoolId] Optional.
   /// [ipv6NetmaskLength] Optional.
   /// [mainRouteTableId] Optional.
+  /// [networkFirewallAssociations] Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `aws.ec2.Vpc` for its attributes.
   /// [ownerId] Optional.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
   /// [tags] Optional.
@@ -76,6 +80,7 @@ class DefaultVpcState {
     this.ipv6IpamPoolId,
     this.ipv6NetmaskLength,
     this.mainRouteTableId,
+    this.networkFirewallAssociations,
     this.ownerId,
     this.region,
     this.tags,
@@ -103,6 +108,7 @@ class DefaultVpcState {
       'ipv6IpamPoolId': ?ipv6IpamPoolId,
       'ipv6NetmaskLength': ?ipv6NetmaskLength,
       'mainRouteTableId': ?mainRouteTableId,
+      'networkFirewallAssociations': ?pulumi.Input.mapOptionalInputValue<List<DefaultVpcNetworkFirewallAssociation>, List<Map<String, dynamic>>>(networkFirewallAssociations, (value) => pulumi.Input.encodeList<DefaultVpcNetworkFirewallAssociation, Map<String, dynamic>>(value, (value) => value.toMap())),
       'ownerId': ?ownerId,
       'region': ?region,
       'tags': ?tags,
@@ -131,6 +137,7 @@ class DefaultVpcState {
       ipv6IpamPoolId: (() { final guardedValue = map['ipv6IpamPoolId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       ipv6NetmaskLength: (() { final guardedValue = map['ipv6NetmaskLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       mainRouteTableId: (() { final guardedValue = map['mainRouteTableId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      networkFirewallAssociations: (() { final guardedValue = map['networkFirewallAssociations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DefaultVpcNetworkFirewallAssociation>(guardedValue, (value) => DefaultVpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>()))); })(),
       ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),

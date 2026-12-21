@@ -5,15 +5,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ClusterParameterGroupParameter {
   /// Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
   final pulumi.Input<String?>? applyMethod;
-  /// The name of the neptune parameter.
+  /// Name of the neptune parameter.
   final pulumi.Input<String> name;
-  /// The value of the neptune parameter.
+  /// Value of the neptune parameter.
   final pulumi.Input<String> value;
 
   /// Creates a new [ClusterParameterGroupParameter].
   /// [applyMethod] Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
-  /// [name] The name of the neptune parameter.
-  /// [value] The value of the neptune parameter.
+  /// [name] Name of the neptune parameter.
+  /// [value] Value of the neptune parameter.
   const ClusterParameterGroupParameter({
     this.applyMethod,
     required this.name,

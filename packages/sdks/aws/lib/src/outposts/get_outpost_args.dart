@@ -17,7 +17,7 @@ class GetOutpostArgs {
   final pulumi.Input<String?>? ownerId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// The Outpost tags.
+  /// Outpost tags.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [GetOutpostArgs].
@@ -26,7 +26,7 @@ class GetOutpostArgs {
   /// [name] Name of the Outpost.
   /// [ownerId] AWS Account identifier of the Outpost owner.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] The Outpost tags.
+  /// [tags] Outpost tags.
   const GetOutpostArgs({
     this.arn,
     this.id,

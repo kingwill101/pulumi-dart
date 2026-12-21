@@ -10,7 +10,7 @@ class ConnectPeerState {
   final pulumi.Input<String?>? arn;
   /// Connect peer BGP options. See bgpOptions for more information.
   final pulumi.Input<ConnectPeerBgpOptions?>? bgpOptions;
-  /// Configuration of the Connect peer.
+  /// Configuration of the Connect peer. See `configuration` Block for details.
   final pulumi.Input<List<ConnectPeerConfiguration>?>? configurations;
   /// ID of the connection attachment.
   final pulumi.Input<String?>? connectAttachmentId;
@@ -42,7 +42,7 @@ class ConnectPeerState {
   /// Creates a new [ConnectPeerState].
   /// [arn] ARN of the Connect peer.
   /// [bgpOptions] Connect peer BGP options. See bgpOptions for more information.
-  /// [configurations] Configuration of the Connect peer.
+  /// [configurations] Configuration of the Connect peer. See `configuration` Block for details.
   /// [connectAttachmentId] ID of the connection attachment.
   /// [connectPeerId] ID of the Connect peer.
   /// [coreNetworkAddress] Connect peer core network address.

@@ -19,7 +19,7 @@ class NetworkPeeringConnectionState {
   final pulumi.Input<String?>? odbPeeringConnectionType;
   /// ARN of the peer network peering connection.
   final pulumi.Input<String?>? peerNetworkArn;
-  /// Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+  /// Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
   final pulumi.Input<List<String>?>? peerNetworkCidrs;
   /// Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
   ///
@@ -47,7 +47,7 @@ class NetworkPeeringConnectionState {
   /// [odbNetworkId] Unique identifier of the ODB network that initiates the peering connection. A sample ID is `odbpcx-abcdefgh12345678`. Changing this will force Terraform to create a new resource.
   /// [odbPeeringConnectionType] Type of the ODB peering connection.
   /// [peerNetworkArn] ARN of the peer network peering connection.
-  /// [peerNetworkCidrs] Set of peer network cidrs. Add remove is only supported during update operation. During create this attribute is compute only.
+  /// [peerNetworkCidrs] Set of peer network CIDRs. Adding or removing CIDRs is only supported during an update; during create the value is computed by the service.
   /// [peerNetworkId] Unique identifier of the ODB peering connection. Changing this will force Terraform to create a new resource. Either odbNetworkId or odbNetworkArn should be used.
   /// [percentProgress] Progress of the ODB network peering connection.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.

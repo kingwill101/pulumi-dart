@@ -64,7 +64,7 @@ import 'managed_notification_account_contact_association_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -72,7 +72,10 @@ import 'managed_notification_account_contact_association_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_notifications_managednotificationaccountcontactassociation" "example" {
+/// resource "aws_notifications_managed_notification_account_contact_association" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   contact_identifier                     = "ACCOUNT_PRIMARY"
 ///   managed_notification_configuration_arn = "arn:aws:notifications::123456789012:managed-notification-configuration/category/AWS-Health/sub-category/Security"
 /// }
@@ -124,7 +127,7 @@ import 'managed_notification_account_contact_association_state.dart';
 /// $ pulumi import aws:notifications/managedNotificationAccountContactAssociation:ManagedNotificationAccountContactAssociation example arn:aws:notifications::123456789012:managed-notification-configuration/category/AWS-Health/sub-category/Security,ACCOUNT_PRIMARY
 /// ```
 class ManagedNotificationAccountContactAssociation extends pulumi.CustomResource {
-  /// A unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
+  /// Unique value of an Account Contact Type to associate with the ManagedNotificationConfiguration. Valid values: `ACCOUNT_PRIMARY`, `ACCOUNT_ALTERNATE_BILLING`, `ACCOUNT_ALTERNATE_OPERATIONS`, `ACCOUNT_ALTERNATE_SECURITY`.
   late final pulumi.Output<String> contactIdentifier;
   /// ARN of the managed notification configuration to associate the account contact with.
   late final pulumi.Output<String> managedNotificationConfigurationArn;
@@ -141,7 +144,7 @@ class ManagedNotificationAccountContactAssociation extends pulumi.CustomResource
           'aws:notifications/managedNotificationAccountContactAssociation:ManagedNotificationAccountContactAssociation',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     contactIdentifier = registerOutput<String>('contactIdentifier');
     managedNotificationConfigurationArn = registerOutput<String>('managedNotificationConfigurationArn');

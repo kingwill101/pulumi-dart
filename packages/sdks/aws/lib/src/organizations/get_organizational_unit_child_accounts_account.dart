@@ -3,9 +3,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetOrganizationalUnitChildAccountsAccount {
-  /// The ARN of the account.
+  /// ARN of the account.
   final pulumi.Input<String> arn;
-  /// The email address associated with the AWS account.
+  /// Email address associated with the AWS account.
   final pulumi.Input<String> email;
   /// Parent identifier of the organizational units.
   final pulumi.Input<String> id;
@@ -13,7 +13,7 @@ class GetOrganizationalUnitChildAccountsAccount {
   final pulumi.Input<String> joinedMethod;
   /// Date the account became a part of the organization.
   final pulumi.Input<String> joinedTimestamp;
-  /// The friendly name of the account.
+  /// Friendly name of the account.
   final pulumi.Input<String> name;
   /// State of the account in the organization.
   final pulumi.Input<String> state;
@@ -21,12 +21,12 @@ class GetOrganizationalUnitChildAccountsAccount {
   final pulumi.Input<String> status;
 
   /// Creates a new [GetOrganizationalUnitChildAccountsAccount].
-  /// [arn] The ARN of the account.
-  /// [email] The email address associated with the AWS account.
+  /// [arn] ARN of the account.
+  /// [email] Email address associated with the AWS account.
   /// [id] Parent identifier of the organizational units.
   /// [joinedMethod] Method by which the account joined the organization.
   /// [joinedTimestamp] Date the account became a part of the organization.
-  /// [name] The friendly name of the account.
+  /// [name] Friendly name of the account.
   /// [state] State of the account in the organization.
   /// [status] (**Deprecated** use `state` instead) Status of the account in the organization.
   const GetOrganizationalUnitChildAccountsAccount({

@@ -139,7 +139,7 @@ import 'package_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -151,18 +151,27 @@ import 'package_state.dart';
 /// }
 ///
 /// resource "aws_s3_bucket" "my_opensearch_packages" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = "my-opensearch-packages"
 /// }
-/// resource "aws_s3_bucketobjectv2" "example" {
+/// resource "aws_s3_bucket_objectv2" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = aws_s3_bucket.my_opensearch_packages.bucket
 ///   key    = "example.txt"
-///   source = fileAsset("./example.txt")
+///   source = fileasset("./example.txt")
 ///   etag   = filemd5("./example.txt")
 /// }
 /// resource "aws_opensearch_package" "example" {
-///   package_source = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   package_source {
 ///     s3_bucket_name = aws_s3_bucket.my_opensearch_packages.bucket
-///     s3_key         = aws_s3_bucketobjectv2.example.key
+///     s3_key         = aws_s3_bucket_objectv2.example.key
 ///   }
 ///   package_name = "example-txt"
 ///   package_type = "TXT-DICTIONARY"
@@ -262,18 +271,19 @@ import 'package_state.dart';
 /// $ pulumi import aws:opensearch/package:Package example package-id
 /// ```
 class Package extends pulumi.CustomResource {
-  /// The current version of the package.
+  /// Current version of the package.
   late final pulumi.Output<String> availablePackageVersion;
   /// Engine version that the package is compatible with. This argument is required and only valid when `packageType` is `ZIP-PLUGIN`. Format: `OpenSearch_X.Y` or `Elasticsearch_X.Y`, where `X` and `Y` are the major and minor version numbers, respectively.
   late final pulumi.Output<String?> engineVersion;
   /// Description of the package.
   late final pulumi.Output<String?> packageDescription;
+  /// ID of the package.
   late final pulumi.Output<String> packageId;
   /// Unique name for the package.
   late final pulumi.Output<String> packageName;
   /// Configuration block for the package source options.
   late final pulumi.Output<PackagePackageSource> packageSource;
-  /// The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+  /// Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
   late final pulumi.Output<String> packageType;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
@@ -290,7 +300,7 @@ class Package extends pulumi.CustomResource {
           'aws:opensearch/package:Package',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     availablePackageVersion = registerOutput<String>('availablePackageVersion');
     engineVersion = registerOutput<String?>('engineVersion');

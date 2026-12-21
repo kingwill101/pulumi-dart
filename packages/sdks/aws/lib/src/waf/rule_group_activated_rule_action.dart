@@ -3,10 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class RuleGroupActivatedRuleAction {
+  /// e.g., `BLOCK`, `ALLOW`, or `COUNT`.
   final pulumi.Input<String> type;
 
   /// Creates a new [RuleGroupActivatedRuleAction].
-  /// [type] Required.
+  /// [type] e.g., `BLOCK`, `ALLOW`, or `COUNT`.
   const RuleGroupActivatedRuleAction({
     required this.type,
   });

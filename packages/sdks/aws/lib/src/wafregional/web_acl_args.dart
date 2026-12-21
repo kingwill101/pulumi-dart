@@ -10,28 +10,28 @@ import 'web_acl_rule.dart';
 /// {@endtemplate}
 /// {@macro pulumi_wafregional_web_acl_web_acl_args_doc}
 class WebAclArgs {
-  /// The action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL.
+  /// Action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
   final pulumi.Input<WebAclDefaultAction> defaultAction;
-  /// Configuration block to enable WAF logging. Detailed below.
+  /// Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
   final pulumi.Input<WebAclLoggingConfiguration?>? loggingConfiguration;
-  /// The name or description for the Amazon CloudWatch metric of this web ACL.
+  /// Name or description for the Amazon CloudWatch metric of this web ACL.
   final pulumi.Input<String> metricName;
-  /// The name or description of the web ACL.
+  /// Name or description of the web ACL.
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// Set of configuration blocks containing rules for the web ACL. Detailed below.
+  /// Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
   final pulumi.Input<List<WebAclRule>?>? rules;
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [WebAclArgs].
-  /// [defaultAction] The action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL.
-  /// [loggingConfiguration] Configuration block to enable WAF logging. Detailed below.
-  /// [metricName] The name or description for the Amazon CloudWatch metric of this web ACL.
-  /// [name] The name or description of the web ACL.
+  /// [defaultAction] Action that you want AWS WAF Regional to take when a request doesn't match the criteria in any of the rules that are associated with the web ACL. See `defaultAction` Block below for details.
+  /// [loggingConfiguration] Configuration block to enable WAF logging. See `loggingConfiguration` Block below for details.
+  /// [metricName] Name or description for the Amazon CloudWatch metric of this web ACL.
+  /// [name] Name or description of the web ACL.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [rules] Set of configuration blocks containing rules for the web ACL. Detailed below.
+  /// [rules] Set of configuration blocks containing rules for the web ACL. See `rule` Block below for details.
   /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const WebAclArgs({
     required this.defaultAction,

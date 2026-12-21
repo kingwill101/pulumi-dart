@@ -23,7 +23,7 @@ class VpcAttachmentState {
   final pulumi.Input<String?>? ownerAccountId;
   /// Attachment resource ARN.
   final pulumi.Input<String?>? resourceArn;
-  /// The routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
+  /// Routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
   final pulumi.Input<String?>? routingPolicyLabel;
   /// Name of the segment attachment.
   final pulumi.Input<String?>? segmentName;
@@ -50,7 +50,7 @@ class VpcAttachmentState {
   /// [options] Options for the VPC attachment. See below.
   /// [ownerAccountId] ID of the attachment account owner.
   /// [resourceArn] Attachment resource ARN.
-  /// [routingPolicyLabel] The routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
+  /// [routingPolicyLabel] Routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
   /// [segmentName] Name of the segment attachment.
   /// [state] State of the attachment.
   /// [subnetArns] Subnet ARNs of the VPC attachment.

@@ -66,7 +66,7 @@ import 'account_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -75,6 +75,9 @@ import 'account_state.dart';
 /// }
 ///
 /// resource "aws_organizations_account" "account" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name  = "my_new_account"
 ///   email = "john@doe.org"
 /// }
@@ -216,7 +219,7 @@ import 'account_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -226,7 +229,8 @@ import 'account_state.dart';
 ///
 /// resource "aws_organizations_account" "account" {
 ///   lifecycle {
-///     ignore_changes = [roleName]
+///     ignore_changes        = [role_name]
+///     create_before_destroy = true
 ///   }
 ///   name      = "my_new_account"
 ///   email     = "john@doe.org"
@@ -301,7 +305,7 @@ class Account extends pulumi.CustomResource {
   late final pulumi.Output<String> name;
   /// Parent Organizational Unit ID or Root ID for the account. Defaults to the Organization default Root ID. A configuration must be present for this argument to perform drift detection.
   late final pulumi.Output<String> parentId;
-  /// The name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so the provider cannot perform drift detection on its value and will always show a difference for a configured value after import unless `ignoreChanges` is used.
+  /// Name of an IAM role that Organizations automatically preconfigures in the new member account. This role trusts the root account, allowing users in the root account to assume the role, as permitted by the root account administrator. The role has administrator permissions in the new member account. The Organizations API provides no method for reading this information after account creation, so the provider cannot perform drift detection on its value and will always show a difference for a configured value after import unless `ignoreChanges` is used.
   late final pulumi.Output<String?> roleName;
   /// State of the account in the organization.
   late final pulumi.Output<String> state;
@@ -309,7 +313,7 @@ class Account extends pulumi.CustomResource {
   late final pulumi.Output<String> status;
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [Account].
@@ -324,7 +328,7 @@ class Account extends pulumi.CustomResource {
           'aws:organizations/account:Account',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     closeOnDeletion = registerOutput<bool?>('closeOnDeletion');

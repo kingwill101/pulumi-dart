@@ -10,7 +10,6 @@ class GetAmiIdsResult {
   final List<GetAmiIdsFilter>? filters;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
-  /// List of the Auto Scaling groups in the current region.
   final List<String>? names;
   final String? region;
 
@@ -18,7 +17,7 @@ class GetAmiIdsResult {
   /// [arns] List of the Auto Scaling groups ARNs in the current region.
   /// [filters] Optional.
   /// [id] The provider-assigned unique ID for this managed resource.
-  /// [names] List of the Auto Scaling groups in the current region.
+  /// [names] Optional.
   /// [region] Optional.
   const GetAmiIdsResult({
     this.arns,

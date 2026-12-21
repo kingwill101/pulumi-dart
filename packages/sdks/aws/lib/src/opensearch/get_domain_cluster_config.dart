@@ -10,7 +10,7 @@ class GetDomainClusterConfig {
   final pulumi.Input<List<GetDomainClusterConfigColdStorageOption>> coldStorageOptions;
   /// Number of dedicated master nodes in the cluster.
   final pulumi.Input<int> dedicatedMasterCount;
-  /// Indicates whether dedicated master nodes are enabled for the cluster.
+  /// Whether dedicated master nodes are enabled for the cluster.
   final pulumi.Input<bool> dedicatedMasterEnabled;
   /// Instance type of the dedicated master nodes in the cluster.
   final pulumi.Input<String> dedicatedMasterType;
@@ -30,13 +30,13 @@ class GetDomainClusterConfig {
   final pulumi.Input<String> warmType;
   /// Configuration block containing zone awareness settings.
   final pulumi.Input<List<GetDomainClusterConfigZoneAwarenessConfig>> zoneAwarenessConfigs;
-  /// Indicates whether zone awareness is enabled.
+  /// Whether zone awareness is enabled.
   final pulumi.Input<bool> zoneAwarenessEnabled;
 
   /// Creates a new [GetDomainClusterConfig].
   /// [coldStorageOptions] Configuration block containing cold storage configuration.
   /// [dedicatedMasterCount] Number of dedicated master nodes in the cluster.
-  /// [dedicatedMasterEnabled] Indicates whether dedicated master nodes are enabled for the cluster.
+  /// [dedicatedMasterEnabled] Whether dedicated master nodes are enabled for the cluster.
   /// [dedicatedMasterType] Instance type of the dedicated master nodes in the cluster.
   /// [instanceCount] Number of instances in the cluster.
   /// [instanceType] Instance type of data nodes in the cluster.
@@ -46,7 +46,7 @@ class GetDomainClusterConfig {
   /// [warmEnabled] Warm storage is enabled.
   /// [warmType] Instance type for the OpenSearch cluster's warm nodes.
   /// [zoneAwarenessConfigs] Configuration block containing zone awareness settings.
-  /// [zoneAwarenessEnabled] Indicates whether zone awareness is enabled.
+  /// [zoneAwarenessEnabled] Whether zone awareness is enabled.
   const GetDomainClusterConfig({
     required this.coldStorageOptions,
     required this.dedicatedMasterCount,

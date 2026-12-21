@@ -8,14 +8,14 @@ import 'xss_match_set_xss_match_tuple.dart';
 /// {@endtemplate}
 /// {@macro pulumi_waf_xss_match_set_xss_match_set_args_doc}
 class XssMatchSetArgs {
-  /// The name or description of the SizeConstraintSet.
+  /// Name or description of the XssMatchSet.
   final pulumi.Input<String?>? name;
-  /// The parts of web requests that you want to inspect for cross-site scripting attacks.
+  /// Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
   final pulumi.Input<List<XssMatchSetXssMatchTuple>?>? xssMatchTuples;
 
   /// Creates a new [XssMatchSetArgs].
-  /// [name] The name or description of the SizeConstraintSet.
-  /// [xssMatchTuples] The parts of web requests that you want to inspect for cross-site scripting attacks.
+  /// [name] Name or description of the XssMatchSet.
+  /// [xssMatchTuples] Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
   const XssMatchSetArgs({
     this.name,
     this.xssMatchTuples,

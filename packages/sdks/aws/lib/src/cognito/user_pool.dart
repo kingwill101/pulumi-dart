@@ -73,7 +73,7 @@ import 'user_pool_web_authn_configuration.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -81,7 +81,10 @@ import 'user_pool_web_authn_configuration.dart';
 ///   }
 /// }
 ///
-/// resource "aws_cognito_userpool" "pool" {
+/// resource "aws_cognito_user_pool" "pool" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name = "mypool"
 /// }
 /// ```
@@ -124,15 +127,36 @@ import 'user_pool_web_authn_configuration.dart';
 ///
 /// ### Enabling SMS and Software Token Multi-Factor Authentication
 ///
+/// The IAM role in `snsCallerArn` must trust Amazon Cognito, with an `sts:ExternalId` condition matching `externalId`, and allow `sns:Publish`.
+///
 ///
 /// ```typescript
 /// import * as pulumi from "@pulumi/pulumi";
 /// import * as aws from "@pulumi/aws";
 ///
+/// const assumeRole = aws.iam.getPolicyDocument({
+///     statements: [{
+///         conditions: [{
+///             test: "StringEquals",
+///             variable: "sts:ExternalId",
+///             values: ["example"],
+///         }],
+///         principals: [{
+///             type: "Service",
+///             identifiers: ["cognito-idp.amazonaws.com"],
+///         }],
+///         effect: "Allow",
+///         actions: ["sts:AssumeRole"],
+///     }],
+/// });
+/// const exampleRole = new aws.iam.Role("example", {
+///     name: "example-cognito-sms",
+///     assumeRolePolicy: assumeRole.then(assumeRole => assumeRole.json),
+/// });
 /// const example = new aws.cognito.UserPool("example", {
 ///     smsConfiguration: {
 ///         externalId: "example",
-///         snsCallerArn: exampleAwsIamRole.arn,
+///         snsCallerArn: exampleRole.arn,
 ///         snsRegion: "us-east-1",
 ///     },
 ///     softwareTokenMfaConfiguration: {
@@ -141,15 +165,43 @@ import 'user_pool_web_authn_configuration.dart';
 ///     mfaConfiguration: "ON",
 ///     smsAuthenticationMessage: "Your code is {####}",
 /// });
+/// const snsPublish = aws.iam.getPolicyDocument({
+///     statements: [{
+///         effect: "Allow",
+///         actions: ["sns:Publish"],
+///         resources: ["*"],
+///     }],
+/// });
+/// const exampleRolePolicy = new aws.iam.RolePolicy("example", {
+///     name: "sns-publish",
+///     role: exampleRole.id,
+///     policy: snsPublish.then(snsPublish => snsPublish.json),
+/// });
 /// ```
 /// ```python
 /// import pulumi
 /// import pulumi_aws as aws
 ///
+/// assume_role = aws.iam.get_policy_document(statements=[{
+///     "conditions": [{
+///         "test": "StringEquals",
+///         "variable": "sts:ExternalId",
+///         "values": ["example"],
+///     }],
+///     "principals": [{
+///         "type": "Service",
+///         "identifiers": ["cognito-idp.amazonaws.com"],
+///     }],
+///     "effect": "Allow",
+///     "actions": ["sts:AssumeRole"],
+/// }])
+/// example_role = aws.iam.Role("example",
+///     name="example-cognito-sms",
+///     assume_role_policy=assume_role.json)
 /// example = aws.cognito.UserPool("example",
 ///     sms_configuration={
 ///         "external_id": "example",
-///         "sns_caller_arn": example_aws_iam_role["arn"],
+///         "sns_caller_arn": example_role.arn,
 ///         "sns_region": "us-east-1",
 ///     },
 ///     software_token_mfa_configuration={
@@ -157,6 +209,15 @@ import 'user_pool_web_authn_configuration.dart';
 ///     },
 ///     mfa_configuration="ON",
 ///     sms_authentication_message="Your code is {####}")
+/// sns_publish = aws.iam.get_policy_document(statements=[{
+///     "effect": "Allow",
+///     "actions": ["sns:Publish"],
+///     "resources": ["*"],
+/// }])
+/// example_role_policy = aws.iam.RolePolicy("example",
+///     name="sns-publish",
+///     role=example_role.id,
+///     policy=sns_publish.json)
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -166,12 +227,56 @@ import 'user_pool_web_authn_configuration.dart';
 ///
 /// return await Deployment.RunAsync(() =>
 /// {
+///     var assumeRole = Aws.Iam.GetPolicyDocument.Invoke(new()
+///     {
+///         Statements = new[]
+///         {
+///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+///             {
+///                 Conditions = new[]
+///                 {
+///                     new Aws.Iam.Inputs.GetPolicyDocumentStatementConditionInputArgs
+///                     {
+///                         Test = "StringEquals",
+///                         Variable = "sts:ExternalId",
+///                         Values = new[]
+///                         {
+///                             "example",
+///                         },
+///                     },
+///                 },
+///                 Principals = new[]
+///                 {
+///                     new Aws.Iam.Inputs.GetPolicyDocumentStatementPrincipalInputArgs
+///                     {
+///                         Type = "Service",
+///                         Identifiers = new[]
+///                         {
+///                             "cognito-idp.amazonaws.com",
+///                         },
+///                     },
+///                 },
+///                 Effect = "Allow",
+///                 Actions = new[]
+///                 {
+///                     "sts:AssumeRole",
+///                 },
+///             },
+///         },
+///     });
+///
+///     var exampleRole = new Aws.Iam.Role("example", new()
+///     {
+///         Name = "example-cognito-sms",
+///         AssumeRolePolicy = assumeRole.Apply(getPolicyDocumentResult => getPolicyDocumentResult.Json),
+///     });
+///
 ///     var example = new Aws.Cognito.UserPool("example", new()
 ///     {
 ///         SmsConfiguration = new Aws.Cognito.Inputs.UserPoolSmsConfigurationArgs
 ///         {
 ///             ExternalId = "example",
-///             SnsCallerArn = exampleAwsIamRole.Arn,
+///             SnsCallerArn = exampleRole.Arn,
 ///             SnsRegion = "us-east-1",
 ///         },
 ///         SoftwareTokenMfaConfiguration = new Aws.Cognito.Inputs.UserPoolSoftwareTokenMfaConfigurationArgs
@@ -182,6 +287,32 @@ import 'user_pool_web_authn_configuration.dart';
 ///         SmsAuthenticationMessage = "Your code is {####}",
 ///     });
 ///
+///     var snsPublish = Aws.Iam.GetPolicyDocument.Invoke(new()
+///     {
+///         Statements = new[]
+///         {
+///             new Aws.Iam.Inputs.GetPolicyDocumentStatementInputArgs
+///             {
+///                 Effect = "Allow",
+///                 Actions = new[]
+///                 {
+///                     "sns:Publish",
+///                 },
+///                 Resources = new[]
+///                 {
+///                     "*",
+///                 },
+///             },
+///         },
+///     });
+///
+///     var exampleRolePolicy = new Aws.Iam.RolePolicy("example", new()
+///     {
+///         Name = "sns-publish",
+///         Role = exampleRole.Id,
+///         Policy = snsPublish.Apply(getPolicyDocumentResult => getPolicyDocumentResult.Json),
+///     });
+///
 /// });
 /// ```
 /// ```go
@@ -189,15 +320,53 @@ import 'user_pool_web_authn_configuration.dart';
 ///
 /// import (
 /// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/cognito"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
 /// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 /// )
 ///
 /// func main() {
 /// 	pulumi.Run(func(ctx *pulumi.Context) error {
-/// 		_, err := cognito.NewUserPool(ctx, "example", &cognito.UserPoolArgs{
+/// 		assumeRole, err := iam.GetPolicyDocument(ctx, &iam.GetPolicyDocumentArgs{
+/// 			Statements: []iam.GetPolicyDocumentStatement{
+/// 				{
+/// 					Conditions: []iam.GetPolicyDocumentStatementCondition{
+/// 						{
+/// 							Test:     "StringEquals",
+/// 							Variable: "sts:ExternalId",
+/// 							Values: []string{
+/// 								"example",
+/// 							},
+/// 						},
+/// 					},
+/// 					Principals: []iam.GetPolicyDocumentStatementPrincipal{
+/// 						{
+/// 							Type: "Service",
+/// 							Identifiers: []string{
+/// 								"cognito-idp.amazonaws.com",
+/// 							},
+/// 						},
+/// 					},
+/// 					Effect: pulumi.StringRef("Allow"),
+/// 					Actions: []string{
+/// 						"sts:AssumeRole",
+/// 					},
+/// 				},
+/// 			},
+/// 		}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleRole, err := iam.NewRole(ctx, "example", &iam.RoleArgs{
+/// 			Name:             pulumi.String("example-cognito-sms"),
+/// 			AssumeRolePolicy: pulumi.String(assumeRole.Json),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = cognito.NewUserPool(ctx, "example", &cognito.UserPoolArgs{
 /// 			SmsConfiguration: &cognito.UserPoolSmsConfigurationArgs{
 /// 				ExternalId:   pulumi.String("example"),
-/// 				SnsCallerArn: pulumi.Any(exampleAwsIamRole.Arn),
+/// 				SnsCallerArn: exampleRole.Arn,
 /// 				SnsRegion:    pulumi.String("us-east-1"),
 /// 			},
 /// 			SoftwareTokenMfaConfiguration: &cognito.UserPoolSoftwareTokenMfaConfigurationArgs{
@@ -209,12 +378,36 @@ import 'user_pool_web_authn_configuration.dart';
 /// 		if err != nil {
 /// 			return err
 /// 		}
+/// 		snsPublish, err := iam.GetPolicyDocument(ctx, &iam.GetPolicyDocumentArgs{
+/// 			Statements: []iam.GetPolicyDocumentStatement{
+/// 				{
+/// 					Effect: pulumi.StringRef("Allow"),
+/// 					Actions: []string{
+/// 						"sns:Publish",
+/// 					},
+/// 					Resources: []string{
+/// 						"*",
+/// 					},
+/// 				},
+/// 			},
+/// 		}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = iam.NewRolePolicy(ctx, "example", &iam.RolePolicyArgs{
+/// 			Name:   pulumi.String("sns-publish"),
+/// 			Role:   exampleRole.ID(),
+/// 			Policy: pulumi.String(snsPublish.Json),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
 /// 		return nil
 /// 	})
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -222,17 +415,58 @@ import 'user_pool_web_authn_configuration.dart';
 ///   }
 /// }
 ///
-/// resource "aws_cognito_userpool" "example" {
-///   sms_configuration = {
+/// data "aws_iam_policy_document" "assumeRole" {
+///   statement {
+///     condition {
+///       test     = "StringEquals"
+///       variable = "sts:ExternalId"
+///       values   = ["example"]
+///     }
+///     principals {
+///       type        = "Service"
+///       identifiers = ["cognito-idp.amazonaws.com"]
+///     }
+///     effect  = "Allow"
+///     actions = ["sts:AssumeRole"]
+///   }
+/// }
+/// data "aws_iam_policy_document" "snsPublish" {
+///   statement {
+///     effect    = "Allow"
+///     actions   = ["sns:Publish"]
+///     resources = ["*"]
+///   }
+/// }
+///
+/// resource "aws_cognito_user_pool" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   sms_configuration {
 ///     external_id    = "example"
-///     sns_caller_arn = exampleAwsIamRole.arn
+///     sns_caller_arn = aws_iam_role.example.arn
 ///     sns_region     = "us-east-1"
 ///   }
-///   software_token_mfa_configuration = {
+///   software_token_mfa_configuration {
 ///     enabled = true
 ///   }
 ///   mfa_configuration          = "ON"
 ///   sms_authentication_message = "Your code is {####}"
+/// }
+/// resource "aws_iam_role" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name               = "example-cognito-sms"
+///   assume_role_policy = data.aws_iam_policy_document.assumeRole.json
+/// }
+/// resource "aws_iam_role_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name   = "sns-publish"
+///   role   = aws_iam_role.example.id
+///   policy = data.aws_iam_policy_document.snsPublish.json
 /// }
 /// ```
 /// ```java
@@ -241,10 +475,19 @@ import 'user_pool_web_authn_configuration.dart';
 /// import com.pulumi.Context;
 /// import com.pulumi.Pulumi;
 /// import com.pulumi.core.Output;
+/// import com.pulumi.aws.iam.IamFunctions;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentArgs;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementArgs;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementConditionArgs;
+/// import com.pulumi.aws.iam.inputs.GetPolicyDocumentStatementPrincipalArgs;
+/// import com.pulumi.aws.iam.Role;
+/// import com.pulumi.aws.iam.RoleArgs;
 /// import com.pulumi.aws.cognito.UserPool;
 /// import com.pulumi.aws.cognito.UserPoolArgs;
 /// import com.pulumi.aws.cognito.inputs.UserPoolSmsConfigurationArgs;
 /// import com.pulumi.aws.cognito.inputs.UserPoolSoftwareTokenMfaConfigurationArgs;
+/// import com.pulumi.aws.iam.RolePolicy;
+/// import com.pulumi.aws.iam.RolePolicyArgs;
 /// import java.util.ArrayList;
 /// import java.util.Arrays;
 /// import java.util.Map;
@@ -258,10 +501,31 @@ import 'user_pool_web_authn_configuration.dart';
 ///     }
 ///
 ///     public static void stack(Context ctx) {
+///         final var assumeRole = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+///             .statements(GetPolicyDocumentStatementArgs.builder()
+///                 .conditions(GetPolicyDocumentStatementConditionArgs.builder()
+///                     .test("StringEquals")
+///                     .variable("sts:ExternalId")
+///                     .values("example")
+///                     .build())
+///                 .principals(GetPolicyDocumentStatementPrincipalArgs.builder()
+///                     .type("Service")
+///                     .identifiers("cognito-idp.amazonaws.com")
+///                     .build())
+///                 .effect("Allow")
+///                 .actions("sts:AssumeRole")
+///                 .build())
+///             .build());
+///
+///         var exampleRole = new Role("exampleRole", RoleArgs.builder()
+///             .name("example-cognito-sms")
+///             .assumeRolePolicy(assumeRole.json())
+///             .build());
+///
 ///         var example = new UserPool("example", UserPoolArgs.builder()
 ///             .smsConfiguration(UserPoolSmsConfigurationArgs.builder()
 ///                 .externalId("example")
-///                 .snsCallerArn(exampleAwsIamRole.arn())
+///                 .snsCallerArn(exampleRole.arn())
 ///                 .snsRegion("us-east-1")
 ///                 .build())
 ///             .softwareTokenMfaConfiguration(UserPoolSoftwareTokenMfaConfigurationArgs.builder()
@@ -269,6 +533,20 @@ import 'user_pool_web_authn_configuration.dart';
 ///                 .build())
 ///             .mfaConfiguration("ON")
 ///             .smsAuthenticationMessage("Your code is {####}")
+///             .build());
+///
+///         final var snsPublish = IamFunctions.getPolicyDocument(GetPolicyDocumentArgs.builder()
+///             .statements(GetPolicyDocumentStatementArgs.builder()
+///                 .effect("Allow")
+///                 .actions("sns:Publish")
+///                 .resources("*")
+///                 .build())
+///             .build());
+///
+///         var exampleRolePolicy = new RolePolicy("exampleRolePolicy", RolePolicyArgs.builder()
+///             .name("sns-publish")
+///             .role(exampleRole.id())
+///             .policy(snsPublish.json())
 ///             .build());
 ///
 ///     }
@@ -281,12 +559,53 @@ import 'user_pool_web_authn_configuration.dart';
 ///     properties:
 ///       smsConfiguration:
 ///         externalId: example
-///         snsCallerArn: ${exampleAwsIamRole.arn}
+///         snsCallerArn: ${exampleRole.arn}
 ///         snsRegion: us-east-1
 ///       softwareTokenMfaConfiguration:
 ///         enabled: true
 ///       mfaConfiguration: ON
 ///       smsAuthenticationMessage: Your code is {####}
+///   exampleRole:
+///     type: aws:iam:Role
+///     name: example
+///     properties:
+///       name: example-cognito-sms
+///       assumeRolePolicy: ${assumeRole.json}
+///   exampleRolePolicy:
+///     type: aws:iam:RolePolicy
+///     name: example
+///     properties:
+///       name: sns-publish
+///       role: ${exampleRole.id}
+///       policy: ${snsPublish.json}
+/// variables:
+///   assumeRole:
+///     fn::invoke:
+///       function: aws:iam:getPolicyDocument
+///       arguments:
+///         statements:
+///           - conditions:
+///               - test: StringEquals
+///                 variable: sts:ExternalId
+///                 values:
+///                   - example
+///             principals:
+///               - type: Service
+///                 identifiers:
+///                   - cognito-idp.amazonaws.com
+///             effect: Allow
+///             actions:
+///               - sts:AssumeRole
+///   snsPublish:
+///     fn::invoke:
+///       function: aws:iam:getPolicyDocument
+///       arguments:
+///         statements:
+///           - effect: Allow
+///             actions:
+///               - sns:Publish
+///             resources:
+///               - '*'
 /// ```
 ///
 ///
@@ -396,7 +715,7 @@ import 'user_pool_web_authn_configuration.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -404,15 +723,19 @@ import 'user_pool_web_authn_configuration.dart';
 ///   }
 /// }
 ///
-/// resource "aws_cognito_userpool" "test" {
-///   account_recovery_setting = {
-///     recovery_mechanisms = [{
-///       "name"     = "verified_email"
-///       "priority" = 1
-///       }, {
-///       "name"     = "verified_phone_number"
-///       "priority" = 2
-///     }]
+/// resource "aws_cognito_user_pool" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   account_recovery_setting {
+///     recovery_mechanism {
+///       name     = "verified_email"
+///       priority = 1
+///     }
+///     recovery_mechanism {
+///       name     = "verified_phone_number"
+///       priority = 2
+///     }
 ///   }
 ///   name = "mypool"
 /// }
@@ -470,6 +793,234 @@ import 'user_pool_web_authn_configuration.dart';
 ///           - name: verified_phone_number
 ///             priority: 2
 ///       name: mypool
+/// ```
+///
+///
+/// ### Lambda Triggers
+///
+/// Each Lambda function used as a trigger must grant Amazon Cognito permission to invoke it. Access token customization with `preTokenGenerationConfig` `lambdaVersion` `V2_0` or `V3_0` requires the `ESSENTIALS` or `PLUS` `userPoolTier`.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const example = new aws.cognito.UserPool("example", {
+///     lambdaConfig: {
+///         preTokenGenerationConfig: {
+///             lambdaArn: exampleAwsLambdaFunction.arn,
+///             lambdaVersion: "V2_0",
+///         },
+///         preSignUp: exampleAwsLambdaFunction.arn,
+///         postConfirmation: exampleAwsLambdaFunction.arn,
+///     },
+///     name: "example",
+///     userPoolTier: "ESSENTIALS",
+/// });
+/// const examplePermission = new aws.lambda.Permission("example", {
+///     action: "lambda:InvokeFunction",
+///     "function": exampleAwsLambdaFunction.functionName,
+///     principal: "cognito-idp.amazonaws.com",
+///     sourceArn: example.arn,
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// example = aws.cognito.UserPool("example",
+///     lambda_config={
+///         "pre_token_generation_config": {
+///             "lambda_arn": example_aws_lambda_function["arn"],
+///             "lambda_version": "V2_0",
+///         },
+///         "pre_sign_up": example_aws_lambda_function["arn"],
+///         "post_confirmation": example_aws_lambda_function["arn"],
+///     },
+///     name="example",
+///     user_pool_tier="ESSENTIALS")
+/// example_permission = aws.lambda_.Permission("example",
+///     action="lambda:InvokeFunction",
+///     function=example_aws_lambda_function["functionName"],
+///     principal="cognito-idp.amazonaws.com",
+///     source_arn=example.arn)
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var example = new Aws.Cognito.UserPool("example", new()
+///     {
+///         LambdaConfig = new Aws.Cognito.Inputs.UserPoolLambdaConfigArgs
+///         {
+///             PreTokenGenerationConfig = new Aws.Cognito.Inputs.UserPoolLambdaConfigPreTokenGenerationConfigArgs
+///             {
+///                 LambdaArn = exampleAwsLambdaFunction.Arn,
+///                 LambdaVersion = "V2_0",
+///             },
+///             PreSignUp = exampleAwsLambdaFunction.Arn,
+///             PostConfirmation = exampleAwsLambdaFunction.Arn,
+///         },
+///         Name = "example",
+///         UserPoolTier = "ESSENTIALS",
+///     });
+///
+///     var examplePermission = new Aws.Lambda.Permission("example", new()
+///     {
+///         Action = "lambda:InvokeFunction",
+///         Function = exampleAwsLambdaFunction.FunctionName,
+///         Principal = "cognito-idp.amazonaws.com",
+///         SourceArn = example.Arn,
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/cognito"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/lambda"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		example, err := cognito.NewUserPool(ctx, "example", &cognito.UserPoolArgs{
+/// 			LambdaConfig: &cognito.UserPoolLambdaConfigArgs{
+/// 				PreTokenGenerationConfig: &cognito.UserPoolLambdaConfigPreTokenGenerationConfigArgs{
+/// 					LambdaArn:     pulumi.Any(exampleAwsLambdaFunction.Arn),
+/// 					LambdaVersion: pulumi.String("V2_0"),
+/// 				},
+/// 				PreSignUp:        pulumi.Any(exampleAwsLambdaFunction.Arn),
+/// 				PostConfirmation: pulumi.Any(exampleAwsLambdaFunction.Arn),
+/// 			},
+/// 			Name:         pulumi.String("example"),
+/// 			UserPoolTier: pulumi.String("ESSENTIALS"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = lambda.NewPermission(ctx, "example", &lambda.PermissionArgs{
+/// 			Action:    pulumi.String("lambda:InvokeFunction"),
+/// 			Function:  pulumi.Any(exampleAwsLambdaFunction.FunctionName),
+/// 			Principal: pulumi.String("cognito-idp.amazonaws.com"),
+/// 			SourceArn: example.Arn,
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// resource "aws_cognito_user_pool" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   lambda_config {
+///     pre_token_generation_config {
+///       lambda_arn     = exampleAwsLambdaFunction.arn
+///       lambda_version = "V2_0"
+///     }
+///     pre_sign_up       = exampleAwsLambdaFunction.arn
+///     post_confirmation = exampleAwsLambdaFunction.arn
+///   }
+///   name           = "example"
+///   user_pool_tier = "ESSENTIALS"
+/// }
+/// resource "aws_lambda_permission" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   action        = "lambda:InvokeFunction"
+///   function_name = exampleAwsLambdaFunction.functionName
+///   principal     = "cognito-idp.amazonaws.com"
+///   source_arn    = aws_cognito_user_pool.example.arn
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.cognito.UserPool;
+/// import com.pulumi.aws.cognito.UserPoolArgs;
+/// import com.pulumi.aws.cognito.inputs.UserPoolLambdaConfigArgs;
+/// import com.pulumi.aws.cognito.inputs.UserPoolLambdaConfigPreTokenGenerationConfigArgs;
+/// import com.pulumi.aws.lambda.Permission;
+/// import com.pulumi.aws.lambda.PermissionArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var example = new UserPool("example", UserPoolArgs.builder()
+///             .lambdaConfig(UserPoolLambdaConfigArgs.builder()
+///                 .preTokenGenerationConfig(UserPoolLambdaConfigPreTokenGenerationConfigArgs.builder()
+///                     .lambdaArn(exampleAwsLambdaFunction.get("arn"))
+///                     .lambdaVersion("V2_0")
+///                     .build())
+///                 .preSignUp(exampleAwsLambdaFunction.get("arn"))
+///                 .postConfirmation(exampleAwsLambdaFunction.get("arn"))
+///                 .build())
+///             .name("example")
+///             .userPoolTier("ESSENTIALS")
+///             .build());
+///
+///         var examplePermission = new Permission("examplePermission", PermissionArgs.builder()
+///             .action("lambda:InvokeFunction")
+///             .function(exampleAwsLambdaFunction.get("functionName"))
+///             .principal("cognito-idp.amazonaws.com")
+///             .sourceArn(example.arn())
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   example:
+///     type: aws:cognito:UserPool
+///     properties:
+///       lambdaConfig:
+///         preTokenGenerationConfig:
+///           lambdaArn: ${exampleAwsLambdaFunction.arn}
+///           lambdaVersion: V2_0
+///         preSignUp: ${exampleAwsLambdaFunction.arn}
+///         postConfirmation: ${exampleAwsLambdaFunction.arn}
+///       name: example
+///       userPoolTier: ESSENTIALS
+///   examplePermission:
+///     type: aws:lambda:Permission
+///     name: example
+///     properties:
+///       action: lambda:InvokeFunction
+///       function: ${exampleAwsLambdaFunction.functionName}
+///       principal: cognito-idp.amazonaws.com
+///       sourceArn: ${example.arn}
 /// ```
 ///
 ///
@@ -568,7 +1119,7 @@ class UserPool extends pulumi.CustomResource {
           'aws:cognito/userPool:UserPool',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     accountRecoverySetting = registerOutput<UserPoolAccountRecoverySetting?>('accountRecoverySetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserPoolAccountRecoverySetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     adminCreateUserConfig = registerOutput<UserPoolAdminCreateUserConfig>('adminCreateUserConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserPoolAdminCreateUserConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });

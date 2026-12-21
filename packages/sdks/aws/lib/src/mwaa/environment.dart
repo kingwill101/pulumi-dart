@@ -98,7 +98,7 @@ import 'environment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -107,7 +107,10 @@ import 'environment_state.dart';
 /// }
 ///
 /// resource "aws_mwaa_environment" "example" {
-///   network_configuration = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   network_configuration {
 ///     security_group_ids = [exampleAwsSecurityGroup.id]
 ///     subnet_ids         = private[*].id
 ///   }
@@ -141,13 +144,13 @@ import 'environment_state.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new Environment("example", EnvironmentArgs.builder()
 ///             .networkConfiguration(EnvironmentNetworkConfigurationArgs.builder()
-///                 .securityGroupIds(exampleAwsSecurityGroup.id())
-///                 .subnetIds(private_.stream().map(element -> element.id()).collect(toList()))
+///                 .securityGroupIds(exampleAwsSecurityGroup.get("id"))
+///                 .subnetIds(private_.stream().map(element -> element.get("id")).collect(toList()))
 ///                 .build())
 ///             .dagS3Path("dags/")
-///             .executionRoleArn(exampleAwsIamRole.arn())
+///             .executionRoleArn(exampleAwsIamRole.get("arn"))
 ///             .name("example")
-///             .sourceBucketArn(exampleAwsS3Bucket.arn())
+///             .sourceBucketArn(exampleAwsS3Bucket.get("arn"))
 ///             .build());
 ///
 ///     }
@@ -259,7 +262,7 @@ import 'environment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -268,7 +271,10 @@ import 'environment_state.dart';
 /// }
 ///
 /// resource "aws_mwaa_environment" "example" {
-///   network_configuration = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   network_configuration {
 ///     security_group_ids = [exampleAwsSecurityGroup.id]
 ///     subnet_ids         = private[*].id
 ///   }
@@ -306,17 +312,17 @@ import 'environment_state.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new Environment("example", EnvironmentArgs.builder()
 ///             .networkConfiguration(EnvironmentNetworkConfigurationArgs.builder()
-///                 .securityGroupIds(exampleAwsSecurityGroup.id())
-///                 .subnetIds(private_.stream().map(element -> element.id()).collect(toList()))
+///                 .securityGroupIds(exampleAwsSecurityGroup.get("id"))
+///                 .subnetIds(private_.stream().map(element -> element.get("id")).collect(toList()))
 ///                 .build())
 ///             .airflowConfigurationOptions(Map.ofEntries(
 ///                 Map.entry("core.default_task_retries", "16"),
 ///                 Map.entry("core.parallelism", "1")
 ///             ))
 ///             .dagS3Path("dags/")
-///             .executionRoleArn(exampleAwsIamRole.arn())
+///             .executionRoleArn(exampleAwsIamRole.get("arn"))
 ///             .name("example")
-///             .sourceBucketArn(exampleAwsS3Bucket.arn())
+///             .sourceBucketArn(exampleAwsS3Bucket.get("arn"))
 ///             .build());
 ///
 ///     }
@@ -507,7 +513,7 @@ import 'environment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -516,29 +522,32 @@ import 'environment_state.dart';
 /// }
 ///
 /// resource "aws_mwaa_environment" "example" {
-///   logging_configuration = {
-///     dag_processing_logs = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   logging_configuration {
+///     dag_processing_logs {
 ///       enabled   = true
 ///       log_level = "DEBUG"
 ///     }
-///     scheduler_logs = {
+///     scheduler_logs {
 ///       enabled   = true
 ///       log_level = "INFO"
 ///     }
-///     task_logs = {
+///     task_logs {
 ///       enabled   = true
 ///       log_level = "WARNING"
 ///     }
-///     webserver_logs = {
+///     webserver_logs {
 ///       enabled   = true
 ///       log_level = "ERROR"
 ///     }
-///     worker_logs = {
+///     worker_logs {
 ///       enabled   = true
 ///       log_level = "CRITICAL"
 ///     }
 ///   }
-///   network_configuration = {
+///   network_configuration {
 ///     security_group_ids = [exampleAwsSecurityGroup.id]
 ///     subnet_ids         = private[*].id
 ///   }
@@ -600,13 +609,13 @@ import 'environment_state.dart';
 ///                     .build())
 ///                 .build())
 ///             .networkConfiguration(EnvironmentNetworkConfigurationArgs.builder()
-///                 .securityGroupIds(exampleAwsSecurityGroup.id())
-///                 .subnetIds(private_.stream().map(element -> element.id()).collect(toList()))
+///                 .securityGroupIds(exampleAwsSecurityGroup.get("id"))
+///                 .subnetIds(private_.stream().map(element -> element.get("id")).collect(toList()))
 ///                 .build())
 ///             .dagS3Path("dags/")
-///             .executionRoleArn(exampleAwsIamRole.arn())
+///             .executionRoleArn(exampleAwsIamRole.get("arn"))
 ///             .name("example")
-///             .sourceBucketArn(exampleAwsS3Bucket.arn())
+///             .sourceBucketArn(exampleAwsS3Bucket.get("arn"))
 ///             .build());
 ///
 ///     }
@@ -718,7 +727,7 @@ import 'environment_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -727,7 +736,10 @@ import 'environment_state.dart';
 /// }
 ///
 /// resource "aws_mwaa_environment" "example" {
-///   network_configuration = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   network_configuration {
 ///     security_group_ids = [exampleAwsSecurityGroup.id]
 ///     subnet_ids         = private[*].id
 ///   }
@@ -765,13 +777,13 @@ import 'environment_state.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new Environment("example", EnvironmentArgs.builder()
 ///             .networkConfiguration(EnvironmentNetworkConfigurationArgs.builder()
-///                 .securityGroupIds(exampleAwsSecurityGroup.id())
-///                 .subnetIds(private_.stream().map(element -> element.id()).collect(toList()))
+///                 .securityGroupIds(exampleAwsSecurityGroup.get("id"))
+///                 .subnetIds(private_.stream().map(element -> element.get("id")).collect(toList()))
 ///                 .build())
 ///             .dagS3Path("dags/")
-///             .executionRoleArn(exampleAwsIamRole.arn())
+///             .executionRoleArn(exampleAwsIamRole.get("arn"))
 ///             .name("example")
-///             .sourceBucketArn(exampleAwsS3Bucket.arn())
+///             .sourceBucketArn(exampleAwsS3Bucket.get("arn"))
 ///             .tags(Map.ofEntries(
 ///                 Map.entry("Name", "example"),
 ///                 Map.entry("Environment", "production")
@@ -793,7 +805,7 @@ import 'environment_state.dart';
 class Environment extends pulumi.CustomResource {
   /// Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
   late final pulumi.Output<Map<String, String>?> airflowConfigurationOptions;
-  /// Airflow version of your environment, will be set by default to the latest version that MWAA supports.
+  /// Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
   late final pulumi.Output<String> airflowVersion;
   /// ARN of the MWAA Environment.
   late final pulumi.Output<String> arn;
@@ -876,7 +888,7 @@ class Environment extends pulumi.CustomResource {
           'aws:mwaa/environment:Environment',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
           additionalSecretOutputs: const ['airflowConfigurationOptions'],
         ) {
     airflowConfigurationOptions = registerOutput<Map<String, String>?>('airflowConfigurationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);

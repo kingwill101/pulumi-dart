@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'route_igw_firewall.dart';
 
 /// Input properties used for looking up and filtering Route resources.
 class RouteState {
@@ -20,6 +21,8 @@ class RouteState {
   final pulumi.Input<String?>? egressOnlyGatewayId;
   /// Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
   final pulumi.Input<String?>? gatewayId;
+  /// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+  final pulumi.Input<List<RouteIgwFirewall>?>? igwFirewalls;
   /// Identifier of an EC2 instance.
   final pulumi.Input<String?>? instanceId;
   /// The AWS account ID of the owner of the EC2 instance.
@@ -59,6 +62,7 @@ class RouteState {
   /// [destinationPrefixListId] The ID of a managed prefix list destination.
   /// [egressOnlyGatewayId] Identifier of a VPC Egress Only Internet Gateway.
   /// [gatewayId] Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
+  /// [igwFirewalls] Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
   /// [instanceId] Identifier of an EC2 instance.
   /// [instanceOwnerId] The AWS account ID of the owner of the EC2 instance.
   /// [localGatewayId] Identifier of a Outpost local gateway.
@@ -80,6 +84,7 @@ class RouteState {
     this.destinationPrefixListId,
     this.egressOnlyGatewayId,
     this.gatewayId,
+    this.igwFirewalls,
     this.instanceId,
     this.instanceOwnerId,
     this.localGatewayId,
@@ -104,6 +109,7 @@ class RouteState {
       'destinationPrefixListId': ?destinationPrefixListId,
       'egressOnlyGatewayId': ?egressOnlyGatewayId,
       'gatewayId': ?gatewayId,
+      'igwFirewalls': ?pulumi.Input.mapOptionalInputValue<List<RouteIgwFirewall>, List<Map<String, dynamic>>>(igwFirewalls, (value) => pulumi.Input.encodeList<RouteIgwFirewall, Map<String, dynamic>>(value, (value) => value.toMap())),
       'instanceId': ?instanceId,
       'instanceOwnerId': ?instanceOwnerId,
       'localGatewayId': ?localGatewayId,
@@ -129,6 +135,7 @@ class RouteState {
       destinationPrefixListId: (() { final guardedValue = map['destinationPrefixListId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       egressOnlyGatewayId: (() { final guardedValue = map['egressOnlyGatewayId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       gatewayId: (() { final guardedValue = map['gatewayId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      igwFirewalls: (() { final guardedValue = map['igwFirewalls']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RouteIgwFirewall>(guardedValue, (value) => RouteIgwFirewall.fromMap((value as Map).cast<String, dynamic>()))); })(),
       instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       instanceOwnerId: (() { final guardedValue = map['instanceOwnerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       localGatewayId: (() { final guardedValue = map['localGatewayId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),

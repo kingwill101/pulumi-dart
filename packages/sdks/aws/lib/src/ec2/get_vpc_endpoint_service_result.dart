@@ -36,7 +36,6 @@ class GetVpcEndpointServiceResult {
   final String? serviceType;
   /// Supported IP address types.
   final List<String>? supportedIpAddressTypes;
-  /// Map of tags assigned to the resource.
   final Map<String, String>? tags;
   /// Whether or not the service supports endpoint policies - `true` or `false`.
   final bool? vpcEndpointPolicySupported;
@@ -60,7 +59,7 @@ class GetVpcEndpointServiceResult {
   /// [serviceRegions] Optional.
   /// [serviceType] Optional.
   /// [supportedIpAddressTypes] Supported IP address types.
-  /// [tags] Map of tags assigned to the resource.
+  /// [tags] Optional.
   /// [vpcEndpointPolicySupported] Whether or not the service supports endpoint policies - `true` or `false`.
   const GetVpcEndpointServiceResult({
     this.acceptanceRequired,

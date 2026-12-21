@@ -8,7 +8,7 @@ import 'serverless_security_policy_state.dart';
 ///
 /// ### Encryption Security Policy
 ///
-/// ### Applies to a single collection
+/// ### Single Collection
 ///
 ///
 /// ```typescript
@@ -119,7 +119,7 @@ import 'serverless_security_policy_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -127,7 +127,10 @@ import 'serverless_security_policy_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_opensearch_serverlesssecuritypolicy" "example" {
+/// resource "aws_opensearch_serverless_security_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "example"
 ///   type        = "encryption"
 ///   description = "encryption security policy for example-collection"
@@ -197,7 +200,7 @@ import 'serverless_security_policy_state.dart';
 /// ```
 ///
 ///
-/// ### Applies to multiple collections
+/// ### Multiple Collections
 ///
 ///
 /// ```typescript
@@ -308,7 +311,7 @@ import 'serverless_security_policy_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -316,7 +319,10 @@ import 'serverless_security_policy_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_opensearch_serverlesssecuritypolicy" "example" {
+/// resource "aws_opensearch_serverless_security_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "example"
 ///   type        = "encryption"
 ///   description = "encryption security policy for collections that begin with \"example\""
@@ -386,7 +392,7 @@ import 'serverless_security_policy_state.dart';
 /// ```
 ///
 ///
-/// ### Using a customer managed key
+/// ### Customer Managed Key
 ///
 ///
 /// ```typescript
@@ -501,7 +507,7 @@ import 'serverless_security_policy_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -509,7 +515,10 @@ import 'serverless_security_policy_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_opensearch_serverlesssecuritypolicy" "example" {
+/// resource "aws_opensearch_serverless_security_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "example"
 ///   type        = "encryption"
 ///   description = "encryption security policy using customer KMS key"
@@ -584,7 +593,7 @@ import 'serverless_security_policy_state.dart';
 ///
 /// ### Network Security Policy
 ///
-/// ### Allow public access to the collection endpoint and the Dashboards endpoint
+/// ### Public Access
 ///
 ///
 /// ```typescript
@@ -695,7 +704,7 @@ import 'serverless_security_policy_state.dart';
 /// 		tmpJSON0, err := json.Marshal([]map[string]interface{}{
 /// 			map[string]interface{}{
 /// 				"Description": "Public access to collection and Dashboards endpoint for example collection",
-/// 				"Rules": []map[string]interface{}{
+/// 				"Rules": []interface{}{
 /// 					map[string]interface{}{
 /// 						"ResourceType": "collection",
 /// 						"Resource": []string{
@@ -730,7 +739,7 @@ import 'serverless_security_policy_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -738,7 +747,10 @@ import 'serverless_security_policy_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_opensearch_serverlesssecuritypolicy" "example" {
+/// resource "aws_opensearch_serverless_security_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "example"
 ///   type        = "network"
 ///   description = "Public access"
@@ -823,7 +835,7 @@ import 'serverless_security_policy_state.dart';
 /// ```
 ///
 ///
-/// ### Allow VPC access to the collection endpoint and the Dashboards endpoint
+/// ### VPC Access
 ///
 ///
 /// ```typescript
@@ -940,7 +952,7 @@ import 'serverless_security_policy_state.dart';
 /// 		tmpJSON0, err := json.Marshal([]map[string]interface{}{
 /// 			map[string]interface{}{
 /// 				"Description": "VPC access to collection and Dashboards endpoint for example collection",
-/// 				"Rules": []map[string]interface{}{
+/// 				"Rules": []interface{}{
 /// 					map[string]interface{}{
 /// 						"ResourceType": "collection",
 /// 						"Resource": []string{
@@ -978,7 +990,7 @@ import 'serverless_security_policy_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -986,7 +998,10 @@ import 'serverless_security_policy_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_opensearch_serverlesssecuritypolicy" "example" {
+/// resource "aws_opensearch_serverless_security_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "example"
 ///   type        = "network"
 ///   description = "VPC access"
@@ -1075,7 +1090,7 @@ import 'serverless_security_policy_state.dart';
 /// ```
 ///
 ///
-/// ### Mixed access for different collections
+/// ### Mixed Access by Collection
 ///
 ///
 /// ```typescript
@@ -1228,7 +1243,7 @@ import 'serverless_security_policy_state.dart';
 /// 		tmpJSON0, err := json.Marshal([]interface{}{
 /// 			map[string]interface{}{
 /// 				"Description": "Marketing access",
-/// 				"Rules": []map[string]interface{}{
+/// 				"Rules": []interface{}{
 /// 					map[string]interface{}{
 /// 						"ResourceType": "collection",
 /// 						"Resource": []string{
@@ -1278,7 +1293,7 @@ import 'serverless_security_policy_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1286,7 +1301,10 @@ import 'serverless_security_policy_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_opensearch_serverlesssecuritypolicy" "example" {
+/// resource "aws_opensearch_serverless_security_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "example"
 ///   type        = "network"
 ///   description = "Mixed access for marketing and sales"
@@ -1398,6 +1416,365 @@ import 'serverless_security_policy_state.dart';
 /// ```
 ///
 ///
+/// ### VPC Collection with Public Dashboards
+///
+/// This example creates an OpenSearch Serverless VPC endpoint and references it in the policy, so the collection endpoint is reachable only from the VPC while the Dashboards endpoint remains public.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const example = new aws.opensearch.ServerlessVpcEndpoint("example", {
+///     name: "example",
+///     vpcId: exampleAwsVpc.id,
+///     subnetIds: [exampleAwsSubnet.id],
+///     securityGroupIds: [exampleAwsSecurityGroup.id],
+/// });
+/// const exampleServerlessSecurityPolicy = new aws.opensearch.ServerlessSecurityPolicy("example", {
+///     name: "example",
+///     type: "network",
+///     description: "VPC access for collection endpoint, public access for Dashboards",
+///     policy: pulumi.jsonStringify([
+///         {
+///             Description: "VPC access for collection endpoint",
+///             Rules: [{
+///                 ResourceType: "collection",
+///                 Resource: ["collection/example-collection"],
+///             }],
+///             AllowFromPublic: false,
+///             SourceVPCEs: [example.id],
+///         },
+///         {
+///             Description: "Public access for Dashboards",
+///             Rules: [{
+///                 ResourceType: "dashboard",
+///                 Resource: ["collection/example-collection"],
+///             }],
+///             AllowFromPublic: true,
+///         },
+///     ]),
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import json
+/// import pulumi_aws as aws
+///
+/// example = aws.opensearch.ServerlessVpcEndpoint("example",
+///     name="example",
+///     vpc_id=example_aws_vpc["id"],
+///     subnet_ids=[example_aws_subnet["id"]],
+///     security_group_ids=[example_aws_security_group["id"]])
+/// example_serverless_security_policy = aws.opensearch.ServerlessSecurityPolicy("example",
+///     name="example",
+///     type="network",
+///     description="VPC access for collection endpoint, public access for Dashboards",
+///     policy=pulumi.Output.json_dumps([
+///         {
+///             "Description": "VPC access for collection endpoint",
+///             "Rules": [{
+///                 "ResourceType": "collection",
+///                 "Resource": ["collection/example-collection"],
+///             }],
+///             "AllowFromPublic": False,
+///             "SourceVPCEs": [example.id],
+///         },
+///         {
+///             "Description": "Public access for Dashboards",
+///             "Rules": [{
+///                 "ResourceType": "dashboard",
+///                 "Resource": ["collection/example-collection"],
+///             }],
+///             "AllowFromPublic": True,
+///         },
+///     ]))
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using System.Text.Json;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var example = new Aws.OpenSearch.ServerlessVpcEndpoint("example", new()
+///     {
+///         Name = "example",
+///         VpcId = exampleAwsVpc.Id,
+///         SubnetIds = new[]
+///         {
+///             exampleAwsSubnet.Id,
+///         },
+///         SecurityGroupIds = new[]
+///         {
+///             exampleAwsSecurityGroup.Id,
+///         },
+///     });
+///
+///     var exampleServerlessSecurityPolicy = new Aws.OpenSearch.ServerlessSecurityPolicy("example", new()
+///     {
+///         Name = "example",
+///         Type = "network",
+///         Description = "VPC access for collection endpoint, public access for Dashboards",
+///         Policy = Output.JsonSerialize(Output.Create(new[]
+///         {
+///             new Dictionary<string, object?>
+///             {
+///                 ["Description"] = "VPC access for collection endpoint",
+///                 ["Rules"] = new[]
+///                 {
+///                     new Dictionary<string, object?>
+///                     {
+///                         ["ResourceType"] = "collection",
+///                         ["Resource"] = new[]
+///                         {
+///                             "collection/example-collection",
+///                         },
+///                     },
+///                 },
+///                 ["AllowFromPublic"] = false,
+///                 ["SourceVPCEs"] = new[]
+///                 {
+///                     example.Id,
+///                 },
+///             },
+///             new Dictionary<string, object?>
+///             {
+///                 ["Description"] = "Public access for Dashboards",
+///                 ["Rules"] = new[]
+///                 {
+///                     new Dictionary<string, object?>
+///                     {
+///                         ["ResourceType"] = "dashboard",
+///                         ["Resource"] = new[]
+///                         {
+///                             "collection/example-collection",
+///                         },
+///                     },
+///                 },
+///                 ["AllowFromPublic"] = true,
+///             },
+///         })),
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"encoding/json"
+///
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/opensearch"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		example, err := opensearch.NewServerlessVpcEndpoint(ctx, "example", &opensearch.ServerlessVpcEndpointArgs{
+/// 			Name:  pulumi.String("example"),
+/// 			VpcId: pulumi.Any(exampleAwsVpc.Id),
+/// 			SubnetIds: pulumi.StringArray{
+/// 				exampleAwsSubnet.Id,
+/// 			},
+/// 			SecurityGroupIds: pulumi.StringArray{
+/// 				exampleAwsSecurityGroup.Id,
+/// 			},
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = opensearch.NewServerlessSecurityPolicy(ctx, "example", &opensearch.ServerlessSecurityPolicyArgs{
+/// 			Name:        pulumi.String("example"),
+/// 			Type:        pulumi.String("network"),
+/// 			Description: pulumi.String("VPC access for collection endpoint, public access for Dashboards"),
+/// 			Policy: example.ID().ApplyT(func(id pulumi.ID) (pulumi.String, error) {
+/// 				var _zero pulumi.String
+/// 				tmpJSON0, err := json.Marshal([]interface{}{
+/// 					map[string]interface{}{
+/// 						"Description": "VPC access for collection endpoint",
+/// 						"Rules": []map[string]interface{}{
+/// 							map[string]interface{}{
+/// 								"ResourceType": "collection",
+/// 								"Resource": []string{
+/// 									"collection/example-collection",
+/// 								},
+/// 							},
+/// 						},
+/// 						"AllowFromPublic": false,
+/// 						"SourceVPCEs": pulumi.IDArray{
+/// 							id,
+/// 						},
+/// 					},
+/// 					map[string]interface{}{
+/// 						"Description": "Public access for Dashboards",
+/// 						"Rules": []map[string]interface{}{
+/// 							map[string]interface{}{
+/// 								"ResourceType": "dashboard",
+/// 								"Resource": []string{
+/// 									"collection/example-collection",
+/// 								},
+/// 							},
+/// 						},
+/// 						"AllowFromPublic": true,
+/// 					},
+/// 				})
+/// 				if err != nil {
+/// 					return _zero, err
+/// 				}
+/// 				json0 := string(tmpJSON0)
+/// 				return pulumi.String(json0), nil
+/// 			}).(pulumi.StringOutput),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// resource "aws_opensearch_serverless_vpc_endpoint" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name               = "example"
+///   vpc_id             = exampleAwsVpc.id
+///   subnet_ids         = [exampleAwsSubnet.id]
+///   security_group_ids = [exampleAwsSecurityGroup.id]
+/// }
+/// resource "aws_opensearch_serverless_security_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name        = "example"
+///   type        = "network"
+///   description = "VPC access for collection endpoint, public access for Dashboards"
+///   policy = jsonencode([{
+///     "Description" = "VPC access for collection endpoint"
+///     "Rules" = [{
+///       "ResourceType" = "collection"
+///       "Resource"     = ["collection/example-collection"]
+///     }]
+///     "AllowFromPublic" = false
+///     "SourceVPCEs"     = [aws_opensearch_serverless_vpc_endpoint.example.id]
+///     }, {
+///     "Description" = "Public access for Dashboards"
+///     "Rules" = [{
+///       "ResourceType" = "dashboard"
+///       "Resource"     = ["collection/example-collection"]
+///     }]
+///     "AllowFromPublic" = true
+///   }])
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.opensearch.ServerlessVpcEndpoint;
+/// import com.pulumi.aws.opensearch.ServerlessVpcEndpointArgs;
+/// import com.pulumi.aws.opensearch.ServerlessSecurityPolicy;
+/// import com.pulumi.aws.opensearch.ServerlessSecurityPolicyArgs;
+/// import static com.pulumi.codegen.internal.Serialization.*;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var example = new ServerlessVpcEndpoint("example", ServerlessVpcEndpointArgs.builder()
+///             .name("example")
+///             .vpcId(exampleAwsVpc.get("id"))
+///             .subnetIds(exampleAwsSubnet.get("id"))
+///             .securityGroupIds(exampleAwsSecurityGroup.get("id"))
+///             .build());
+///
+///         var exampleServerlessSecurityPolicy = new ServerlessSecurityPolicy("exampleServerlessSecurityPolicy", ServerlessSecurityPolicyArgs.builder()
+///             .name("example")
+///             .type("network")
+///             .description("VPC access for collection endpoint, public access for Dashboards")
+///             .policy(example.id().applyValue(_id -> serializeJson(
+///                 jsonArray(
+///                     jsonObject(
+///                         jsonProperty("Description", "VPC access for collection endpoint"),
+///                         jsonProperty("Rules", jsonArray(jsonObject(
+///                             jsonProperty("ResourceType", "collection"),
+///                             jsonProperty("Resource", jsonArray("collection/example-collection"))
+///                         ))),
+///                         jsonProperty("AllowFromPublic", false),
+///                         jsonProperty("SourceVPCEs", jsonArray(_id))
+///                     ),
+///                     jsonObject(
+///                         jsonProperty("Description", "Public access for Dashboards"),
+///                         jsonProperty("Rules", jsonArray(jsonObject(
+///                             jsonProperty("ResourceType", "dashboard"),
+///                             jsonProperty("Resource", jsonArray("collection/example-collection"))
+///                         ))),
+///                         jsonProperty("AllowFromPublic", true)
+///                     )
+///                 ))))
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   example:
+///     type: aws:opensearch:ServerlessVpcEndpoint
+///     properties:
+///       name: example
+///       vpcId: ${exampleAwsVpc.id}
+///       subnetIds:
+///         - ${exampleAwsSubnet.id}
+///       securityGroupIds:
+///         - ${exampleAwsSecurityGroup.id}
+///   exampleServerlessSecurityPolicy:
+///     type: aws:opensearch:ServerlessSecurityPolicy
+///     name: example
+///     properties:
+///       name: example
+///       type: network
+///       description: VPC access for collection endpoint, public access for Dashboards
+///       policy:
+///         fn::toJSON:
+///           - Description: VPC access for collection endpoint
+///             Rules:
+///               - ResourceType: collection
+///                 Resource:
+///                   - collection/example-collection
+///             AllowFromPublic: false
+///             SourceVPCEs:
+///               - ${example.id}
+///           - Description: Public access for Dashboards
+///             Rules:
+///               - ResourceType: dashboard
+///                 Resource:
+///                   - collection/example-collection
+///             AllowFromPublic: true
+/// ```
+///
+///
 /// ## Import
 ///
 /// ### Identity Schema
@@ -1446,7 +1823,7 @@ class ServerlessSecurityPolicy extends pulumi.CustomResource {
           'aws:opensearch/serverlessSecurityPolicy:ServerlessSecurityPolicy',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');

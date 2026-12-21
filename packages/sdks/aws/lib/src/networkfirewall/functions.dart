@@ -63,7 +63,7 @@ import 'get_resource_policy_result.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -71,7 +71,7 @@ import 'get_resource_policy_result.dart';
 ///   }
 /// }
 ///
-/// data "aws_networkfirewall_getfirewall" "example" {
+/// data "aws_networkfirewall_firewall" "example" {
 ///   arn = arn
 /// }
 /// ```
@@ -166,7 +166,7 @@ import 'get_resource_policy_result.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -174,7 +174,7 @@ import 'get_resource_policy_result.dart';
 ///   }
 /// }
 ///
-/// data "aws_networkfirewall_getfirewall" "example" {
+/// data "aws_networkfirewall_firewall" "example" {
 ///   name = "Test"
 /// }
 /// ```
@@ -273,7 +273,7 @@ import 'get_resource_policy_result.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -281,7 +281,7 @@ import 'get_resource_policy_result.dart';
 ///   }
 /// }
 ///
-/// data "aws_networkfirewall_getfirewall" "example" {
+/// data "aws_networkfirewall_firewall" "example" {
 ///   arn  = arn
 ///   name = "Test"
 /// }
@@ -323,6 +323,118 @@ import 'get_resource_policy_result.dart';
 ///       arguments:
 ///         arn: ${arn}
 ///         name: Test
+/// ```
+///
+///
+/// ### Find an internet gateway firewall by VPC
+///
+/// AWS Network Security Manager creates and manages internet gateway firewalls. Each one is named after the ID of the VPC it protects.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const example = aws.networkfirewall.getFirewall({
+///     name: exampleAwsVpc.id,
+///     firewallType: "IGW_FIREWALL",
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// example = aws.networkfirewall.get_firewall(name=example_aws_vpc["id"],
+///     firewall_type="IGW_FIREWALL")
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var example = Aws.NetworkFirewall.GetFirewall.Invoke(new()
+///     {
+///         Name = exampleAwsVpc.Id,
+///         FirewallType = "IGW_FIREWALL",
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/networkfirewall"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		_, err := networkfirewall.LookupFirewall(ctx, &networkfirewall.LookupFirewallArgs{
+/// 			Name:         pulumi.StringRef(exampleAwsVpc.Id),
+/// 			FirewallType: pulumi.StringRef("IGW_FIREWALL"),
+/// 		}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// data "aws_networkfirewall_firewall" "example" {
+///   name          = exampleAwsVpc.id
+///   firewall_type = "IGW_FIREWALL"
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.networkfirewall.NetworkfirewallFunctions;
+/// import com.pulumi.aws.networkfirewall.inputs.GetFirewallArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         final var example = NetworkfirewallFunctions.getFirewall(GetFirewallArgs.builder()
+///             .name(exampleAwsVpc.get("id"))
+///             .firewallType("IGW_FIREWALL")
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// variables:
+///   example:
+///     fn::invoke:
+///       function: aws:networkfirewall:getFirewall
+///       arguments:
+///         name: ${exampleAwsVpc.id}
+///         firewallType: IGW_FIREWALL
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_networkfirewall_get_firewall_get_firewall_args_doc}
 /// [options] Invoke options controlling this call.
@@ -407,7 +519,7 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -415,7 +527,7 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
 ///   }
 /// }
 ///
-/// data "aws_networkfirewall_getfirewallpolicy" "example" {
+/// data "aws_networkfirewall_firewall_policy" "example" {
 ///   name = firewallPolicyName
 /// }
 /// ```
@@ -510,7 +622,7 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -518,7 +630,7 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
 ///   }
 /// }
 ///
-/// data "aws_networkfirewall_getfirewallpolicy" "example" {
+/// data "aws_networkfirewall_firewall_policy" "example" {
 ///   arn = firewallPolicyArn
 /// }
 /// ```
@@ -617,7 +729,7 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -625,7 +737,7 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
 ///   }
 /// }
 ///
-/// data "aws_networkfirewall_getfirewallpolicy" "example" {
+/// data "aws_networkfirewall_firewall_policy" "example" {
 ///   arn  = firewallPolicyArn
 ///   name = firewallPolicyName
 /// }
@@ -754,7 +866,7 @@ pulumi.Output<GetFirewallPolicyResult> getFirewallPolicyOutput(
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -762,7 +874,7 @@ pulumi.Output<GetFirewallPolicyResult> getFirewallPolicyOutput(
 ///   }
 /// }
 ///
-/// data "aws_networkfirewall_getresourcepolicy" "example" {
+/// data "aws_networkfirewall_resource_policy" "example" {
 ///   resource_arn = resourcePolicyArn
 /// }
 /// ```

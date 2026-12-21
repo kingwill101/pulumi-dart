@@ -4,17 +4,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ClusterSnapshot resources.
 class ClusterSnapshotState {
-  /// Specifies the allocated storage size in gigabytes (GB).
+  /// Allocated storage size in gigabytes (GB).
   final pulumi.Input<int?>? allocatedStorage;
   /// List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
   final pulumi.Input<List<String>?>? availabilityZones;
-  /// The DB Cluster Identifier from which to take the snapshot.
+  /// DB Cluster Identifier from which to take the snapshot.
   final pulumi.Input<String?>? dbClusterIdentifier;
   /// ARN for the DB Cluster Snapshot.
   final pulumi.Input<String?>? dbClusterSnapshotArn;
-  /// The Identifier for the snapshot.
+  /// Identifier for the snapshot.
   final pulumi.Input<String?>? dbClusterSnapshotIdentifier;
-  /// Specifies the name of the database engine.
+  /// Name of the database engine.
   final pulumi.Input<String?>? engine;
   /// Version of the database engine for this DB cluster snapshot.
   final pulumi.Input<String?>? engineVersion;
@@ -26,32 +26,34 @@ class ClusterSnapshotState {
   final pulumi.Input<int?>? port;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
+  /// Type of the DB cluster snapshot.
   final pulumi.Input<String?>? snapshotType;
+  /// DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
   final pulumi.Input<String?>? sourceDbClusterSnapshotArn;
-  /// The status of this DB Cluster Snapshot.
+  /// Status of this DB Cluster Snapshot.
   final pulumi.Input<String?>? status;
-  /// Specifies whether the DB cluster snapshot is encrypted.
+  /// Whether the DB cluster snapshot is encrypted.
   final pulumi.Input<bool?>? storageEncrypted;
-  /// The VPC ID associated with the DB cluster snapshot.
+  /// VPC ID associated with the DB cluster snapshot.
   final pulumi.Input<String?>? vpcId;
 
   /// Creates a new [ClusterSnapshotState].
-  /// [allocatedStorage] Specifies the allocated storage size in gigabytes (GB).
+  /// [allocatedStorage] Allocated storage size in gigabytes (GB).
   /// [availabilityZones] List of EC2 Availability Zones that instances in the DB cluster snapshot can be restored in.
-  /// [dbClusterIdentifier] The DB Cluster Identifier from which to take the snapshot.
+  /// [dbClusterIdentifier] DB Cluster Identifier from which to take the snapshot.
   /// [dbClusterSnapshotArn] ARN for the DB Cluster Snapshot.
-  /// [dbClusterSnapshotIdentifier] The Identifier for the snapshot.
-  /// [engine] Specifies the name of the database engine.
+  /// [dbClusterSnapshotIdentifier] Identifier for the snapshot.
+  /// [engine] Name of the database engine.
   /// [engineVersion] Version of the database engine for this DB cluster snapshot.
   /// [kmsKeyId] If storageEncrypted is true, the AWS KMS key identifier for the encrypted DB cluster snapshot.
   /// [licenseModel] License model information for the restored DB cluster.
   /// [port] Port that the DB cluster was listening on at the time of the snapshot.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [snapshotType] Optional.
-  /// [sourceDbClusterSnapshotArn] Optional.
-  /// [status] The status of this DB Cluster Snapshot.
-  /// [storageEncrypted] Specifies whether the DB cluster snapshot is encrypted.
-  /// [vpcId] The VPC ID associated with the DB cluster snapshot.
+  /// [snapshotType] Type of the DB cluster snapshot.
+  /// [sourceDbClusterSnapshotArn] DB Cluster Snapshot ARN that the DB Cluster Snapshot was copied from. It only has value in case of cross customer or cross region copy.
+  /// [status] Status of this DB Cluster Snapshot.
+  /// [storageEncrypted] Whether the DB cluster snapshot is encrypted.
+  /// [vpcId] VPC ID associated with the DB cluster snapshot.
   const ClusterSnapshotState({
     this.allocatedStorage,
     this.availabilityZones,

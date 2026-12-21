@@ -14,9 +14,9 @@ class SessionLoggerState {
   final pulumi.Input<String?>? customerManagedKey;
   /// Human-readable display name for the session logger resource. Forces replacement if changed.
   final pulumi.Input<String?>? displayName;
-  /// Event filter that determines which events are logged. See Event Filter below.
+  /// Event filter that determines which events are logged. See `eventFilter` Block below.
   final pulumi.Input<SessionLoggerEventFilter?>? eventFilter;
-  /// Configuration block for specifying where logs are delivered. See Log Configuration below.
+  /// Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
   ///
   /// The following arguments are optional:
   final pulumi.Input<SessionLoggerLogConfiguration?>? logConfiguration;
@@ -34,8 +34,8 @@ class SessionLoggerState {
   /// [associatedPortalArns] List of ARNs of the web portals associated with the session logger.
   /// [customerManagedKey] ARN of the customer managed KMS key used to encrypt sensitive information.
   /// [displayName] Human-readable display name for the session logger resource. Forces replacement if changed.
-  /// [eventFilter] Event filter that determines which events are logged. See Event Filter below.
-  /// [logConfiguration] Configuration block for specifying where logs are delivered. See Log Configuration below.
+  /// [eventFilter] Event filter that determines which events are logged. See `eventFilter` Block below.
+  /// [logConfiguration] Configuration block for specifying where logs are delivered. See `logConfiguration` Block below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [sessionLoggerArn] ARN of the session logger.
   /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.

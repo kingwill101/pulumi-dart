@@ -5,35 +5,35 @@ import 'cluster_parameter_group_parameter.dart';
 
 /// Input properties used for looking up and filtering ClusterParameterGroup resources.
 class ClusterParameterGroupState {
-  /// The ARN of the neptune cluster parameter group.
+  /// ARN of the neptune cluster parameter group.
   final pulumi.Input<String?>? arn;
-  /// The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+  /// Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
   final pulumi.Input<String?>? description;
-  /// The family of the neptune cluster parameter group.
+  /// Family of the neptune cluster parameter group.
   final pulumi.Input<String?>? family;
-  /// The name of the neptune parameter.
+  /// Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
   final pulumi.Input<String?>? name;
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   final pulumi.Input<String?>? namePrefix;
-  /// A list of neptune parameters to apply.
+  /// List of neptune parameters to apply. See `parameter` Block below.
   final pulumi.Input<List<ClusterParameterGroupParameter>?>? parameters;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
 
   /// Creates a new [ClusterParameterGroupState].
-  /// [arn] The ARN of the neptune cluster parameter group.
-  /// [description] The description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
-  /// [family] The family of the neptune cluster parameter group.
-  /// [name] The name of the neptune parameter.
+  /// [arn] ARN of the neptune cluster parameter group.
+  /// [description] Description of the neptune cluster parameter group. Defaults to "Managed by Pulumi".
+  /// [family] Family of the neptune cluster parameter group.
+  /// [name] Name of the neptune cluster parameter group. If omitted, the provider will assign a random, unique name.
   /// [namePrefix] Creates a unique name beginning with the specified prefix. Conflicts with `name`.
-  /// [parameters] A list of neptune parameters to apply.
+  /// [parameters] List of neptune parameters to apply. See `parameter` Block below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   const ClusterParameterGroupState({
     this.arn,
     this.description,

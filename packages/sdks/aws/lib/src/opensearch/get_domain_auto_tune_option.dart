@@ -6,7 +6,7 @@ import 'get_domain_auto_tune_option_maintenance_schedule.dart';
 class GetDomainAutoTuneOption {
   /// Auto-Tune desired state for the domain.
   final pulumi.Input<String> desiredState;
-  /// A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+  /// List of the nested configurations for the Auto-Tune maintenance windows of the domain.
   final pulumi.Input<List<GetDomainAutoTuneOptionMaintenanceSchedule>> maintenanceSchedules;
   /// Whether the domain is set to roll back to default Auto-Tune settings when disabling Auto-Tune.
   final pulumi.Input<String> rollbackOnDisable;
@@ -15,7 +15,7 @@ class GetDomainAutoTuneOption {
 
   /// Creates a new [GetDomainAutoTuneOption].
   /// [desiredState] Auto-Tune desired state for the domain.
-  /// [maintenanceSchedules] A list of the nested configurations for the Auto-Tune maintenance windows of the domain.
+  /// [maintenanceSchedules] List of the nested configurations for the Auto-Tune maintenance windows of the domain.
   /// [rollbackOnDisable] Whether the domain is set to roll back to default Auto-Tune settings when disabling Auto-Tune.
   /// [useOffPeakWindow] Whether to schedule Auto-Tune optimizations that require blue/green deployments during the domain's configured daily off-peak window.
   const GetDomainAutoTuneOption({

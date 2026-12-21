@@ -3,17 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class ParameterGroupParameter {
-  /// The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+  /// Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
   final pulumi.Input<String?>? applyMethod;
-  /// The name of the Neptune parameter.
+  /// Name of the Neptune parameter.
   final pulumi.Input<String> name;
-  /// The value of the Neptune parameter.
+  /// Value of the Neptune parameter.
   final pulumi.Input<String> value;
 
   /// Creates a new [ParameterGroupParameter].
-  /// [applyMethod] The apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
-  /// [name] The name of the Neptune parameter.
-  /// [value] The value of the Neptune parameter.
+  /// [applyMethod] Apply method of the Neptune parameter. Valid values are `immediate` and `pending-reboot`. Defaults to `pending-reboot`.
+  /// [name] Name of the Neptune parameter.
+  /// [value] Value of the Neptune parameter.
   const ParameterGroupParameter({
     this.applyMethod,
     required this.name,

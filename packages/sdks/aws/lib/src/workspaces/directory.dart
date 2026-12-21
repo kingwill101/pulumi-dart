@@ -12,6 +12,8 @@ import 'directory_workspace_creation_properties.dart';
 ///
 /// &gt; **NOTE:** AWS WorkSpaces service requires [`workspaces_DefaultRole`](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html#create-default-role) IAM role to operate normally.
 ///
+/// &gt; **NOTE:** WorkSpaces is available only in [certain Availability Zones](https://docs.aws.amazon.com/workspaces/latest/adminguide/azs-workspaces.html) in each Region, identified by Availability Zone ID. Because Availability Zone names map to different Availability Zone IDs in each AWS account, use the `availabilityZoneId` argument of the `aws.ec2.Subnet` resource to place subnets in supported Availability Zones. The example below uses Availability Zone IDs supported in the `us-east-1` Region.
+///
 /// ## Example Usage
 ///
 ///
@@ -22,12 +24,12 @@ import 'directory_workspace_creation_properties.dart';
 /// const exampleVpc = new aws.ec2.Vpc("example", {cidrBlock: "10.0.0.0/16"});
 /// const exampleA = new aws.ec2.Subnet("example_a", {
 ///     vpcId: exampleVpc.id,
-///     availabilityZone: "us-east-1a",
+///     availabilityZoneId: "use1-az2",
 ///     cidrBlock: "10.0.0.0/24",
 /// });
 /// const exampleB = new aws.ec2.Subnet("example_b", {
 ///     vpcId: exampleVpc.id,
-///     availabilityZone: "us-east-1b",
+///     availabilityZoneId: "use1-az4",
 ///     cidrBlock: "10.0.1.0/24",
 /// });
 /// const exampleDirectory = new aws.directoryservice.Directory("example", {
@@ -65,12 +67,12 @@ import 'directory_workspace_creation_properties.dart';
 /// });
 /// const exampleC = new aws.ec2.Subnet("example_c", {
 ///     vpcId: exampleVpc.id,
-///     availabilityZone: "us-east-1c",
+///     availabilityZoneId: "use1-az4",
 ///     cidrBlock: "10.0.2.0/24",
 /// });
 /// const exampleD = new aws.ec2.Subnet("example_d", {
 ///     vpcId: exampleVpc.id,
-///     availabilityZone: "us-east-1d",
+///     availabilityZoneId: "use1-az6",
 ///     cidrBlock: "10.0.3.0/24",
 /// });
 /// const example = new aws.workspaces.Directory("example", {
@@ -128,11 +130,11 @@ import 'directory_workspace_creation_properties.dart';
 /// example_vpc = aws.ec2.Vpc("example", cidr_block="10.0.0.0/16")
 /// example_a = aws.ec2.Subnet("example_a",
 ///     vpc_id=example_vpc.id,
-///     availability_zone="us-east-1a",
+///     availability_zone_id="use1-az2",
 ///     cidr_block="10.0.0.0/24")
 /// example_b = aws.ec2.Subnet("example_b",
 ///     vpc_id=example_vpc.id,
-///     availability_zone="us-east-1b",
+///     availability_zone_id="use1-az4",
 ///     cidr_block="10.0.1.0/24")
 /// example_directory = aws.directoryservice.Directory("example",
 ///     vpc_settings={
@@ -163,11 +165,11 @@ import 'directory_workspace_creation_properties.dart';
 ///     policy_arn="arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess")
 /// example_c = aws.ec2.Subnet("example_c",
 ///     vpc_id=example_vpc.id,
-///     availability_zone="us-east-1c",
+///     availability_zone_id="use1-az4",
 ///     cidr_block="10.0.2.0/24")
 /// example_d = aws.ec2.Subnet("example_d",
 ///     vpc_id=example_vpc.id,
-///     availability_zone="us-east-1d",
+///     availability_zone_id="use1-az6",
 ///     cidr_block="10.0.3.0/24")
 /// example = aws.workspaces.Directory("example",
 ///     certificate_based_auth_properties={
@@ -231,14 +233,14 @@ import 'directory_workspace_creation_properties.dart';
 ///     var exampleA = new Aws.Ec2.Subnet("example_a", new()
 ///     {
 ///         VpcId = exampleVpc.Id,
-///         AvailabilityZone = "us-east-1a",
+///         AvailabilityZoneId = "use1-az2",
 ///         CidrBlock = "10.0.0.0/24",
 ///     });
 ///
 ///     var exampleB = new Aws.Ec2.Subnet("example_b", new()
 ///     {
 ///         VpcId = exampleVpc.Id,
-///         AvailabilityZone = "us-east-1b",
+///         AvailabilityZoneId = "use1-az4",
 ///         CidrBlock = "10.0.1.0/24",
 ///     });
 ///
@@ -304,14 +306,14 @@ import 'directory_workspace_creation_properties.dart';
 ///     var exampleC = new Aws.Ec2.Subnet("example_c", new()
 ///     {
 ///         VpcId = exampleVpc.Id,
-///         AvailabilityZone = "us-east-1c",
+///         AvailabilityZoneId = "use1-az4",
 ///         CidrBlock = "10.0.2.0/24",
 ///     });
 ///
 ///     var exampleD = new Aws.Ec2.Subnet("example_d", new()
 ///     {
 ///         VpcId = exampleVpc.Id,
-///         AvailabilityZone = "us-east-1d",
+///         AvailabilityZoneId = "use1-az6",
 ///         CidrBlock = "10.0.3.0/24",
 ///     });
 ///
@@ -395,27 +397,27 @@ import 'directory_workspace_creation_properties.dart';
 /// 			return err
 /// 		}
 /// 		exampleA, err := ec2.NewSubnet(ctx, "example_a", &ec2.SubnetArgs{
-/// 			VpcId:            exampleVpc.ID().ToIDOutput().ToStringOutput(),
-/// 			AvailabilityZone: pulumi.String("us-east-1a"),
-/// 			CidrBlock:        pulumi.String("10.0.0.0/24"),
+/// 			VpcId:              exampleVpc.ID(),
+/// 			AvailabilityZoneId: pulumi.String("use1-az2"),
+/// 			CidrBlock:          pulumi.String("10.0.0.0/24"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		exampleB, err := ec2.NewSubnet(ctx, "example_b", &ec2.SubnetArgs{
-/// 			VpcId:            exampleVpc.ID().ToIDOutput().ToStringOutput(),
-/// 			AvailabilityZone: pulumi.String("us-east-1b"),
-/// 			CidrBlock:        pulumi.String("10.0.1.0/24"),
+/// 			VpcId:              exampleVpc.ID(),
+/// 			AvailabilityZoneId: pulumi.String("use1-az4"),
+/// 			CidrBlock:          pulumi.String("10.0.1.0/24"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		exampleDirectory, err := directoryservice.NewDirectory(ctx, "example", &directoryservice.DirectoryArgs{
 /// 			VpcSettings: &directoryservice.DirectoryVpcSettingsArgs{
-/// 				VpcId: exampleVpc.ID().ToIDOutput().ToStringOutput(),
+/// 				VpcId: exampleVpc.ID(),
 /// 				SubnetIds: pulumi.StringArray{
-/// 					exampleA.ID().ToIDOutput().ToStringOutput(),
-/// 					exampleB.ID().ToIDOutput().ToStringOutput(),
+/// 					exampleA.ID(),
+/// 					exampleB.ID(),
 /// 				},
 /// 			},
 /// 			Name:     pulumi.String("corp.example.com"),
@@ -467,17 +469,17 @@ import 'directory_workspace_creation_properties.dart';
 /// 			return err
 /// 		}
 /// 		exampleC, err := ec2.NewSubnet(ctx, "example_c", &ec2.SubnetArgs{
-/// 			VpcId:            exampleVpc.ID().ToIDOutput().ToStringOutput(),
-/// 			AvailabilityZone: pulumi.String("us-east-1c"),
-/// 			CidrBlock:        pulumi.String("10.0.2.0/24"),
+/// 			VpcId:              exampleVpc.ID(),
+/// 			AvailabilityZoneId: pulumi.String("use1-az4"),
+/// 			CidrBlock:          pulumi.String("10.0.2.0/24"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		exampleD, err := ec2.NewSubnet(ctx, "example_d", &ec2.SubnetArgs{
-/// 			VpcId:            exampleVpc.ID().ToIDOutput().ToStringOutput(),
-/// 			AvailabilityZone: pulumi.String("us-east-1d"),
-/// 			CidrBlock:        pulumi.String("10.0.3.0/24"),
+/// 			VpcId:              exampleVpc.ID(),
+/// 			AvailabilityZoneId: pulumi.String("use1-az6"),
+/// 			CidrBlock:          pulumi.String("10.0.3.0/24"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -515,10 +517,10 @@ import 'directory_workspace_creation_properties.dart';
 /// 				EnableMaintenanceMode:           pulumi.Bool(true),
 /// 				UserEnabledAsLocalAdministrator: pulumi.Bool(true),
 /// 			},
-/// 			DirectoryId: exampleDirectory.ID().ToIDOutput().ToStringOutput(),
+/// 			DirectoryId: exampleDirectory.ID(),
 /// 			SubnetIds: pulumi.StringArray{
-/// 				exampleC.ID().ToIDOutput().ToStringOutput(),
-/// 				exampleD.ID().ToIDOutput().ToStringOutput(),
+/// 				exampleC.ID(),
+/// 				exampleD.ID(),
 /// 			},
 /// 			Tags: pulumi.StringMap{
 /// 				"Example": pulumi.String("true"),
@@ -535,7 +537,7 @@ import 'directory_workspace_creation_properties.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -543,8 +545,8 @@ import 'directory_workspace_creation_properties.dart';
 ///   }
 /// }
 ///
-/// data "aws_iam_getpolicydocument" "workspaces" {
-///   statements {
+/// data "aws_iam_policy_document" "workspaces" {
+///   statement {
 ///     principals {
 ///       type        = "Service"
 ///       identifiers = ["workspaces.amazonaws.com"]
@@ -554,23 +556,26 @@ import 'directory_workspace_creation_properties.dart';
 /// }
 ///
 /// resource "aws_workspaces_directory" "example" {
-///   depends_on = [aws_iam_rolepolicyattachment.workspaces_default_service_access, aws_iam_rolepolicyattachment.workspaces_default_self_service_access]
-///   certificate_based_auth_properties = {
+///   depends_on = [aws_iam_role_policy_attachment.workspaces_default_service_access, aws_iam_role_policy_attachment.workspaces_default_self_service_access]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   certificate_based_auth_properties {
 ///     certificate_authority_arn = "arn:aws:acm-pca:us-east-1:123456789012:certificate-authority/12345678-1234-1234-1234-123456789012"
 ///     status                    = "ENABLED"
 ///   }
-///   saml_properties = {
+///   saml_properties {
 ///     user_access_url = "https://sso.example.com/"
 ///     status          = "ENABLED"
 ///   }
-///   self_service_permissions = {
+///   self_service_permissions {
 ///     change_compute_type  = true
 ///     increase_volume_size = true
 ///     rebuild_workspace    = true
 ///     restart_workspace    = true
 ///     switch_running_mode  = true
 ///   }
-///   workspace_access_properties = {
+///   workspace_access_properties {
 ///     device_type_android    = "ALLOW"
 ///     device_type_chromeos   = "ALLOW"
 ///     device_type_ios        = "ALLOW"
@@ -580,7 +585,7 @@ import 'directory_workspace_creation_properties.dart';
 ///     device_type_windows    = "DENY"
 ///     device_type_zeroclient = "DENY"
 ///   }
-///   workspace_creation_properties = {
+///   workspace_creation_properties {
 ///     custom_security_group_id            = exampleAwsSecurityGroup.id
 ///     default_ou                          = "OU=AWS,DC=Workgroup,DC=Example,DC=com"
 ///     enable_internet_access              = true
@@ -594,6 +599,9 @@ import 'directory_workspace_creation_properties.dart';
 ///   }
 /// }
 /// resource "aws_directoryservice_directory" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_settings = {
 ///     vpc_id     = aws_ec2_vpc.example.id
 ///     subnet_ids = [aws_ec2_subnet.example_a.id, aws_ec2_subnet.example_b.id]
@@ -603,39 +611,63 @@ import 'directory_workspace_creation_properties.dart';
 ///   size     = "Small"
 /// }
 /// resource "aws_iam_role" "workspaces_default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name               = "workspaces_DefaultRole"
-///   assume_role_policy = data.aws_iam_getpolicydocument.workspaces.json
+///   assume_role_policy = data.aws_iam_policy_document.workspaces.json
 /// }
-/// resource "aws_iam_rolepolicyattachment" "workspaces_default_service_access" {
+/// resource "aws_iam_role_policy_attachment" "workspaces_default_service_access" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   role       = aws_iam_role.workspaces_default.name
 ///   policy_arn = "arn:aws:iam::aws:policy/AmazonWorkSpacesServiceAccess"
 /// }
-/// resource "aws_iam_rolepolicyattachment" "workspaces_default_self_service_access" {
+/// resource "aws_iam_role_policy_attachment" "workspaces_default_self_service_access" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   role       = aws_iam_role.workspaces_default.name
 ///   policy_arn = "arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess"
 /// }
 /// resource "aws_ec2_vpc" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block = "10.0.0.0/16"
 /// }
 /// resource "aws_ec2_subnet" "example_a" {
-///   vpc_id            = aws_ec2_vpc.example.id
-///   availability_zone = "us-east-1a"
-///   cidr_block        = "10.0.0.0/24"
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   vpc_id               = aws_ec2_vpc.example.id
+///   availability_zone_id = "use1-az2"
+///   cidr_block           = "10.0.0.0/24"
 /// }
 /// resource "aws_ec2_subnet" "example_b" {
-///   vpc_id            = aws_ec2_vpc.example.id
-///   availability_zone = "us-east-1b"
-///   cidr_block        = "10.0.1.0/24"
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   vpc_id               = aws_ec2_vpc.example.id
+///   availability_zone_id = "use1-az4"
+///   cidr_block           = "10.0.1.0/24"
 /// }
 /// resource "aws_ec2_subnet" "example_c" {
-///   vpc_id            = aws_ec2_vpc.example.id
-///   availability_zone = "us-east-1c"
-///   cidr_block        = "10.0.2.0/24"
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   vpc_id               = aws_ec2_vpc.example.id
+///   availability_zone_id = "use1-az4"
+///   cidr_block           = "10.0.2.0/24"
 /// }
 /// resource "aws_ec2_subnet" "example_d" {
-///   vpc_id            = aws_ec2_vpc.example.id
-///   availability_zone = "us-east-1d"
-///   cidr_block        = "10.0.3.0/24"
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   vpc_id               = aws_ec2_vpc.example.id
+///   availability_zone_id = "use1-az6"
+///   cidr_block           = "10.0.3.0/24"
 /// }
 /// ```
 /// ```java
@@ -682,13 +714,13 @@ import 'directory_workspace_creation_properties.dart';
 ///
 ///         var exampleA = new Subnet("exampleA", SubnetArgs.builder()
 ///             .vpcId(exampleVpc.id())
-///             .availabilityZone("us-east-1a")
+///             .availabilityZoneId("use1-az2")
 ///             .cidrBlock("10.0.0.0/24")
 ///             .build());
 ///
 ///         var exampleB = new Subnet("exampleB", SubnetArgs.builder()
 ///             .vpcId(exampleVpc.id())
-///             .availabilityZone("us-east-1b")
+///             .availabilityZoneId("use1-az4")
 ///             .cidrBlock("10.0.1.0/24")
 ///             .build());
 ///
@@ -731,13 +763,13 @@ import 'directory_workspace_creation_properties.dart';
 ///
 ///         var exampleC = new Subnet("exampleC", SubnetArgs.builder()
 ///             .vpcId(exampleVpc.id())
-///             .availabilityZone("us-east-1c")
+///             .availabilityZoneId("use1-az4")
 ///             .cidrBlock("10.0.2.0/24")
 ///             .build());
 ///
 ///         var exampleD = new Subnet("exampleD", SubnetArgs.builder()
 ///             .vpcId(exampleVpc.id())
-///             .availabilityZone("us-east-1d")
+///             .availabilityZoneId("use1-az6")
 ///             .cidrBlock("10.0.3.0/24")
 ///             .build());
 ///
@@ -768,7 +800,7 @@ import 'directory_workspace_creation_properties.dart';
 ///                 .deviceTypeZeroclient("DENY")
 ///                 .build())
 ///             .workspaceCreationProperties(DirectoryWorkspaceCreationPropertiesArgs.builder()
-///                 .customSecurityGroupId(exampleAwsSecurityGroup.id())
+///                 .customSecurityGroupId(exampleAwsSecurityGroup.get("id"))
 ///                 .defaultOu("OU=AWS,DC=Workgroup,DC=Example,DC=com")
 ///                 .enableInternetAccess(true)
 ///                 .enableMaintenanceMode(true)
@@ -870,28 +902,28 @@ import 'directory_workspace_creation_properties.dart';
 ///     name: example_a
 ///     properties:
 ///       vpcId: ${exampleVpc.id}
-///       availabilityZone: us-east-1a
+///       availabilityZoneId: use1-az2
 ///       cidrBlock: 10.0.0.0/24
 ///   exampleB:
 ///     type: aws:ec2:Subnet
 ///     name: example_b
 ///     properties:
 ///       vpcId: ${exampleVpc.id}
-///       availabilityZone: us-east-1b
+///       availabilityZoneId: use1-az4
 ///       cidrBlock: 10.0.1.0/24
 ///   exampleC:
 ///     type: aws:ec2:Subnet
 ///     name: example_c
 ///     properties:
 ///       vpcId: ${exampleVpc.id}
-///       availabilityZone: us-east-1c
+///       availabilityZoneId: use1-az4
 ///       cidrBlock: 10.0.2.0/24
 ///   exampleD:
 ///     type: aws:ec2:Subnet
 ///     name: example_d
 ///     properties:
 ///       vpcId: ${exampleVpc.id}
-///       availabilityZone: us-east-1d
+///       availabilityZoneId: use1-az6
 ///       cidrBlock: 10.0.3.0/24
 /// variables:
 ///   workspaces:
@@ -1091,7 +1123,7 @@ import 'directory_workspace_creation_properties.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1100,11 +1132,14 @@ import 'directory_workspace_creation_properties.dart';
 /// }
 ///
 /// resource "aws_workspaces_directory" "example" {
-///   active_directory_config = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   active_directory_config {
 ///     domain_name                = "example.internal"
 ///     service_account_secret_arn = exampleAwsSecretsmanagerSecret.arn
 ///   }
-///   workspace_access_properties = {
+///   workspace_access_properties {
 ///     device_type_android    = "ALLOW"
 ///     device_type_chromeos   = "ALLOW"
 ///     device_type_ios        = "ALLOW"
@@ -1114,12 +1149,12 @@ import 'directory_workspace_creation_properties.dart';
 ///     device_type_windows    = "DENY"
 ///     device_type_zeroclient = "DENY"
 ///   }
-///   workspace_creation_properties = {
+///   workspace_creation_properties {
 ///     custom_security_group_id = exampleAwsSecurityGroup.id
 ///     default_ou               = "OU=AWS,DC=Workgroup,DC=Example,DC=com"
 ///     enable_internet_access   = true
 ///   }
-///   saml_properties = {
+///   saml_properties {
 ///     relay_state_parameter_name = "RelayState"
 ///     user_access_url            = "https://sso.example.com/"
 ///     status                     = "ENABLED"
@@ -1159,7 +1194,7 @@ import 'directory_workspace_creation_properties.dart';
 ///         var example = new Directory("example", DirectoryArgs.builder()
 ///             .activeDirectoryConfig(DirectoryActiveDirectoryConfigArgs.builder()
 ///                 .domainName("example.internal")
-///                 .serviceAccountSecretArn(exampleAwsSecretsmanagerSecret.arn())
+///                 .serviceAccountSecretArn(exampleAwsSecretsmanagerSecret.get("arn"))
 ///                 .build())
 ///             .workspaceAccessProperties(DirectoryWorkspaceAccessPropertiesArgs.builder()
 ///                 .deviceTypeAndroid("ALLOW")
@@ -1172,7 +1207,7 @@ import 'directory_workspace_creation_properties.dart';
 ///                 .deviceTypeZeroclient("DENY")
 ///                 .build())
 ///             .workspaceCreationProperties(DirectoryWorkspaceCreationPropertiesArgs.builder()
-///                 .customSecurityGroupId(exampleAwsSecurityGroup.id())
+///                 .customSecurityGroupId(exampleAwsSecurityGroup.get("id"))
 ///                 .defaultOu("OU=AWS,DC=Workgroup,DC=Example,DC=com")
 ///                 .enableInternetAccess(true)
 ///                 .build())
@@ -1182,8 +1217,8 @@ import 'directory_workspace_creation_properties.dart';
 ///                 .status("ENABLED")
 ///                 .build())
 ///             .subnetIds(
-///                 exampleC.id(),
-///                 exampleD.id())
+///                 exampleC.get("id"),
+///                 exampleD.get("id"))
 ///             .workspaceType("POOLS")
 ///             .workspaceDirectoryName("Pool directory")
 ///             .workspaceDirectoryDescription("WorkSpaces Pools directory")
@@ -1293,7 +1328,7 @@ import 'directory_workspace_creation_properties.dart';
 /// 		_, err = workspaces.NewDirectory(ctx, "example", &workspaces.DirectoryArgs{
 /// 			DirectoryId: pulumi.Any(exampleAwsDirectoryServiceDirectory.Id),
 /// 			IpGroupIds: pulumi.StringArray{
-/// 				exampleIpGroup.ID().ToIDOutput().ToStringOutput(),
+/// 				exampleIpGroup.ID(),
 /// 			},
 /// 		})
 /// 		if err != nil {
@@ -1304,7 +1339,7 @@ import 'directory_workspace_creation_properties.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1313,10 +1348,16 @@ import 'directory_workspace_creation_properties.dart';
 /// }
 ///
 /// resource "aws_workspaces_directory" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   directory_id = exampleAwsDirectoryServiceDirectory.id
-///   ip_group_ids = [aws_workspaces_ipgroup.example.id]
+///   ip_group_ids = [aws_workspaces_ip_group.example.id]
 /// }
-/// resource "aws_workspaces_ipgroup" "example" {
+/// resource "aws_workspaces_ip_group" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name = "example"
 /// }
 /// ```
@@ -1348,7 +1389,7 @@ import 'directory_workspace_creation_properties.dart';
 ///             .build());
 ///
 ///         var example = new Directory("example", DirectoryArgs.builder()
-///             .directoryId(exampleAwsDirectoryServiceDirectory.id())
+///             .directoryId(exampleAwsDirectoryServiceDirectory.get("id"))
 ///             .ipGroupIds(exampleIpGroup.id())
 ///             .build());
 ///
@@ -1619,7 +1660,7 @@ import 'directory_workspace_creation_properties.dart';
 /// 				exampleB.Id,
 /// 			},
 /// 			SecurityGroupIds: pulumi.StringArray{
-/// 				workspacesStreaming.ID().ToIDOutput().ToStringOutput(),
+/// 				workspacesStreaming.ID(),
 /// 			},
 /// 			PrivateDnsEnabled: pulumi.Bool(true),
 /// 		})
@@ -1632,7 +1673,7 @@ import 'directory_workspace_creation_properties.dart';
 /// 					AccessEndpoints: workspaces.DirectoryWorkspaceAccessPropertiesAccessEndpointConfigAccessEndpointArray{
 /// 						&workspaces.DirectoryWorkspaceAccessPropertiesAccessEndpointConfigAccessEndpointArgs{
 /// 							AccessEndpointType: pulumi.String("STREAMING_WSP"),
-/// 							VpcEndpointId:      workspaces2.ID().ToIDOutput().ToStringOutput(),
+/// 							VpcEndpointId:      workspaces2.ID(),
 /// 						},
 /// 					},
 /// 					InternetFallbackProtocols: pulumi.StringArray{
@@ -1647,7 +1688,7 @@ import 'directory_workspace_creation_properties.dart';
 /// 			return err
 /// 		}
 /// 		_, err = vpc.NewSecurityGroupIngressRule(ctx, "workspaces_streaming_tcp_443", &vpc.SecurityGroupIngressRuleArgs{
-/// 			SecurityGroupId: workspacesStreaming.ID().ToIDOutput().ToStringOutput(),
+/// 			SecurityGroupId: workspacesStreaming.ID(),
 /// 			CidrIpv4:        pulumi.Any(exampleAwsVpc.CidrBlock),
 /// 			FromPort:        pulumi.Int(443),
 /// 			ToPort:          pulumi.Int(443),
@@ -1657,7 +1698,7 @@ import 'directory_workspace_creation_properties.dart';
 /// 			return err
 /// 		}
 /// 		_, err = vpc.NewSecurityGroupIngressRule(ctx, "workspaces_streaming_tcp_4195", &vpc.SecurityGroupIngressRuleArgs{
-/// 			SecurityGroupId: workspacesStreaming.ID().ToIDOutput().ToStringOutput(),
+/// 			SecurityGroupId: workspacesStreaming.ID(),
 /// 			CidrIpv4:        pulumi.Any(exampleAwsVpc.CidrBlock),
 /// 			FromPort:        pulumi.Int(4195),
 /// 			ToPort:          pulumi.Int(4195),
@@ -1667,7 +1708,7 @@ import 'directory_workspace_creation_properties.dart';
 /// 			return err
 /// 		}
 /// 		_, err = vpc.NewSecurityGroupIngressRule(ctx, "workspaces_streaming_udp_443", &vpc.SecurityGroupIngressRuleArgs{
-/// 			SecurityGroupId: workspacesStreaming.ID().ToIDOutput().ToStringOutput(),
+/// 			SecurityGroupId: workspacesStreaming.ID(),
 /// 			CidrIpv4:        pulumi.Any(exampleAwsVpc.CidrBlock),
 /// 			FromPort:        pulumi.Int(443),
 /// 			ToPort:          pulumi.Int(443),
@@ -1677,7 +1718,7 @@ import 'directory_workspace_creation_properties.dart';
 /// 			return err
 /// 		}
 /// 		_, err = vpc.NewSecurityGroupIngressRule(ctx, "workspaces_streaming_udp_4195", &vpc.SecurityGroupIngressRuleArgs{
-/// 			SecurityGroupId: workspacesStreaming.ID().ToIDOutput().ToStringOutput(),
+/// 			SecurityGroupId: workspacesStreaming.ID(),
 /// 			CidrIpv4:        pulumi.Any(exampleAwsVpc.CidrBlock),
 /// 			FromPort:        pulumi.Int(4195),
 /// 			ToPort:          pulumi.Int(4195),
@@ -1691,7 +1732,7 @@ import 'directory_workspace_creation_properties.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1699,57 +1740,78 @@ import 'directory_workspace_creation_properties.dart';
 ///   }
 /// }
 ///
-/// data "aws_getregion" "current" {
+/// data "aws_region" "current" {
 /// }
 ///
 /// resource "aws_workspaces_directory" "example" {
-///   workspace_access_properties = {
-///     access_endpoint_config = {
-///       access_endpoints = [{
-///         "accessEndpointType" = "STREAMING_WSP"
-///         "vpcEndpointId"      = aws_ec2_vpcendpoint.workspaces.id
-///       }]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   workspace_access_properties {
+///     access_endpoint_config {
+///       access_endpoints {
+///         access_endpoint_type = "STREAMING_WSP"
+///         vpc_endpoint_id      = aws_ec2_vpc_endpoint.workspaces.id
+///       }
 ///       internet_fallback_protocols = ["PCOIP"]
 ///     }
 ///     device_type_windows = "ALLOW"
 ///   }
 ///   directory_id = exampleAwsDirectoryServiceDirectory.id
 /// }
-/// resource "aws_ec2_vpcendpoint" "workspaces" {
+/// resource "aws_ec2_vpc_endpoint" "workspaces" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id              = exampleAwsVpc.id
-///   service_name        ="com.amazonaws.${data.aws_getregion.current.region}.highlander"
+///   service_name        ="com.amazonaws.${data.aws_region.current.region}.highlander"
 ///   vpc_endpoint_type   = "Interface"
 ///   subnet_ids          = [exampleA.id, exampleB.id]
-///   security_group_ids  = [aws_ec2_securitygroup.workspaces_streaming.id]
+///   security_group_ids  = [aws_ec2_security_group.workspaces_streaming.id]
 ///   private_dns_enabled = true
 /// }
-/// resource "aws_ec2_securitygroup" "workspaces_streaming" {
+/// resource "aws_ec2_security_group" "workspaces_streaming" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name   = "workspaces-streaming-endpoint"
 ///   vpc_id = exampleAwsVpc.id
 /// }
-/// resource "aws_vpc_securitygroupingressrule" "workspaces_streaming_tcp_443" {
-///   security_group_id = aws_ec2_securitygroup.workspaces_streaming.id
+/// resource "aws_vpc_security_group_ingress_rule" "workspaces_streaming_tcp_443" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   security_group_id = aws_ec2_security_group.workspaces_streaming.id
 ///   cidr_ipv4         = exampleAwsVpc.cidrBlock
 ///   from_port         = 443
 ///   to_port           = 443
 ///   ip_protocol       = "tcp"
 /// }
-/// resource "aws_vpc_securitygroupingressrule" "workspaces_streaming_tcp_4195" {
-///   security_group_id = aws_ec2_securitygroup.workspaces_streaming.id
+/// resource "aws_vpc_security_group_ingress_rule" "workspaces_streaming_tcp_4195" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   security_group_id = aws_ec2_security_group.workspaces_streaming.id
 ///   cidr_ipv4         = exampleAwsVpc.cidrBlock
 ///   from_port         = 4195
 ///   to_port           = 4195
 ///   ip_protocol       = "tcp"
 /// }
-/// resource "aws_vpc_securitygroupingressrule" "workspaces_streaming_udp_443" {
-///   security_group_id = aws_ec2_securitygroup.workspaces_streaming.id
+/// resource "aws_vpc_security_group_ingress_rule" "workspaces_streaming_udp_443" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   security_group_id = aws_ec2_security_group.workspaces_streaming.id
 ///   cidr_ipv4         = exampleAwsVpc.cidrBlock
 ///   from_port         = 443
 ///   to_port           = 443
 ///   ip_protocol       = "udp"
 /// }
-/// resource "aws_vpc_securitygroupingressrule" "workspaces_streaming_udp_4195" {
-///   security_group_id = aws_ec2_securitygroup.workspaces_streaming.id
+/// resource "aws_vpc_security_group_ingress_rule" "workspaces_streaming_udp_4195" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   security_group_id = aws_ec2_security_group.workspaces_streaming.id
 ///   cidr_ipv4         = exampleAwsVpc.cidrBlock
 ///   from_port         = 4195
 ///   to_port           = 4195
@@ -1790,19 +1852,19 @@ import 'directory_workspace_creation_properties.dart';
 ///     public static void stack(Context ctx) {
 ///         var workspacesStreaming = new SecurityGroup("workspacesStreaming", SecurityGroupArgs.builder()
 ///             .name("workspaces-streaming-endpoint")
-///             .vpcId(exampleAwsVpc.id())
+///             .vpcId(exampleAwsVpc.get("id"))
 ///             .build());
 ///
 ///         final var current = AwsFunctions.getRegion(GetRegionArgs.builder()
 ///             .build());
 ///
 ///         var workspaces = new VpcEndpoint("workspaces", VpcEndpointArgs.builder()
-///             .vpcId(exampleAwsVpc.id())
+///             .vpcId(exampleAwsVpc.get("id"))
 ///             .serviceName(String.format("com.amazonaws.%s.highlander", current.region()))
 ///             .vpcEndpointType("Interface")
 ///             .subnetIds(
-///                 exampleA.id(),
-///                 exampleB.id())
+///                 exampleA.get("id"),
+///                 exampleB.get("id"))
 ///             .securityGroupIds(workspacesStreaming.id())
 ///             .privateDnsEnabled(true)
 ///             .build());
@@ -1818,12 +1880,12 @@ import 'directory_workspace_creation_properties.dart';
 ///                     .build())
 ///                 .deviceTypeWindows("ALLOW")
 ///                 .build())
-///             .directoryId(exampleAwsDirectoryServiceDirectory.id())
+///             .directoryId(exampleAwsDirectoryServiceDirectory.get("id"))
 ///             .build());
 ///
 ///         var workspacesStreamingTcp443 = new SecurityGroupIngressRule("workspacesStreamingTcp443", SecurityGroupIngressRuleArgs.builder()
 ///             .securityGroupId(workspacesStreaming.id())
-///             .cidrIpv4(exampleAwsVpc.cidrBlock())
+///             .cidrIpv4(exampleAwsVpc.get("cidrBlock"))
 ///             .fromPort(443)
 ///             .toPort(443)
 ///             .ipProtocol("tcp")
@@ -1831,7 +1893,7 @@ import 'directory_workspace_creation_properties.dart';
 ///
 ///         var workspacesStreamingTcp4195 = new SecurityGroupIngressRule("workspacesStreamingTcp4195", SecurityGroupIngressRuleArgs.builder()
 ///             .securityGroupId(workspacesStreaming.id())
-///             .cidrIpv4(exampleAwsVpc.cidrBlock())
+///             .cidrIpv4(exampleAwsVpc.get("cidrBlock"))
 ///             .fromPort(4195)
 ///             .toPort(4195)
 ///             .ipProtocol("tcp")
@@ -1839,7 +1901,7 @@ import 'directory_workspace_creation_properties.dart';
 ///
 ///         var workspacesStreamingUdp443 = new SecurityGroupIngressRule("workspacesStreamingUdp443", SecurityGroupIngressRuleArgs.builder()
 ///             .securityGroupId(workspacesStreaming.id())
-///             .cidrIpv4(exampleAwsVpc.cidrBlock())
+///             .cidrIpv4(exampleAwsVpc.get("cidrBlock"))
 ///             .fromPort(443)
 ///             .toPort(443)
 ///             .ipProtocol("udp")
@@ -1847,7 +1909,7 @@ import 'directory_workspace_creation_properties.dart';
 ///
 ///         var workspacesStreamingUdp4195 = new SecurityGroupIngressRule("workspacesStreamingUdp4195", SecurityGroupIngressRuleArgs.builder()
 ///             .securityGroupId(workspacesStreaming.id())
-///             .cidrIpv4(exampleAwsVpc.cidrBlock())
+///             .cidrIpv4(exampleAwsVpc.get("cidrBlock"))
 ///             .fromPort(4195)
 ///             .toPort(4195)
 ///             .ipProtocol("udp")
@@ -1942,55 +2004,55 @@ import 'directory_workspace_creation_properties.dart';
 class Directory extends pulumi.CustomResource {
   /// Configuration for Active Directory integration when `workspaceType` is set to `POOLS`. Defined below.
   late final pulumi.Output<DirectoryActiveDirectoryConfig?> activeDirectoryConfig;
-  /// The directory alias.
+  /// Directory alias.
   late final pulumi.Output<String> alias;
   /// Configuration of certificate-based authentication (CBA) integration. Requires SAML authentication to be enabled. Defined below.
   late final pulumi.Output<DirectoryCertificateBasedAuthProperties> certificateBasedAuthProperties;
-  /// The user name for the service account.
+  /// User name for the service account.
   late final pulumi.Output<String> customerUserName;
-  /// The directory identifier for registration in WorkSpaces service.
+  /// Directory identifier for registration in WorkSpaces service.
   late final pulumi.Output<String> directoryId;
-  /// The name of the directory.
+  /// Name of the directory.
   late final pulumi.Output<String> directoryName;
-  /// The directory type.
+  /// Directory type.
   late final pulumi.Output<String> directoryType;
-  /// The IP addresses of the DNS servers for the directory.
+  /// IP addresses of the DNS servers for the directory.
   late final pulumi.Output<List<String>> dnsIpAddresses;
-  /// The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+  /// Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
   late final pulumi.Output<String> iamRoleId;
-  /// The identifiers of the IP access control groups associated with the directory.
+  /// Identifiers of the IP access control groups associated with the directory.
   late final pulumi.Output<List<String>> ipGroupIds;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+  /// Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
   late final pulumi.Output<String> registrationCode;
   /// Configuration of SAML authentication integration. Defined below.
   late final pulumi.Output<DirectorySamlProperties> samlProperties;
-  /// Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+  /// Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
   late final pulumi.Output<DirectorySelfServicePermissions> selfServicePermissions;
-  /// The identifiers of the subnets where the directory resides.
+  /// Identifiers of the subnets where the directory resides.
   late final pulumi.Output<List<String>> subnetIds;
-  /// A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   /// Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
   late final pulumi.Output<String> tenancy;
-  /// Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-  ///
-  /// &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
+  /// User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
   late final pulumi.Output<String> userIdentityType;
-  /// Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+  /// Devices and operating systems that users can use to access their WorkSpaces. Defined below.
   late final pulumi.Output<DirectoryWorkspaceAccessProperties> workspaceAccessProperties;
   /// Default properties that are used for creating WorkSpaces. Defined below.
   late final pulumi.Output<DirectoryWorkspaceCreationProperties> workspaceCreationProperties;
-  /// The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+  /// Description of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
   late final pulumi.Output<String?> workspaceDirectoryDescription;
-  /// The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+  /// Name of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
   late final pulumi.Output<String?> workspaceDirectoryName;
-  /// The identifier of the security group that is assigned to new WorkSpaces.
+  /// Identifier of the security group that is assigned to new WorkSpaces.
   late final pulumi.Output<String> workspaceSecurityGroupId;
-  /// Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+  /// Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+  ///
+  /// &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
   late final pulumi.Output<String?> workspaceType;
 
   /// Creates a new [Directory].
@@ -2005,7 +2067,7 @@ class Directory extends pulumi.CustomResource {
           'aws:workspaces/directory:Directory',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     activeDirectoryConfig = registerOutput<DirectoryActiveDirectoryConfig?>('activeDirectoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryActiveDirectoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     alias = registerOutput<String>('alias');

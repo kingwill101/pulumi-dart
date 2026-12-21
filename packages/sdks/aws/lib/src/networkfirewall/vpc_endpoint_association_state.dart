@@ -7,40 +7,40 @@ import 'vpc_endpoint_association_vpc_endpoint_association_status.dart';
 
 /// Input properties used for looking up and filtering VpcEndpointAssociation resources.
 class VpcEndpointAssociationState {
-  /// A description of the VPC endpoint association.
+  /// Description of the VPC endpoint association.
   final pulumi.Input<String?>? description;
-  /// The ARN that identifies the firewall.
+  /// ARN that identifies the firewall.
   final pulumi.Input<String?>? firewallArn;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+  /// ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
   final pulumi.Input<VpcEndpointAssociationSubnetMapping?>? subnetMapping;
   /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
   final pulumi.Input<VpcEndpointAssociationTimeouts?>? timeouts;
   /// ARN of the VPC Endpoint Association.
   final pulumi.Input<String?>? vpcEndpointAssociationArn;
-  /// The unique identifier of the VPC endpoint association.
+  /// Unique identifier of the VPC endpoint association.
   final pulumi.Input<String?>? vpcEndpointAssociationId;
   /// Nested list of information about the current status of the VPC Endpoint Association.
   final pulumi.Input<List<VpcEndpointAssociationVpcEndpointAssociationStatus>?>? vpcEndpointAssociationStatuses;
-  /// The unique identifier of the VPC for the endpoint association.
+  /// Unique identifier of the VPC for the endpoint association.
   final pulumi.Input<String?>? vpcId;
 
   /// Creates a new [VpcEndpointAssociationState].
-  /// [description] A description of the VPC endpoint association.
-  /// [firewallArn] The ARN that identifies the firewall.
+  /// [description] Description of the VPC endpoint association.
+  /// [firewallArn] ARN that identifies the firewall.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [subnetMapping] The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+  /// [subnetMapping] ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
   /// [tags] Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   /// [timeouts] Optional.
   /// [vpcEndpointAssociationArn] ARN of the VPC Endpoint Association.
-  /// [vpcEndpointAssociationId] The unique identifier of the VPC endpoint association.
+  /// [vpcEndpointAssociationId] Unique identifier of the VPC endpoint association.
   /// [vpcEndpointAssociationStatuses] Nested list of information about the current status of the VPC Endpoint Association.
-  /// [vpcId] The unique identifier of the VPC for the endpoint association.
+  /// [vpcId] Unique identifier of the VPC for the endpoint association.
   const VpcEndpointAssociationState({
     this.description,
     this.firewallArn,

@@ -12,7 +12,7 @@ class LoggingConfigurationArgs {
   final pulumi.Input<bool?>? enableMonitoringDashboard;
   /// ARN of the Network Firewall firewall.
   final pulumi.Input<String> firewallArn;
-  /// A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+  /// Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
   final pulumi.Input<LoggingConfigurationLoggingConfiguration> loggingConfiguration;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -20,7 +20,7 @@ class LoggingConfigurationArgs {
   /// Creates a new [LoggingConfigurationArgs].
   /// [enableMonitoringDashboard] Whether to enable the detailed firewall monitoring dashboard on the firewall. Defaults to `false`.
   /// [firewallArn] ARN of the Network Firewall firewall.
-  /// [loggingConfiguration] A configuration block describing how AWS Network Firewall performs logging for a firewall. See Logging Configuration below for details.
+  /// [loggingConfiguration] Configuration block describing how AWS Network Firewall performs logging for a firewall. See `loggingConfiguration` Block below for details.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const LoggingConfigurationArgs({
     this.enableMonitoringDashboard,

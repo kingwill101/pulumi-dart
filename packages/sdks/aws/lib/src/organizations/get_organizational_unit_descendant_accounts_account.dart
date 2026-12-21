@@ -3,9 +3,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetOrganizationalUnitDescendantAccountsAccount {
-  /// The ARN of the account.
+  /// ARN of the account.
   final pulumi.Input<String> arn;
-  /// The email address associated with the AWS account.
+  /// Email address associated with the AWS account.
   final pulumi.Input<String> email;
   /// Parent identifier of the organizational units.
   final pulumi.Input<String> id;
@@ -21,8 +21,8 @@ class GetOrganizationalUnitDescendantAccountsAccount {
   final pulumi.Input<String> status;
 
   /// Creates a new [GetOrganizationalUnitDescendantAccountsAccount].
-  /// [arn] The ARN of the account.
-  /// [email] The email address associated with the AWS account.
+  /// [arn] ARN of the account.
+  /// [email] Email address associated with the AWS account.
   /// [id] Parent identifier of the organizational units.
   /// [joinedMethod] Method by which the account joined the organization.
   /// [joinedTimestamp] Date the account became a part of the organization.

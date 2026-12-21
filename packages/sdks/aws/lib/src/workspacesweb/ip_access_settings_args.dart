@@ -12,11 +12,11 @@ class IpAccessSettingsArgs {
   final pulumi.Input<Map<String, String>?>? additionalEncryptionContext;
   /// ARN of the customer managed KMS key.
   final pulumi.Input<String?>? customerManagedKey;
-  /// The description of the IP access settings.
+  /// Description of the IP access settings.
   final pulumi.Input<String?>? description;
-  /// The display name of the IP access settings.
+  /// Display name of the IP access settings.
   final pulumi.Input<String> displayName;
-  /// The IP rules of the IP access settings. See IP Rule below.
+  /// IP rules of the IP access settings. See `ipRule` Block below.
   ///
   /// The following arguments are optional:
   final pulumi.Input<List<IpAccessSettingsIpRule>> ipRules;
@@ -28,9 +28,9 @@ class IpAccessSettingsArgs {
   /// Creates a new [IpAccessSettingsArgs].
   /// [additionalEncryptionContext] Additional encryption context for the IP access settings.
   /// [customerManagedKey] ARN of the customer managed KMS key.
-  /// [description] The description of the IP access settings.
-  /// [displayName] The display name of the IP access settings.
-  /// [ipRules] The IP rules of the IP access settings. See IP Rule below.
+  /// [description] Description of the IP access settings.
+  /// [displayName] Display name of the IP access settings.
+  /// [ipRules] IP rules of the IP access settings. See `ipRule` Block below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const IpAccessSettingsArgs({

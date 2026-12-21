@@ -3,16 +3,16 @@
 
 /// Result data returned by getServerlessSecurityPolicy.
 class GetServerlessSecurityPolicyResult {
-  /// The date the security policy was created.
+  /// Date the security policy was created.
   final String? createdDate;
   /// Description of the security policy.
   final String? description;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
-  /// The date the security policy was last modified.
+  /// Date the security policy was last modified.
   final String? lastModifiedDate;
   final String? name;
-  /// The JSON policy document without any whitespaces.
+  /// JSON policy document without any whitespaces.
   final String? policy;
   /// Version of the policy.
   final String? policyVersion;
@@ -20,12 +20,12 @@ class GetServerlessSecurityPolicyResult {
   final String? type;
 
   /// Creates a new [GetServerlessSecurityPolicyResult].
-  /// [createdDate] The date the security policy was created.
+  /// [createdDate] Date the security policy was created.
   /// [description] Description of the security policy.
   /// [id] The provider-assigned unique ID for this managed resource.
-  /// [lastModifiedDate] The date the security policy was last modified.
+  /// [lastModifiedDate] Date the security policy was last modified.
   /// [name] Optional.
-  /// [policy] The JSON policy document without any whitespaces.
+  /// [policy] JSON policy document without any whitespaces.
   /// [policyVersion] Version of the policy.
   /// [region] Optional.
   /// [type] Optional.

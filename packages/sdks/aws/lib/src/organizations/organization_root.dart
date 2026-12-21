@@ -8,7 +8,7 @@ class OrganizationRoot {
   final pulumi.Input<String?>? arn;
   /// Identifier of the root.
   final pulumi.Input<String?>? id;
-  /// Name of the policy type.
+  /// Name of the root.
   final pulumi.Input<String?>? name;
   /// List of policy types enabled for this root. All elements have these attributes:
   final pulumi.Input<List<OrganizationRootPolicyType>?>? policyTypes;
@@ -16,7 +16,7 @@ class OrganizationRoot {
   /// Creates a new [OrganizationRoot].
   /// [arn] ARN of the root.
   /// [id] Identifier of the root.
-  /// [name] Name of the policy type.
+  /// [name] Name of the root.
   /// [policyTypes] List of policy types enabled for this root. All elements have these attributes:
   const OrganizationRoot({
     this.arn,

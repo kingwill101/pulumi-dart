@@ -5,29 +5,29 @@
 class GetPolicyResult {
   /// ARN of the policy.
   final String? arn;
-  /// Indicates if a policy is an AWS managed policy.
+  /// Whether the policy is an AWS managed policy.
   final bool? awsManaged;
-  /// The text content of the policy.
+  /// Text content of the policy.
   final String? content;
-  /// The description of the policy.
+  /// Description of the policy.
   final String? description;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
-  /// The friendly name of the policy.
+  /// Friendly name of the policy.
   final String? name;
   final String? policyId;
-  /// The type of policy values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
+  /// Type of policy. Values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
   final String? type;
 
   /// Creates a new [GetPolicyResult].
   /// [arn] ARN of the policy.
-  /// [awsManaged] Indicates if a policy is an AWS managed policy.
-  /// [content] The text content of the policy.
-  /// [description] The description of the policy.
+  /// [awsManaged] Whether the policy is an AWS managed policy.
+  /// [content] Text content of the policy.
+  /// [description] Description of the policy.
   /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] The friendly name of the policy.
+  /// [name] Friendly name of the policy.
   /// [policyId] Optional.
-  /// [type] The type of policy values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
+  /// [type] Type of policy. Values can be `AISERVICES_OPT_OUT_POLICY | BACKUP_POLICY | CHATBOT_POLICY | DECLARATIVE_POLICY_EC2 | RESOURCE_CONTROL_POLICY | SERVICE_CONTROL_POLICY | TAG_POLICY`
   const GetPolicyResult({
     this.arn,
     this.awsManaged,

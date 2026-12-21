@@ -3,13 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class FirewallPolicyFirewallPolicyStatelessRuleGroupReference {
-  /// An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+  /// Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
   final pulumi.Input<int> priority;
   /// ARN of the stateless rule group.
   final pulumi.Input<String> resourceArn;
 
   /// Creates a new [FirewallPolicyFirewallPolicyStatelessRuleGroupReference].
-  /// [priority] An integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
+  /// [priority] Integer setting that indicates the order in which to run the stateless rule groups in a single policy. AWS Network Firewall applies each stateless rule group to a packet starting with the group that has the lowest priority setting.
   /// [resourceArn] ARN of the stateless rule group.
   const FirewallPolicyFirewallPolicyStatelessRuleGroupReference({
     required this.priority,

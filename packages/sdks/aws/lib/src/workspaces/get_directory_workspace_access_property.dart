@@ -6,33 +6,33 @@ import 'get_directory_workspace_access_property_access_endpoint_config.dart';
 class GetDirectoryWorkspaceAccessProperty {
   /// Configuration for accessing WorkSpaces through VPC endpoints instead of the public internet.
   final pulumi.Input<List<GetDirectoryWorkspaceAccessPropertyAccessEndpointConfig>> accessEndpointConfigs;
-  /// (Optional) Indicates whether users can use Android devices to access their WorkSpaces.
+  /// Whether users can use Android devices to access their WorkSpaces.
   final pulumi.Input<String> deviceTypeAndroid;
-  /// (Optional) Indicates whether users can use Chromebooks to access their WorkSpaces.
+  /// Whether users can use Chromebooks to access their WorkSpaces.
   final pulumi.Input<String> deviceTypeChromeos;
-  /// (Optional) Indicates whether users can use iOS devices to access their WorkSpaces.
+  /// Whether users can use iOS devices to access their WorkSpaces.
   final pulumi.Input<String> deviceTypeIos;
-  /// (Optional) Indicates whether users can use Linux clients to access their WorkSpaces.
+  /// Whether users can use Linux clients to access their WorkSpaces.
   final pulumi.Input<String> deviceTypeLinux;
-  /// (Optional) Indicates whether users can use macOS clients to access their WorkSpaces.
+  /// Whether users can use macOS clients to access their WorkSpaces.
   final pulumi.Input<String> deviceTypeOsx;
-  /// (Optional) Indicates whether users can access their WorkSpaces through a web browser.
+  /// Whether users can access their WorkSpaces through a web browser.
   final pulumi.Input<String> deviceTypeWeb;
-  /// (Optional) Indicates whether users can use Windows clients to access their WorkSpaces.
+  /// Whether users can use Windows clients to access their WorkSpaces.
   final pulumi.Input<String> deviceTypeWindows;
-  /// (Optional) Indicates whether users can use zero client devices to access their WorkSpaces.
+  /// Whether users can use zero client devices to access their WorkSpaces.
   final pulumi.Input<String> deviceTypeZeroclient;
 
   /// Creates a new [GetDirectoryWorkspaceAccessProperty].
   /// [accessEndpointConfigs] Configuration for accessing WorkSpaces through VPC endpoints instead of the public internet.
-  /// [deviceTypeAndroid] (Optional) Indicates whether users can use Android devices to access their WorkSpaces.
-  /// [deviceTypeChromeos] (Optional) Indicates whether users can use Chromebooks to access their WorkSpaces.
-  /// [deviceTypeIos] (Optional) Indicates whether users can use iOS devices to access their WorkSpaces.
-  /// [deviceTypeLinux] (Optional) Indicates whether users can use Linux clients to access their WorkSpaces.
-  /// [deviceTypeOsx] (Optional) Indicates whether users can use macOS clients to access their WorkSpaces.
-  /// [deviceTypeWeb] (Optional) Indicates whether users can access their WorkSpaces through a web browser.
-  /// [deviceTypeWindows] (Optional) Indicates whether users can use Windows clients to access their WorkSpaces.
-  /// [deviceTypeZeroclient] (Optional) Indicates whether users can use zero client devices to access their WorkSpaces.
+  /// [deviceTypeAndroid] Whether users can use Android devices to access their WorkSpaces.
+  /// [deviceTypeChromeos] Whether users can use Chromebooks to access their WorkSpaces.
+  /// [deviceTypeIos] Whether users can use iOS devices to access their WorkSpaces.
+  /// [deviceTypeLinux] Whether users can use Linux clients to access their WorkSpaces.
+  /// [deviceTypeOsx] Whether users can use macOS clients to access their WorkSpaces.
+  /// [deviceTypeWeb] Whether users can access their WorkSpaces through a web browser.
+  /// [deviceTypeWindows] Whether users can use Windows clients to access their WorkSpaces.
+  /// [deviceTypeZeroclient] Whether users can use zero client devices to access their WorkSpaces.
   const GetDirectoryWorkspaceAccessProperty({
     required this.accessEndpointConfigs,
     required this.deviceTypeAndroid,

@@ -3,13 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetNetworkManagedServiceZeroTlAccess {
+  /// CIDR range for the Zero-ETL access.
   final pulumi.Input<String> cidr;
-  /// Status of the network resource.
+  /// Status of the Zero-ETL access.
   final pulumi.Input<String> status;
 
   /// Creates a new [GetNetworkManagedServiceZeroTlAccess].
-  /// [cidr] Required.
-  /// [status] Status of the network resource.
+  /// [cidr] CIDR range for the Zero-ETL access.
+  /// [status] Status of the Zero-ETL access.
   const GetNetworkManagedServiceZeroTlAccess({
     required this.cidr,
     required this.status,
