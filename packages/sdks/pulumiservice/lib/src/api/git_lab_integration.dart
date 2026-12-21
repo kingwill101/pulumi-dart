@@ -55,4 +55,27 @@ class GitLabIntegration extends pulumi.CustomResource {
     installed = registerOutput<bool>('installed');
     valid = registerOutput<bool>('valid');
   }
+
+  /// Creates a typed reference to an existing [GitLabIntegration] resource.
+  GitLabIntegration.reference(String urn)
+    : super(
+        'pulumiservice:api/integrations:GitLabIntegration',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+        isResourceReference: true,
+      ) {
+    authUser = registerOutput<dynamic>('authUser');
+    avatarUrl = registerOutput<String?>('avatarUrl');
+    disableDetailedDiff = registerOutput<bool>('disableDetailedDiff');
+    disableNeoSummaries = registerOutput<bool>('disableNeoSummaries');
+    disablePRComments = registerOutput<bool>('disablePRComments');
+    gitLabGroupId = registerOutput<int>('gitLabGroupId');
+    gitLabOrg = registerOutput<dynamic>('gitLabOrg');
+    groupAccessTokenExpiration = registerOutput<String?>('groupAccessTokenExpiration');
+    groupName = registerOutput<String?>('groupName');
+    groupPath = registerOutput<String?>('groupPath');
+    installed = registerOutput<bool>('installed');
+    valid = registerOutput<bool>('valid');
+  }
 }
