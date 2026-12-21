@@ -2,8 +2,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Tells what traffic can bypass network rules. This can be 'AzureServices' or 'None'.  If not specified the default is 'AzureServices'.
 enum NetworkRuleBypassOptions implements pulumi.PulumiEnum<String> {
-  valueAzureServices("AzureServices"),
-  valueNone("None");
+  azureServices("AzureServices"),
+  none("None");
 
   const NetworkRuleBypassOptions(this.wireValue);
   @override

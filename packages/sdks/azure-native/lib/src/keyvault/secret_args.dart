@@ -10,21 +10,21 @@ import 'secret_properties.dart';
 class SecretArgs {
   /// Properties of the secret
   final pulumi.Input<SecretProperties> properties;
-  /// The name of the Resource Group to which the vault belongs.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
-  /// Name of the secret. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+  /// The name of the secret.
   final pulumi.Input<String?>? secretName;
   /// The tags that will be assigned to the secret.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// Name of the vault
+  /// The name of the vault.
   final pulumi.Input<String> vaultName;
 
   /// Creates a new [SecretArgs].
   /// [properties] Properties of the secret
-  /// [resourceGroupName] The name of the Resource Group to which the vault belongs.
-  /// [secretName] Name of the secret. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
+  /// [secretName] The name of the secret.
   /// [tags] The tags that will be assigned to the secret.
-  /// [vaultName] Name of the vault
+  /// [vaultName] The name of the vault.
   const SecretArgs({
     required this.properties,
     required this.resourceGroupName,

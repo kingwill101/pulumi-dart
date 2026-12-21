@@ -54,7 +54,7 @@ class VaultProperties {
     this.accessPolicies,
     this.createMode,
     this.enablePurgeProtection,
-    pulumi.Input<bool?>? enableRbacAuthorization,
+    this.enableRbacAuthorization,
     pulumi.Input<bool?>? enableSoftDelete,
     pulumi.Input<bool?>? enabledForDeployment,
     pulumi.Input<bool?>? enabledForDiskEncryption,
@@ -64,7 +64,7 @@ class VaultProperties {
     required this.sku,
     pulumi.Input<int?>? softDeleteRetentionInDays,
     required this.tenantId,
-  }) : enableRbacAuthorization = enableRbacAuthorization ?? pulumi.Input.fromValue(false), enableSoftDelete = enableSoftDelete ?? pulumi.Input.fromValue(true), enabledForDeployment = enabledForDeployment ?? pulumi.Input.fromValue(false), enabledForDiskEncryption = enabledForDiskEncryption ?? pulumi.Input.fromValue(false), enabledForTemplateDeployment = enabledForTemplateDeployment ?? pulumi.Input.fromValue(false), publicNetworkAccess = publicNetworkAccess ?? pulumi.Input.fromValue('enabled'), softDeleteRetentionInDays = softDeleteRetentionInDays ?? pulumi.Input.fromValue(90);
+  }) : enableSoftDelete = enableSoftDelete ?? pulumi.Input.fromValue(true), enabledForDeployment = enabledForDeployment ?? pulumi.Input.fromValue(false), enabledForDiskEncryption = enabledForDiskEncryption ?? pulumi.Input.fromValue(false), enabledForTemplateDeployment = enabledForTemplateDeployment ?? pulumi.Input.fromValue(false), publicNetworkAccess = publicNetworkAccess ?? pulumi.Input.fromValue('enabled'), softDeleteRetentionInDays = softDeleteRetentionInDays ?? pulumi.Input.fromValue(90);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{

@@ -8,9 +8,9 @@ import 'system_data_response.dart';
 
 /// Private endpoint connection resource.
 ///
-/// Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+/// Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 ///
-/// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+/// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 ///
 /// {{% examples %}}
 /// ## Example Usage
@@ -70,7 +70,7 @@ import 'system_data_response.dart';
 /// ```
 ///
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     azure-native = {
 ///       source = "pulumi/azure-native"
@@ -78,7 +78,10 @@ import 'system_data_response.dart';
 ///   }
 /// }
 ///
-/// resource "azure-native_keyvault_mhsmprivateendpointconnection" "mhsmPrivateEndpointConnection" {
+/// resource "azure-native_keyvault_m_h_s_m_private_endpoint_connection" "mhsmPrivateEndpointConnection" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                             = "sample-mhsm"
 ///   private_endpoint_connection_name = "sample-pec"
 ///   private_link_service_connection_state = {
@@ -187,11 +190,11 @@ class MHSMPrivateEndpointConnection extends pulumi.CustomResource {
   late final pulumi.Output<String> azureApiVersion;
   /// Modified whenever there is a change in the state of private endpoint connection.
   late final pulumi.Output<String?> etag;
-  /// Managed service identity (system assigned and/or user assigned identities)
+  /// Managed service identity
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
-  /// The supported Azure location where the managed HSM Pool should be created.
+  /// The geo-location where the resource lives
   late final pulumi.Output<String?> location;
-  /// The name of the managed HSM Pool.
+  /// The name of the resource
   late final pulumi.Output<String> name;
   /// Properties of the private endpoint object.
   late final pulumi.Output<MHSMPrivateEndpointResponse?> privateEndpoint;
@@ -201,11 +204,11 @@ class MHSMPrivateEndpointConnection extends pulumi.CustomResource {
   late final pulumi.Output<String> provisioningState;
   /// SKU details
   late final pulumi.Output<ManagedHsmSkuResponse?> sku;
-  /// Metadata pertaining to creation and last modification of the key vault resource.
+  /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
-  /// Resource tags
+  /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// The resource type of the managed HSM Pool.
+  /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
   /// Creates a new [MHSMPrivateEndpointConnection].

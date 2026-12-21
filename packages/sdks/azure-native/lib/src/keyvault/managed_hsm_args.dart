@@ -10,29 +10,29 @@ import 'managed_service_identity.dart';
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_managed_hsm_args_doc}
 class ManagedHsmArgs {
-  /// Managed service identity (system assigned and/or user assigned identities)
+  /// Managed service identity
   final pulumi.Input<ManagedServiceIdentity?>? identity;
-  /// The supported Azure location where the managed HSM Pool should be created.
+  /// The geo-location where the resource lives
   final pulumi.Input<String?>? location;
-  /// Name of the managed HSM Pool
+  /// The name of the managed HSM Pool.
   final pulumi.Input<String?>? name;
   /// Properties of the managed HSM
   final pulumi.Input<ManagedHsmProperties?>? properties;
-  /// Name of the resource group that contains the managed HSM pool.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
   /// SKU details
   final pulumi.Input<ManagedHsmSku?>? sku;
-  /// Resource tags
+  /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [ManagedHsmArgs].
-  /// [identity] Managed service identity (system assigned and/or user assigned identities)
-  /// [location] The supported Azure location where the managed HSM Pool should be created.
-  /// [name] Name of the managed HSM Pool
+  /// [identity] Managed service identity
+  /// [location] The geo-location where the resource lives
+  /// [name] The name of the managed HSM Pool.
   /// [properties] Properties of the managed HSM
-  /// [resourceGroupName] Name of the resource group that contains the managed HSM pool.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [sku] SKU details
-  /// [tags] Resource tags
+  /// [tags] Resource tags.
   const ManagedHsmArgs({
     this.identity,
     this.location,

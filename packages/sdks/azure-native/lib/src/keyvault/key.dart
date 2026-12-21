@@ -3,12 +3,13 @@ import 'key_args.dart';
 import 'key_attributes_response.dart';
 import 'key_release_policy_response.dart';
 import 'rotation_policy_response.dart';
+import 'system_data_response.dart';
 
 /// The key resource.
 ///
-/// Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+/// Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 ///
-/// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+/// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 ///
 /// {{% examples %}}
 /// ## Example Usage
@@ -66,7 +67,7 @@ import 'rotation_policy_response.dart';
 /// ```
 ///
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     azure-native = {
 ///       source = "pulumi/azure-native"
@@ -75,6 +76,9 @@ import 'rotation_policy_response.dart';
 /// }
 ///
 /// resource "azure-native_keyvault_key" "key" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   key_name = "sample-key-name"
 ///   properties = {
 ///     kty = "RSA"
@@ -189,17 +193,19 @@ class Key extends pulumi.CustomResource {
   late final pulumi.Output<String> keyUriWithVersion;
   /// The type of the key. For valid values, see JsonWebKeyType.
   late final pulumi.Output<String?> kty;
-  /// Azure location of the key vault resource.
+  /// The supported Azure location where the managed HSM Pool should be created.
   late final pulumi.Output<String> location;
-  /// Name of the key vault resource.
+  /// The name of the resource
   late final pulumi.Output<String> name;
   /// Key release policy in response. It will be used for both output and input. Omitted if empty
   late final pulumi.Output<KeyReleasePolicyResponse?> releasePolicy;
   /// Key rotation policy in response. It will be used for both output and input. Omitted if empty
   late final pulumi.Output<RotationPolicyResponse?> rotationPolicy;
-  /// Tags assigned to the key vault resource.
+  /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+  late final pulumi.Output<SystemDataResponse> systemData;
+  /// Resource tags
   late final pulumi.Output<Map<String, String>> tags;
-  /// Resource type of the key vault resource.
+  /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
   /// Creates a new [Key].
@@ -228,6 +234,7 @@ class Key extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     releasePolicy = registerOutput<KeyReleasePolicyResponse?>('releasePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyReleasePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     rotationPolicy = registerOutput<RotationPolicyResponse?>('rotationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RotationPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     tags = registerOutput<Map<String, String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     type = registerOutput<String>('type');
   }
@@ -253,6 +260,7 @@ class Key extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     releasePolicy = registerOutput<KeyReleasePolicyResponse?>('releasePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyReleasePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     rotationPolicy = registerOutput<RotationPolicyResponse?>('rotationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RotationPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     tags = registerOutput<Map<String, String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     type = registerOutput<String>('type');
   }

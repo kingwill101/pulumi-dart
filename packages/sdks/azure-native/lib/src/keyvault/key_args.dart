@@ -8,23 +8,23 @@ import 'key_properties.dart';
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_key_args_doc}
 class KeyArgs {
-  /// The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+  /// The name of the key to be retrieved.
   final pulumi.Input<String?>? keyName;
   /// The properties of the key to be created.
   final pulumi.Input<KeyProperties> properties;
-  /// The name of the resource group which contains the specified key vault.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
   /// The tags that will be assigned to the key.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// The name of the key vault which contains the key to be created.
+  /// The name of the vault which contains the key to be retrieved.
   final pulumi.Input<String> vaultName;
 
   /// Creates a new [KeyArgs].
-  /// [keyName] The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+  /// [keyName] The name of the key to be retrieved.
   /// [properties] The properties of the key to be created.
-  /// [resourceGroupName] The name of the resource group which contains the specified key vault.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [tags] The tags that will be assigned to the key.
-  /// [vaultName] The name of the key vault which contains the key to be created.
+  /// [vaultName] The name of the vault which contains the key to be retrieved.
   const KeyArgs({
     this.keyName,
     required this.properties,

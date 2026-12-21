@@ -7,17 +7,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_get_mhsmprivate_endpoint_connection_args_doc}
 class GetMHSMPrivateEndpointConnectionArgs {
-  /// Name of the managed HSM Pool
+  /// The name of the managed HSM Pool.
   final pulumi.Input<String> name;
   /// Name of the private endpoint connection associated with the managed hsm pool.
   final pulumi.Input<String> privateEndpointConnectionName;
-  /// Name of the resource group that contains the managed HSM pool.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
 
   /// Creates a new [GetMHSMPrivateEndpointConnectionArgs].
-  /// [name] Name of the managed HSM Pool
+  /// [name] The name of the managed HSM Pool.
   /// [privateEndpointConnectionName] Name of the private endpoint connection associated with the managed hsm pool.
-  /// [resourceGroupName] Name of the resource group that contains the managed HSM pool.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   const GetMHSMPrivateEndpointConnectionArgs({
     required this.name,
     required this.privateEndpointConnectionName,

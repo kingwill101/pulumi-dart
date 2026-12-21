@@ -1,27 +1,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 enum KeyPermissions implements pulumi.PulumiEnum<String> {
-  valueAll("all"),
-  valueEncrypt("encrypt"),
-  valueDecrypt("decrypt"),
-  valueWrapKey("wrapKey"),
-  valueUnwrapKey("unwrapKey"),
-  valueSign("sign"),
-  valueVerify("verify"),
-  valueGet("get"),
-  valueList("list"),
-  valueCreate("create"),
-  valueUpdate("update"),
-  valueImport("import"),
-  valueDelete("delete"),
-  valueBackup("backup"),
-  valueRestore("restore"),
-  valueRecover("recover"),
-  valuePurge("purge"),
-  valueRelease("release"),
-  valueRotate("rotate"),
-  valueGetrotationpolicy("getrotationpolicy"),
-  valueSetrotationpolicy("setrotationpolicy");
+  all("all"),
+  encrypt("encrypt"),
+  decrypt("decrypt"),
+  wrapKey("wrapKey"),
+  unwrapKey("unwrapKey"),
+  sign("sign"),
+  verify("verify"),
+  get("get"),
+  list("list"),
+  create("create"),
+  update("update"),
+  import("import"),
+  delete("delete"),
+  backup("backup"),
+  restore("restore"),
+  recover("recover"),
+  purge("purge"),
+  release("release"),
+  rotate("rotate"),
+  getrotationpolicy("getrotationpolicy"),
+  setrotationpolicy("setrotationpolicy");
 
   const KeyPermissions(this.wireValue);
   @override

@@ -9,15 +9,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class GetPrivateEndpointConnectionArgs {
   /// Name of the private endpoint connection associated with the key vault.
   final pulumi.Input<String> privateEndpointConnectionName;
-  /// Name of the resource group that contains the key vault.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
-  /// The name of the key vault.
+  /// The name of the vault.
   final pulumi.Input<String> vaultName;
 
   /// Creates a new [GetPrivateEndpointConnectionArgs].
   /// [privateEndpointConnectionName] Name of the private endpoint connection associated with the key vault.
-  /// [resourceGroupName] Name of the resource group that contains the key vault.
-  /// [vaultName] The name of the key vault.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
+  /// [vaultName] The name of the vault.
   const GetPrivateEndpointConnectionArgs({
     required this.privateEndpointConnectionName,
     required this.resourceGroupName,

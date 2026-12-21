@@ -2,10 +2,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of the key. For valid values, see JsonWebKeyType.
 enum JsonWebKeyType implements pulumi.PulumiEnum<String> {
-  valueEC("EC"),
-  valueECHSM("EC-HSM"),
-  valueRSA("RSA"),
-  valueRSAHSM("RSA-HSM");
+  eC("EC"),
+  eCHSM("EC-HSM"),
+  rSA("RSA"),
+  rSAHSM("RSA-HSM");
 
   const JsonWebKeyType(this.wireValue);
   @override
