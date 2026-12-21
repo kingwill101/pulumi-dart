@@ -155,7 +155,7 @@ class AccessPackageCatalog extends pulumi.CustomResource {
           'azuread:index/accessPackageCatalog:AccessPackageCatalog',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');

@@ -216,7 +216,7 @@ class DirectoryRoleMember extends pulumi.CustomResource {
           'azuread:index/directoryRoleMember:DirectoryRoleMember',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     memberObjectId = registerOutput<String?>('memberObjectId');
     roleObjectId = registerOutput<String?>('roleObjectId');

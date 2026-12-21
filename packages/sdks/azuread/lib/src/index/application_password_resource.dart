@@ -70,7 +70,7 @@ import 'application_password_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationPassword(ctx, "example", &azuread.ApplicationPasswordArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -233,9 +233,9 @@ import 'application_password_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationPassword(ctx, "example", &azuread.ApplicationPasswordArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			RotateWhenChanged: pulumi.StringMap{
-/// 				"rotation": exampleRotating.ID().ToIDOutput().ToStringOutput(),
+/// 				"rotation": exampleRotating.ID(),
 /// 			},
 /// 		})
 /// 		if err != nil {
@@ -374,7 +374,7 @@ class ApplicationPasswordResource extends pulumi.CustomResource {
           'azuread:index/applicationPassword:ApplicationPassword',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
           additionalSecretOutputs: const ['value'],
         ) {
     applicationId = registerOutput<String>('applicationId');

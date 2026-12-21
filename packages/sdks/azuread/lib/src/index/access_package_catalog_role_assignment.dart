@@ -114,7 +114,7 @@ import 'access_package_catalog_role_assignment_state.dart';
 /// 		_, err = azuread.NewAccessPackageCatalogRoleAssignment(ctx, "example", &azuread.AccessPackageCatalogRoleAssignmentArgs{
 /// 			RoleId:            pulumi.String(exampleGetAccessPackageCatalogRole.ObjectId),
 /// 			PrincipalObjectId: pulumi.String(example.ObjectId),
-/// 			CatalogId:         exampleAccessPackageCatalog.ID().ToIDOutput().ToStringOutput(),
+/// 			CatalogId:         exampleAccessPackageCatalog.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -259,7 +259,7 @@ class AccessPackageCatalogRoleAssignment extends pulumi.CustomResource {
           'azuread:index/accessPackageCatalogRoleAssignment:AccessPackageCatalogRoleAssignment',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     catalogId = registerOutput<String>('catalogId');
     principalObjectId = registerOutput<String>('principalObjectId');

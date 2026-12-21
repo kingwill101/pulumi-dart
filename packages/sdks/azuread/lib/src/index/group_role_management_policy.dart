@@ -171,7 +171,7 @@ import 'group_role_management_policy_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewGroupRoleManagementPolicy(ctx, "example", &azuread.GroupRoleManagementPolicyArgs{
-/// 			GroupId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			GroupId: example.ID(),
 /// 			RoleId:  pulumi.String("member"),
 /// 			ActiveAssignmentRules: &azuread.GroupRoleManagementPolicyActiveAssignmentRulesArgs{
 /// 				ExpireAfter: pulumi.String("P365D"),
@@ -230,15 +230,15 @@ import 'group_role_management_policy_state.dart';
 ///   }
 ///   group_id = azuread_group.example.id
 ///   role_id  = "member"
-///   active_assignment_rules = {
+///   active_assignment_rules {
 ///     expire_after = "P365D"
 ///   }
-///   eligible_assignment_rules = {
+///   eligible_assignment_rules {
 ///     expiration_required = false
 ///   }
-///   notification_rules = {
-///     eligible_assignments = {
-///       approver_notifications = {
+///   notification_rules {
+///     eligible_assignments {
+///       approver_notifications {
 ///         notification_level    = "Critical"
 ///         default_recipients    = false
 ///         additional_recipients = ["someone@example.com", "someone.else@example.com"]
@@ -382,7 +382,7 @@ class GroupRoleManagementPolicy extends pulumi.CustomResource {
           'azuread:index/groupRoleManagementPolicy:GroupRoleManagementPolicy',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     activationRules = registerOutput<GroupRoleManagementPolicyActivationRules>('activationRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyActivationRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     activeAssignmentRules = registerOutput<GroupRoleManagementPolicyActiveAssignmentRules>('activeAssignmentRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupRoleManagementPolicyActiveAssignmentRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });

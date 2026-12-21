@@ -83,7 +83,7 @@ import 'service_principal_token_signing_certificate_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewServicePrincipalTokenSigningCertificate(ctx, "example", &azuread.ServicePrincipalTokenSigningCertificateArgs{
-/// 			ServicePrincipalId: exampleServicePrincipal.ID().ToIDOutput().ToStringOutput(),
+/// 			ServicePrincipalId: exampleServicePrincipal.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -255,7 +255,7 @@ import 'service_principal_token_signing_certificate_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewServicePrincipalTokenSigningCertificate(ctx, "example", &azuread.ServicePrincipalTokenSigningCertificateArgs{
-/// 			ServicePrincipalId: exampleServicePrincipal.ID().ToIDOutput().ToStringOutput(),
+/// 			ServicePrincipalId: exampleServicePrincipal.ID(),
 /// 			DisplayName:        pulumi.String("CN=example.com"),
 /// 			EndDate:            pulumi.String("2023-05-01T01:02:03Z"),
 /// 		})
@@ -398,7 +398,7 @@ class ServicePrincipalTokenSigningCertificate extends pulumi.CustomResource {
           'azuread:index/servicePrincipalTokenSigningCertificate:ServicePrincipalTokenSigningCertificate',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
           additionalSecretOutputs: const ['value'],
         ) {
     displayName = registerOutput<String>('displayName');

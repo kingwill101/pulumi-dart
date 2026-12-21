@@ -83,7 +83,7 @@ import 'service_principal_password_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewServicePrincipalPassword(ctx, "example", &azuread.ServicePrincipalPasswordArgs{
-/// 			ServicePrincipalId: exampleServicePrincipal.ID().ToIDOutput().ToStringOutput(),
+/// 			ServicePrincipalId: exampleServicePrincipal.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -276,9 +276,9 @@ import 'service_principal_password_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewServicePrincipalPassword(ctx, "example", &azuread.ServicePrincipalPasswordArgs{
-/// 			ServicePrincipalId: exampleServicePrincipal.ID().ToIDOutput().ToStringOutput(),
+/// 			ServicePrincipalId: exampleServicePrincipal.ID(),
 /// 			RotateWhenChanged: pulumi.StringMap{
-/// 				"rotation": exampleRotating.ID().ToIDOutput().ToStringOutput(),
+/// 				"rotation": exampleRotating.ID(),
 /// 			},
 /// 		})
 /// 		if err != nil {
@@ -434,7 +434,7 @@ class ServicePrincipalPassword extends pulumi.CustomResource {
           'azuread:index/servicePrincipalPassword:ServicePrincipalPassword',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
           additionalSecretOutputs: const ['value'],
         ) {
     displayName = registerOutput<String>('displayName');

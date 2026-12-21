@@ -100,7 +100,7 @@ import 'application_owner_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationOwner(ctx, "example_jane", &azuread.ApplicationOwnerArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			OwnerObjectId: jane.ObjectId,
 /// 		})
 /// 		if err != nil {
@@ -232,7 +232,7 @@ class ApplicationOwner extends pulumi.CustomResource {
           'azuread:index/applicationOwner:ApplicationOwner',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     applicationId = registerOutput<String>('applicationId');
     ownerObjectId = registerOutput<String>('ownerObjectId');

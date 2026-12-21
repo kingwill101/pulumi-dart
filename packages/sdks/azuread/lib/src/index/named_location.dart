@@ -159,7 +159,7 @@ import 'named_location_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   display_name = "IP Named Location"
-///   ip = {
+///   ip {
 ///     ip_ranges = ["1.1.1.1/32", "2.2.2.2/32"]
 ///     trusted   = true
 ///   }
@@ -169,7 +169,7 @@ import 'named_location_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   display_name = "Country Named Location"
-///   country = {
+///   country {
 ///     countries_and_regions                 = ["GB", "US"]
 ///     include_unknown_countries_and_regions = false
 ///   }
@@ -275,7 +275,7 @@ class NamedLocation extends pulumi.CustomResource {
           'azuread:index/namedLocation:NamedLocation',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     country = registerOutput<NamedLocationCountry?>('country', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamedLocationCountry.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     displayName = registerOutput<String>('displayName');

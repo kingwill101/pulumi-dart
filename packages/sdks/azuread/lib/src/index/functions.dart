@@ -1343,7 +1343,7 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
 ///
 ///     var msgraph = new AzureAD.ServicePrincipal("msgraph", new()
 ///     {
-///         ClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult => getApplicationPublishedAppIdsResult.Result?.MicrosoftGraph),
+///         ClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult => getApplicationPublishedAppIdsResult.Result["MicrosoftGraph"]),
 ///         UseExisting = true,
 ///     });
 ///
@@ -1354,17 +1354,17 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
 ///         {
 ///             new AzureAD.Inputs.ApplicationRequiredResourceAccessArgs
 ///             {
-///                 ResourceAppId = wellKnown.Apply(getApplicationPublishedAppIdsResult => getApplicationPublishedAppIdsResult.Result?.MicrosoftGraph),
+///                 ResourceAppId = wellKnown.Apply(getApplicationPublishedAppIdsResult => getApplicationPublishedAppIdsResult.Result["MicrosoftGraph"]),
 ///                 ResourceAccesses = new[]
 ///                 {
 ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
 ///                     {
-///                         Id = msgraph.AppRoleIds.Apply(appRoleIds => appRoleIds.User_Read_All),
+///                         Id = msgraph.AppRoleIds.Apply(appRoleIds => appRoleIds["User.Read.All"]),
 ///                         Type = "Role",
 ///                     },
 ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
 ///                     {
-///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds.User_ReadWrite),
+///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds["User.ReadWrite"]),
 ///                         Type = "Scope",
 ///                     },
 ///                 },
@@ -1448,13 +1448,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
 ///     create_before_destroy = true
 ///   }
 ///   display_name = "example"
-///   required_resource_accesses {
+///   required_resource_access {
 ///     resource_app_id = data.azuread_application_published_app_ids.wellKnown.result["MicrosoftGraph"]
-///     resource_accesses {
+///     resource_access {
 ///       id   = azuread_service_principal.msgraph.app_role_ids["User.Read.All"]
 ///       type = "Role"
 ///     }
-///     resource_accesses {
+///     resource_access {
 ///       id   = azuread_service_principal.msgraph.oauth2_permission_scope_ids["User.ReadWrite"]
 ///       type = "Scope"
 ///     }
@@ -2984,7 +2984,7 @@ pulumi.Output<GetGroupResult> getGroupOutput(
 /// 			return err
 /// 		}
 /// 		_ = azuread.GetGroupRoleManagementPolicyOutput(ctx, azuread.GetGroupRoleManagementPolicyOutputArgs{
-/// 			GroupId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			GroupId: example.ID(),
 /// 			RoleId:  pulumi.String("owner"),
 /// 		}, nil)
 /// 		return nil

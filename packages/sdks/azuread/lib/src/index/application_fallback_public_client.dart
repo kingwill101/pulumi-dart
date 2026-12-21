@@ -76,7 +76,7 @@ import 'application_fallback_public_client_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationFallbackPublicClient(ctx, "example", &azuread.ApplicationFallbackPublicClientArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			Enabled:       pulumi.Bool(true),
 /// 		})
 /// 		if err != nil {
@@ -186,7 +186,7 @@ class ApplicationFallbackPublicClient extends pulumi.CustomResource {
           'azuread:index/applicationFallbackPublicClient:ApplicationFallbackPublicClient',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     applicationId = registerOutput<String>('applicationId');
     enabled = registerOutput<bool?>('enabled');

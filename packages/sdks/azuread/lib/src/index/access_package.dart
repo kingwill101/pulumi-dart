@@ -83,7 +83,7 @@ import 'access_package_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewAccessPackage(ctx, "example", &azuread.AccessPackageArgs{
-/// 			CatalogId:   example.ID().ToIDOutput().ToStringOutput(),
+/// 			CatalogId:   example.ID(),
 /// 			DisplayName: pulumi.String("access-package"),
 /// 			Description: pulumi.String("Access Package"),
 /// 		})
@@ -202,7 +202,7 @@ class AccessPackage extends pulumi.CustomResource {
           'azuread:index/accessPackage:AccessPackage',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     catalogId = registerOutput<String>('catalogId');
     description = registerOutput<String>('description');

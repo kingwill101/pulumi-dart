@@ -353,7 +353,7 @@ class AuthenticationStrengthPolicy extends pulumi.CustomResource {
           'azuread:index/authenticationStrengthPolicy:AuthenticationStrengthPolicy',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     allowedCombinations = registerOutput<List<String>>('allowedCombinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     description = registerOutput<String?>('description');

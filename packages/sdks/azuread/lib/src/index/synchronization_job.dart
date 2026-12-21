@@ -208,11 +208,11 @@ import 'synchronization_job_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   service_principal_id = data.azuread_service_principal.exampleGetServicePrincipal.id
-///   credentials {
+///   credential {
 ///     key   = "BaseAddress"
 ///     value = "https://adb-example.azuredatabricks.net/api/2.0/preview/scim"
 ///   }
-///   credentials {
+///   credential {
 ///     key   = "SecretToken"
 ///     value = "some-token"
 ///   }
@@ -360,7 +360,7 @@ class SynchronizationJob extends pulumi.CustomResource {
           'azuread:index/synchronizationJob:SynchronizationJob',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     enabled = registerOutput<bool?>('enabled');
     schedules = registerOutput<List<SynchronizationJobSchedule>>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationJobSchedule>(guardedValue, (value) => SynchronizationJobSchedule.fromMap((value as Map).cast<String, dynamic>())); });

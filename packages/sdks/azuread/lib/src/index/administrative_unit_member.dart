@@ -89,7 +89,7 @@ import 'administrative_unit_member_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewAdministrativeUnitMember(ctx, "example", &azuread.AdministrativeUnitMemberArgs{
-/// 			AdministrativeUnitObjectId: exampleAdministrativeUnit.ID().ToIDOutput().ToStringOutput(),
+/// 			AdministrativeUnitObjectId: exampleAdministrativeUnit.ID(),
 /// 			MemberObjectId:             pulumi.String(example.Id),
 /// 		})
 /// 		if err != nil {
@@ -216,7 +216,7 @@ class AdministrativeUnitMember extends pulumi.CustomResource {
           'azuread:index/administrativeUnitMember:AdministrativeUnitMember',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     administrativeUnitObjectId = registerOutput<String?>('administrativeUnitObjectId');
     memberObjectId = registerOutput<String?>('memberObjectId');
