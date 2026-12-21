@@ -1,5 +1,6 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'dedicated_inference_args.dart';
+import 'dedicated_inference_model_deployment.dart';
 import 'dedicated_inference_state.dart';
 
 /// Provides a DigitalOcean Dedicated Inference resource. This can be used to create,
@@ -112,7 +113,7 @@ import 'dedicated_inference_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -120,7 +121,10 @@ import 'dedicated_inference_state.dart';
 ///   }
 /// }
 ///
-/// resource "digitalocean_dedicatedinference" "example" {
+/// resource "digitalocean_dedicated_inference" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name   = "my-inference-endpoint"
 ///   region = "tor1"
 ///   model_deployments {
@@ -301,7 +305,7 @@ import 'dedicated_inference_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -309,7 +313,10 @@ import 'dedicated_inference_state.dart';
 ///   }
 /// }
 ///
-/// resource "digitalocean_dedicatedinference" "public" {
+/// resource "digitalocean_dedicated_inference" "public" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                   = "my-public-inference"
 ///   region                 = "tor1"
 ///   enable_public_endpoint = true
@@ -493,7 +500,7 @@ import 'dedicated_inference_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -501,7 +508,10 @@ import 'dedicated_inference_state.dart';
 ///   }
 /// }
 ///
-/// resource "digitalocean_dedicatedinference" "private" {
+/// resource "digitalocean_dedicated_inference" "private" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name     = "my-private-inference"
 ///   region   = "tor1"
 ///   vpc_uuid = example.id
@@ -542,7 +552,7 @@ import 'dedicated_inference_state.dart';
 ///         var private_ = new DedicatedInference("private", DedicatedInferenceArgs.builder()
 ///             .name("my-private-inference")
 ///             .region("tor1")
-///             .vpcUuid(example.id())
+///             .vpcUuid(example.get("id"))
 ///             .modelDeployments(DedicatedInferenceModelDeploymentArgs.builder()
 ///                 .modelSlug("deepseek-r1-distill-qwen-14b")
 ///                 .modelProvider("digitalocean")
@@ -575,6 +585,217 @@ import 'dedicated_inference_state.dart';
 /// ```
 ///
 ///
+/// ### With a Write-Only HuggingFace Token
+///
+/// To keep the token out of state, use `huggingFaceTokenWo` and increment `huggingFaceTokenWoVersion` whenever the token changes:
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as digitalocean from "@pulumi/digitalocean";
+///
+/// const gated = new digitalocean.DedicatedInference("gated", {
+///     name: "my-gated-inference",
+///     region: "atl1",
+///     huggingFaceTokenWo: huggingFaceToken,
+///     huggingFaceTokenWoVersion: 1,
+///     modelDeployments: [{
+///         modelSlug: "meta-llama/Llama-3.1-8B-Instruct",
+///         modelProvider: "hugging_face",
+///         providerModelId: "meta-llama/Llama-3.1-8B-Instruct",
+///         accelerators: [{
+///             acceleratorSlug: "gpu-mi300x1-192gb",
+///             scale: 1,
+///             type: "prefill_decode",
+///         }],
+///     }],
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_digitalocean as digitalocean
+///
+/// gated = digitalocean.DedicatedInference("gated",
+///     name="my-gated-inference",
+///     region="atl1",
+///     hugging_face_token_wo=hugging_face_token,
+///     hugging_face_token_wo_version=1,
+///     model_deployments=[{
+///         "model_slug": "meta-llama/Llama-3.1-8B-Instruct",
+///         "model_provider": "hugging_face",
+///         "provider_model_id": "meta-llama/Llama-3.1-8B-Instruct",
+///         "accelerators": [{
+///             "accelerator_slug": "gpu-mi300x1-192gb",
+///             "scale": 1,
+///             "type": "prefill_decode",
+///         }],
+///     }])
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using DigitalOcean = Pulumi.DigitalOcean;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var gated = new DigitalOcean.DedicatedInference("gated", new()
+///     {
+///         Name = "my-gated-inference",
+///         Region = "atl1",
+///         HuggingFaceTokenWo = huggingFaceToken,
+///         HuggingFaceTokenWoVersion = 1,
+///         ModelDeployments = new[]
+///         {
+///             new DigitalOcean.Inputs.DedicatedInferenceModelDeploymentArgs
+///             {
+///                 ModelSlug = "meta-llama/Llama-3.1-8B-Instruct",
+///                 ModelProvider = "hugging_face",
+///                 ProviderModelId = "meta-llama/Llama-3.1-8B-Instruct",
+///                 Accelerators = new[]
+///                 {
+///                     new DigitalOcean.Inputs.DedicatedInferenceModelDeploymentAcceleratorArgs
+///                     {
+///                         AcceleratorSlug = "gpu-mi300x1-192gb",
+///                         Scale = 1,
+///                         Type = "prefill_decode",
+///                     },
+///                 },
+///             },
+///         },
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		_, err := digitalocean.NewDedicatedInference(ctx, "gated", &digitalocean.DedicatedInferenceArgs{
+/// 			Name:                      pulumi.String("my-gated-inference"),
+/// 			Region:                    pulumi.String("atl1"),
+/// 			HuggingFaceTokenWo:        pulumi.Any(huggingFaceToken),
+/// 			HuggingFaceTokenWoVersion: pulumi.Int(1),
+/// 			ModelDeployments: digitalocean.DedicatedInferenceModelDeploymentArray{
+/// 				&digitalocean.DedicatedInferenceModelDeploymentArgs{
+/// 					ModelSlug:       pulumi.String("meta-llama/Llama-3.1-8B-Instruct"),
+/// 					ModelProvider:   pulumi.String("hugging_face"),
+/// 					ProviderModelId: pulumi.String("meta-llama/Llama-3.1-8B-Instruct"),
+/// 					Accelerators: digitalocean.DedicatedInferenceModelDeploymentAcceleratorArray{
+/// 						&digitalocean.DedicatedInferenceModelDeploymentAcceleratorArgs{
+/// 							AcceleratorSlug: pulumi.String("gpu-mi300x1-192gb"),
+/// 							Scale:           pulumi.Int(1),
+/// 							Type:            pulumi.String("prefill_decode"),
+/// 						},
+/// 					},
+/// 				},
+/// 			},
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     digitalocean = {
+///       source = "pulumi/digitalocean"
+///     }
+///   }
+/// }
+///
+/// resource "digitalocean_dedicated_inference" "gated" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name                          = "my-gated-inference"
+///   region                        = "atl1"
+///   hugging_face_token_wo         = huggingFaceToken
+///   hugging_face_token_wo_version = 1
+///   model_deployments {
+///     model_slug        = "meta-llama/Llama-3.1-8B-Instruct"
+///     model_provider    = "hugging_face"
+///     provider_model_id = "meta-llama/Llama-3.1-8B-Instruct"
+///     accelerators {
+///       accelerator_slug = "gpu-mi300x1-192gb"
+///       scale            = 1
+///       type             = "prefill_decode"
+///     }
+///   }
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.digitalocean.DedicatedInference;
+/// import com.pulumi.digitalocean.DedicatedInferenceArgs;
+/// import com.pulumi.digitalocean.inputs.DedicatedInferenceModelDeploymentArgs;
+/// import com.pulumi.digitalocean.inputs.DedicatedInferenceModelDeploymentAcceleratorArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var gated = new DedicatedInference("gated", DedicatedInferenceArgs.builder()
+///             .name("my-gated-inference")
+///             .region("atl1")
+///             .huggingFaceTokenWo(huggingFaceToken)
+///             .huggingFaceTokenWoVersion(1)
+///             .modelDeployments(DedicatedInferenceModelDeploymentArgs.builder()
+///                 .modelSlug("meta-llama/Llama-3.1-8B-Instruct")
+///                 .modelProvider("hugging_face")
+///                 .providerModelId("meta-llama/Llama-3.1-8B-Instruct")
+///                 .accelerators(DedicatedInferenceModelDeploymentAcceleratorArgs.builder()
+///                     .acceleratorSlug("gpu-mi300x1-192gb")
+///                     .scale(1)
+///                     .type("prefill_decode")
+///                     .build())
+///                 .build())
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   gated:
+///     type: digitalocean:DedicatedInference
+///     properties:
+///       name: my-gated-inference
+///       region: atl1
+///       huggingFaceTokenWo: ${huggingFaceToken}
+///       huggingFaceTokenWoVersion: 1
+///       modelDeployments:
+///         - modelSlug: meta-llama/Llama-3.1-8B-Instruct
+///           modelProvider: hugging_face
+///           providerModelId: meta-llama/Llama-3.1-8B-Instruct
+///           accelerators:
+///             - acceleratorSlug: gpu-mi300x1-192gb
+///               scale: 1
+///               type: prefill_decode
+/// ```
+///
+///
 /// ## Import
 ///
 /// Dedicated inference endpoints can be imported using their `id`, e.g.
@@ -587,10 +808,15 @@ class DedicatedInference extends pulumi.CustomResource {
   late final pulumi.Output<String> createdAt;
   /// Whether to enable a public HTTPS endpoint for the dedicated inference endpoint. Defaults to `false`. This field is immutable after creation and changing it forces a new resource.
   late final pulumi.Output<bool?> enablePublicEndpoint;
-  /// A HuggingFace token for accessing gated models.
+  /// A HuggingFace token for accessing gated models. This value is stored in the Terraform state. Conflicts with `huggingFaceTokenWo`.
   late final pulumi.Output<String?> huggingFaceToken;
+  /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+  /// A HuggingFace token for accessing gated models, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `huggingFaceTokenWoVersion`. Conflicts with `huggingFaceToken`.
+  late final pulumi.Output<String?> huggingFaceTokenWo;
+  /// An integer version of `huggingFaceTokenWo`. Terraform cannot detect changes to write-only values, so change this value to update the token.
+  late final pulumi.Output<int?> huggingFaceTokenWoVersion;
   /// The list of model deployments to run on the dedicated inference endpoint. Each `modelDeployments` block supports:
-  late final pulumi.Output<List<Map<String, dynamic>>> modelDeployments;
+  late final pulumi.Output<List<DedicatedInferenceModelDeployment>> modelDeployments;
   /// A human-readable name for the dedicated inference endpoint.
   late final pulumi.Output<String> name;
   /// The fully-qualified domain name of the private endpoint.
@@ -618,12 +844,15 @@ class DedicatedInference extends pulumi.CustomResource {
           'digitalocean:index/dedicatedInference:DedicatedInference',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
+          pulumi.CustomResourceOptions(version: '4.88.0').merge(options),
+          additionalSecretOutputs: const ['huggingFaceToken', 'huggingFaceTokenWo'],
         ) {
     createdAt = registerOutput<String>('createdAt');
     enablePublicEndpoint = registerOutput<bool?>('enablePublicEndpoint');
-    huggingFaceToken = registerOutput<String?>('huggingFaceToken');
-    modelDeployments = registerOutput<List<Map<String, dynamic>>>('modelDeployments');
+    huggingFaceToken = registerOutput<String?>('huggingFaceToken', isSecret: true);
+    huggingFaceTokenWo = registerOutput<String?>('huggingFaceTokenWo', isSecret: true);
+    huggingFaceTokenWoVersion = registerOutput<int?>('huggingFaceTokenWoVersion');
+    modelDeployments = registerOutput<List<DedicatedInferenceModelDeployment>>('modelDeployments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DedicatedInferenceModelDeployment>(guardedValue, (value) => DedicatedInferenceModelDeployment.fromMap((value as Map).cast<String, dynamic>())); });
     this.name = registerOutput<String>('name');
     privateEndpointFqdn = registerOutput<String>('privateEndpointFqdn');
     publicEndpointFqdn = registerOutput<String>('publicEndpointFqdn');
@@ -638,11 +867,12 @@ class DedicatedInference extends pulumi.CustomResource {
     String name,
     pulumi.Input<String> id, {
     DedicatedInferenceState? state,
+    pulumi.CustomResourceOptions? options,
   }) {
     return DedicatedInference._get(
       name,
       state: state?.toMap(),
-      options: pulumi.CustomResourceOptions(id: id),
+      options: pulumi.CustomResourceOptions(id: id).merge(options),
     );
   }
 
@@ -658,8 +888,35 @@ class DedicatedInference extends pulumi.CustomResource {
         ) {
     createdAt = registerOutput<String>('createdAt');
     enablePublicEndpoint = registerOutput<bool?>('enablePublicEndpoint');
-    huggingFaceToken = registerOutput<String?>('huggingFaceToken');
-    modelDeployments = registerOutput<List<Map<String, dynamic>>>('modelDeployments');
+    huggingFaceToken = registerOutput<String?>('huggingFaceToken', isSecret: true);
+    huggingFaceTokenWo = registerOutput<String?>('huggingFaceTokenWo', isSecret: true);
+    huggingFaceTokenWoVersion = registerOutput<int?>('huggingFaceTokenWoVersion');
+    modelDeployments = registerOutput<List<DedicatedInferenceModelDeployment>>('modelDeployments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DedicatedInferenceModelDeployment>(guardedValue, (value) => DedicatedInferenceModelDeployment.fromMap((value as Map).cast<String, dynamic>())); });
+    this.name = registerOutput<String>('name');
+    privateEndpointFqdn = registerOutput<String>('privateEndpointFqdn');
+    publicEndpointFqdn = registerOutput<String>('publicEndpointFqdn');
+    region = registerOutput<String>('region');
+    status = registerOutput<String>('status');
+    updatedAt = registerOutput<String>('updatedAt');
+    vpcUuid = registerOutput<String?>('vpcUuid');
+  }
+
+  /// Creates a typed reference to an existing [DedicatedInference] resource.
+  DedicatedInference.reference(String urn)
+    : super(
+        'digitalocean:index/dedicatedInference:DedicatedInference',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+          additionalSecretOutputs: const ['huggingFaceToken', 'huggingFaceTokenWo'],
+        isResourceReference: true,
+      ) {
+    createdAt = registerOutput<String>('createdAt');
+    enablePublicEndpoint = registerOutput<bool?>('enablePublicEndpoint');
+    huggingFaceToken = registerOutput<String?>('huggingFaceToken', isSecret: true);
+    huggingFaceTokenWo = registerOutput<String?>('huggingFaceTokenWo', isSecret: true);
+    huggingFaceTokenWoVersion = registerOutput<int?>('huggingFaceTokenWoVersion');
+    modelDeployments = registerOutput<List<DedicatedInferenceModelDeployment>>('modelDeployments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DedicatedInferenceModelDeployment>(guardedValue, (value) => DedicatedInferenceModelDeployment.fromMap((value as Map).cast<String, dynamic>())); });
     this.name = registerOutput<String>('name');
     privateEndpointFqdn = registerOutput<String>('privateEndpointFqdn');
     publicEndpointFqdn = registerOutput<String>('publicEndpointFqdn');
