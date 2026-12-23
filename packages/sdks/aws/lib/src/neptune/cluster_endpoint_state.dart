@@ -6,13 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ClusterEndpointState {
   /// Neptune Cluster Endpoint ARN.
   final pulumi.Input<String?>? arn;
-  /// The identifier of the endpoint.
+  /// Identifier of the endpoint.
   final pulumi.Input<String?>? clusterEndpointIdentifier;
-  /// The DB cluster identifier of the DB cluster associated with the endpoint.
+  /// DB cluster identifier of the DB cluster associated with the endpoint.
   final pulumi.Input<String?>? clusterIdentifier;
-  /// The DNS address of the endpoint.
+  /// DNS address of the endpoint.
   final pulumi.Input<String?>? endpoint;
-  /// The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+  /// Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
   final pulumi.Input<String?>? endpointType;
   /// List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
   final pulumi.Input<List<String>?>? excludedMembers;
@@ -20,22 +20,22 @@ class ClusterEndpointState {
   final pulumi.Input<String?>? region;
   /// List of DB instance identifiers that are part of the custom endpoint group.
   final pulumi.Input<List<String>?>? staticMembers;
-  /// A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
 
   /// Creates a new [ClusterEndpointState].
   /// [arn] Neptune Cluster Endpoint ARN.
-  /// [clusterEndpointIdentifier] The identifier of the endpoint.
-  /// [clusterIdentifier] The DB cluster identifier of the DB cluster associated with the endpoint.
-  /// [endpoint] The DNS address of the endpoint.
-  /// [endpointType] The type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
+  /// [clusterEndpointIdentifier] Identifier of the endpoint.
+  /// [clusterIdentifier] DB cluster identifier of the DB cluster associated with the endpoint.
+  /// [endpoint] DNS address of the endpoint.
+  /// [endpointType] Type of the endpoint. One of: `READER`, `WRITER`, `ANY`.
   /// [excludedMembers] List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [staticMembers] List of DB instance identifiers that are part of the custom endpoint group.
-  /// [tags] A map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [tags] Map of tags to assign to the Neptune cluster. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   const ClusterEndpointState({
     this.arn,
     this.clusterEndpointIdentifier,

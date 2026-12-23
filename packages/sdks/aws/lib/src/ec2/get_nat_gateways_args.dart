@@ -12,8 +12,7 @@ class GetNatGatewaysArgs {
   final pulumi.Input<List<GetNatGatewaysFilter>?>? filters;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// Map of tags, each pair of which must exactly match
-  /// a pair on the desired NAT Gateways.
+  /// Map of tags, each pair of which must exactly match a pair on the desired NAT Gateways.
   final pulumi.Input<Map<String, String>?>? tags;
   /// VPC ID that you want to filter from.
   final pulumi.Input<String?>? vpcId;
@@ -21,7 +20,7 @@ class GetNatGatewaysArgs {
   /// Creates a new [GetNatGatewaysArgs].
   /// [filters] Custom filter block as described below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags, each pair of which must exactly match
+  /// [tags] Map of tags, each pair of which must exactly match a pair on the desired NAT Gateways.
   /// [vpcId] VPC ID that you want to filter from.
   const GetNatGatewaysArgs({
     this.filters,

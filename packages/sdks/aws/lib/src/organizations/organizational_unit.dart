@@ -63,7 +63,7 @@ import 'organizational_unit_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -71,7 +71,10 @@ import 'organizational_unit_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_organizations_organizationalunit" "example" {
+/// resource "aws_organizations_organizational_unit" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name      = "example"
 ///   parent_id = exampleAwsOrganizationsOrganization.roots[0].id
 /// }
@@ -99,7 +102,7 @@ import 'organizational_unit_state.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new OrganizationalUnit("example", OrganizationalUnitArgs.builder()
 ///             .name("example")
-///             .parentId(exampleAwsOrganizationsOrganization.roots()[0].id())
+///             .parentId(exampleAwsOrganizationsOrganization.get("roots")[0].get("id"))
 ///             .build());
 ///
 ///     }
@@ -138,13 +141,13 @@ class OrganizationalUnit extends pulumi.CustomResource {
   late final pulumi.Output<List<OrganizationalUnitAccount>> accounts;
   /// ARN of the organizational unit
   late final pulumi.Output<String> arn;
-  /// The name for the organizational unit
+  /// Name for the organizational unit
   late final pulumi.Output<String> name;
   /// ID of the parent organizational unit, which may be the root
   late final pulumi.Output<String> parentId;
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [OrganizationalUnit].
@@ -159,7 +162,7 @@ class OrganizationalUnit extends pulumi.CustomResource {
           'aws:organizations/organizationalUnit:OrganizationalUnit',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     accounts = registerOutput<List<OrganizationalUnitAccount>>('accounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OrganizationalUnitAccount>(guardedValue, (value) => OrganizationalUnitAccount.fromMap((value as Map).cast<String, dynamic>())); });
     arn = registerOutput<String>('arn');

@@ -5,19 +5,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ConnectPeerConfigurationBgpConfiguration {
   /// Connect peer core network address.
   final pulumi.Input<String?>? coreNetworkAddress;
+  /// Core network ASN.
   final pulumi.Input<int?>? coreNetworkAsn;
   /// Connect peer address.
   ///
   /// The following arguments are optional:
   final pulumi.Input<String?>? peerAddress;
-  /// Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+  /// Peer ASN.
   final pulumi.Input<String?>? peerAsn;
 
   /// Creates a new [ConnectPeerConfigurationBgpConfiguration].
   /// [coreNetworkAddress] Connect peer core network address.
-  /// [coreNetworkAsn] Optional.
+  /// [coreNetworkAsn] Core network ASN.
   /// [peerAddress] Connect peer address.
-  /// [peerAsn] Peer ASN. Supports 2-byte and 4-byte ASNs (1 to 4294967295).
+  /// [peerAsn] Peer ASN.
   const ConnectPeerConfigurationBgpConfiguration({
     this.coreNetworkAddress,
     this.coreNetworkAsn,

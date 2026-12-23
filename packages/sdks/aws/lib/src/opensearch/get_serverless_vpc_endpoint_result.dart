@@ -3,30 +3,30 @@
 
 /// Result data returned by getServerlessVpcEndpoint.
 class GetServerlessVpcEndpointResult {
-  /// The date the endpoint was created.
+  /// Date the endpoint was created.
   final String? createdDate;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
-  /// The name of the endpoint.
+  /// Name of the endpoint.
   final String? name;
   final String? region;
-  /// The IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
+  /// IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
   final List<String>? securityGroupIds;
-  /// The IDs of the subnets from which you access OpenSearch Serverless.
+  /// IDs of the subnets from which you access OpenSearch Serverless.
   final List<String>? subnetIds;
   final String? vpcEndpointId;
-  /// The ID of the VPC from which you access OpenSearch Serverless.
+  /// ID of the VPC from which you access OpenSearch Serverless.
   final String? vpcId;
 
   /// Creates a new [GetServerlessVpcEndpointResult].
-  /// [createdDate] The date the endpoint was created.
+  /// [createdDate] Date the endpoint was created.
   /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] The name of the endpoint.
+  /// [name] Name of the endpoint.
   /// [region] Optional.
-  /// [securityGroupIds] The IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
-  /// [subnetIds] The IDs of the subnets from which you access OpenSearch Serverless.
+  /// [securityGroupIds] IDs of the security groups that define the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
+  /// [subnetIds] IDs of the subnets from which you access OpenSearch Serverless.
   /// [vpcEndpointId] Optional.
-  /// [vpcId] The ID of the VPC from which you access OpenSearch Serverless.
+  /// [vpcId] ID of the VPC from which you access OpenSearch Serverless.
   const GetServerlessVpcEndpointResult({
     this.createdDate,
     this.id,

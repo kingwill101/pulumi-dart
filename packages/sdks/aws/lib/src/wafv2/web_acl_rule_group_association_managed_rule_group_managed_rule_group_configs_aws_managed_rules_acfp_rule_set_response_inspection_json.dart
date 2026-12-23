@@ -3,17 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson {
-  /// Strings that indicate a failed login or account creation attempt
+  /// Values in the response's JSON that indicate a failed login attempt.
   final pulumi.Input<List<String>> failureValues;
   /// Identifier for the value to match against in the JSON.
   final pulumi.Input<String> identifier;
-  /// Strings that indicate a successful login or account creation attempt
+  /// Values in the response's JSON that indicate a successful login attempt.
   final pulumi.Input<List<String>> successValues;
 
   /// Creates a new [WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson].
-  /// [failureValues] Strings that indicate a failed login or account creation attempt
+  /// [failureValues] Values in the response's JSON that indicate a failed login attempt.
   /// [identifier] Identifier for the value to match against in the JSON.
-  /// [successValues] Strings that indicate a successful login or account creation attempt
+  /// [successValues] Values in the response's JSON that indicate a successful login attempt.
   const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspectionJson({
     required this.failureValues,
     required this.identifier,

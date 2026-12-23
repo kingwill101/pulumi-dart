@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetFirewallAvailabilityZoneMapping {
-  /// The ID of the Availability Zone where the firewall endpoint is located.
+  /// ID of the Availability Zone where the firewall endpoint is located.
   final pulumi.Input<String> availabilityZoneId;
 
   /// Creates a new [GetFirewallAvailabilityZoneMapping].
-  /// [availabilityZoneId] The ID of the Availability Zone where the firewall endpoint is located.
+  /// [availabilityZoneId] ID of the Availability Zone where the firewall endpoint is located.
   const GetFirewallAvailabilityZoneMapping({
     required this.availabilityZoneId,
   });

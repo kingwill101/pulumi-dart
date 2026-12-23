@@ -7,16 +7,14 @@ class GetCoreNetworkPolicyDocumentAttachmentPolicyCondition {
   final pulumi.Input<String?>? key;
   /// Valid values include: `equals`, `not-equals`, `contains`, `begins-with`.
   final pulumi.Input<String?>? operator;
-  /// Must be `routing-policy-label`.
   final pulumi.Input<String> type;
-  /// Routing policy label to match.
   final pulumi.Input<String?>? value;
 
   /// Creates a new [GetCoreNetworkPolicyDocumentAttachmentPolicyCondition].
   /// [key] string value
   /// [operator] Valid values include: `equals`, `not-equals`, `contains`, `begins-with`.
-  /// [type] Must be `routing-policy-label`.
-  /// [value] Routing policy label to match.
+  /// [type] Required.
+  /// [value] Optional.
   const GetCoreNetworkPolicyDocumentAttachmentPolicyCondition({
     this.key,
     this.operator,

@@ -3,7 +3,7 @@
 
 /// Result data returned by getIpSet.
 class GetIpSetResult {
-  /// An array of strings that specifies zero or more IP addresses or blocks of IP addresses in Classless Inter-Domain Routing (CIDR) notation.
+  /// Array of strings that specifies zero or more IP addresses or blocks of IP addresses in Classless Inter-Domain Routing (CIDR) notation.
   final List<String>? addresses;
   /// ARN of the entity.
   final String? arn;
@@ -18,7 +18,7 @@ class GetIpSetResult {
   final String? scope;
 
   /// Creates a new [GetIpSetResult].
-  /// [addresses] An array of strings that specifies zero or more IP addresses or blocks of IP addresses in Classless Inter-Domain Routing (CIDR) notation.
+  /// [addresses] Array of strings that specifies zero or more IP addresses or blocks of IP addresses in Classless Inter-Domain Routing (CIDR) notation.
   /// [arn] ARN of the entity.
   /// [description] Description of the set that helps with identification.
   /// [id] The provider-assigned unique ID for this managed resource.

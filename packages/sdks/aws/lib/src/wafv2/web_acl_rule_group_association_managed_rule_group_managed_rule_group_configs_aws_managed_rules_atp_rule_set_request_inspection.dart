@@ -5,17 +5,15 @@ import 'web_acl_rule_group_association_managed_rule_group_managed_rule_group_con
 import 'web_acl_rule_group_association_managed_rule_group_managed_rule_group_configs_aws_managed_rules_atp_rule_set_request_inspection_username_field.dart';
 
 class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection {
-  /// Details about your login page password field. See below.
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionPasswordField?>? passwordField;
-  /// Payload type for your login endpoint, either JSON or form encoded.
+  /// Payload type for inspection, either JSON or FORM_ENCODED.
   final pulumi.Input<String> payloadType;
-  /// Details about your login page username field. See below.
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspectionUsernameField?>? usernameField;
 
   /// Creates a new [WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection].
-  /// [passwordField] Details about your login page password field. See below.
-  /// [payloadType] Payload type for your login endpoint, either JSON or form encoded.
-  /// [usernameField] Details about your login page username field. See below.
+  /// [passwordField] Optional.
+  /// [payloadType] Payload type for inspection, either JSON or FORM_ENCODED.
+  /// [usernameField] Optional.
   const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetRequestInspection({
     this.passwordField,
     required this.payloadType,

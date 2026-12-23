@@ -14,13 +14,13 @@ class GetCoreNetworkResult {
   final String? createdAt;
   /// Description of the core network.
   final String? description;
-  /// Edges within a core network. See `edges` Attribute Reference for details.
+  /// Edges within a core network. See `edges` Block for details.
   final List<GetCoreNetworkEdge>? edges;
   /// ID of the global network that the core network is a part of.
   final String? globalNetworkId;
-  /// Network function groups associated with the core network. See `networkFunctionGroups` Attribute Reference for details.
+  /// Network function groups associated with the core network. See `networkFunctionGroups` Block for details.
   final List<GetCoreNetworkNetworkFunctionGroup>? networkFunctionGroups;
-  /// Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+  /// Segments associated with the network function group. See `network_function_groups.segments` Block for details.
   final List<GetCoreNetworkSegment>? segments;
   /// Current state of the core network.
   final String? state;
@@ -32,10 +32,10 @@ class GetCoreNetworkResult {
   /// [coreNetworkId] Optional.
   /// [createdAt] Time stamp when the core network was created.
   /// [description] Description of the core network.
-  /// [edges] Edges within a core network. See `edges` Attribute Reference for details.
+  /// [edges] Edges within a core network. See `edges` Block for details.
   /// [globalNetworkId] ID of the global network that the core network is a part of.
-  /// [networkFunctionGroups] Network function groups associated with the core network. See `networkFunctionGroups` Attribute Reference for details.
-  /// [segments] Segments associated with the network function group. See `network_function_groups.segments` Attribute Reference for details.
+  /// [networkFunctionGroups] Network function groups associated with the core network. See `networkFunctionGroups` Block for details.
+  /// [segments] Segments associated with the network function group. See `network_function_groups.segments` Block for details.
   /// [state] Current state of the core network.
   /// [tags] Map of tags assigned to the resource.
   const GetCoreNetworkResult({

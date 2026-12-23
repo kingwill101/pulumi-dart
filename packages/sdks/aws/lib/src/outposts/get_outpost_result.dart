@@ -8,37 +8,37 @@ class GetOutpostResult {
   final String? availabilityZone;
   /// Availability Zone identifier.
   final String? availabilityZoneId;
-  /// The description of the Outpost.
+  /// Description of the Outpost.
   final String? description;
   final String? id;
-  /// The life cycle status.
+  /// Life cycle status.
   final String? lifecycleStatus;
   final String? name;
   final String? ownerId;
   final String? region;
   /// ARN of the site.
   final String? siteArn;
-  /// The ID of the site.
+  /// ID of the site.
   final String? siteId;
-  /// The hardware type.
+  /// Hardware type.
   final String? supportedHardwareType;
-  /// The Outpost tags.
+  /// Outpost tags.
   final Map<String, String>? tags;
 
   /// Creates a new [GetOutpostResult].
   /// [arn] Optional.
   /// [availabilityZone] Availability Zone name.
   /// [availabilityZoneId] Availability Zone identifier.
-  /// [description] The description of the Outpost.
+  /// [description] Description of the Outpost.
   /// [id] Optional.
-  /// [lifecycleStatus] The life cycle status.
+  /// [lifecycleStatus] Life cycle status.
   /// [name] Optional.
   /// [ownerId] Optional.
   /// [region] Optional.
   /// [siteArn] ARN of the site.
-  /// [siteId] The ID of the site.
-  /// [supportedHardwareType] The hardware type.
-  /// [tags] The Outpost tags.
+  /// [siteId] ID of the site.
+  /// [supportedHardwareType] Hardware type.
+  /// [tags] Outpost tags.
   const GetOutpostResult({
     this.arn,
     this.availabilityZone,

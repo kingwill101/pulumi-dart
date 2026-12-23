@@ -5,14 +5,14 @@ import 'web_acl_logging_configuration_logging_filter_filter_condition_action_con
 import 'web_acl_logging_configuration_logging_filter_filter_condition_label_name_condition.dart';
 
 class WebAclLoggingConfigurationLoggingFilterFilterCondition {
-  /// Configuration for a single action condition. See Action Condition below for more details.
+  /// Configuration for a single action condition. See `actionCondition` Block below for more details.
   final pulumi.Input<WebAclLoggingConfigurationLoggingFilterFilterConditionActionCondition?>? actionCondition;
-  /// Condition for a single label name. See Label Name Condition below for more details.
+  /// Condition for a single label name. See `labelNameCondition` Block below for more details.
   final pulumi.Input<WebAclLoggingConfigurationLoggingFilterFilterConditionLabelNameCondition?>? labelNameCondition;
 
   /// Creates a new [WebAclLoggingConfigurationLoggingFilterFilterCondition].
-  /// [actionCondition] Configuration for a single action condition. See Action Condition below for more details.
-  /// [labelNameCondition] Condition for a single label name. See Label Name Condition below for more details.
+  /// [actionCondition] Configuration for a single action condition. See `actionCondition` Block below for more details.
+  /// [labelNameCondition] Condition for a single label name. See `labelNameCondition` Block below for more details.
   const WebAclLoggingConfigurationLoggingFilterFilterCondition({
     this.actionCondition,
     this.labelNameCondition,

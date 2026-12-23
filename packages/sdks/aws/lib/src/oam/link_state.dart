@@ -25,7 +25,7 @@ class LinkState {
   ///
   /// The following arguments are optional:
   final pulumi.Input<String?>? sinkIdentifier;
-  /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
   final pulumi.Input<Map<String, String>?>? tagsAll;
 
@@ -39,7 +39,7 @@ class LinkState {
   /// [resourceTypes] Types of data that the source account shares with the monitoring account.
   /// [sinkArn] ARN of the sink that is used for this link.
   /// [sinkIdentifier] Identifier of the sink to use to create this link.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [tagsAll] Optional.
   const LinkState({
     this.arn,

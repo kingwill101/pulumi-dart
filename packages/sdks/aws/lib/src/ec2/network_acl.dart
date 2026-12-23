@@ -160,7 +160,7 @@ import 'network_acl_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -168,7 +168,10 @@ import 'network_acl_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_networkacl" "main" {
+/// resource "aws_ec2_network_acl" "main" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   egress {
 ///     protocol   = "tcp"
 ///     rule_no    = 200
@@ -231,7 +234,7 @@ import 'network_acl_state.dart';
 ///                 .fromPort(80)
 ///                 .toPort(80)
 ///                 .build())
-///             .vpcId(mainAwsVpc.id())
+///             .vpcId(mainAwsVpc.get("id"))
 ///             .tags(Map.of("Name", "main"))
 ///             .build());
 ///
@@ -283,23 +286,23 @@ import 'network_acl_state.dart';
 /// $ pulumi import aws:ec2/networkAcl:NetworkAcl main acl-7aaabd18
 /// ```
 class NetworkAcl extends pulumi.CustomResource {
-  /// The ARN of the network ACL
+  /// ARN of the network ACL
   late final pulumi.Output<String> arn;
-  /// Specifies an egress rule. Parameters defined below.
+  /// Egress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
   late final pulumi.Output<List<NetworkAclEgress>> egress;
-  /// Specifies an ingress rule. Parameters defined below.
+  /// Ingress rule. Parameters defined below. This argument is processed in attribute-as-blocks mode.
   late final pulumi.Output<List<NetworkAclIngress>> ingress;
-  /// The ID of the AWS account that owns the network ACL.
+  /// ID of the AWS account that owns the network ACL.
   late final pulumi.Output<String> ownerId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// A list of Subnet IDs to apply the ACL to
+  /// List of Subnet IDs to apply the ACL to.
   late final pulumi.Output<List<String>> subnetIds;
-  /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
-  /// The ID of the associated VPC.
+  /// ID of the associated VPC.
   late final pulumi.Output<String> vpcId;
 
   /// Creates a new [NetworkAcl].
@@ -314,7 +317,7 @@ class NetworkAcl extends pulumi.CustomResource {
           'aws:ec2/networkAcl:NetworkAcl',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     egress = registerOutput<List<NetworkAclEgress>>('egress', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkAclEgress>(guardedValue, (value) => NetworkAclEgress.fromMap((value as Map).cast<String, dynamic>())); });

@@ -14,6 +14,7 @@ enum Runtime implements pulumi.PulumiEnum<String> {
   nodeJS20dX("nodejs20.x"),
   nodeJS22dX("nodejs22.x"),
   nodeJS24dX("nodejs24.x"),
+  nodeJS26dX("nodejs26.x"),
   customAL2("provided.al2"),
   customAL2023("provided.al2023"),
   python3d10("python3.10"),

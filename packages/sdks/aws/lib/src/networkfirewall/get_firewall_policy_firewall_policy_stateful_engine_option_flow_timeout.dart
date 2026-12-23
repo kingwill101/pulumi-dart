@@ -3,10 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout {
+  /// Number of seconds that can pass without any TCP traffic sent through the firewall before the firewall determines that the connection is idle.
   final pulumi.Input<int> tcpIdleTimeoutSeconds;
 
   /// Creates a new [GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout].
-  /// [tcpIdleTimeoutSeconds] Required.
+  /// [tcpIdleTimeoutSeconds] Number of seconds that can pass without any TCP traffic sent through the firewall before the firewall determines that the connection is idle.
   const GetFirewallPolicyFirewallPolicyStatefulEngineOptionFlowTimeout({
     required this.tcpIdleTimeoutSeconds,
   });

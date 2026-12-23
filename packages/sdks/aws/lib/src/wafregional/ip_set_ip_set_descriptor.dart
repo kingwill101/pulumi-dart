@@ -3,14 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class IpSetIpSetDescriptor {
-  /// The string like IPV4 or IPV6.
+  /// Type of the IP address, either `IPV4` or `IPV6`.
   final pulumi.Input<String> type;
-  /// The CIDR notation.
+  /// CIDR notation of the IP address range from which web requests originate.
   final pulumi.Input<String> value;
 
   /// Creates a new [IpSetIpSetDescriptor].
-  /// [type] The string like IPV4 or IPV6.
-  /// [value] The CIDR notation.
+  /// [type] Type of the IP address, either `IPV4` or `IPV6`.
+  /// [value] CIDR notation of the IP address range from which web requests originate.
   const IpSetIpSetDescriptor({
     required this.type,
     required this.value,

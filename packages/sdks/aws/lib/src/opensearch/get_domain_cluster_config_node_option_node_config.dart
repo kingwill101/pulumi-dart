@@ -7,13 +7,13 @@ class GetDomainClusterConfigNodeOptionNodeConfig {
   final pulumi.Input<int> count;
   /// Enabled disabled toggle for off-peak update window
   final pulumi.Input<bool> enabled;
-  /// The instance type of a particular node type in the cluster.
+  /// Instance type of a particular node type in the cluster.
   final pulumi.Input<String> type;
 
   /// Creates a new [GetDomainClusterConfigNodeOptionNodeConfig].
   /// [count] Number of nodes of a particular node type in the cluster.
   /// [enabled] Enabled disabled toggle for off-peak update window
-  /// [type] The instance type of a particular node type in the cluster.
+  /// [type] Instance type of a particular node type in the cluster.
   const GetDomainClusterConfigNodeOptionNodeConfig({
     required this.count,
     required this.enabled,

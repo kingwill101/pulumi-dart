@@ -16,7 +16,7 @@ class PackageArgs {
   final pulumi.Input<String> packageName;
   /// Configuration block for the package source options.
   final pulumi.Input<PackagePackageSource> packageSource;
-  /// The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+  /// Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
   final pulumi.Input<String> packageType;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -26,7 +26,7 @@ class PackageArgs {
   /// [packageDescription] Description of the package.
   /// [packageName] Unique name for the package.
   /// [packageSource] Configuration block for the package source options.
-  /// [packageType] The type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
+  /// [packageType] Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const PackageArgs({
     this.engineVersion,

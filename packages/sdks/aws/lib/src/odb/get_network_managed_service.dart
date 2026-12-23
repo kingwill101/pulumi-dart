@@ -10,28 +10,38 @@ import 'get_network_managed_service_sts_access.dart';
 import 'get_network_managed_service_zero_tl_access.dart';
 
 class GetNetworkManagedService {
+  /// Cross-region S3 restore sources access configuration. See `crossRegionS3RestoreSourcesAccess` Block below.
   final pulumi.Input<List<GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess>> crossRegionS3RestoreSourcesAccesses;
+  /// Amazon KMS access configuration. See `kmsAccess` Block below.
   final pulumi.Input<List<GetNetworkManagedServiceKmsAccess>> kmsAccesses;
+  /// Managed S3 backup access configuration. See `managedS3BackupAccess` Block below.
   final pulumi.Input<List<GetNetworkManagedServiceManagedS3BackupAccess>> managedS3BackupAccesses;
+  /// List of IPv4 CIDR ranges used by the managed services.
   final pulumi.Input<List<String>> managedServiceIpv4Cidrs;
+  /// ARN of the resource gateway.
   final pulumi.Input<String> resourceGatewayArn;
+  /// Amazon S3 access configuration. See `s3Access` Block below.
   final pulumi.Input<List<GetNetworkManagedServiceS3Access>> s3Accesses;
+  /// ARN of the service network.
   final pulumi.Input<String> serviceNetworkArn;
+  /// Service network endpoint configuration. See `serviceNetworkEndpoint` Block below.
   final pulumi.Input<List<GetNetworkManagedServiceServiceNetworkEndpoint>> serviceNetworkEndpoints;
+  /// Amazon STS access configuration. See `stsAccess` Block below.
   final pulumi.Input<List<GetNetworkManagedServiceStsAccess>> stsAccesses;
+  /// Zero-ETL access configuration. See `zeroTlAccess` Block below.
   final pulumi.Input<List<GetNetworkManagedServiceZeroTlAccess>> zeroTlAccesses;
 
   /// Creates a new [GetNetworkManagedService].
-  /// [crossRegionS3RestoreSourcesAccesses] Required.
-  /// [kmsAccesses] Required.
-  /// [managedS3BackupAccesses] Required.
-  /// [managedServiceIpv4Cidrs] Required.
-  /// [resourceGatewayArn] Required.
-  /// [s3Accesses] Required.
-  /// [serviceNetworkArn] Required.
-  /// [serviceNetworkEndpoints] Required.
-  /// [stsAccesses] Required.
-  /// [zeroTlAccesses] Required.
+  /// [crossRegionS3RestoreSourcesAccesses] Cross-region S3 restore sources access configuration. See `crossRegionS3RestoreSourcesAccess` Block below.
+  /// [kmsAccesses] Amazon KMS access configuration. See `kmsAccess` Block below.
+  /// [managedS3BackupAccesses] Managed S3 backup access configuration. See `managedS3BackupAccess` Block below.
+  /// [managedServiceIpv4Cidrs] List of IPv4 CIDR ranges used by the managed services.
+  /// [resourceGatewayArn] ARN of the resource gateway.
+  /// [s3Accesses] Amazon S3 access configuration. See `s3Access` Block below.
+  /// [serviceNetworkArn] ARN of the service network.
+  /// [serviceNetworkEndpoints] Service network endpoint configuration. See `serviceNetworkEndpoint` Block below.
+  /// [stsAccesses] Amazon STS access configuration. See `stsAccess` Block below.
+  /// [zeroTlAccesses] Zero-ETL access configuration. See `zeroTlAccess` Block below.
   const GetNetworkManagedService({
     required this.crossRegionS3RestoreSourcesAccesses,
     required this.kmsAccesses,

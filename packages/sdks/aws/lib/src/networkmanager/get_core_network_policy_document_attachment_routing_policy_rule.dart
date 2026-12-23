@@ -7,21 +7,21 @@ import 'get_core_network_policy_document_attachment_routing_policy_rule_conditio
 class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule {
   /// Block defining the action to take when conditions match. Detailed below.
   final pulumi.Input<GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleAction> action;
-  /// A block argument. Detailed below.
+  /// Block argument. Detailed below.
   final pulumi.Input<List<GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition>> conditions;
-  /// A user-defined description that further helps identify the rule.
+  /// User-defined description that further helps identify the rule.
   final pulumi.Input<String?>? description;
-  /// A set of AWS Region codes where this rule applies.
+  /// Set of AWS Region codes where this rule applies.
   final pulumi.Input<List<String>?>? edgeLocations;
-  /// An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+  /// Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
   final pulumi.Input<int> ruleNumber;
 
   /// Creates a new [GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule].
   /// [action] Block defining the action to take when conditions match. Detailed below.
-  /// [conditions] A block argument. Detailed below.
-  /// [description] A user-defined description that further helps identify the rule.
-  /// [edgeLocations] A set of AWS Region codes where this rule applies.
-  /// [ruleNumber] An integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
+  /// [conditions] Block argument. Detailed below.
+  /// [description] User-defined description that further helps identify the rule.
+  /// [edgeLocations] Set of AWS Region codes where this rule applies.
+  /// [ruleNumber] Integer from `1` to `65535` indicating the rule's order number. Rules are processed in order from the lowest numbered rule to the highest. Rules stop processing when a rule is matched.
   const GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRule({
     required this.action,
     required this.conditions,

@@ -64,7 +64,7 @@ import 'monitor_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -73,6 +73,9 @@ import 'monitor_state.dart';
 /// }
 ///
 /// resource "aws_networkmonitor_monitor" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   aggregation_period = 30
 ///   monitor_name       = "example"
 /// }
@@ -124,11 +127,11 @@ import 'monitor_state.dart';
 /// $ pulumi import aws:networkmonitor/monitor:Monitor example monitor-7786087912324693644
 /// ```
 class Monitor extends pulumi.CustomResource {
-  /// The time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
+  /// Time, in seconds, that metrics are aggregated and sent to Amazon CloudWatch. Valid values are either 30 or 60.
   late final pulumi.Output<int> aggregationPeriod;
-  /// The ARN of the monitor.
+  /// ARN of the monitor.
   late final pulumi.Output<String> arn;
-  /// The name of the monitor.
+  /// Name of the monitor.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> monitorName;
@@ -136,7 +139,7 @@ class Monitor extends pulumi.CustomResource {
   late final pulumi.Output<String> region;
   /// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [Monitor].
@@ -151,7 +154,7 @@ class Monitor extends pulumi.CustomResource {
           'aws:networkmonitor/monitor:Monitor',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     aggregationPeriod = registerOutput<int>('aggregationPeriod');
     arn = registerOutput<String>('arn');

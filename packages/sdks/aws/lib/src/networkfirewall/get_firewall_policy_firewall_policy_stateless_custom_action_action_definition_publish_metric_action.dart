@@ -4,10 +4,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_firewall_policy_firewall_policy_stateless_custom_action_action_definition_publish_metric_action_dimension.dart';
 
 class GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction {
+  /// Set of dimension settings used for Amazon CloudWatch custom metrics. See `dimension` Block below.
   final pulumi.Input<List<GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension>> dimensions;
 
   /// Creates a new [GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction].
-  /// [dimensions] Required.
+  /// [dimensions] Set of dimension settings used for Amazon CloudWatch custom metrics. See `dimension` Block below.
   const GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction({
     required this.dimensions,
   });

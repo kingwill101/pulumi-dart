@@ -3,17 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetNetworkManagedServiceKmsAccess {
+  /// Domain name for which the DNS queries are forwarded.
   final pulumi.Input<String> domainName;
+  /// List of IPv4 addresses for the Amazon STS access.
   final pulumi.Input<List<String>> ipv4Addresses;
+  /// Endpoint policy for the Amazon KMS access.
   final pulumi.Input<String> kmsPolicyDocument;
-  /// Status of the network resource.
+  /// Status of the Zero-ETL access.
   final pulumi.Input<String> status;
 
   /// Creates a new [GetNetworkManagedServiceKmsAccess].
-  /// [domainName] Required.
-  /// [ipv4Addresses] Required.
-  /// [kmsPolicyDocument] Required.
-  /// [status] Status of the network resource.
+  /// [domainName] Domain name for which the DNS queries are forwarded.
+  /// [ipv4Addresses] List of IPv4 addresses for the Amazon STS access.
+  /// [kmsPolicyDocument] Endpoint policy for the Amazon KMS access.
+  /// [status] Status of the Zero-ETL access.
   const GetNetworkManagedServiceKmsAccess({
     required this.domainName,
     required this.ipv4Addresses,

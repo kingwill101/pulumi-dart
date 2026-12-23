@@ -3,10 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetCloudExadataInfrastructureMaintenanceWindowMonth {
+  /// Name of the month.
   final pulumi.Input<String> name;
 
   /// Creates a new [GetCloudExadataInfrastructureMaintenanceWindowMonth].
-  /// [name] Required.
+  /// [name] Name of the month.
   const GetCloudExadataInfrastructureMaintenanceWindowMonth({
     required this.name,
   });

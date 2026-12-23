@@ -3,10 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetCloudExadataInfrastructureCustomerContactsToSendToOci {
+  /// Email address of the contact.
   final pulumi.Input<String> email;
 
   /// Creates a new [GetCloudExadataInfrastructureCustomerContactsToSendToOci].
-  /// [email] Required.
+  /// [email] Email address of the contact.
   const GetCloudExadataInfrastructureCustomerContactsToSendToOci({
     required this.email,
   });

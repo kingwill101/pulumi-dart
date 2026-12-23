@@ -1,5 +1,6 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'route_args.dart';
+import 'route_igw_firewall.dart';
 import 'route_state.dart';
 
 /// Provides a resource to create a routing table entry (a route) in a VPC routing table.
@@ -71,7 +72,7 @@ import 'route_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -80,6 +81,9 @@ import 'route_state.dart';
 /// }
 ///
 /// resource "aws_ec2_route" "r" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   route_table_id            = testing.id
 ///   destination_cidr_block    = "10.0.1.0/22"
 ///   vpc_peering_connection_id = "pcx-45ff3dc1"
@@ -107,7 +111,7 @@ import 'route_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var r = new Route("r", RouteArgs.builder()
-///             .routeTableId(testing.id())
+///             .routeTableId(testing.get("id"))
 ///             .destinationCidrBlock("10.0.1.0/22")
 ///             .vpcPeeringConnectionId("pcx-45ff3dc1")
 ///             .build());
@@ -203,7 +207,7 @@ import 'route_state.dart';
 /// 			return err
 /// 		}
 /// 		egress, err := ec2.NewEgressOnlyInternetGateway(ctx, "egress", &ec2.EgressOnlyInternetGatewayArgs{
-/// 			VpcId: vpc.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId: vpc.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -211,7 +215,7 @@ import 'route_state.dart';
 /// 		_, err = ec2.NewRoute(ctx, "r", &ec2.RouteArgs{
 /// 			RouteTableId:             pulumi.String("rtb-4fbb3ac4"),
 /// 			DestinationIpv6CidrBlock: pulumi.String("::/0"),
-/// 			EgressOnlyGatewayId:      egress.ID().ToIDOutput().ToStringOutput(),
+/// 			EgressOnlyGatewayId:      egress.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -221,7 +225,7 @@ import 'route_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -230,16 +234,25 @@ import 'route_state.dart';
 /// }
 ///
 /// resource "aws_ec2_vpc" "vpc" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block                       = "10.1.0.0/16"
 ///   assign_generated_ipv6_cidr_block = true
 /// }
-/// resource "aws_ec2_egressonlyinternetgateway" "egress" {
+/// resource "aws_ec2_egress_only_internet_gateway" "egress" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id = aws_ec2_vpc.vpc.id
 /// }
 /// resource "aws_ec2_route" "r" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   route_table_id              = "rtb-4fbb3ac4"
 ///   destination_ipv6_cidr_block = "::/0"
-///   egress_only_gateway_id      = aws_ec2_egressonlyinternetgateway.egress.id
+///   egress_only_gateway_id      = aws_ec2_egress_only_internet_gateway.egress.id
 /// }
 /// ```
 /// ```java
@@ -366,6 +379,8 @@ class Route extends pulumi.CustomResource {
   late final pulumi.Output<String?> egressOnlyGatewayId;
   /// Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
   late final pulumi.Output<String?> gatewayId;
+  /// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
+  late final pulumi.Output<List<RouteIgwFirewall>> igwFirewalls;
   /// Identifier of an EC2 instance.
   late final pulumi.Output<String> instanceId;
   /// The AWS account ID of the owner of the EC2 instance.
@@ -409,7 +424,7 @@ class Route extends pulumi.CustomResource {
           'aws:ec2/route:Route',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     carrierGatewayId = registerOutput<String?>('carrierGatewayId');
     coreNetworkArn = registerOutput<String?>('coreNetworkArn');
@@ -418,6 +433,7 @@ class Route extends pulumi.CustomResource {
     destinationPrefixListId = registerOutput<String?>('destinationPrefixListId');
     egressOnlyGatewayId = registerOutput<String?>('egressOnlyGatewayId');
     gatewayId = registerOutput<String?>('gatewayId');
+    igwFirewalls = registerOutput<List<RouteIgwFirewall>>('igwFirewalls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteIgwFirewall>(guardedValue, (value) => RouteIgwFirewall.fromMap((value as Map).cast<String, dynamic>())); });
     instanceId = registerOutput<String>('instanceId');
     instanceOwnerId = registerOutput<String>('instanceOwnerId');
     localGatewayId = registerOutput<String?>('localGatewayId');
@@ -464,6 +480,7 @@ class Route extends pulumi.CustomResource {
     destinationPrefixListId = registerOutput<String?>('destinationPrefixListId');
     egressOnlyGatewayId = registerOutput<String?>('egressOnlyGatewayId');
     gatewayId = registerOutput<String?>('gatewayId');
+    igwFirewalls = registerOutput<List<RouteIgwFirewall>>('igwFirewalls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteIgwFirewall>(guardedValue, (value) => RouteIgwFirewall.fromMap((value as Map).cast<String, dynamic>())); });
     instanceId = registerOutput<String>('instanceId');
     instanceOwnerId = registerOutput<String>('instanceOwnerId');
     localGatewayId = registerOutput<String?>('localGatewayId');
@@ -495,6 +512,7 @@ class Route extends pulumi.CustomResource {
     destinationPrefixListId = registerOutput<String?>('destinationPrefixListId');
     egressOnlyGatewayId = registerOutput<String?>('egressOnlyGatewayId');
     gatewayId = registerOutput<String?>('gatewayId');
+    igwFirewalls = registerOutput<List<RouteIgwFirewall>>('igwFirewalls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteIgwFirewall>(guardedValue, (value) => RouteIgwFirewall.fromMap((value as Map).cast<String, dynamic>())); });
     instanceId = registerOutput<String>('instanceId');
     instanceOwnerId = registerOutput<String>('instanceOwnerId');
     localGatewayId = registerOutput<String?>('localGatewayId');

@@ -5,14 +5,14 @@ import 'rule_group_rule_group_rule_variables_ip_set.dart';
 import 'rule_group_rule_group_rule_variables_port_set.dart';
 
 class RuleGroupRuleGroupRuleVariables {
-  /// Set of configuration blocks that define IP address information. See IP Sets below for details.
+  /// Set of configuration blocks that define IP address information. See `ipSets` below for details.
   final pulumi.Input<List<RuleGroupRuleGroupRuleVariablesIpSet>?>? ipSets;
-  /// Set of configuration blocks that define port range information. See Port Sets below for details.
+  /// Set of configuration blocks that define port range information. See `portSets` below for details.
   final pulumi.Input<List<RuleGroupRuleGroupRuleVariablesPortSet>?>? portSets;
 
   /// Creates a new [RuleGroupRuleGroupRuleVariables].
-  /// [ipSets] Set of configuration blocks that define IP address information. See IP Sets below for details.
-  /// [portSets] Set of configuration blocks that define port range information. See Port Sets below for details.
+  /// [ipSets] Set of configuration blocks that define IP address information. See `ipSets` below for details.
+  /// [portSets] Set of configuration blocks that define port range information. See `portSets` below for details.
   const RuleGroupRuleGroupRuleVariables({
     this.ipSets,
     this.portSets,

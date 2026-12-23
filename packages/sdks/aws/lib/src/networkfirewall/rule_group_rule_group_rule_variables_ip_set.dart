@@ -4,14 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'rule_group_rule_group_rule_variables_ip_set_ip_set.dart';
 
 class RuleGroupRuleGroupRuleVariablesIpSet {
-  /// A configuration block that defines a set of IP addresses. See IP Set below for details.
+  /// Configuration block that defines a set of IP addresses. See `ipSet` below for details.
   final pulumi.Input<RuleGroupRuleGroupRuleVariablesIpSetIpSet> ipSet;
-  /// A unique alphanumeric string to identify the `ipSet`.
+  /// Unique alphanumeric string to identify the `ipSet`.
   final pulumi.Input<String> key;
 
   /// Creates a new [RuleGroupRuleGroupRuleVariablesIpSet].
-  /// [ipSet] A configuration block that defines a set of IP addresses. See IP Set below for details.
-  /// [key] A unique alphanumeric string to identify the `ipSet`.
+  /// [ipSet] Configuration block that defines a set of IP addresses. See `ipSet` below for details.
+  /// [key] Unique alphanumeric string to identify the `ipSet`.
   const RuleGroupRuleGroupRuleVariablesIpSet({
     required this.ipSet,
     required this.key,

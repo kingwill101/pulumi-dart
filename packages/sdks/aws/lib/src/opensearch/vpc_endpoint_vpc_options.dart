@@ -3,18 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class VpcEndpointVpcOptions {
+  /// Availability Zones associated with the VPC endpoint.
   final pulumi.Input<List<String>?>? availabilityZones;
-  /// The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+  /// List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
   final pulumi.Input<List<String>?>? securityGroupIds;
-  /// A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+  /// List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
   final pulumi.Input<List<String>> subnetIds;
+  /// ID of the VPC associated with the endpoint.
   final pulumi.Input<String?>? vpcId;
 
   /// Creates a new [VpcEndpointVpcOptions].
-  /// [availabilityZones] Optional.
-  /// [securityGroupIds] The list of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
-  /// [subnetIds] A list of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
-  /// [vpcId] Optional.
+  /// [availabilityZones] Availability Zones associated with the VPC endpoint.
+  /// [securityGroupIds] List of security group IDs associated with the VPC endpoints for the domain. If you do not provide a security group ID, OpenSearch Service uses the default security group for the VPC.
+  /// [subnetIds] List of subnet IDs associated with the VPC endpoints for the domain. If your domain uses multiple Availability Zones, you need to provide two subnet IDs, one per zone. Otherwise, provide only one.
+  /// [vpcId] ID of the VPC associated with the endpoint.
   const VpcEndpointVpcOptions({
     this.availabilityZones,
     this.securityGroupIds,

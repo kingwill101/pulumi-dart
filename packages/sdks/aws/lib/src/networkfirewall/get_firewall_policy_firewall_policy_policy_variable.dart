@@ -4,10 +4,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_firewall_policy_firewall_policy_policy_variable_rule_variable.dart';
 
 class GetFirewallPolicyFirewallPolicyPolicyVariable {
+  /// Variables used to override default Suricata settings. See `ruleVariables` Block below.
   final pulumi.Input<List<GetFirewallPolicyFirewallPolicyPolicyVariableRuleVariable>> ruleVariables;
 
   /// Creates a new [GetFirewallPolicyFirewallPolicyPolicyVariable].
-  /// [ruleVariables] Required.
+  /// [ruleVariables] Variables used to override default Suricata settings. See `ruleVariables` Block below.
   const GetFirewallPolicyFirewallPolicyPolicyVariable({
     required this.ruleVariables,
   });

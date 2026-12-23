@@ -88,7 +88,7 @@ import 'network_acl_rule_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = ec2.NewNetworkAclRule(ctx, "bar", &ec2.NetworkAclRuleArgs{
-/// 			NetworkAclId: bar.ID().ToIDOutput().ToStringOutput(),
+/// 			NetworkAclId: bar.ID(),
 /// 			RuleNumber:   pulumi.Int(200),
 /// 			Egress:       pulumi.Bool(false),
 /// 			Protocol:     pulumi.String("tcp"),
@@ -105,7 +105,7 @@ import 'network_acl_rule_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -113,11 +113,17 @@ import 'network_acl_rule_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_networkacl" "bar" {
+/// resource "aws_ec2_network_acl" "bar" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id = foo.id
 /// }
-/// resource "aws_ec2_networkaclrule" "bar" {
-///   network_acl_id = aws_ec2_networkacl.bar.id
+/// resource "aws_ec2_network_acl_rule" "bar" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   network_acl_id = aws_ec2_network_acl.bar.id
 ///   rule_number    = 200
 ///   egress         = false
 ///   protocol       = "tcp"
@@ -151,7 +157,7 @@ import 'network_acl_rule_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var bar = new NetworkAcl("bar", NetworkAclArgs.builder()
-///             .vpcId(foo.id())
+///             .vpcId(foo.get("id"))
 ///             .build());
 ///
 ///         var barNetworkAclRule = new NetworkAclRule("barNetworkAclRule", NetworkAclRuleArgs.builder()
@@ -160,7 +166,7 @@ import 'network_acl_rule_state.dart';
 ///             .egress(false)
 ///             .protocol("tcp")
 ///             .ruleAction("allow")
-///             .cidrBlock(foo.cidrBlock())
+///             .cidrBlock(foo.get("cidrBlock"))
 ///             .fromPort(22)
 ///             .toPort(22)
 ///             .build());
@@ -225,35 +231,35 @@ import 'network_acl_rule_state.dart';
 /// $ pulumi import aws:ec2/networkAclRule:NetworkAclRule my_rule acl-7aaabd18:100:6:false
 /// ```
 class NetworkAclRule extends pulumi.CustomResource {
-  /// The network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
+  /// Network range to allow or deny, in CIDR notation (for example 172.16.0.0/24 ).
   late final pulumi.Output<String?> cidrBlock;
-  /// Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
+  /// Whether this is an egress rule (rule is applied to traffic leaving the subnet). Default `false`.
   late final pulumi.Output<bool?> egress;
-  /// The from port to match.
+  /// From port to match.
   late final pulumi.Output<int?> fromPort;
-  /// ICMP protocol: The ICMP code. Required if specifying ICMP for the protocolE.g., -1
+  /// ICMP protocol: The ICMP code. Required if specifying ICMP for the protocol. E.g., -1
+  late final pulumi.Output<int?> icmpCode;
+  /// ICMP protocol: The ICMP type. Required if specifying ICMP for the protocol. E.g., -1
+  late final pulumi.Output<int?> icmpType;
+  /// IPv6 CIDR block to allow or deny.
+  late final pulumi.Output<String?> ipv6CidrBlock;
+  /// ID of the network ACL.
+  late final pulumi.Output<String> networkAclId;
+  /// Protocol. A value of -1 means all protocols.
+  late final pulumi.Output<String> protocol;
+  /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+  late final pulumi.Output<String> region;
+  /// Whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
+  late final pulumi.Output<String> ruleAction;
+  /// Rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
+  late final pulumi.Output<int> ruleNumber;
+  /// To port to match.
   ///
   /// &gt; **NOTE:** If the value of `protocol` is `-1` or `all`, the `fromPort` and `toPort` values will be ignored and the rule will apply to all ports.
   ///
   /// &gt; **NOTE:** If the value of `icmpType` is `-1` (which results in a wildcard ICMP type), the `icmpCode` must also be set to `-1` (wildcard ICMP code).
   ///
   /// &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
-  late final pulumi.Output<int?> icmpCode;
-  /// ICMP protocol: The ICMP type. Required if specifying ICMP for the protocolE.g., -1
-  late final pulumi.Output<int?> icmpType;
-  /// The IPv6 CIDR block to allow or deny.
-  late final pulumi.Output<String?> ipv6CidrBlock;
-  /// The ID of the network ACL.
-  late final pulumi.Output<String> networkAclId;
-  /// The protocol. A value of -1 means all protocols.
-  late final pulumi.Output<String> protocol;
-  /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  late final pulumi.Output<String> region;
-  /// Indicates whether to allow or deny the traffic that matches the rule. Accepted values: `allow` | `deny`
-  late final pulumi.Output<String> ruleAction;
-  /// The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.
-  late final pulumi.Output<int> ruleNumber;
-  /// The to port to match.
   late final pulumi.Output<int?> toPort;
 
   /// Creates a new [NetworkAclRule].
@@ -268,7 +274,7 @@ class NetworkAclRule extends pulumi.CustomResource {
           'aws:ec2/networkAclRule:NetworkAclRule',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     cidrBlock = registerOutput<String?>('cidrBlock');
     egress = registerOutput<bool?>('egress');

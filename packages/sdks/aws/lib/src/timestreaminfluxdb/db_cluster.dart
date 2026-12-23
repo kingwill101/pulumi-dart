@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'db_cluster_args.dart';
+import 'db_cluster_db_backup_configuration.dart';
 import 'db_cluster_log_delivery_configuration.dart';
 import 'db_cluster_maintenance_schedule.dart';
+import 'db_cluster_restore.dart';
 import 'db_cluster_state.dart';
 import 'db_cluster_timeouts.dart';
 
@@ -123,7 +125,7 @@ import 'db_cluster_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -131,7 +133,10 @@ import 'db_cluster_timeouts.dart';
 ///   }
 /// }
 ///
-/// resource "aws_timestreaminfluxdb_dbcluster" "example" {
+/// resource "aws_timestreaminfluxdb_db_cluster" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocated_storage      = 20
 ///   bucket                 = "example-bucket-name"
 ///   db_instance_type       = "db.influx.medium"
@@ -176,9 +181,9 @@ import 'db_cluster_timeouts.dart';
 ///             .port(8086)
 ///             .organization("organization")
 ///             .vpcSubnetIds(
-///                 example1.id(),
-///                 example2.id())
-///             .vpcSecurityGroupIds(exampleAwsSecurityGroup.id())
+///                 example1.get("id"),
+///                 example2.get("id"))
+///             .vpcSecurityGroupIds(exampleAwsSecurityGroup.get("id"))
 ///             .name("example-db-cluster")
 ///             .build());
 ///
@@ -343,14 +348,14 @@ import 'db_cluster_timeouts.dart';
 /// 			return err
 /// 		}
 /// 		example1, err := ec2.NewSubnet(ctx, "example_1", &ec2.SubnetArgs{
-/// 			VpcId:     example.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId:     example.ID(),
 /// 			CidrBlock: pulumi.String("10.0.1.0/24"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		example2, err := ec2.NewSubnet(ctx, "example_2", &ec2.SubnetArgs{
-/// 			VpcId:     example.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId:     example.ID(),
 /// 			CidrBlock: pulumi.String("10.0.2.0/24"),
 /// 		})
 /// 		if err != nil {
@@ -358,7 +363,7 @@ import 'db_cluster_timeouts.dart';
 /// 		}
 /// 		exampleSecurityGroup, err := ec2.NewSecurityGroup(ctx, "example", &ec2.SecurityGroupArgs{
 /// 			Name:  pulumi.String("example"),
-/// 			VpcId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId: example.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -371,11 +376,11 @@ import 'db_cluster_timeouts.dart';
 /// 			Password:         pulumi.String("example-password"),
 /// 			Organization:     pulumi.String("organization"),
 /// 			VpcSubnetIds: pulumi.StringArray{
-/// 				example1.ID().ToIDOutput().ToStringOutput(),
-/// 				example2.ID().ToIDOutput().ToStringOutput(),
+/// 				example1.ID(),
+/// 				example2.ID(),
 /// 			},
 /// 			VpcSecurityGroupIds: pulumi.StringArray{
-/// 				exampleSecurityGroup.ID().ToIDOutput().ToStringOutput(),
+/// 				exampleSecurityGroup.ID(),
 /// 			},
 /// 			Name: pulumi.String("example-db-cluster"),
 /// 		})
@@ -387,7 +392,7 @@ import 'db_cluster_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -396,21 +401,36 @@ import 'db_cluster_timeouts.dart';
 /// }
 ///
 /// resource "aws_ec2_vpc" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block = "10.0.0.0/16"
 /// }
 /// resource "aws_ec2_subnet" "example_1" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id     = aws_ec2_vpc.example.id
 ///   cidr_block = "10.0.1.0/24"
 /// }
 /// resource "aws_ec2_subnet" "example_2" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id     = aws_ec2_vpc.example.id
 ///   cidr_block = "10.0.2.0/24"
 /// }
-/// resource "aws_ec2_securitygroup" "example" {
+/// resource "aws_ec2_security_group" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name   = "example"
 ///   vpc_id = aws_ec2_vpc.example.id
 /// }
-/// resource "aws_timestreaminfluxdb_dbcluster" "example" {
+/// resource "aws_timestreaminfluxdb_db_cluster" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocated_storage      = 20
 ///   bucket                 = "example-bucket-name"
 ///   db_instance_type       = "db.influx.medium"
@@ -418,7 +438,7 @@ import 'db_cluster_timeouts.dart';
 ///   password               = "example-password"
 ///   organization           = "organization"
 ///   vpc_subnet_ids         = [aws_ec2_subnet.example_1.id, aws_ec2_subnet.example_2.id]
-///   vpc_security_group_ids = [aws_ec2_securitygroup.example.id]
+///   vpc_security_group_ids = [aws_ec2_security_group.example.id]
 ///   name                   = "example-db-cluster"
 /// }
 /// ```
@@ -737,7 +757,7 @@ import 'db_cluster_timeouts.dart';
 /// 			},
 /// 		}, nil)
 /// 		_, err = s3.NewBucketPolicy(ctx, "example", &s3.BucketPolicyArgs{
-/// 			Bucket: exampleBucket.ID().ToIDOutput().ToStringOutput(),
+/// 			Bucket: exampleBucket.ID(),
 /// 			Policy: example.Json(),
 /// 		})
 /// 		if err != nil {
@@ -773,7 +793,7 @@ import 'db_cluster_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -781,8 +801,8 @@ import 'db_cluster_timeouts.dart';
 ///   }
 /// }
 ///
-/// data "aws_iam_getpolicydocument" "example" {
-///   statements {
+/// data "aws_iam_policy_document" "example" {
+///   statement {
 ///     principals {
 ///       type        = "Service"
 ///       identifiers = ["timestream-influxdb.amazonaws.com"]
@@ -793,16 +813,25 @@ import 'db_cluster_timeouts.dart';
 /// }
 ///
 /// resource "aws_s3_bucket" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket        = "example-s3-bucket"
 ///   force_destroy = true
 /// }
-/// resource "aws_s3_bucketpolicy" "example" {
+/// resource "aws_s3_bucket_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   bucket = aws_s3_bucket.example.id
-///   policy = data.aws_iam_getpolicydocument.example.json
+///   policy = data.aws_iam_policy_document.example.json
 /// }
-/// resource "aws_timestreaminfluxdb_dbcluster" "example" {
-///   log_delivery_configuration = {
-///     s3_configuration = {
+/// resource "aws_timestreaminfluxdb_db_cluster" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   log_delivery_configuration {
+///     s3_configuration {
 ///       bucket_name = aws_s3_bucket.example.bucket
 ///       enabled     = true
 ///     }
@@ -884,9 +913,9 @@ import 'db_cluster_timeouts.dart';
 ///             .password("example-password")
 ///             .organization("organization")
 ///             .vpcSubnetIds(
-///                 example1.id(),
-///                 example2.id())
-///             .vpcSecurityGroupIds(exampleAwsSecurityGroup.id())
+///                 example1.get("id"),
+///                 example2.get("id"))
+///             .vpcSecurityGroupIds(exampleAwsSecurityGroup.get("id"))
 ///             .name("example-db-cluster")
 ///             .build());
 ///
@@ -1051,7 +1080,7 @@ import 'db_cluster_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1059,8 +1088,11 @@ import 'db_cluster_timeouts.dart';
 ///   }
 /// }
 ///
-/// resource "aws_timestreaminfluxdb_dbcluster" "example" {
-///   maintenance_schedule = {
+/// resource "aws_timestreaminfluxdb_db_cluster" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   maintenance_schedule {
 ///     preferred_maintenance_window = "Sun:02:00-Sun:06:00"
 ///     timezone                     = "America/New_York"
 ///   }
@@ -1102,9 +1134,9 @@ import 'db_cluster_timeouts.dart';
 ///             .dbInstanceType("db.influx.large")
 ///             .dbParameterGroupIdentifier("InfluxDBV3Core")
 ///             .vpcSubnetIds(
-///                 example1.id(),
-///                 example2.id())
-///             .vpcSecurityGroupIds(exampleAwsSecurityGroup.id())
+///                 example1.get("id"),
+///                 example2.get("id"))
+///             .vpcSecurityGroupIds(exampleAwsSecurityGroup.get("id"))
 ///             .build());
 ///
 ///     }
@@ -1121,6 +1153,448 @@ import 'db_cluster_timeouts.dart';
 ///       name: example-v3-cluster
 ///       dbInstanceType: db.influx.large
 ///       dbParameterGroupIdentifier: InfluxDBV3Core
+///       vpcSubnetIds:
+///         - ${example1.id}
+///         - ${example2.id}
+///       vpcSecurityGroupIds:
+///         - ${exampleAwsSecurityGroup.id}
+/// ```
+///
+///
+/// ### Usage with Automated Backups
+///
+/// You can define up to four automated backup schedules for a DB cluster. Each schedule has its own type and retention period.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const example = new aws.timestreaminfluxdb.DbCluster("example", {
+///     dbBackupConfigurations: [{
+///         enabled: true,
+///         type: "DAILY",
+///         retentionDays: 7,
+///     }],
+///     allocatedStorage: 20,
+///     bucket: "example-bucket-name",
+///     dbInstanceType: "db.influx.medium",
+///     username: "admin",
+///     password: "example-password",
+///     organization: "organization",
+///     vpcSubnetIds: [
+///         example1.id,
+///         example2.id,
+///     ],
+///     vpcSecurityGroupIds: [exampleAwsSecurityGroup.id],
+///     name: "example-db-cluster",
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// example = aws.timestreaminfluxdb.DbCluster("example",
+///     db_backup_configurations=[{
+///         "enabled": True,
+///         "type": "DAILY",
+///         "retention_days": 7,
+///     }],
+///     allocated_storage=20,
+///     bucket="example-bucket-name",
+///     db_instance_type="db.influx.medium",
+///     username="admin",
+///     password="example-password",
+///     organization="organization",
+///     vpc_subnet_ids=[
+///         example1["id"],
+///         example2["id"],
+///     ],
+///     vpc_security_group_ids=[example_aws_security_group["id"]],
+///     name="example-db-cluster")
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var example = new Aws.TimestreamInfluxDB.DbCluster("example", new()
+///     {
+///         DbBackupConfigurations = new[]
+///         {
+///             new Aws.TimestreamInfluxDB.Inputs.DbClusterDbBackupConfigurationArgs
+///             {
+///                 Enabled = true,
+///                 Type = "DAILY",
+///                 RetentionDays = 7,
+///             },
+///         },
+///         AllocatedStorage = 20,
+///         Bucket = "example-bucket-name",
+///         DbInstanceType = "db.influx.medium",
+///         Username = "admin",
+///         Password = "example-password",
+///         Organization = "organization",
+///         VpcSubnetIds = new[]
+///         {
+///             example1.Id,
+///             example2.Id,
+///         },
+///         VpcSecurityGroupIds = new[]
+///         {
+///             exampleAwsSecurityGroup.Id,
+///         },
+///         Name = "example-db-cluster",
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/timestreaminfluxdb"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		_, err := timestreaminfluxdb.NewDbCluster(ctx, "example", &timestreaminfluxdb.DbClusterArgs{
+/// 			DbBackupConfigurations: timestreaminfluxdb.DbClusterDbBackupConfigurationArray{
+/// 				&timestreaminfluxdb.DbClusterDbBackupConfigurationArgs{
+/// 					Enabled:       pulumi.Bool(true),
+/// 					Type:          pulumi.String("DAILY"),
+/// 					RetentionDays: pulumi.Int(7),
+/// 				},
+/// 			},
+/// 			AllocatedStorage: pulumi.Int(20),
+/// 			Bucket:           pulumi.String("example-bucket-name"),
+/// 			DbInstanceType:   pulumi.String("db.influx.medium"),
+/// 			Username:         pulumi.String("admin"),
+/// 			Password:         pulumi.String("example-password"),
+/// 			Organization:     pulumi.String("organization"),
+/// 			VpcSubnetIds: pulumi.StringArray{
+/// 				example1.Id,
+/// 				example2.Id,
+/// 			},
+/// 			VpcSecurityGroupIds: pulumi.StringArray{
+/// 				exampleAwsSecurityGroup.Id,
+/// 			},
+/// 			Name: pulumi.String("example-db-cluster"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// resource "aws_timestreaminfluxdb_db_cluster" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   db_backup_configuration {
+///     enabled        = true
+///     type           = "DAILY"
+///     retention_days = 7
+///   }
+///   allocated_storage      = 20
+///   bucket                 = "example-bucket-name"
+///   db_instance_type       = "db.influx.medium"
+///   username               = "admin"
+///   password               = "example-password"
+///   organization           = "organization"
+///   vpc_subnet_ids         = [example1.id, example2.id]
+///   vpc_security_group_ids = [exampleAwsSecurityGroup.id]
+///   name                   = "example-db-cluster"
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.timestreaminfluxdb.DbCluster;
+/// import com.pulumi.aws.timestreaminfluxdb.DbClusterArgs;
+/// import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterDbBackupConfigurationArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var example = new DbCluster("example", DbClusterArgs.builder()
+///             .dbBackupConfigurations(DbClusterDbBackupConfigurationArgs.builder()
+///                 .enabled(true)
+///                 .type("DAILY")
+///                 .retentionDays(7)
+///                 .build())
+///             .allocatedStorage(20)
+///             .bucket("example-bucket-name")
+///             .dbInstanceType("db.influx.medium")
+///             .username("admin")
+///             .password("example-password")
+///             .organization("organization")
+///             .vpcSubnetIds(
+///                 example1.get("id"),
+///                 example2.get("id"))
+///             .vpcSecurityGroupIds(exampleAwsSecurityGroup.get("id"))
+///             .name("example-db-cluster")
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   example:
+///     type: aws:timestreaminfluxdb:DbCluster
+///     properties:
+///       dbBackupConfigurations:
+///         - enabled: true
+///           type: DAILY
+///           retentionDays: 7
+///       allocatedStorage: 20
+///       bucket: example-bucket-name
+///       dbInstanceType: db.influx.medium
+///       username: admin
+///       password: example-password
+///       organization: organization
+///       vpcSubnetIds:
+///         - ${example1.id}
+///         - ${example2.id}
+///       vpcSecurityGroupIds:
+///         - ${exampleAwsSecurityGroup.id}
+///       name: example-db-cluster
+/// ```
+///
+///
+/// ### Usage with Restore
+///
+/// You can create a DB cluster by restoring an existing backup that was taken from a cluster. When the `restore` block is configured, the source configuration is inherited from the backup and must be omitted when the DB cluster is created.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const example = new aws.timestreaminfluxdb.DbBackup("example", {
+///     dbResourceId: source.id,
+///     name: "example-backup",
+/// });
+/// const exampleDbCluster = new aws.timestreaminfluxdb.DbCluster("example", {
+///     restore: {
+///         sourceDbBackupId: example.id,
+///         restoreMode: "NEW_RESOURCE",
+///     },
+///     name: "example-db-cluster-restored",
+///     vpcSubnetIds: [
+///         example1.id,
+///         example2.id,
+///     ],
+///     vpcSecurityGroupIds: [exampleAwsSecurityGroup.id],
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// example = aws.timestreaminfluxdb.DbBackup("example",
+///     db_resource_id=source["id"],
+///     name="example-backup")
+/// example_db_cluster = aws.timestreaminfluxdb.DbCluster("example",
+///     restore={
+///         "source_db_backup_id": example.id,
+///         "restore_mode": "NEW_RESOURCE",
+///     },
+///     name="example-db-cluster-restored",
+///     vpc_subnet_ids=[
+///         example1["id"],
+///         example2["id"],
+///     ],
+///     vpc_security_group_ids=[example_aws_security_group["id"]])
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var example = new Aws.TimestreamInfluxDB.DbBackup("example", new()
+///     {
+///         DbResourceId = source.Id,
+///         Name = "example-backup",
+///     });
+///
+///     var exampleDbCluster = new Aws.TimestreamInfluxDB.DbCluster("example", new()
+///     {
+///         Restore = new Aws.TimestreamInfluxDB.Inputs.DbClusterRestoreArgs
+///         {
+///             SourceDbBackupId = example.Id,
+///             RestoreMode = "NEW_RESOURCE",
+///         },
+///         Name = "example-db-cluster-restored",
+///         VpcSubnetIds = new[]
+///         {
+///             example1.Id,
+///             example2.Id,
+///         },
+///         VpcSecurityGroupIds = new[]
+///         {
+///             exampleAwsSecurityGroup.Id,
+///         },
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/timestreaminfluxdb"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		example, err := timestreaminfluxdb.NewDbBackup(ctx, "example", &timestreaminfluxdb.DbBackupArgs{
+/// 			DbResourceId: pulumi.Any(source.Id),
+/// 			Name:         pulumi.String("example-backup"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = timestreaminfluxdb.NewDbCluster(ctx, "example", &timestreaminfluxdb.DbClusterArgs{
+/// 			Restore: &timestreaminfluxdb.DbClusterRestoreArgs{
+/// 				SourceDbBackupId: example.ID(),
+/// 				RestoreMode:      pulumi.String("NEW_RESOURCE"),
+/// 			},
+/// 			Name: pulumi.String("example-db-cluster-restored"),
+/// 			VpcSubnetIds: pulumi.StringArray{
+/// 				example1.Id,
+/// 				example2.Id,
+/// 			},
+/// 			VpcSecurityGroupIds: pulumi.StringArray{
+/// 				exampleAwsSecurityGroup.Id,
+/// 			},
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// resource "aws_timestreaminfluxdb_db_backup" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   db_resource_id = source.id
+///   name           = "example-backup"
+/// }
+/// resource "aws_timestreaminfluxdb_db_cluster" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   restore {
+///     source_db_backup_id = aws_timestreaminfluxdb_db_backup.example.id
+///     restore_mode        = "NEW_RESOURCE"
+///   }
+///   name                   = "example-db-cluster-restored"
+///   vpc_subnet_ids         = [example1.id, example2.id]
+///   vpc_security_group_ids = [exampleAwsSecurityGroup.id]
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.timestreaminfluxdb.DbBackup;
+/// import com.pulumi.aws.timestreaminfluxdb.DbBackupArgs;
+/// import com.pulumi.aws.timestreaminfluxdb.DbCluster;
+/// import com.pulumi.aws.timestreaminfluxdb.DbClusterArgs;
+/// import com.pulumi.aws.timestreaminfluxdb.inputs.DbClusterRestoreArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var example = new DbBackup("example", DbBackupArgs.builder()
+///             .dbResourceId(source.get("id"))
+///             .name("example-backup")
+///             .build());
+///
+///         var exampleDbCluster = new DbCluster("exampleDbCluster", DbClusterArgs.builder()
+///             .restore(DbClusterRestoreArgs.builder()
+///                 .sourceDbBackupId(example.id())
+///                 .restoreMode("NEW_RESOURCE")
+///                 .build())
+///             .name("example-db-cluster-restored")
+///             .vpcSubnetIds(
+///                 example1.get("id"),
+///                 example2.get("id"))
+///             .vpcSecurityGroupIds(exampleAwsSecurityGroup.get("id"))
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   example:
+///     type: aws:timestreaminfluxdb:DbBackup
+///     properties:
+///       dbResourceId: ${source.id}
+///       name: example-backup
+///   exampleDbCluster:
+///     type: aws:timestreaminfluxdb:DbCluster
+///     name: example
+///     properties:
+///       restore:
+///         sourceDbBackupId: ${example.id}
+///         restoreMode: NEW_RESOURCE
+///       name: example-db-cluster-restored
 ///       vpcSubnetIds:
 ///         - ${example1.id}
 ///         - ${example2.id}
@@ -1176,11 +1650,13 @@ import 'db_cluster_timeouts.dart';
 /// ```
 class DbCluster extends pulumi.CustomResource {
   /// Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. The argument `dbStorageType` places restrictions on this argument's minimum value. The following is a list of `dbStorageType` values and the corresponding minimum value for `allocatedStorage`: `"InfluxIOIncludedT1": `20`, `"InfluxIOIncludedT2" and `"InfluxIOIncludedT3": `400`. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
-  late final pulumi.Output<int?> allocatedStorage;
+  late final pulumi.Output<int> allocatedStorage;
   /// ARN of the Timestream for InfluxDB cluster.
   late final pulumi.Output<String> arn;
   /// Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute. This field is forbidden for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
   late final pulumi.Output<String?> bucket;
+  /// Automated backup schedules for the DB cluster. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+  late final pulumi.Output<List<DbClusterDbBackupConfiguration>?> dbBackupConfigurations;
   /// Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
   late final pulumi.Output<String> dbInstanceType;
   /// ID of the DB parameter group assigned to your cluster. This argument is updatable. If added to an existing Timestream for InfluxDB cluster or given a new value, will cause an in-place update to the cluster. However, if a cluster already has a value for `dbParameterGroupIdentifier`, removing `dbParameterGroupIdentifier` will cause the cluster to be destroyed and recreated.
@@ -1202,6 +1678,10 @@ class DbCluster extends pulumi.CustomResource {
   /// Maintenance schedule for the DB cluster, including the preferred maintenance window and timezone. This argument is updatable. This field is only supported for InfluxDB V3 clusters (when using an InfluxDB V3 DB parameter group).
   late final pulumi.Output<DbClusterMaintenanceSchedule?> maintenanceSchedule;
   /// Name that uniquely identifies the DB cluster when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. Cluster names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+  ///
+  /// &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `dbInstanceType`, `dbStorageType`, and the InfluxDB V2 credential arguments are inherited from the backup and must be omitted when the DB cluster is created. After creation, `dbInstanceType` can be set to update the DB cluster in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+  ///
+  /// The following arguments are optional:
   late final pulumi.Output<String> name;
   /// Network type of the Timestream for InfluxDB cluster. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
   late final pulumi.Output<String> networkType;
@@ -1217,6 +1697,10 @@ class DbCluster extends pulumi.CustomResource {
   late final pulumi.Output<String> readerEndpoint;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+  /// Restore the DB cluster from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB cluster. Removing the block after creation leaves the DB cluster in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+  late final pulumi.Output<DbClusterRestore?> restore;
+  /// ID of the backup that the DB cluster was restored from. Retained after the `restore` block is removed.
+  late final pulumi.Output<String> restoredFromDbBackupId;
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -1227,8 +1711,6 @@ class DbCluster extends pulumi.CustomResource {
   /// List of VPC security group IDs to associate with the cluster.
   late final pulumi.Output<List<String>> vpcSecurityGroupIds;
   /// List of VPC subnet IDs to associate with the cluster. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-  ///
-  /// The following arguments are optional:
   late final pulumi.Output<List<String>> vpcSubnetIds;
 
   /// Creates a new [DbCluster].
@@ -1243,12 +1725,13 @@ class DbCluster extends pulumi.CustomResource {
           'aws:timestreaminfluxdb/dbCluster:DbCluster',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
           additionalSecretOutputs: const ['password'],
         ) {
-    allocatedStorage = registerOutput<int?>('allocatedStorage');
+    allocatedStorage = registerOutput<int>('allocatedStorage');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String?>('bucket');
+    dbBackupConfigurations = registerOutput<List<DbClusterDbBackupConfiguration>?>('dbBackupConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DbClusterDbBackupConfiguration>(guardedValue, (value) => DbClusterDbBackupConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
     dbInstanceType = registerOutput<String>('dbInstanceType');
     dbParameterGroupIdentifier = registerOutput<String?>('dbParameterGroupIdentifier');
     dbStorageType = registerOutput<String>('dbStorageType');
@@ -1267,6 +1750,8 @@ class DbCluster extends pulumi.CustomResource {
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     readerEndpoint = registerOutput<String>('readerEndpoint');
     region = registerOutput<String>('region');
+    restore = registerOutput<DbClusterRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restoredFromDbBackupId = registerOutput<String>('restoredFromDbBackupId');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     timeouts = registerOutput<DbClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
@@ -1299,9 +1784,10 @@ class DbCluster extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
           options ?? pulumi.CustomResourceOptions(),
         ) {
-    allocatedStorage = registerOutput<int?>('allocatedStorage');
+    allocatedStorage = registerOutput<int>('allocatedStorage');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String?>('bucket');
+    dbBackupConfigurations = registerOutput<List<DbClusterDbBackupConfiguration>?>('dbBackupConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DbClusterDbBackupConfiguration>(guardedValue, (value) => DbClusterDbBackupConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
     dbInstanceType = registerOutput<String>('dbInstanceType');
     dbParameterGroupIdentifier = registerOutput<String?>('dbParameterGroupIdentifier');
     dbStorageType = registerOutput<String>('dbStorageType');
@@ -1320,6 +1806,8 @@ class DbCluster extends pulumi.CustomResource {
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     readerEndpoint = registerOutput<String>('readerEndpoint');
     region = registerOutput<String>('region');
+    restore = registerOutput<DbClusterRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restoredFromDbBackupId = registerOutput<String>('restoredFromDbBackupId');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     timeouts = registerOutput<DbClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
@@ -1338,9 +1826,10 @@ class DbCluster extends pulumi.CustomResource {
           additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
-    allocatedStorage = registerOutput<int?>('allocatedStorage');
+    allocatedStorage = registerOutput<int>('allocatedStorage');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String?>('bucket');
+    dbBackupConfigurations = registerOutput<List<DbClusterDbBackupConfiguration>?>('dbBackupConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DbClusterDbBackupConfiguration>(guardedValue, (value) => DbClusterDbBackupConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
     dbInstanceType = registerOutput<String>('dbInstanceType');
     dbParameterGroupIdentifier = registerOutput<String?>('dbParameterGroupIdentifier');
     dbStorageType = registerOutput<String>('dbStorageType');
@@ -1359,6 +1848,8 @@ class DbCluster extends pulumi.CustomResource {
     publiclyAccessible = registerOutput<bool>('publiclyAccessible');
     readerEndpoint = registerOutput<String>('readerEndpoint');
     region = registerOutput<String>('region');
+    restore = registerOutput<DbClusterRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restoredFromDbBackupId = registerOutput<String>('restoredFromDbBackupId');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     timeouts = registerOutput<DbClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DbClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });

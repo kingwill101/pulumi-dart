@@ -120,7 +120,7 @@ import 'xss_match_set_xss_match_tuple.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -128,15 +128,18 @@ import 'xss_match_set_xss_match_tuple.dart';
 ///   }
 /// }
 ///
-/// resource "aws_waf_xssmatchset" "xss_match_set" {
+/// resource "aws_waf_xss_match_set" "xss_match_set" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   xss_match_tuples {
-///     field_to_match = {
+///     field_to_match {
 ///       type = "URI"
 ///     }
 ///     text_transformation = "NONE"
 ///   }
 ///   xss_match_tuples {
-///     field_to_match = {
+///     field_to_match {
 ///       type = "QUERY_STRING"
 ///     }
 ///     text_transformation = "NONE"
@@ -212,11 +215,11 @@ import 'xss_match_set_xss_match_tuple.dart';
 /// $ pulumi import aws:waf/xssMatchSet:XssMatchSet example a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc
 /// ```
 class XssMatchSet extends pulumi.CustomResource {
-  /// ARN
+  /// ARN.
   late final pulumi.Output<String> arn;
-  /// The name or description of the SizeConstraintSet.
+  /// Name or description of the XssMatchSet.
   late final pulumi.Output<String> name;
-  /// The parts of web requests that you want to inspect for cross-site scripting attacks.
+  /// Parts of web requests to inspect for cross-site scripting attacks. See `xssMatchTuples` Block below for details.
   late final pulumi.Output<List<XssMatchSetXssMatchTuple>?> xssMatchTuples;
 
   /// Creates a new [XssMatchSet].
@@ -231,7 +234,7 @@ class XssMatchSet extends pulumi.CustomResource {
           'aws:waf/xssMatchSet:XssMatchSet',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');

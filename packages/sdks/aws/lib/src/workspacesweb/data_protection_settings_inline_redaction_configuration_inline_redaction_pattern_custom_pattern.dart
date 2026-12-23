@@ -3,20 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern {
-  /// The keyword regex for the customer pattern.
+  /// Keyword regex for the custom pattern.
   final pulumi.Input<String?>? keywordRegex;
-  /// The pattern description for the customer pattern.
+  /// Pattern description for the custom pattern.
   final pulumi.Input<String?>? patternDescription;
-  /// The pattern name for the custom pattern.
+  /// Pattern name for the custom pattern.
   final pulumi.Input<String> patternName;
-  /// The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+  /// Pattern regex for the custom pattern. The format must follow JavaScript regex format.
   final pulumi.Input<String> patternRegex;
 
   /// Creates a new [DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern].
-  /// [keywordRegex] The keyword regex for the customer pattern.
-  /// [patternDescription] The pattern description for the customer pattern.
-  /// [patternName] The pattern name for the custom pattern.
-  /// [patternRegex] The pattern regex for the customer pattern. The format must follow JavaScript regex format.
+  /// [keywordRegex] Keyword regex for the custom pattern.
+  /// [patternDescription] Pattern description for the custom pattern.
+  /// [patternName] Pattern name for the custom pattern.
+  /// [patternRegex] Pattern regex for the custom pattern. The format must follow JavaScript regex format.
   const DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern({
     this.keywordRegex,
     this.patternDescription,

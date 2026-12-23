@@ -7,13 +7,13 @@ class DomainClusterConfigNodeOptionNodeConfig {
   final pulumi.Input<int?>? count;
   /// Whether a particular node type is enabled.
   final pulumi.Input<bool?>? enabled;
-  /// The instance type of a particular node type in the cluster.
+  /// Instance type of a particular node type in the cluster.
   final pulumi.Input<String?>? type;
 
   /// Creates a new [DomainClusterConfigNodeOptionNodeConfig].
   /// [count] Number of nodes of a particular node type in the cluster.
   /// [enabled] Whether a particular node type is enabled.
-  /// [type] The instance type of a particular node type in the cluster.
+  /// [type] Instance type of a particular node type in the cluster.
   const DomainClusterConfigNodeOptionNodeConfig({
     this.count,
     this.enabled,

@@ -13,7 +13,6 @@ class GetKeyResult {
   final String? description;
   /// Whether the API Key is enabled.
   final bool? enabled;
-  /// Set to the ID of the API Key.
   final String? id;
   /// Date and time when the API Key was last updated.
   final String? lastUpdatedDate;
@@ -31,7 +30,7 @@ class GetKeyResult {
   /// [customerId] Amazon Web Services Marketplace customer identifier, when integrating with the Amazon Web Services SaaS Marketplace.
   /// [description] Description of the API Key.
   /// [enabled] Whether the API Key is enabled.
-  /// [id] Set to the ID of the API Key.
+  /// [id] Optional.
   /// [lastUpdatedDate] Date and time when the API Key was last updated.
   /// [name] Set to the name of the API Key.
   /// [region] Optional.

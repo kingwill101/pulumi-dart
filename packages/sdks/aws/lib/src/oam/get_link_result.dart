@@ -23,6 +23,7 @@ class GetLinkResult {
   final List<String>? resourceTypes;
   /// ARN of the sink that is used for this link.
   final String? sinkArn;
+  /// Map of tags assigned to the resource.
   final Map<String, String>? tags;
 
   /// Creates a new [GetLinkResult].
@@ -36,7 +37,7 @@ class GetLinkResult {
   /// [region] Optional.
   /// [resourceTypes] Types of data that the source account shares with the monitoring account.
   /// [sinkArn] ARN of the sink that is used for this link.
-  /// [tags] Optional.
+  /// [tags] Map of tags assigned to the resource.
   const GetLinkResult({
     this.arn,
     this.id,

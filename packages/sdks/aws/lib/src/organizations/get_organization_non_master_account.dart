@@ -13,7 +13,7 @@ class GetOrganizationNonMasterAccount {
   final pulumi.Input<String> joinedMethod;
   /// Date the account became a part of the organization.
   final pulumi.Input<String> joinedTimestamp;
-  /// Name of the policy type.
+  /// Name of the root.
   final pulumi.Input<String> name;
   /// State of the account.
   final pulumi.Input<String> state;
@@ -26,7 +26,7 @@ class GetOrganizationNonMasterAccount {
   /// [id] Identifier of the root.
   /// [joinedMethod] Method by which the account joined the organization.
   /// [joinedTimestamp] Date the account became a part of the organization.
-  /// [name] Name of the policy type.
+  /// [name] Name of the root.
   /// [state] State of the account.
   /// [status] Status of the policy type as it relates to the associated root.
   const GetOrganizationNonMasterAccount({

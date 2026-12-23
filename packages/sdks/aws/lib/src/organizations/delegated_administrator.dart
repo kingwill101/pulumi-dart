@@ -62,7 +62,7 @@ import 'delegated_administrator_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -70,7 +70,10 @@ import 'delegated_administrator_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_organizations_delegatedadministrator" "example" {
+/// resource "aws_organizations_delegated_administrator" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id        = "123456789012"
 ///   service_principal = "principal"
 /// }
@@ -134,23 +137,23 @@ import 'delegated_administrator_state.dart';
 /// $ pulumi import aws:organizations/delegatedAdministrator:DelegatedAdministrator example 123456789012/config.amazonaws.com
 /// ```
 class DelegatedAdministrator extends pulumi.CustomResource {
-  /// The account ID number of the member account in the organization to register as a delegated administrator.
+  /// Account ID number of the member account in the organization to register as a delegated administrator.
   late final pulumi.Output<String> accountId;
   /// ARN of the delegated administrator's account.
   late final pulumi.Output<String> arn;
-  /// The date when the account was made a delegated administrator.
+  /// Date when the account was made a delegated administrator.
   late final pulumi.Output<String> delegationEnabledDate;
-  /// The email address that is associated with the delegated administrator's AWS account.
+  /// Email address that is associated with the delegated administrator's AWS account.
   late final pulumi.Output<String> email;
-  /// The method by which the delegated administrator's account joined the organization.
+  /// Method by which the delegated administrator's account joined the organization.
   late final pulumi.Output<String> joinedMethod;
-  /// The date when the delegated administrator's account became a part of the organization.
+  /// Date when the delegated administrator's account became a part of the organization.
   late final pulumi.Output<String> joinedTimestamp;
-  /// The friendly name of the delegated administrator's account.
+  /// Friendly name of the delegated administrator's account.
   late final pulumi.Output<String> name;
-  /// The service principal of the AWS service for which you want to make the member account a delegated administrator.
+  /// Service principal of the AWS service for which you want to make the member account a delegated administrator.
   late final pulumi.Output<String> servicePrincipal;
-  /// The status of the delegated administrator's account in the organization.
+  /// Status of the delegated administrator's account in the organization.
   late final pulumi.Output<String> status;
 
   /// Creates a new [DelegatedAdministrator].
@@ -165,7 +168,7 @@ class DelegatedAdministrator extends pulumi.CustomResource {
           'aws:organizations/delegatedAdministrator:DelegatedAdministrator',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     arn = registerOutput<String>('arn');

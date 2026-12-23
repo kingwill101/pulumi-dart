@@ -78,7 +78,7 @@ import 'user_settings_toolbar_configuration.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -86,7 +86,10 @@ import 'user_settings_toolbar_configuration.dart';
 ///   }
 /// }
 ///
-/// resource "aws_workspacesweb_usersettings" "example" {
+/// resource "aws_workspacesweb_user_settings" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   copy_allowed     = "Enabled"
 ///   download_allowed = "Enabled"
 ///   paste_allowed    = "Enabled"
@@ -243,7 +246,7 @@ import 'user_settings_toolbar_configuration.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -251,8 +254,11 @@ import 'user_settings_toolbar_configuration.dart';
 ///   }
 /// }
 ///
-/// resource "aws_workspacesweb_usersettings" "example" {
-///   toolbar_configuration = {
+/// resource "aws_workspacesweb_user_settings" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   toolbar_configuration {
 ///     toolbar_type         = "Docked"
 ///     visual_mode          = "Dark"
 ///     hidden_toolbar_items = ["Webcam", "Microphone"]
@@ -543,7 +549,7 @@ import 'user_settings_toolbar_configuration.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -552,24 +558,30 @@ import 'user_settings_toolbar_configuration.dart';
 /// }
 ///
 /// resource "aws_kms_key" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   description             = "KMS key for WorkSpaces Web User Settings"
 ///   deletion_window_in_days = 7
 /// }
-/// resource "aws_workspacesweb_usersettings" "example" {
-///   toolbar_configuration = {
+/// resource "aws_workspacesweb_user_settings" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   toolbar_configuration {
 ///     toolbar_type           = "Docked"
 ///     visual_mode            = "Dark"
 ///     hidden_toolbar_items   = ["Webcam", "Microphone"]
 ///     max_display_resolution = "size1920X1080"
 ///   }
-///   cookie_synchronization_configuration = {
-///     allowlists = [{
-///       "domain" = "example.com"
-///       "path"   = "/path"
-///     }]
-///     blocklists = [{
-///       "domain" = "blocked.com"
-///     }]
+///   cookie_synchronization_configuration {
+///     allowlist {
+///       domain = "example.com"
+///       path   = "/path"
+///     }
+///     blocklist {
+///       domain = "blocked.com"
+///     }
 ///   }
 ///   copy_allowed                       = "Enabled"
 ///   download_allowed                   = "Enabled"
@@ -704,25 +716,25 @@ import 'user_settings_toolbar_configuration.dart';
 class UserSettings extends pulumi.CustomResource {
   /// Additional encryption context for the user settings.
   late final pulumi.Output<Map<String, String>?> additionalEncryptionContext;
-  /// List of web portal ARNs to associate with the user settings.
+  /// List of web portal ARNs associated with the user settings.
   late final pulumi.Output<List<String>> associatedPortalArns;
   /// Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
   late final pulumi.Output<UserSettingsCookieSynchronizationConfiguration?> cookieSynchronizationConfiguration;
-  /// Specifies whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> copyAllowed;
   /// ARN of the customer managed KMS key.
   late final pulumi.Output<String?> customerManagedKey;
-  /// Specifies whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> deepLinkAllowed;
   /// Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
   late final pulumi.Output<int?> disconnectTimeoutInMinutes;
-  /// Specifies whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> downloadAllowed;
   /// Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
   late final pulumi.Output<int?> idleDisconnectTimeoutInMinutes;
-  /// Specifies whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> pasteAllowed;
-  /// Specifies whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> printAllowed;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
@@ -732,7 +744,7 @@ class UserSettings extends pulumi.CustomResource {
   late final pulumi.Output<Map<String, String>> tagsAll;
   /// Configuration of the toolbar. Detailed below.
   late final pulumi.Output<UserSettingsToolbarConfiguration?> toolbarConfiguration;
-  /// Specifies whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
+  /// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> uploadAllowed;
@@ -751,7 +763,7 @@ class UserSettings extends pulumi.CustomResource {
           'aws:workspacesweb/userSettings:UserSettings',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });

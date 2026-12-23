@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource {
-  /// An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+  /// IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
   final pulumi.Input<String> addressDefinition;
 
   /// Creates a new [TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource].
-  /// [addressDefinition] An IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
+  /// [addressDefinition] IP address or a block of IP addresses in CIDR notation. AWS Network Firewall supports all address ranges for IPv4.
   const TlsInspectionConfigurationTlsInspectionConfigurationServerCertificateConfigurationScopeSource({
     required this.addressDefinition,
   });

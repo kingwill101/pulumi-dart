@@ -18,9 +18,9 @@ class GetServerlessCollectionGroupResult {
   final String? id;
   final String? name;
   final String? region;
-  /// Indicates whether standby replicas should be used for collections in this group.
+  /// Whether standby replicas should be used for collections in this group.
   final String? standbyReplicas;
-  /// A map of tags assigned to the collection group.
+  /// Map of tags assigned to the collection group.
   final Map<String, String>? tags;
 
   /// Creates a new [GetServerlessCollectionGroupResult].
@@ -32,8 +32,8 @@ class GetServerlessCollectionGroupResult {
   /// [id] Optional.
   /// [name] Optional.
   /// [region] Optional.
-  /// [standbyReplicas] Indicates whether standby replicas should be used for collections in this group.
-  /// [tags] A map of tags assigned to the collection group.
+  /// [standbyReplicas] Whether standby replicas should be used for collections in this group.
+  /// [tags] Map of tags assigned to the collection group.
   const GetServerlessCollectionGroupResult({
     this.arn,
     this.capacityLimits,

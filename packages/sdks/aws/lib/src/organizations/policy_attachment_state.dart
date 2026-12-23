@@ -4,17 +4,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering PolicyAttachment resources.
 class PolicyAttachmentState {
-  /// The unique identifier (ID) of the policy that you want to attach to the target.
+  /// Unique identifier (ID) of the policy that you want to attach to the target.
   final pulumi.Input<String?>? policyId;
   /// If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
   final pulumi.Input<bool?>? skipDestroy;
-  /// The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+  /// Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
   final pulumi.Input<String?>? targetId;
 
   /// Creates a new [PolicyAttachmentState].
-  /// [policyId] The unique identifier (ID) of the policy that you want to attach to the target.
+  /// [policyId] Unique identifier (ID) of the policy that you want to attach to the target.
   /// [skipDestroy] If set to `true`, destroy will **not** detach the policy and instead just remove the resource from state. This can be useful in situations where the attachment must be preserved to meet the AWS minimum requirement of 1 attached policy.
-  /// [targetId] The unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
+  /// [targetId] Unique identifier (ID) of the root, organizational unit, or account number that you want to attach the policy to.
   const PolicyAttachmentState({
     this.policyId,
     this.skipDestroy,

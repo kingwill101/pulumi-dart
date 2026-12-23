@@ -4,14 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'rule_group_rule_group_rules_source_stateless_rules_and_custom_actions_stateless_rule_rule_definition.dart';
 
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule {
-  /// A setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
+  /// Setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
   final pulumi.Input<int> priority;
-  /// A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+  /// Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `ruleDefinition` below for details.
   final pulumi.Input<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRuleRuleDefinition> ruleDefinition;
 
   /// Creates a new [RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule].
-  /// [priority] A setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
-  /// [ruleDefinition] A configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See Rule Definition below for details.
+  /// [priority] Setting that indicates the order in which to run this rule relative to all of the rules that are defined for a stateless rule group. AWS Network Firewall evaluates the rules in a rule group starting with the lowest priority setting.
+  /// [ruleDefinition] Configuration block defining the stateless 5-tuple packet inspection criteria and the action to take on a packet that matches the criteria. See `ruleDefinition` below for details.
   const RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule({
     required this.priority,
     required this.ruleDefinition,

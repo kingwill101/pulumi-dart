@@ -65,7 +65,7 @@ import 'default_credit_specification_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -73,7 +73,10 @@ import 'default_credit_specification_timeouts.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_defaultcreditspecification" "example" {
+/// resource "aws_ec2_default_credit_specification" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   instance_family = "t2"
 ///   cpu_credits     = "standard"
 /// }
@@ -128,7 +131,7 @@ import 'default_credit_specification_timeouts.dart';
 class DefaultCreditSpecification extends pulumi.CustomResource {
   /// Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
   late final pulumi.Output<String> cpuCredits;
-  /// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+  /// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
   late final pulumi.Output<String> instanceFamily;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
@@ -146,7 +149,7 @@ class DefaultCreditSpecification extends pulumi.CustomResource {
           'aws:ec2/defaultCreditSpecification:DefaultCreditSpecification',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     cpuCredits = registerOutput<String>('cpuCredits');
     instanceFamily = registerOutput<String>('instanceFamily');

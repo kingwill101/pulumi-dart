@@ -5,16 +5,16 @@ import 'byte_match_set_byte_match_tuple.dart';
 
 /// Input properties used for looking up and filtering ByteMatchSet resources.
 class ByteMatchSetState {
-  /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
+  /// Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
   final pulumi.Input<List<ByteMatchSetByteMatchTuple>?>? byteMatchTuples;
-  /// The name or description of the ByteMatchSet.
+  /// Name or description of the ByteMatchSet.
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
 
   /// Creates a new [ByteMatchSetState].
-  /// [byteMatchTuples] Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. ByteMatchTuple documented below.
-  /// [name] The name or description of the ByteMatchSet.
+  /// [byteMatchTuples] Settings for the ByteMatchSet, such as the bytes (typically a string that corresponds with ASCII characters) that you want AWS WAF to search for in web requests. See `byteMatchTuples` Block below for details.
+  /// [name] Name or description of the ByteMatchSet.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const ByteMatchSetState({
     this.byteMatchTuples,

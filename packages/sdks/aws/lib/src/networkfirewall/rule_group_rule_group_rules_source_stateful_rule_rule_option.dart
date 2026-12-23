@@ -3,14 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption {
-  /// Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
-  /// See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
+  /// Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
   final pulumi.Input<String> keyword;
   /// Set of strings for additional settings to use in stateful rule inspection.
   final pulumi.Input<List<String>?>? settings;
 
   /// Creates a new [RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption].
-  /// [keyword] Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection.
+  /// [keyword] Keyword defined by open source detection systems like Snort or Suricata for stateful rule inspection. See [Snort General Rule Options](http://manual-snort-org.s3-website-us-east-1.amazonaws.com/node31.html) or [Suricata Rule Options](https://suricata.readthedocs.io/en/suricata-5.0.1/rules/intro.html#rule-options) for more details.
   /// [settings] Set of strings for additional settings to use in stateful rule inspection.
   const RuleGroupRuleGroupRulesSourceStatefulRuleRuleOption({
     required this.keyword,

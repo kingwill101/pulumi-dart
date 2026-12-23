@@ -7,7 +7,7 @@ class GetDomainEbsOption {
   final pulumi.Input<bool> ebsEnabled;
   /// Baseline input/output (I/O) performance of EBS volumes attached to data nodes.
   final pulumi.Input<int> iops;
-  /// The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+  /// Throughput (in MiB/s) of the EBS volumes attached to data nodes.
   final pulumi.Input<int> throughput;
   /// Size of EBS volumes attached to data nodes (in GB).
   final pulumi.Input<int> volumeSize;
@@ -17,7 +17,7 @@ class GetDomainEbsOption {
   /// Creates a new [GetDomainEbsOption].
   /// [ebsEnabled] Whether EBS volumes are attached to data nodes in the domain.
   /// [iops] Baseline input/output (I/O) performance of EBS volumes attached to data nodes.
-  /// [throughput] The throughput (in MiB/s) of the EBS volumes attached to data nodes.
+  /// [throughput] Throughput (in MiB/s) of the EBS volumes attached to data nodes.
   /// [volumeSize] Size of EBS volumes attached to data nodes (in GB).
   /// [volumeType] Type of EBS volumes attached to data nodes.
   const GetDomainEbsOption({

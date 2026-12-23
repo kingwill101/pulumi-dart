@@ -13,7 +13,6 @@ class GetDbNodeResult {
   final String? backupVnic2Id;
   /// OCID of the backup VNIC.
   final String? backupVnicId;
-  /// ID of the cloud VM cluster.
   final String? cloudVmClusterId;
   /// Number of CPU cores enabled on the DB node.
   final int? cpuCoreCount;
@@ -68,7 +67,7 @@ class GetDbNodeResult {
   /// [backupIpId] Oracle Cloud ID (OCID) of the backup IP address that's associated with the DB node.
   /// [backupVnic2Id] OCID of the second backup VNIC.
   /// [backupVnicId] OCID of the backup VNIC.
-  /// [cloudVmClusterId] ID of the cloud VM cluster.
+  /// [cloudVmClusterId] Optional.
   /// [cpuCoreCount] Number of CPU cores enabled on the DB node.
   /// [createdAt] Date and time when the DB node was created.
   /// [dbServerId] Unique identifier of the DB server that is associated with the DB node.

@@ -3,17 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetFirewallFirewallStatusTransitGatewayAttachmentSyncState {
-  /// The unique identifier of the transit gateway attachment.
+  /// Unique identifier of the transit gateway attachment.
   final pulumi.Input<String> attachmentId;
-  /// A message providing additional information about the current status.
+  /// Message providing additional information about the current status.
   final pulumi.Input<String> statusMessage;
-  /// The current status of the transit gateway attachment.
+  /// Current status of the transit gateway attachment.
   final pulumi.Input<String> transitGatewayAttachmentStatus;
 
   /// Creates a new [GetFirewallFirewallStatusTransitGatewayAttachmentSyncState].
-  /// [attachmentId] The unique identifier of the transit gateway attachment.
-  /// [statusMessage] A message providing additional information about the current status.
-  /// [transitGatewayAttachmentStatus] The current status of the transit gateway attachment.
+  /// [attachmentId] Unique identifier of the transit gateway attachment.
+  /// [statusMessage] Message providing additional information about the current status.
+  /// [transitGatewayAttachmentStatus] Current status of the transit gateway attachment.
   const GetFirewallFirewallStatusTransitGatewayAttachmentSyncState({
     required this.attachmentId,
     required this.statusMessage,

@@ -124,7 +124,7 @@ import 'scope_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -132,14 +132,17 @@ import 'scope_timeouts.dart';
 ///   }
 /// }
 ///
-/// data "aws_getcalleridentity" "current" {
+/// data "aws_caller_identity" "current" {
 /// }
 ///
 /// resource "aws_networkflowmonitor_scope" "example" {
-///   targets {
-///     target_identifier = {
-///       target_id = {
-///         account_id = data.aws_getcalleridentity.current.account_id
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   target {
+///     target_identifier {
+///       target_id {
+///         account_id = data.aws_caller_identity.current.account_id
 ///       }
 ///       target_type = "ACCOUNT"
 ///     }
@@ -228,13 +231,13 @@ class Scope extends pulumi.CustomResource {
   late final pulumi.Output<String> region;
   /// ARN of the scope.
   late final pulumi.Output<String> scopeArn;
-  /// The identifier for the scope that includes the resources you want to get data results for.
+  /// Identifier for the scope that includes the resources you want to get data results for.
   late final pulumi.Output<String> scopeId;
-  /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
-  /// The targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
+  /// Targets to define the scope to be monitored. A target is an array of target resources, which are currently Region-account pairs.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<ScopeTarget>> targets;
@@ -252,7 +255,7 @@ class Scope extends pulumi.CustomResource {
           'aws:networkflowmonitor/scope:Scope',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     region = registerOutput<String>('region');
     scopeArn = registerOutput<String>('scopeArn');

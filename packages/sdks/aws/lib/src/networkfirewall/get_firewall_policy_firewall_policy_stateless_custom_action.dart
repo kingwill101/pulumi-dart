@@ -4,12 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_firewall_policy_firewall_policy_stateless_custom_action_action_definition.dart';
 
 class GetFirewallPolicyFirewallPolicyStatelessCustomAction {
+  /// Custom action associated with the `actionName`. See `actionDefinition` Block below.
   final pulumi.Input<List<GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition>> actionDefinitions;
+  /// Name of the custom action.
   final pulumi.Input<String> actionName;
 
   /// Creates a new [GetFirewallPolicyFirewallPolicyStatelessCustomAction].
-  /// [actionDefinitions] Required.
-  /// [actionName] Required.
+  /// [actionDefinitions] Custom action associated with the `actionName`. See `actionDefinition` Block below.
+  /// [actionName] Name of the custom action.
   const GetFirewallPolicyFirewallPolicyStatelessCustomAction({
     required this.actionDefinitions,
     required this.actionName,

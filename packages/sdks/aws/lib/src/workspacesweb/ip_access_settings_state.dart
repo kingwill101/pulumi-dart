@@ -11,13 +11,13 @@ class IpAccessSettingsState {
   final pulumi.Input<List<String>?>? associatedPortalArns;
   /// ARN of the customer managed KMS key.
   final pulumi.Input<String?>? customerManagedKey;
-  /// The description of the IP access settings.
+  /// Description of the IP access settings.
   final pulumi.Input<String?>? description;
-  /// The display name of the IP access settings.
+  /// Display name of the IP access settings.
   final pulumi.Input<String?>? displayName;
   /// ARN of the IP access settings resource.
   final pulumi.Input<String?>? ipAccessSettingsArn;
-  /// The IP rules of the IP access settings. See IP Rule below.
+  /// IP rules of the IP access settings. See `ipRule` Block below.
   ///
   /// The following arguments are optional:
   final pulumi.Input<List<IpAccessSettingsIpRule>?>? ipRules;
@@ -32,10 +32,10 @@ class IpAccessSettingsState {
   /// [additionalEncryptionContext] Additional encryption context for the IP access settings.
   /// [associatedPortalArns] List of web portal ARNs that this IP access settings resource is associated with.
   /// [customerManagedKey] ARN of the customer managed KMS key.
-  /// [description] The description of the IP access settings.
-  /// [displayName] The display name of the IP access settings.
+  /// [description] Description of the IP access settings.
+  /// [displayName] Display name of the IP access settings.
   /// [ipAccessSettingsArn] ARN of the IP access settings resource.
-  /// [ipRules] The IP rules of the IP access settings. See IP Rule below.
+  /// [ipRules] IP rules of the IP access settings. See `ipRule` Block below.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.

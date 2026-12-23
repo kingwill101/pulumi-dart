@@ -9,16 +9,16 @@ class CentralizationRuleForOrganizationRuleSource {
   final pulumi.Input<List<String>> regions;
   /// Scope defining which resources to include. Use organization ID format: `OrganizationId = 'o-example123456'`.
   final pulumi.Input<String> scope;
-  /// Configuration block for source logs settings. See `sourceLogsConfiguration` below.
+  /// Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRuleSourceSourceLogsConfiguration?>? sourceLogsConfiguration;
-  /// Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+  /// Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRuleSourceSourceMetricsConfiguration?>? sourceMetricsConfiguration;
 
   /// Creates a new [CentralizationRuleForOrganizationRuleSource].
   /// [regions] Set of AWS regions from which to centralize telemetry. Must contain at least one region.
   /// [scope] Scope defining which resources to include. Use organization ID format: `OrganizationId = 'o-example123456'`.
-  /// [sourceLogsConfiguration] Configuration block for source logs settings. See `sourceLogsConfiguration` below.
-  /// [sourceMetricsConfiguration] Configuration block for source metrics settings. See `sourceMetricsConfiguration` below.
+  /// [sourceLogsConfiguration] Configuration block for source logs settings. See `sourceLogsConfiguration` Block below.
+  /// [sourceMetricsConfiguration] Configuration block for source metrics settings. See `sourceMetricsConfiguration` Block below.
   const CentralizationRuleForOrganizationRuleSource({
     required this.regions,
     required this.scope,

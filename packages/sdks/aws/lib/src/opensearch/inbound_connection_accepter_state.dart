@@ -4,7 +4,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering InboundConnectionAccepter resources.
 class InboundConnectionAccepterState {
-  /// Specifies the ID of the connection to accept.
+  /// ID of the connection to accept.
   final pulumi.Input<String?>? connectionId;
   /// Status of the connection request.
   final pulumi.Input<String?>? connectionStatus;
@@ -12,7 +12,7 @@ class InboundConnectionAccepterState {
   final pulumi.Input<String?>? region;
 
   /// Creates a new [InboundConnectionAccepterState].
-  /// [connectionId] Specifies the ID of the connection to accept.
+  /// [connectionId] ID of the connection to accept.
   /// [connectionStatus] Status of the connection request.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const InboundConnectionAccepterState({

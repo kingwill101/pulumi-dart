@@ -104,7 +104,7 @@ import 'vpc_endpoint_vpc_options.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -112,8 +112,11 @@ import 'vpc_endpoint_vpc_options.dart';
 ///   }
 /// }
 ///
-/// resource "aws_opensearch_vpcendpoint" "foo" {
-///   vpc_options = {
+/// resource "aws_opensearch_vpc_endpoint" "foo" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   vpc_options {
 ///     security_group_ids = [test.id, test2.id]
 ///     subnet_ids         = [testAwsSubnet.id, test2AwsSubnet.id]
 ///   }
@@ -145,13 +148,13 @@ import 'vpc_endpoint_vpc_options.dart';
 ///         var foo = new VpcEndpoint("foo", VpcEndpointArgs.builder()
 ///             .vpcOptions(VpcEndpointVpcOptionsArgs.builder()
 ///                 .securityGroupIds(
-///                     test.id(),
-///                     test2.id())
+///                     test.get("id"),
+///                     test2.get("id"))
 ///                 .subnetIds(
-///                     testAwsSubnet.id(),
-///                     test2AwsSubnet.id())
+///                     testAwsSubnet.get("id"),
+///                     test2AwsSubnet.get("id"))
 ///                 .build())
-///             .domainArn(domain1.arn())
+///             .domainArn(domain1.get("arn"))
 ///             .build());
 ///
 ///     }
@@ -181,9 +184,9 @@ import 'vpc_endpoint_vpc_options.dart';
 /// $ pulumi import aws:opensearch/vpcEndpoint:VpcEndpoint example endpoint-id
 /// ```
 class VpcEndpoint extends pulumi.CustomResource {
-  /// ARN of the domain to create the endpoint for
+  /// ARN of the domain to create the endpoint for.
   late final pulumi.Output<String> domainArn;
-  /// The connection endpoint ID for connecting to the domain.
+  /// Connection endpoint ID for connecting to the domain.
   late final pulumi.Output<String> endpoint;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
@@ -202,7 +205,7 @@ class VpcEndpoint extends pulumi.CustomResource {
           'aws:opensearch/vpcEndpoint:VpcEndpoint',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     domainArn = registerOutput<String>('domainArn');
     endpoint = registerOutput<String>('endpoint');

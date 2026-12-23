@@ -7,11 +7,9 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_networkfirewall_get_firewall_policy_get_firewall_policy_args_doc}
 class GetFirewallPolicyArgs {
-  /// ARN of the firewall policy.
+  /// ARN of the firewall policy. One or more of `arn` or `name` must be specified.
   final pulumi.Input<String?>? arn;
-  /// Descriptive name of the firewall policy.
-  ///
-  /// One or more of these arguments is required.
+  /// Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -19,8 +17,8 @@ class GetFirewallPolicyArgs {
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [GetFirewallPolicyArgs].
-  /// [arn] ARN of the firewall policy.
-  /// [name] Descriptive name of the firewall policy.
+  /// [arn] ARN of the firewall policy. One or more of `arn` or `name` must be specified.
+  /// [name] Descriptive name of the firewall policy. One or more of `arn` or `name` must be specified.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Key-value tags for the firewall policy.
   const GetFirewallPolicyArgs({

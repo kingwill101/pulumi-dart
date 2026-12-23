@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class PipelineLogPublishingOptionsCloudwatchLogDestination {
-  /// The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+  /// Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
   final pulumi.Input<String> logGroup;
 
   /// Creates a new [PipelineLogPublishingOptionsCloudwatchLogDestination].
-  /// [logGroup] The name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
+  /// [logGroup] Name of the CloudWatch Logs group to send pipeline logs to. You can specify an existing log group or create a new one. For example, /aws/OpenSearchService/IngestionService/my-pipeline.
   const PipelineLogPublishingOptionsCloudwatchLogDestination({
     required this.logGroup,
   });

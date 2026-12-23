@@ -3,6 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class NetworkInterfaceAttachment {
+  /// ID of the network interface attachment.
   final pulumi.Input<String?>? attachmentId;
   /// Integer to define the devices index.
   final pulumi.Input<int> deviceIndex;
@@ -12,7 +13,7 @@ class NetworkInterfaceAttachment {
   final pulumi.Input<int?>? networkCardIndex;
 
   /// Creates a new [NetworkInterfaceAttachment].
-  /// [attachmentId] Optional.
+  /// [attachmentId] ID of the network interface attachment.
   /// [deviceIndex] Integer to define the devices index.
   /// [instance] ID of the instance to attach to.
   /// [networkCardIndex] Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.

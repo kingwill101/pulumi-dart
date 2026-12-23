@@ -8,9 +8,9 @@ import 'nat_gateway_eip_association_timeouts.dart';
 /// {@endtemplate}
 /// {@macro pulumi_ec2_nat_gateway_eip_association_nat_gateway_eip_association_args_doc}
 class NatGatewayEipAssociationArgs {
-  /// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+  /// ID of the Elastic IP Allocation to associate with the NAT Gateway.
   final pulumi.Input<String> allocationId;
-  /// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+  /// ID of the NAT Gateway to associate the Elastic IP Allocation to.
   ///
   /// The following arguments are optional:
   final pulumi.Input<String> natGatewayId;
@@ -19,8 +19,8 @@ class NatGatewayEipAssociationArgs {
   final pulumi.Input<NatGatewayEipAssociationTimeouts?>? timeouts;
 
   /// Creates a new [NatGatewayEipAssociationArgs].
-  /// [allocationId] The ID of the Elastic IP Allocation to associate with the NAT Gateway.
-  /// [natGatewayId] The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+  /// [allocationId] ID of the Elastic IP Allocation to associate with the NAT Gateway.
+  /// [natGatewayId] ID of the NAT Gateway to associate the Elastic IP Allocation to.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [timeouts] Optional.
   const NatGatewayEipAssociationArgs({

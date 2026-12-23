@@ -5,9 +5,7 @@
 class GetProfilesProfileResult {
   /// ARN of the Profile.
   final String? arn;
-  /// ID of the Profile.
   final String? id;
-  /// Name of the Profile.
   final String? name;
   /// ID of the AWS account that owns the Profile.
   final String? ownerId;
@@ -23,8 +21,8 @@ class GetProfilesProfileResult {
 
   /// Creates a new [GetProfilesProfileResult].
   /// [arn] ARN of the Profile.
-  /// [id] ID of the Profile.
-  /// [name] Name of the Profile.
+  /// [id] Optional.
+  /// [name] Optional.
   /// [ownerId] ID of the AWS account that owns the Profile.
   /// [region] Optional.
   /// [shareStatus] Share status of the Profile.

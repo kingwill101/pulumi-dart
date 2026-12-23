@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration {
-  /// AWS region for backup storage.
+  /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String> region;
 
   /// Creates a new [CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration].
-  /// [region] AWS region for backup storage.
+  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration({
     required this.region,
   });

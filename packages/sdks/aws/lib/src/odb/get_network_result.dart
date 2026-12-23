@@ -26,11 +26,10 @@ class GetNetworkResult {
   final String? displayName;
   /// List of EC2 placement group IDs associated with the ODB network.
   final List<String>? ec2PlacementGroupIds;
-  /// Unique identifier of the odb network resource.
   final String? id;
-  /// Managed services configuration for the ODB network.
+  /// Managed services configuration for the ODB network. See `managedServices` Block below.
   final List<GetNetworkManagedService>? managedServices;
-  /// DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain.
+  /// DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain. See `ociDnsForwardingConfigs` Block below.
   final List<GetNetworkOciDnsForwardingConfig>? ociDnsForwardingConfigs;
   /// Unique identifier of the OCI network anchor for the ODB network.
   final String? ociNetworkAnchorId;
@@ -46,8 +45,9 @@ class GetNetworkResult {
   final List<String>? peeredCidrs;
   /// Amount of progress made on the current operation on the ODB network, expressed as a percentage.
   final double? percentProgress;
+  /// Region enabled for cross-region S3 restore.
   final String? region;
-  /// Status of the network resource.
+  /// Status of the Zero-ETL access.
   final String? status;
   /// Additional information about the current status of the ODB network.
   final String? statusReason;
@@ -65,9 +65,9 @@ class GetNetworkResult {
   /// [defaultDnsPrefix] Default DNS prefix for the network resource.
   /// [displayName] Display name for the network resource.
   /// [ec2PlacementGroupIds] List of EC2 placement group IDs associated with the ODB network.
-  /// [id] Unique identifier of the odb network resource.
-  /// [managedServices] Managed services configuration for the ODB network.
-  /// [ociDnsForwardingConfigs] DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain.
+  /// [id] Optional.
+  /// [managedServices] Managed services configuration for the ODB network. See `managedServices` Block below.
+  /// [ociDnsForwardingConfigs] DNS resolver endpoint in OCI for forwarding DNS queries for the ociPrivateZone domain. See `ociDnsForwardingConfigs` Block below.
   /// [ociNetworkAnchorId] Unique identifier of the OCI network anchor for the ODB network.
   /// [ociNetworkAnchorUrl] URL of the OCI network anchor for the ODB network.
   /// [ociResourceAnchorName] Name of the OCI resource anchor for the ODB network.
@@ -75,8 +75,8 @@ class GetNetworkResult {
   /// [ociVcnUrl] URL of the OCI VCN for the ODB network.
   /// [peeredCidrs] List of CIDR ranges from the peered VPC that are allowed access to the ODB network. Please refer odb network peering documentation.
   /// [percentProgress] Amount of progress made on the current operation on the ODB network, expressed as a percentage.
-  /// [region] Optional.
-  /// [status] Status of the network resource.
+  /// [region] Region enabled for cross-region S3 restore.
+  /// [status] Status of the Zero-ETL access.
   /// [statusReason] Additional information about the current status of the ODB network.
   /// [tags] Map of tags assigned to the resource.
   const GetNetworkResult({

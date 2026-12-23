@@ -67,7 +67,7 @@ import 'nat_gateway_eip_association_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -75,7 +75,10 @@ import 'nat_gateway_eip_association_timeouts.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_natgatewayeipassociation" "example" {
+/// resource "aws_ec2_nat_gateway_eip_association" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocation_id  = exampleAwsEip.id
 ///   nat_gateway_id = exampleAwsNatGateway.id
 /// }
@@ -102,8 +105,8 @@ import 'nat_gateway_eip_association_timeouts.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example = new NatGatewayEipAssociation("example", NatGatewayEipAssociationArgs.builder()
-///             .allocationId(exampleAwsEip.id())
-///             .natGatewayId(exampleAwsNatGateway.id())
+///             .allocationId(exampleAwsEip.get("id"))
+///             .natGatewayId(exampleAwsNatGateway.get("id"))
 ///             .build());
 ///
 ///     }
@@ -127,10 +130,11 @@ import 'nat_gateway_eip_association_timeouts.dart';
 /// $ pulumi import aws:ec2/natGatewayEipAssociation:NatGatewayEipAssociation example nat-1234567890abcdef1,eipalloc-1234567890abcdef1
 /// ```
 class NatGatewayEipAssociation extends pulumi.CustomResource {
-  /// The ID of the Elastic IP Allocation to associate with the NAT Gateway.
+  /// ID of the Elastic IP Allocation to associate with the NAT Gateway.
   late final pulumi.Output<String> allocationId;
+  /// ID of the association between the Elastic IP address and the NAT Gateway.
   late final pulumi.Output<String> associationId;
-  /// The ID of the NAT Gateway to associate the Elastic IP Allocation to.
+  /// ID of the NAT Gateway to associate the Elastic IP Allocation to.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> natGatewayId;
@@ -150,7 +154,7 @@ class NatGatewayEipAssociation extends pulumi.CustomResource {
           'aws:ec2/natGatewayEipAssociation:NatGatewayEipAssociation',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     allocationId = registerOutput<String>('allocationId');
     associationId = registerOutput<String>('associationId');

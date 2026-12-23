@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class PipelineEncryptionAtRestOptions {
-  /// The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+  /// ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
   final pulumi.Input<String> kmsKeyArn;
 
   /// Creates a new [PipelineEncryptionAtRestOptions].
-  /// [kmsKeyArn] The ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
+  /// [kmsKeyArn] ARN of the KMS key used to encrypt data-at-rest in OpenSearch Ingestion. By default, data is encrypted using an AWS owned key.
   const PipelineEncryptionAtRestOptions({
     required this.kmsKeyArn,
   });

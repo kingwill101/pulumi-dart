@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification {
-  /// Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+  /// Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
   final pulumi.Input<bool?>? enaSrdUdpEnabled;
 
   /// Creates a new [NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification].
-  /// [enaSrdUdpEnabled] Indicates whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
+  /// [enaSrdUdpEnabled] Whether UDP traffic uses ENA Express. Requires `enaSrdEnabled` to be `true`.
   const NetworkInterfaceEnaSrdSpecificationEnaSrdUdpSpecification({
     this.enaSrdUdpEnabled,
   });

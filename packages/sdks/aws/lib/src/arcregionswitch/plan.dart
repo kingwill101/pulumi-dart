@@ -299,7 +299,7 @@ import 'plan_workflow.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -308,6 +308,9 @@ import 'plan_workflow.dart';
 /// }
 ///
 /// resource "aws_iam_role" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name = "arc-region-switch-role"
 ///   assume_role_policy = jsonencode({
 ///     "Version" = "2012-10-17"
@@ -321,9 +324,12 @@ import 'plan_workflow.dart';
 ///   })
 /// }
 /// resource "aws_arcregionswitch_plan" "example" {
-///   workflows {
-///     steps {
-///       execution_approval_configs {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   workflow {
+///     step {
+///       execution_approval_config {
 ///         approval_role   = aws_iam_role.example.arn
 ///         timeout_minutes = 60
 ///       }
@@ -333,9 +339,9 @@ import 'plan_workflow.dart';
 ///     workflow_target_action = "activate"
 ///     workflow_target_region = "us-west-2"
 ///   }
-///   workflows {
-///     steps {
-///       execution_approval_configs {
+///   workflow {
+///     step {
+///       execution_approval_config {
 ///         approval_role   = aws_iam_role.example.arn
 ///         timeout_minutes = 60
 ///       }
@@ -723,7 +729,7 @@ import 'plan_workflow.dart';
 ///                                     },
 ///                                 },
 ///                                 RegionToRun = "activatingRegion",
-///                                 RetryIntervalMinutes = 5,
+///                                 RetryIntervalMinutes = 5.0,
 ///                                 TimeoutMinutes = 30,
 ///                             },
 ///                         },
@@ -958,7 +964,7 @@ import 'plan_workflow.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -967,6 +973,9 @@ import 'plan_workflow.dart';
 /// }
 ///
 /// resource "aws_arcregionswitch_plan" "complex" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   associated_alarms {
 ///     name                = "application-health-alarm"
 ///     alarm_type          = "applicationHealth"
@@ -981,10 +990,10 @@ import 'plan_workflow.dart';
 ///     target_region                        = "us-west-2"
 ///     min_delay_minutes_between_executions = 30
 ///   }
-///   workflows {
-///     steps {
-///       custom_action_lambda_configs {
-///         lambdas {
+///   workflow {
+///     step {
+///       custom_action_lambda_config {
+///         lambda {
 ///           arn = example.arn
 ///         }
 ///         region_to_run          = "activatingRegion"
@@ -994,11 +1003,11 @@ import 'plan_workflow.dart';
 ///       name                 = "lambda-step"
 ///       execution_block_type = "CustomActionLambda"
 ///     }
-///     steps {
-///       parallel_configs {
-///         steps {
-///           ec2_asg_capacity_increase_configs {
-///             asgs {
+///     step {
+///       parallel_config {
+///         step {
+///           ec2_asg_capacity_increase_config {
+///             asg {
 ///               arn = exampleAwsAutoscalingGroup.arn
 ///             }
 ///             target_percent = 150
@@ -1006,9 +1015,9 @@ import 'plan_workflow.dart';
 ///           name                 = "asg-scaling"
 ///           execution_block_type = "EC2AutoScaling"
 ///         }
-///         steps {
-///           ecs_capacity_increase_configs {
-///             services {
+///         step {
+///           ecs_capacity_increase_config {
+///             service {
 ///               cluster_arn = exampleAwsEcsCluster.arn
 ///               service_arn = exampleAwsEcsService.arn
 ///             }
@@ -1024,9 +1033,9 @@ import 'plan_workflow.dart';
 ///     workflow_target_action = "activate"
 ///     workflow_target_region = "us-west-2"
 ///   }
-///   workflows {
-///     steps {
-///       route53_health_check_configs {
+///   workflow {
+///     step {
+///       route53_health_check_config {
 ///         hosted_zone_id = exampleAwsRoute53Zone.zoneId
 ///         record_name    = "api.example.com"
 ///       }
@@ -1103,7 +1112,7 @@ import 'plan_workflow.dart';
 ///                         PlanWorkflowStepArgs.builder()
 ///                             .customActionLambdaConfigs(PlanWorkflowStepCustomActionLambdaConfigArgs.builder()
 ///                                 .lambdas(PlanWorkflowStepCustomActionLambdaConfigLambdaArgs.builder()
-///                                     .arn(example.arn())
+///                                     .arn(example.get("arn"))
 ///                                     .build())
 ///                                 .regionToRun("activatingRegion")
 ///                                 .retryIntervalMinutes(5.0)
@@ -1118,7 +1127,7 @@ import 'plan_workflow.dart';
 ///                                     PlanWorkflowStepParallelConfigStepArgs.builder()
 ///                                         .ec2AsgCapacityIncreaseConfigs(PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigArgs.builder()
 ///                                             .asgs(PlanWorkflowStepParallelConfigStepEc2AsgCapacityIncreaseConfigAsgArgs.builder()
-///                                                 .arn(exampleAwsAutoscalingGroup.arn())
+///                                                 .arn(exampleAwsAutoscalingGroup.get("arn"))
 ///                                                 .build())
 ///                                             .targetPercent(150)
 ///                                             .build())
@@ -1128,8 +1137,8 @@ import 'plan_workflow.dart';
 ///                                     PlanWorkflowStepParallelConfigStepArgs.builder()
 ///                                         .ecsCapacityIncreaseConfigs(PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigArgs.builder()
 ///                                             .services(PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigServiceArgs.builder()
-///                                                 .clusterArn(exampleAwsEcsCluster.arn())
-///                                                 .serviceArn(exampleAwsEcsService.arn())
+///                                                 .clusterArn(exampleAwsEcsCluster.get("arn"))
+///                                                 .serviceArn(exampleAwsEcsService.get("arn"))
 ///                                                 .build())
 ///                                             .targetPercent(200)
 ///                                             .build())
@@ -1146,7 +1155,7 @@ import 'plan_workflow.dart';
 ///                 PlanWorkflowArgs.builder()
 ///                     .steps(PlanWorkflowStepArgs.builder()
 ///                         .route53HealthCheckConfigs(PlanWorkflowStepRoute53HealthCheckConfigArgs.builder()
-///                             .hostedZoneId(exampleAwsRoute53Zone.zoneId())
+///                             .hostedZoneId(exampleAwsRoute53Zone.get("zoneId"))
 ///                             .recordName("api.example.com")
 ///                             .build())
 ///                         .name("route53-health-check")
@@ -1156,7 +1165,7 @@ import 'plan_workflow.dart';
 ///                     .workflowTargetRegion("us-east-1")
 ///                     .build())
 ///             .name("complex-plan")
-///             .executionRole(exampleAwsIamRole.arn())
+///             .executionRole(exampleAwsIamRole.get("arn"))
 ///             .recoveryApproach("activeActive")
 ///             .regions(
 ///                 "us-east-1",
@@ -1235,6 +1244,467 @@ import 'plan_workflow.dart';
 /// ```
 ///
 ///
+/// ### Post-Recovery Workflow
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const postRecovery = new aws.arcregionswitch.Plan("post_recovery", {
+///     workflows: [
+///         {
+///             steps: [{
+///                 ec2AsgCapacityIncreaseConfigs: [{
+///                     asgs: [{
+///                         arn: example.arn,
+///                     }],
+///                     capacityMonitoringApproach: "sampledMaxInLast24Hours",
+///                     targetPercent: 100,
+///                     waitElbTargetGroupHealthy: "enabled",
+///                 }],
+///                 name: "ec2-scaling",
+///                 executionBlockType: "EC2AutoScaling",
+///             }],
+///             workflowTargetAction: "activate",
+///             workflowTargetRegion: "us-west-2",
+///         },
+///         {
+///             steps: [{
+///                 customActionLambdaConfigs: [{
+///                     lambdas: [{
+///                         arn: exampleAwsLambdaFunction.arn,
+///                         payload: JSON.stringify({
+///                             action: "post-recovery",
+///                         }),
+///                     }],
+///                     regionToRun: "activeRegion",
+///                     retryIntervalMinutes: 5,
+///                     timeoutMinutes: 30,
+///                 }],
+///                 name: "post-recovery-lambda",
+///                 executionBlockType: "CustomActionLambda",
+///             }],
+///             workflowTargetAction: "postRecovery",
+///             workflowDescription: "Restore cross-region read replicas after recovery",
+///         },
+///     ],
+///     name: "post-recovery-plan",
+///     executionRole: exampleAwsIamRole.arn,
+///     recoveryApproach: "activePassive",
+///     regions: [
+///         "us-east-1",
+///         "us-west-2",
+///     ],
+///     primaryRegion: "us-east-1",
+///     serviceQuotaChecksEnabled: true,
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import json
+/// import pulumi_aws as aws
+///
+/// post_recovery = aws.arcregionswitch.Plan("post_recovery",
+///     workflows=[
+///         {
+///             "steps": [{
+///                 "ec2_asg_capacity_increase_configs": [{
+///                     "asgs": [{
+///                         "arn": example["arn"],
+///                     }],
+///                     "capacity_monitoring_approach": "sampledMaxInLast24Hours",
+///                     "target_percent": 100,
+///                     "wait_elb_target_group_healthy": "enabled",
+///                 }],
+///                 "name": "ec2-scaling",
+///                 "execution_block_type": "EC2AutoScaling",
+///             }],
+///             "workflow_target_action": "activate",
+///             "workflow_target_region": "us-west-2",
+///         },
+///         {
+///             "steps": [{
+///                 "custom_action_lambda_configs": [{
+///                     "lambdas": [{
+///                         "arn": example_aws_lambda_function["arn"],
+///                         "payload": json.dumps({
+///                             "action": "post-recovery",
+///                         }),
+///                     }],
+///                     "region_to_run": "activeRegion",
+///                     "retry_interval_minutes": float(5),
+///                     "timeout_minutes": 30,
+///                 }],
+///                 "name": "post-recovery-lambda",
+///                 "execution_block_type": "CustomActionLambda",
+///             }],
+///             "workflow_target_action": "postRecovery",
+///             "workflow_description": "Restore cross-region read replicas after recovery",
+///         },
+///     ],
+///     name="post-recovery-plan",
+///     execution_role=example_aws_iam_role["arn"],
+///     recovery_approach="activePassive",
+///     regions=[
+///         "us-east-1",
+///         "us-west-2",
+///     ],
+///     primary_region="us-east-1",
+///     service_quota_checks_enabled=True)
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using System.Text.Json;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var postRecovery = new Aws.ArcRegionSwitch.Plan("post_recovery", new()
+///     {
+///         Workflows = new[]
+///         {
+///             new Aws.ArcRegionSwitch.Inputs.PlanWorkflowArgs
+///             {
+///                 Steps = new[]
+///                 {
+///                     new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepArgs
+///                     {
+///                         Ec2AsgCapacityIncreaseConfigs = new[]
+///                         {
+///                             new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs
+///                             {
+///                                 Asgs = new[]
+///                                 {
+///                                     new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArgs
+///                                     {
+///                                         Arn = example.Arn,
+///                                     },
+///                                 },
+///                                 CapacityMonitoringApproach = "sampledMaxInLast24Hours",
+///                                 TargetPercent = 100,
+///                                 WaitElbTargetGroupHealthy = "enabled",
+///                             },
+///                         },
+///                         Name = "ec2-scaling",
+///                         ExecutionBlockType = "EC2AutoScaling",
+///                     },
+///                 },
+///                 WorkflowTargetAction = "activate",
+///                 WorkflowTargetRegion = "us-west-2",
+///             },
+///             new Aws.ArcRegionSwitch.Inputs.PlanWorkflowArgs
+///             {
+///                 Steps = new[]
+///                 {
+///                     new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepArgs
+///                     {
+///                         CustomActionLambdaConfigs = new[]
+///                         {
+///                             new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepCustomActionLambdaConfigArgs
+///                             {
+///                                 Lambdas = new[]
+///                                 {
+///                                     new Aws.ArcRegionSwitch.Inputs.PlanWorkflowStepCustomActionLambdaConfigLambdaArgs
+///                                     {
+///                                         Arn = exampleAwsLambdaFunction.Arn,
+///                                         Payload = JsonSerializer.Serialize(new Dictionary<string, object?>
+///                                         {
+///                                             ["action"] = "post-recovery",
+///                                         }),
+///                                     },
+///                                 },
+///                                 RegionToRun = "activeRegion",
+///                                 RetryIntervalMinutes = 5.0,
+///                                 TimeoutMinutes = 30,
+///                             },
+///                         },
+///                         Name = "post-recovery-lambda",
+///                         ExecutionBlockType = "CustomActionLambda",
+///                     },
+///                 },
+///                 WorkflowTargetAction = "postRecovery",
+///                 WorkflowDescription = "Restore cross-region read replicas after recovery",
+///             },
+///         },
+///         Name = "post-recovery-plan",
+///         ExecutionRole = exampleAwsIamRole.Arn,
+///         RecoveryApproach = "activePassive",
+///         Regions = new[]
+///         {
+///             "us-east-1",
+///             "us-west-2",
+///         },
+///         PrimaryRegion = "us-east-1",
+///         ServiceQuotaChecksEnabled = true,
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"encoding/json"
+///
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/arcregionswitch"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		tmpJSON0, err := json.Marshal(map[string]string{
+/// 			"action": "post-recovery",
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		json0 := string(tmpJSON0)
+/// 		_, err = arcregionswitch.NewPlan(ctx, "post_recovery", &arcregionswitch.PlanArgs{
+/// 			Workflows: arcregionswitch.PlanWorkflowArray{
+/// 				&arcregionswitch.PlanWorkflowArgs{
+/// 					Steps: arcregionswitch.PlanWorkflowStepArray{
+/// 						&arcregionswitch.PlanWorkflowStepArgs{
+/// 							Ec2AsgCapacityIncreaseConfigs: arcregionswitch.PlanWorkflowStepEc2AsgCapacityIncreaseConfigArray{
+/// 								&arcregionswitch.PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs{
+/// 									Asgs: arcregionswitch.PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArray{
+/// 										&arcregionswitch.PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArgs{
+/// 											Arn: pulumi.Any(example.Arn),
+/// 										},
+/// 									},
+/// 									CapacityMonitoringApproach: pulumi.String("sampledMaxInLast24Hours"),
+/// 									TargetPercent:              pulumi.Int(100),
+/// 									WaitElbTargetGroupHealthy:  pulumi.String("enabled"),
+/// 								},
+/// 							},
+/// 							Name:               pulumi.String("ec2-scaling"),
+/// 							ExecutionBlockType: pulumi.String("EC2AutoScaling"),
+/// 						},
+/// 					},
+/// 					WorkflowTargetAction: pulumi.String("activate"),
+/// 					WorkflowTargetRegion: pulumi.String("us-west-2"),
+/// 				},
+/// 				&arcregionswitch.PlanWorkflowArgs{
+/// 					Steps: arcregionswitch.PlanWorkflowStepArray{
+/// 						&arcregionswitch.PlanWorkflowStepArgs{
+/// 							CustomActionLambdaConfigs: arcregionswitch.PlanWorkflowStepCustomActionLambdaConfigArray{
+/// 								&arcregionswitch.PlanWorkflowStepCustomActionLambdaConfigArgs{
+/// 									Lambdas: arcregionswitch.PlanWorkflowStepCustomActionLambdaConfigLambdaArray{
+/// 										&arcregionswitch.PlanWorkflowStepCustomActionLambdaConfigLambdaArgs{
+/// 											Arn:     pulumi.Any(exampleAwsLambdaFunction.Arn),
+/// 											Payload: pulumi.String(json0),
+/// 										},
+/// 									},
+/// 									RegionToRun:          pulumi.String("activeRegion"),
+/// 									RetryIntervalMinutes: pulumi.Float64(5),
+/// 									TimeoutMinutes:       pulumi.Int(30),
+/// 								},
+/// 							},
+/// 							Name:               pulumi.String("post-recovery-lambda"),
+/// 							ExecutionBlockType: pulumi.String("CustomActionLambda"),
+/// 						},
+/// 					},
+/// 					WorkflowTargetAction: pulumi.String("postRecovery"),
+/// 					WorkflowDescription:  pulumi.String("Restore cross-region read replicas after recovery"),
+/// 				},
+/// 			},
+/// 			Name:             pulumi.String("post-recovery-plan"),
+/// 			ExecutionRole:    pulumi.Any(exampleAwsIamRole.Arn),
+/// 			RecoveryApproach: pulumi.String("activePassive"),
+/// 			Regions: pulumi.StringArray{
+/// 				pulumi.String("us-east-1"),
+/// 				pulumi.String("us-west-2"),
+/// 			},
+/// 			PrimaryRegion:             pulumi.String("us-east-1"),
+/// 			ServiceQuotaChecksEnabled: pulumi.Bool(true),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// resource "aws_arcregionswitch_plan" "post_recovery" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   workflow {
+///     step {
+///       ec2_asg_capacity_increase_config {
+///         asg {
+///           arn = example.arn
+///         }
+///         capacity_monitoring_approach  = "sampledMaxInLast24Hours"
+///         target_percent                = 100
+///         wait_elb_target_group_healthy = "enabled"
+///       }
+///       name                 = "ec2-scaling"
+///       execution_block_type = "EC2AutoScaling"
+///     }
+///     workflow_target_action = "activate"
+///     workflow_target_region = "us-west-2"
+///   }
+///   workflow {
+///     step {
+///       custom_action_lambda_config {
+///         lambda {
+///           arn = exampleAwsLambdaFunction.arn
+///           payload = jsonencode({
+///             "action" = "post-recovery"
+///           })
+///         }
+///         region_to_run          = "activeRegion"
+///         retry_interval_minutes = 5
+///         timeout_minutes        = 30
+///       }
+///       name                 = "post-recovery-lambda"
+///       execution_block_type = "CustomActionLambda"
+///     }
+///     workflow_target_action = "postRecovery"
+///     workflow_description   = "Restore cross-region read replicas after recovery"
+///   }
+///   name                         = "post-recovery-plan"
+///   execution_role               = exampleAwsIamRole.arn
+///   recovery_approach            = "activePassive"
+///   regions                      = ["us-east-1", "us-west-2"]
+///   primary_region               = "us-east-1"
+///   service_quota_checks_enabled = true
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.arcregionswitch.Plan;
+/// import com.pulumi.aws.arcregionswitch.PlanArgs;
+/// import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowArgs;
+/// import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepArgs;
+/// import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs;
+/// import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArgs;
+/// import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepCustomActionLambdaConfigArgs;
+/// import com.pulumi.aws.arcregionswitch.inputs.PlanWorkflowStepCustomActionLambdaConfigLambdaArgs;
+/// import static com.pulumi.codegen.internal.Serialization.*;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var postRecovery = new Plan("postRecovery", PlanArgs.builder()
+///             .workflows(
+///                 PlanWorkflowArgs.builder()
+///                     .steps(PlanWorkflowStepArgs.builder()
+///                         .ec2AsgCapacityIncreaseConfigs(PlanWorkflowStepEc2AsgCapacityIncreaseConfigArgs.builder()
+///                             .asgs(PlanWorkflowStepEc2AsgCapacityIncreaseConfigAsgArgs.builder()
+///                                 .arn(example.get("arn"))
+///                                 .build())
+///                             .capacityMonitoringApproach("sampledMaxInLast24Hours")
+///                             .targetPercent(100)
+///                             .waitElbTargetGroupHealthy("enabled")
+///                             .build())
+///                         .name("ec2-scaling")
+///                         .executionBlockType("EC2AutoScaling")
+///                         .build())
+///                     .workflowTargetAction("activate")
+///                     .workflowTargetRegion("us-west-2")
+///                     .build(),
+///                 PlanWorkflowArgs.builder()
+///                     .steps(PlanWorkflowStepArgs.builder()
+///                         .customActionLambdaConfigs(PlanWorkflowStepCustomActionLambdaConfigArgs.builder()
+///                             .lambdas(PlanWorkflowStepCustomActionLambdaConfigLambdaArgs.builder()
+///                                 .arn(exampleAwsLambdaFunction.get("arn"))
+///                                 .payload(serializeJson(
+///                                     jsonObject(
+///                                         jsonProperty("action", "post-recovery")
+///                                     )))
+///                                 .build())
+///                             .regionToRun("activeRegion")
+///                             .retryIntervalMinutes(5.0)
+///                             .timeoutMinutes(30)
+///                             .build())
+///                         .name("post-recovery-lambda")
+///                         .executionBlockType("CustomActionLambda")
+///                         .build())
+///                     .workflowTargetAction("postRecovery")
+///                     .workflowDescription("Restore cross-region read replicas after recovery")
+///                     .build())
+///             .name("post-recovery-plan")
+///             .executionRole(exampleAwsIamRole.get("arn"))
+///             .recoveryApproach("activePassive")
+///             .regions(
+///                 "us-east-1",
+///                 "us-west-2")
+///             .primaryRegion("us-east-1")
+///             .serviceQuotaChecksEnabled(true)
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   postRecovery:
+///     type: aws:arcregionswitch:Plan
+///     name: post_recovery
+///     properties:
+///       workflows:
+///         - steps:
+///             - ec2AsgCapacityIncreaseConfigs:
+///                 - asgs:
+///                     - arn: ${example.arn}
+///                   capacityMonitoringApproach: sampledMaxInLast24Hours
+///                   targetPercent: 100
+///                   waitElbTargetGroupHealthy: enabled
+///               name: ec2-scaling
+///               executionBlockType: EC2AutoScaling
+///           workflowTargetAction: activate
+///           workflowTargetRegion: us-west-2
+///         - steps:
+///             - customActionLambdaConfigs:
+///                 - lambdas:
+///                     - arn: ${exampleAwsLambdaFunction.arn}
+///                       payload:
+///                         fn::toJSON:
+///                           action: post-recovery
+///                   regionToRun: activeRegion
+///                   retryIntervalMinutes: 5
+///                   timeoutMinutes: 30
+///               name: post-recovery-lambda
+///               executionBlockType: CustomActionLambda
+///           workflowTargetAction: postRecovery
+///           workflowDescription: Restore cross-region read replicas after recovery
+///       name: post-recovery-plan
+///       executionRole: ${exampleAwsIamRole.arn}
+///       recoveryApproach: activePassive
+///       regions:
+///         - us-east-1
+///         - us-west-2
+///       primaryRegion: us-east-1
+///       serviceQuotaChecksEnabled: true
+/// ```
+///
+///
 /// ## Import
 ///
 /// ### Identity Schema
@@ -1272,6 +1742,8 @@ class Plan extends pulumi.CustomResource {
   late final pulumi.Output<List<String>> regions;
   /// Configuration for automated execution reports. See `reportConfiguration` Block for details.
   late final pulumi.Output<List<PlanReportConfiguration>?> reportConfigurations;
+  /// Whether to enable service quota checks for the plan.
+  late final pulumi.Output<bool> serviceQuotaChecksEnabled;
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
@@ -1296,7 +1768,7 @@ class Plan extends pulumi.CustomResource {
           'aws:arcregionswitch/plan:Plan',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     associatedAlarms = registerOutput<List<PlanAssociatedAlarm>?>('associatedAlarms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanAssociatedAlarm>(guardedValue, (value) => PlanAssociatedAlarm.fromMap((value as Map).cast<String, dynamic>())); });
@@ -1309,6 +1781,7 @@ class Plan extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     reportConfigurations = registerOutput<List<PlanReportConfiguration>?>('reportConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanReportConfiguration>(guardedValue, (value) => PlanReportConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    serviceQuotaChecksEnabled = registerOutput<bool>('serviceQuotaChecksEnabled');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     timeouts = registerOutput<PlanTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
@@ -1351,6 +1824,7 @@ class Plan extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     reportConfigurations = registerOutput<List<PlanReportConfiguration>?>('reportConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanReportConfiguration>(guardedValue, (value) => PlanReportConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    serviceQuotaChecksEnabled = registerOutput<bool>('serviceQuotaChecksEnabled');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     timeouts = registerOutput<PlanTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
@@ -1378,6 +1852,7 @@ class Plan extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     reportConfigurations = registerOutput<List<PlanReportConfiguration>?>('reportConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanReportConfiguration>(guardedValue, (value) => PlanReportConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    serviceQuotaChecksEnabled = registerOutput<bool>('serviceQuotaChecksEnabled');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     timeouts = registerOutput<PlanTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlanTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });

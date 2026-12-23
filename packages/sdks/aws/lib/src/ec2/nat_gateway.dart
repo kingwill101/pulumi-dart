@@ -92,7 +92,7 @@ import 'nat_gateway_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -100,8 +100,11 @@ import 'nat_gateway_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_natgateway" "example" {
-///   depends_on    = [exampleAwsInternetGateway]
+/// resource "aws_ec2_nat_gateway" "example" {
+///   depends_on = [exampleAwsInternetGateway]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocation_id = exampleAwsEip.id
 ///   subnet_id     = exampleAwsSubnet.id
 ///   tags = {
@@ -132,8 +135,8 @@ import 'nat_gateway_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example = new NatGateway("example", NatGatewayArgs.builder()
-///             .allocationId(exampleAwsEip.id())
-///             .subnetId(exampleAwsSubnet.id())
+///             .allocationId(exampleAwsEip.get("id"))
+///             .subnetId(exampleAwsSubnet.get("id"))
 ///             .tags(Map.of("Name", "gw NAT"))
 ///             .build(), CustomResourceOptions.builder()
 ///                 .dependsOn(exampleAwsInternetGateway)
@@ -233,7 +236,7 @@ import 'nat_gateway_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -241,7 +244,10 @@ import 'nat_gateway_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_natgateway" "example" {
+/// resource "aws_ec2_nat_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocation_id                  = exampleAwsEip.id
 ///   subnet_id                      = exampleAwsSubnet.id
 ///   secondary_allocation_ids       = [secondary.id]
@@ -270,9 +276,9 @@ import 'nat_gateway_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example = new NatGateway("example", NatGatewayArgs.builder()
-///             .allocationId(exampleAwsEip.id())
-///             .subnetId(exampleAwsSubnet.id())
-///             .secondaryAllocationIds(secondary.id())
+///             .allocationId(exampleAwsEip.get("id"))
+///             .subnetId(exampleAwsSubnet.get("id"))
+///             .secondaryAllocationIds(secondary.get("id"))
 ///             .secondaryPrivateIpAddresses("10.0.1.5")
 ///             .build());
 ///
@@ -351,7 +357,7 @@ import 'nat_gateway_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -359,7 +365,10 @@ import 'nat_gateway_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_natgateway" "example" {
+/// resource "aws_ec2_nat_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   connectivity_type = "private"
 ///   subnet_id         = exampleAwsSubnet.id
 /// }
@@ -387,7 +396,7 @@ import 'nat_gateway_state.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new NatGateway("example", NatGatewayArgs.builder()
 ///             .connectivityType("private")
-///             .subnetId(exampleAwsSubnet.id())
+///             .subnetId(exampleAwsSubnet.get("id"))
 ///             .build());
 ///
 ///     }
@@ -465,7 +474,7 @@ import 'nat_gateway_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -473,7 +482,10 @@ import 'nat_gateway_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_natgateway" "example" {
+/// resource "aws_ec2_nat_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   connectivity_type                  = "private"
 ///   subnet_id                          = exampleAwsSubnet.id
 ///   secondary_private_ip_address_count = 7
@@ -502,7 +514,7 @@ import 'nat_gateway_state.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new NatGateway("example", NatGatewayArgs.builder()
 ///             .connectivityType("private")
-///             .subnetId(exampleAwsSubnet.id())
+///             .subnetId(exampleAwsSubnet.get("id"))
 ///             .secondaryPrivateIpAddressCount(7)
 ///             .build());
 ///
@@ -596,13 +608,13 @@ import 'nat_gateway_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = ec2.NewInternetGateway(ctx, "example", &ec2.InternetGatewayArgs{
-/// 			VpcId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId: example.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		_, err = ec2.NewNatGateway(ctx, "example", &ec2.NatGatewayArgs{
-/// 			VpcId:            example.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId:            example.ID(),
 /// 			AvailabilityMode: pulumi.String("regional"),
 /// 		})
 /// 		if err != nil {
@@ -613,7 +625,7 @@ import 'nat_gateway_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -621,16 +633,25 @@ import 'nat_gateway_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_getavailabilityzones" "available" {
+/// data "aws_availability_zones" "available" {
 /// }
 ///
 /// resource "aws_ec2_vpc" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block = "10.0.0.0/16"
 /// }
-/// resource "aws_ec2_internetgateway" "example" {
+/// resource "aws_ec2_internet_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id = aws_ec2_vpc.example.id
 /// }
-/// resource "aws_ec2_natgateway" "example" {
+/// resource "aws_ec2_nat_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id            = aws_ec2_vpc.example.id
 ///   availability_mode = "regional"
 /// }
@@ -847,7 +868,7 @@ import 'nat_gateway_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = ec2.NewInternetGateway(ctx, "example", &ec2.InternetGatewayArgs{
-/// 			VpcId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId: example.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -867,19 +888,19 @@ import 'nat_gateway_state.dart';
 /// 			AvailabilityZoneAddresses: ec2.NatGatewayAvailabilityZoneAddressArray{
 /// 				&ec2.NatGatewayAvailabilityZoneAddressArgs{
 /// 					AllocationIds: pulumi.StringArray{
-/// 						exampleEip[0].ID().ToIDOutput().ToStringOutput(),
+/// 						exampleEip[0].ID(),
 /// 					},
 /// 					AvailabilityZone: pulumi.String(available.Names[0]),
 /// 				},
 /// 				&ec2.NatGatewayAvailabilityZoneAddressArgs{
 /// 					AllocationIds: pulumi.StringArray{
-/// 						exampleEip[1].ID().ToIDOutput().ToStringOutput(),
-/// 						exampleEip[2].ID().ToIDOutput().ToStringOutput(),
+/// 						exampleEip[1].ID(),
+/// 						exampleEip[2].ID(),
 /// 					},
 /// 					AvailabilityZone: pulumi.String(available.Names[1]),
 /// 				},
 /// 			},
-/// 			VpcId:            example.ID().ToIDOutput().ToStringOutput(),
+/// 			VpcId:            example.ID(),
 /// 			AvailabilityMode: pulumi.String("regional"),
 /// 		})
 /// 		if err != nil {
@@ -890,7 +911,7 @@ import 'nat_gateway_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -898,27 +919,42 @@ import 'nat_gateway_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_getavailabilityzones" "available" {
+/// data "aws_availability_zones" "available" {
 /// }
 ///
 /// resource "aws_ec2_vpc" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cidr_block = "10.0.0.0/16"
 /// }
-/// resource "aws_ec2_internetgateway" "example" {
+/// resource "aws_ec2_internet_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   vpc_id = aws_ec2_vpc.example.id
 /// }
 /// resource "aws_ec2_eip" "example" {
-///   count  = 3
+///   count = 3
+///   pulumi {
+///     name ="example-${count.index}"
+///   }
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   domain = "vpc"
 /// }
-/// resource "aws_ec2_natgateway" "example" {
+/// resource "aws_ec2_nat_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   availability_zone_addresses {
 ///     allocation_ids    = [aws_ec2_eip.example[0].id]
-///     availability_zone = data.aws_getavailabilityzones.available.names[0]
+///     availability_zone = data.aws_availability_zones.available.names[0]
 ///   }
 ///   availability_zone_addresses {
 ///     allocation_ids    = [aws_ec2_eip.example[1].id, aws_ec2_eip.example[2].id]
-///     availability_zone = data.aws_getavailabilityzones.available.names[1]
+///     availability_zone = data.aws_availability_zones.available.names[1]
 ///   }
 ///   vpc_id            = aws_ec2_vpc.example.id
 ///   availability_mode = "regional"
@@ -976,13 +1012,13 @@ import 'nat_gateway_state.dart';
 ///         var exampleNatGateway = new NatGateway("exampleNatGateway", NatGatewayArgs.builder()
 ///             .availabilityZoneAddresses(
 ///                 NatGatewayAvailabilityZoneAddressArgs.builder()
-///                     .allocationIds(exampleEip[0].id())
+///                     .allocationIds(exampleEip.get(0).id())
 ///                     .availabilityZone(available.names()[0])
 ///                     .build(),
 ///                 NatGatewayAvailabilityZoneAddressArgs.builder()
 ///                     .allocationIds(
-///                         exampleEip[1].id(),
-///                         exampleEip[2].id())
+///                         exampleEip.get(1).id(),
+///                         exampleEip.get(2).id())
 ///                     .availabilityZone(available.names()[1])
 ///                     .build())
 ///             .vpcId(example.id())
@@ -1051,15 +1087,15 @@ import 'nat_gateway_state.dart';
 /// $ pulumi import aws:ec2/natGateway:NatGateway private_gw nat-05dba92075d71c408
 /// ```
 class NatGateway extends pulumi.CustomResource {
-  /// The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+  /// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
   late final pulumi.Output<String?> allocationId;
   /// Association ID of the Elastic IP address.
   late final pulumi.Output<String> associationId;
-  /// (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+  /// (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
   late final pulumi.Output<String> autoProvisionZones;
-  /// (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+  /// (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
   late final pulumi.Output<String> autoScalingIps;
-  /// Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+  /// Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
   late final pulumi.Output<String> availabilityMode;
   /// Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway. When not specified, the regional NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface (auto mode). When specified, auto-expansion is disabled (manual mode). See `availabilityZoneAddress` below for details.
   late final pulumi.Output<List<NatGatewayAvailabilityZoneAddress>?> availabilityZoneAddresses;
@@ -1067,7 +1103,7 @@ class NatGateway extends pulumi.CustomResource {
   late final pulumi.Output<String?> connectivityType;
   /// ID of the network interface.
   late final pulumi.Output<String> networkInterfaceId;
-  /// The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+  /// Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
   late final pulumi.Output<String> privateIp;
   /// Public IP address.
   late final pulumi.Output<String> publicIp;
@@ -1075,20 +1111,21 @@ class NatGateway extends pulumi.CustomResource {
   late final pulumi.Output<String> region;
   /// (regional NAT gateways only) Repeatable blocks for information about the IP addresses and network interface associated with the regional NAT gateway.
   late final pulumi.Output<List<NatGatewayRegionalNatGatewayAddress>> regionalNatGatewayAddresses;
+  /// (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
   late final pulumi.Output<String> regionalNatGatewayAutoMode;
   /// (regional NAT gateways only) ID of the automatically created route table.
   late final pulumi.Output<String> routeTableId;
-  /// A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+  /// List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
   late final pulumi.Output<List<String>> secondaryAllocationIds;
-  /// The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+  /// Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
   late final pulumi.Output<int> secondaryPrivateIpAddressCount;
-  /// A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+  /// List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
   late final pulumi.Output<List<String>> secondaryPrivateIpAddresses;
-  /// The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
+  /// Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
   late final pulumi.Output<String?> subnetId;
-  /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   /// VPC ID where this NAT Gateway will be created. Required when `availabilityMode` is set to `regional`.
   late final pulumi.Output<String> vpcId;
@@ -1105,7 +1142,7 @@ class NatGateway extends pulumi.CustomResource {
           'aws:ec2/natGateway:NatGateway',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     allocationId = registerOutput<String?>('allocationId');
     associationId = registerOutput<String>('associationId');

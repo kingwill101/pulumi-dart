@@ -81,7 +81,7 @@ import 'notification_configuration_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -89,7 +89,10 @@ import 'notification_configuration_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_notifications_notificationconfiguration" "example" {
+/// resource "aws_notifications_notification_configuration" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name        = "example"
 ///   description = "Example notification configuration"
 ///   tags = {
@@ -223,7 +226,7 @@ import 'notification_configuration_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -231,7 +234,10 @@ import 'notification_configuration_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_notifications_notificationconfiguration" "example" {
+/// resource "aws_notifications_notification_configuration" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name                 = "example-aggregation"
 ///   description          = "Example notification configuration with aggregation"
 ///   aggregation_duration = "SHORT"
@@ -297,26 +303,19 @@ import 'notification_configuration_state.dart';
 /// $ pulumi import aws:notifications/notificationConfiguration:NotificationConfiguration example arn:aws:notifications::123456789012:configuration/abcdef1234567890abcdef1234567890
 /// ```
 class NotificationConfiguration extends pulumi.CustomResource {
-  /// Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (
-  /// aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate
-  /// notifications). Default: `NONE`.
+  /// Aggregation preference of the NotificationConfiguration. Valid values: `LONG` (aggregate notifications for 12 hours), `SHORT` (aggregate notifications for 5 minutes), `NONE` (don't aggregate notifications). Default: `NONE`.
   late final pulumi.Output<String> aggregationDuration;
   /// ARN of the NotificationConfiguration.
   late final pulumi.Output<String> arn;
-  /// Description of the NotificationConfiguration. Length constraints: Minimum length of 0,
-  /// maximum length of 256.
+  /// Description of the NotificationConfiguration. Length constraints: Minimum length of 0, maximum length of 256.
   late final pulumi.Output<String> description;
-  /// Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length
-  /// constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\-]+`.
+  /// Name of the NotificationConfiguration. Supports RFC 3986's unreserved characters. Length constraints: Minimum length of 1, maximum length of 64. Pattern: `[A-Za-z0-9_\-]+`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
-  /// Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If
-  /// configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those
-  /// defined at the provider-level.
+  /// Map of tags to assign to the resource. A tag is a string-to-string map of key-value pairs. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags`
-  /// configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [NotificationConfiguration].
@@ -331,7 +330,7 @@ class NotificationConfiguration extends pulumi.CustomResource {
           'aws:notifications/notificationConfiguration:NotificationConfiguration',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     aggregationDuration = registerOutput<String>('aggregationDuration');
     arn = registerOutput<String>('arn');

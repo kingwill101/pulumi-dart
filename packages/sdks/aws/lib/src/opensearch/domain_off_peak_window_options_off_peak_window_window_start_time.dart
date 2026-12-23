@@ -3,14 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime {
-  /// Starting hour of the 10-hour window for updates
+  /// Starting hour of the 10-hour window for updates.
   final pulumi.Input<int?>? hours;
-  /// Starting minute of the 10-hour window for updates
+  /// Starting minute of the 10-hour window for updates.
   final pulumi.Input<int?>? minutes;
 
   /// Creates a new [DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime].
-  /// [hours] Starting hour of the 10-hour window for updates
-  /// [minutes] Starting minute of the 10-hour window for updates
+  /// [hours] Starting hour of the 10-hour window for updates.
+  /// [minutes] Starting minute of the 10-hour window for updates.
   const DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime({
     this.hours,
     this.minutes,

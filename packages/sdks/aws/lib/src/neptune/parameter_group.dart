@@ -85,7 +85,7 @@ import 'parameter_group_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -93,8 +93,11 @@ import 'parameter_group_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_neptune_parametergroup" "example" {
-///   parameters {
+/// resource "aws_neptune_parameter_group" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   parameter {
 ///     name  = "neptune_query_timeout"
 ///     value = "25"
 ///   }
@@ -159,21 +162,21 @@ import 'parameter_group_state.dart';
 class ParameterGroup extends pulumi.CustomResource {
   /// Neptune parameter group ARN.
   late final pulumi.Output<String> arn;
-  /// The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+  /// Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
   late final pulumi.Output<String?> description;
-  /// The family of the Neptune parameter group.
+  /// Family of the Neptune parameter group.
   late final pulumi.Output<String> family;
-  /// The name of the Neptune parameter.
+  /// Name of the Neptune parameter group.
   late final pulumi.Output<String> name;
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
-  /// A list of Neptune parameters to apply.
+  /// List of Neptune parameters to apply.
   late final pulumi.Output<List<ParameterGroupParameter>?> parameters;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [ParameterGroup].
@@ -188,7 +191,7 @@ class ParameterGroup extends pulumi.CustomResource {
           'aws:neptune/parameterGroup:ParameterGroup',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');

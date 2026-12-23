@@ -4,11 +4,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'logging_configuration_logging_configuration_log_destination_config.dart';
 
 class LoggingConfigurationLoggingConfiguration {
-  /// Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+  /// Set of configuration blocks describing the logging details for a firewall. See `logDestinationConfig` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
   final pulumi.Input<List<LoggingConfigurationLoggingConfigurationLogDestinationConfig>> logDestinationConfigs;
 
   /// Creates a new [LoggingConfigurationLoggingConfiguration].
-  /// [logDestinationConfigs] Set of configuration blocks describing the logging details for a firewall. See Log Destination Config below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
+  /// [logDestinationConfigs] Set of configuration blocks describing the logging details for a firewall. See `logDestinationConfig` Block below for details. At most, only Three blocks can be specified; one for `FLOW` logs and one for `ALERT` logs and one for `TLS` logs.
   const LoggingConfigurationLoggingConfiguration({
     required this.logDestinationConfigs,
   });

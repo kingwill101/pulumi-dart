@@ -9,10 +9,6 @@ import 'get_nat_gateway_filter.dart';
 /// {@macro pulumi_ec2_get_nat_gateway_get_nat_gateway_args_doc}
 class GetNatGatewayArgs {
   /// Custom filter block as described below.
-  ///
-  /// The arguments of this data source act as filters for querying the available
-  /// NAT Gateways in the current Region. The given filters must match exactly one
-  /// NAT Gateway whose data will be exported as attributes.
   final pulumi.Input<List<GetNatGatewayFilter>?>? filters;
   /// ID of the specific NAT Gateway to retrieve.
   final pulumi.Input<String?>? id;
@@ -22,8 +18,7 @@ class GetNatGatewayArgs {
   final pulumi.Input<String?>? state;
   /// ID of subnet that the NAT Gateway resides in.
   final pulumi.Input<String?>? subnetId;
-  /// Map of tags, each pair of which must exactly match
-  /// a pair on the desired NAT Gateway.
+  /// Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
   final pulumi.Input<Map<String, String>?>? tags;
   /// ID of the VPC that the NAT Gateway resides in.
   final pulumi.Input<String?>? vpcId;
@@ -34,7 +29,7 @@ class GetNatGatewayArgs {
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [state] State of the NAT Gateway (pending | failed | available | deleting | deleted ).
   /// [subnetId] ID of subnet that the NAT Gateway resides in.
-  /// [tags] Map of tags, each pair of which must exactly match
+  /// [tags] Map of tags, each pair of which must exactly match a pair on the desired NAT Gateway.
   /// [vpcId] ID of the VPC that the NAT Gateway resides in.
   const GetNatGatewayArgs({
     this.filters,

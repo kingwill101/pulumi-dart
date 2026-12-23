@@ -3,39 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class NetworkAclEgress {
-  /// The action to take.
+  /// Action to take.
   final pulumi.Input<String> action;
-  /// The CIDR block to match. This must be a
-  /// valid network mask.
+  /// CIDR block to match. This must be a valid network mask.
   final pulumi.Input<String?>? cidrBlock;
-  /// The from port to match.
+  /// From port to match.
   final pulumi.Input<int> fromPort;
-  /// The ICMP type code to be used. Default 0.
+  /// ICMP type code to be used. Default 0.
+  final pulumi.Input<int?>? icmpCode;
+  /// ICMP type to be used. Default 0.
+  final pulumi.Input<int?>? icmpType;
+  /// IPv6 CIDR block.
+  final pulumi.Input<String?>? ipv6CidrBlock;
+  /// Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
+  final pulumi.Input<String> protocol;
+  /// Rule number. Used for ordering.
+  final pulumi.Input<int> ruleNo;
+  /// To port to match.
   ///
   /// &gt; Note: For more information on ICMP types and codes, see here: https://www.iana.org/assignments/icmp-parameters/icmp-parameters.xhtml
-  final pulumi.Input<int?>? icmpCode;
-  /// The ICMP type to be used. Default 0.
-  final pulumi.Input<int?>? icmpType;
-  /// The IPv6 CIDR block.
-  final pulumi.Input<String?>? ipv6CidrBlock;
-  /// The protocol to match. If using the -1 'all'
-  /// protocol, you must specify a from and to port of 0.
-  final pulumi.Input<String> protocol;
-  /// The rule number. Used for ordering.
-  final pulumi.Input<int> ruleNo;
-  /// The to port to match.
   final pulumi.Input<int> toPort;
 
   /// Creates a new [NetworkAclEgress].
-  /// [action] The action to take.
-  /// [cidrBlock] The CIDR block to match. This must be a
-  /// [fromPort] The from port to match.
-  /// [icmpCode] The ICMP type code to be used. Default 0.
-  /// [icmpType] The ICMP type to be used. Default 0.
-  /// [ipv6CidrBlock] The IPv6 CIDR block.
-  /// [protocol] The protocol to match. If using the -1 'all'
-  /// [ruleNo] The rule number. Used for ordering.
-  /// [toPort] The to port to match.
+  /// [action] Action to take.
+  /// [cidrBlock] CIDR block to match. This must be a valid network mask.
+  /// [fromPort] From port to match.
+  /// [icmpCode] ICMP type code to be used. Default 0.
+  /// [icmpType] ICMP type to be used. Default 0.
+  /// [ipv6CidrBlock] IPv6 CIDR block.
+  /// [protocol] Protocol to match. If using the -1 'all' protocol, you must specify a from and to port of 0.
+  /// [ruleNo] Rule number. Used for ordering.
+  /// [toPort] To port to match.
   const NetworkAclEgress({
     required this.action,
     this.cidrBlock,

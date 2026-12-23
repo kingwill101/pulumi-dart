@@ -9,11 +9,11 @@ import 'telemetry_pipeline_timeouts.dart';
 /// {@endtemplate}
 /// {@macro pulumi_observabilityadmin_telemetry_pipeline_telemetry_pipeline_args_doc}
 class TelemetryPipelineArgs {
-  /// Configuration block for the telemetry pipeline. See `configuration` below.
-  ///
-  /// The following arguments are optional:
+  /// Configuration block for the telemetry pipeline. See `configuration` Block below.
   final pulumi.Input<TelemetryPipelineConfiguration> configuration;
   /// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+  ///
+  /// The following arguments are optional:
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -22,7 +22,7 @@ class TelemetryPipelineArgs {
   final pulumi.Input<TelemetryPipelineTimeouts?>? timeouts;
 
   /// Creates a new [TelemetryPipelineArgs].
-  /// [configuration] Configuration block for the telemetry pipeline. See `configuration` below.
+  /// [configuration] Configuration block for the telemetry pipeline. See `configuration` Block below.
   /// [name] Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.

@@ -5,12 +5,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DomainAutoTuneOptionsMaintenanceScheduleDuration {
   /// Unit of time specifying the duration of an Auto-Tune maintenance window. Valid values: `HOURS`.
   final pulumi.Input<String> unit;
-  /// An integer specifying the value of the duration of an Auto-Tune maintenance window.
+  /// Integer specifying the value of the duration of an Auto-Tune maintenance window.
   final pulumi.Input<int> value;
 
   /// Creates a new [DomainAutoTuneOptionsMaintenanceScheduleDuration].
   /// [unit] Unit of time specifying the duration of an Auto-Tune maintenance window. Valid values: `HOURS`.
-  /// [value] An integer specifying the value of the duration of an Auto-Tune maintenance window.
+  /// [value] Integer specifying the value of the duration of an Auto-Tune maintenance window.
   const DomainAutoTuneOptionsMaintenanceScheduleDuration({
     required this.unit,
     required this.value,

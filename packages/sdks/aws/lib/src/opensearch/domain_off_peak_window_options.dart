@@ -6,11 +6,12 @@ import 'domain_off_peak_window_options_off_peak_window.dart';
 class DomainOffPeakWindowOptions {
   /// Enabled disabled toggle for off-peak update window.
   final pulumi.Input<bool?>? enabled;
+  /// Configuration block for the off-peak window. Detailed below.
   final pulumi.Input<DomainOffPeakWindowOptionsOffPeakWindow?>? offPeakWindow;
 
   /// Creates a new [DomainOffPeakWindowOptions].
   /// [enabled] Enabled disabled toggle for off-peak update window.
-  /// [offPeakWindow] Optional.
+  /// [offPeakWindow] Configuration block for the off-peak window. Detailed below.
   const DomainOffPeakWindowOptions({
     this.enabled,
     this.offPeakWindow,

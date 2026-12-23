@@ -8,17 +8,17 @@ import 'xss_match_set_xss_match_tuple.dart';
 /// {@endtemplate}
 /// {@macro pulumi_wafregional_xss_match_set_xss_match_set_args_doc}
 class XssMatchSetArgs {
-  /// The name of the set
+  /// Name of the set.
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// The parts of web requests that you want to inspect for cross-site scripting attacks.
+  /// Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
   final pulumi.Input<List<XssMatchSetXssMatchTuple>?>? xssMatchTuples;
 
   /// Creates a new [XssMatchSetArgs].
-  /// [name] The name of the set
+  /// [name] Name of the set.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [xssMatchTuples] The parts of web requests that you want to inspect for cross-site scripting attacks.
+  /// [xssMatchTuples] Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
   const XssMatchSetArgs({
     this.name,
     this.region,

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'get_function_accelerator_config.dart';
 import 'get_function_capacity_provider_config.dart';
 import 'get_function_dead_letter_config.dart';
 import 'get_function_durable_config.dart';
@@ -14,6 +15,8 @@ import 'get_function_vpc_config.dart';
 
 /// Result data returned by getFunction.
 class GetFunctionResult {
+  /// Accelerator (GPU) resource requirements for the Lambda function. See `acceleratorConfig` below.
+  final List<GetFunctionAcceleratorConfig>? acceleratorConfigs;
   /// Instruction set architecture for the Lambda function.
   final List<String>? architectures;
   /// ARN of the Amazon EFS Access Point that provides access to the file system.
@@ -45,7 +48,7 @@ class GetFunctionResult {
   final String? imageUri;
   /// ARN to be used for invoking Lambda Function from API Gateway. **Note:** Starting with `v4.51.0` of the provider, this will not include the qualifier.
   final String? invokeArn;
-  /// ARN for the KMS encryption key.
+  /// ARN of the KMS key used to encrypt the durable function's execution state.
   final String? kmsKeyArn;
   /// Date this resource was last modified.
   final String? lastModified;
@@ -93,6 +96,7 @@ class GetFunctionResult {
   final GetFunctionVpcConfig? vpcConfig;
 
   /// Creates a new [GetFunctionResult].
+  /// [acceleratorConfigs] Accelerator (GPU) resource requirements for the Lambda function. See `acceleratorConfig` below.
   /// [architectures] Instruction set architecture for the Lambda function.
   /// [arn] ARN of the Amazon EFS Access Point that provides access to the file system.
   /// [capacityProviderConfigs] Configuration for Lambda function's capacity provider. See `capacityProviderConfig` below.
@@ -109,7 +113,7 @@ class GetFunctionResult {
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [imageUri] URI of the container image.
   /// [invokeArn] ARN to be used for invoking Lambda Function from API Gateway. **Note:** Starting with `v4.51.0` of the provider, this will not include the qualifier.
-  /// [kmsKeyArn] ARN for the KMS encryption key.
+  /// [kmsKeyArn] ARN of the KMS key used to encrypt the durable function's execution state.
   /// [lastModified] Date this resource was last modified.
   /// [layers] List of Lambda Layer ARNs attached to your Lambda Function.
   /// [loggingConfigs] Advanced logging settings. See `loggingConfig` below.
@@ -134,6 +138,7 @@ class GetFunctionResult {
   /// [version] Version of the Lambda function returned. If `qualifier` is not set, this will resolve to the most recent published version. If no published version of the function exists, `version` will resolve to `$LATEST`.
   /// [vpcConfig] VPC configuration associated with your Lambda function. See `vpcConfig` below.
   const GetFunctionResult({
+    this.acceleratorConfigs,
     this.architectures,
     this.arn,
     this.capacityProviderConfigs,
@@ -178,6 +183,7 @@ class GetFunctionResult {
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
+      'acceleratorConfigs': ?(() { final guardedValue = acceleratorConfigs; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetFunctionAcceleratorConfig, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
       'architectures': ?architectures,
       'arn': ?arn,
       'capacityProviderConfigs': ?(() { final guardedValue = capacityProviderConfigs; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetFunctionCapacityProviderConfig, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
@@ -223,6 +229,7 @@ class GetFunctionResult {
 
   factory GetFunctionResult.fromMap(Map<String, dynamic> map) {
     return GetFunctionResult(
+      acceleratorConfigs: (() { final guardedValue = map['acceleratorConfigs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetFunctionAcceleratorConfig>(guardedValue, (value) => GetFunctionAcceleratorConfig.fromMap((value as Map).cast<String, dynamic>())); })(),
       architectures: (() { final guardedValue = map['architectures']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
       arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
       capacityProviderConfigs: (() { final guardedValue = map['capacityProviderConfigs']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetFunctionCapacityProviderConfig>(guardedValue, (value) => GetFunctionCapacityProviderConfig.fromMap((value as Map).cast<String, dynamic>())); })(),

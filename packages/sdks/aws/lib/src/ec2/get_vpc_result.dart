@@ -4,6 +4,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_vpc_cidr_block_association.dart';
 import 'get_vpc_filter.dart';
 import 'get_vpc_ipv6_cidr_block_association.dart';
+import 'get_vpc_network_firewall_association.dart';
 
 /// Result data returned by getVpc.
 class GetVpcResult {
@@ -33,6 +34,8 @@ class GetVpcResult {
   final List<GetVpcIpv6CidrBlockAssociation>? ipv6CidrBlockAssociations;
   /// ID of the main route table associated with this VPC.
   final String? mainRouteTableId;
+  /// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one.
+  final List<GetVpcNetworkFirewallAssociation>? networkFirewallAssociations;
   /// ID of the AWS account that owns the VPC.
   final String? ownerId;
   final String? region;
@@ -56,6 +59,7 @@ class GetVpcResult {
   /// [ipv6CidrBlock] IPv6 CIDR block for the association.
   /// [ipv6CidrBlockAssociations] Information about the IPv6 CIDR blocks associated with the VPC. See `ipv6CidrBlockAssociations` Block below.
   /// [mainRouteTableId] ID of the main route table associated with this VPC.
+  /// [networkFirewallAssociations] Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one.
   /// [ownerId] ID of the AWS account that owns the VPC.
   /// [region] Optional.
   /// [state] State of the association.
@@ -76,6 +80,7 @@ class GetVpcResult {
     this.ipv6CidrBlock,
     this.ipv6CidrBlockAssociations,
     this.mainRouteTableId,
+    this.networkFirewallAssociations,
     this.ownerId,
     this.region,
     this.state,
@@ -99,6 +104,7 @@ class GetVpcResult {
       'ipv6CidrBlock': ?ipv6CidrBlock,
       'ipv6CidrBlockAssociations': ?(() { final guardedValue = ipv6CidrBlockAssociations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetVpcIpv6CidrBlockAssociation, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
       'mainRouteTableId': ?mainRouteTableId,
+      'networkFirewallAssociations': ?(() { final guardedValue = networkFirewallAssociations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetVpcNetworkFirewallAssociation, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
       'ownerId': ?ownerId,
       'region': ?region,
       'state': ?state,
@@ -123,6 +129,7 @@ class GetVpcResult {
       ipv6CidrBlock: (() { final guardedValue = map['ipv6CidrBlock']; if (guardedValue == null) return null; return guardedValue as String; })(),
       ipv6CidrBlockAssociations: (() { final guardedValue = map['ipv6CidrBlockAssociations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetVpcIpv6CidrBlockAssociation>(guardedValue, (value) => GetVpcIpv6CidrBlockAssociation.fromMap((value as Map).cast<String, dynamic>())); })(),
       mainRouteTableId: (() { final guardedValue = map['mainRouteTableId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      networkFirewallAssociations: (() { final guardedValue = map['networkFirewallAssociations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetVpcNetworkFirewallAssociation>(guardedValue, (value) => GetVpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); })(),
       ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
       state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),

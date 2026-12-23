@@ -4,14 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'scope_target_target_identifier.dart';
 
 class ScopeTarget {
-  /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+  /// AWS Region for the scope.
   final pulumi.Input<String> region;
-  /// A target identifier is a pair of identifying information for a scope.
+  /// Pair of identifying information for a scope.
   final pulumi.Input<ScopeTargetTargetIdentifier> targetIdentifier;
 
   /// Creates a new [ScopeTarget].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [targetIdentifier] A target identifier is a pair of identifying information for a scope.
+  /// [region] AWS Region for the scope.
+  /// [targetIdentifier] Pair of identifying information for a scope.
   const ScopeTarget({
     required this.region,
     required this.targetIdentifier,

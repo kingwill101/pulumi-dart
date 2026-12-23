@@ -3,19 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class ApplicationIamIdentityCenterOptions {
-  /// Specifies whether IAM Identity Center is enabled or disabled.
+  /// Whether IAM Identity Center is enabled or disabled.
   final pulumi.Input<bool?>? enabled;
   final pulumi.Input<String?>? iamIdentityCenterApplicationArn;
   /// ARN of the IAM Identity Center instance. Must be between 20 and 2048 characters.
   final pulumi.Input<String?>? iamIdentityCenterInstanceArn;
-  /// The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+  /// ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
   final pulumi.Input<String?>? iamRoleForIdentityCenterApplicationArn;
 
   /// Creates a new [ApplicationIamIdentityCenterOptions].
-  /// [enabled] Specifies whether IAM Identity Center is enabled or disabled.
+  /// [enabled] Whether IAM Identity Center is enabled or disabled.
   /// [iamIdentityCenterApplicationArn] Optional.
   /// [iamIdentityCenterInstanceArn] ARN of the IAM Identity Center instance. Must be between 20 and 2048 characters.
-  /// [iamRoleForIdentityCenterApplicationArn] The ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
+  /// [iamRoleForIdentityCenterApplicationArn] ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
   const ApplicationIamIdentityCenterOptions({
     this.enabled,
     this.iamIdentityCenterApplicationArn,

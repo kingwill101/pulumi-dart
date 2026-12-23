@@ -3,14 +3,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition {
-  /// Must be `routing-policy-label`.
   final pulumi.Input<String> type;
-  /// Routing policy label to match.
   final pulumi.Input<String> value;
 
   /// Creates a new [GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition].
-  /// [type] Must be `routing-policy-label`.
-  /// [value] Routing policy label to match.
+  /// [type] Required.
+  /// [value] Required.
   const GetCoreNetworkPolicyDocumentAttachmentRoutingPolicyRuleCondition({
     required this.type,
     required this.value,

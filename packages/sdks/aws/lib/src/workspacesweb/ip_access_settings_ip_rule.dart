@@ -3,14 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class IpAccessSettingsIpRule {
-  /// The description of the IP access settings.
+  /// Description of the IP rule.
   final pulumi.Input<String?>? description;
-  /// The IP range of the IP rule.
+  /// IP range of the IP rule.
   final pulumi.Input<String> ipRange;
 
   /// Creates a new [IpAccessSettingsIpRule].
-  /// [description] The description of the IP access settings.
-  /// [ipRange] The IP range of the IP rule.
+  /// [description] Description of the IP rule.
+  /// [ipRange] IP range of the IP rule.
   const IpAccessSettingsIpRule({
     this.description,
     required this.ipRange,

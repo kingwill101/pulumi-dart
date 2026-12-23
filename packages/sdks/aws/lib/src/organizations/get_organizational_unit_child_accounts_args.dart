@@ -7,11 +7,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_organizations_get_organizational_unit_child_accounts_get_organizational_unit_child_accounts_args_doc}
 class GetOrganizationalUnitChildAccountsArgs {
-  /// The parent ID of the accounts.
+  /// Parent ID of the accounts.
   final pulumi.Input<String> parentId;
 
   /// Creates a new [GetOrganizationalUnitChildAccountsArgs].
-  /// [parentId] The parent ID of the accounts.
+  /// [parentId] Parent ID of the accounts.
   const GetOrganizationalUnitChildAccountsArgs({
     required this.parentId,
   });

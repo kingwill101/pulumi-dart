@@ -7,7 +7,6 @@ import 'get_vpc_dhcp_options_filter.dart';
 class GetVpcDhcpOptionsResult {
   /// ARN of the DHCP Options Set.
   final String? arn;
-  /// EC2 DHCP Options ID
   final String? dhcpOptionsId;
   /// Suffix domain name to used when resolving non Fully Qualified Domain NamesE.g., the `search` value in the `/etc/resolv.conf` file.
   final String? domainName;
@@ -32,7 +31,7 @@ class GetVpcDhcpOptionsResult {
 
   /// Creates a new [GetVpcDhcpOptionsResult].
   /// [arn] ARN of the DHCP Options Set.
-  /// [dhcpOptionsId] EC2 DHCP Options ID
+  /// [dhcpOptionsId] Optional.
   /// [domainName] Suffix domain name to used when resolving non Fully Qualified Domain NamesE.g., the `search` value in the `/etc/resolv.conf` file.
   /// [domainNameServers] List of name servers.
   /// [filters] Optional.

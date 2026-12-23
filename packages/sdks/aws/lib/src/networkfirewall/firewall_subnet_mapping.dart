@@ -3,14 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class FirewallSubnetMapping {
-  /// The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+  /// Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
   final pulumi.Input<String?>? ipAddressType;
-  /// The unique identifier for the subnet.
+  /// Unique identifier for the subnet.
   final pulumi.Input<String> subnetId;
 
   /// Creates a new [FirewallSubnetMapping].
-  /// [ipAddressType] The subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
-  /// [subnetId] The unique identifier for the subnet.
+  /// [ipAddressType] Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
+  /// [subnetId] Unique identifier for the subnet.
   const FirewallSubnetMapping({
     this.ipAddressType,
     required this.subnetId,
