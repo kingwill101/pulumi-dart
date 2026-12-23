@@ -95,10 +95,14 @@ jobs:
 
       - name: Regenerate provider SDK packages
         if: steps.provider-scope.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: dart run repodoc packages:generate ${{ steps.provider-scope.outputs.arguments }}
 
       - name: Verify provider packages are up to date
         if: steps.provider-scope.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: dart run repodoc packages:verify-generated
 
       - name: Install Dart SDK package dependencies
@@ -216,9 +220,13 @@ jobs:
         run: echo "name=${HEAD_BRANCH#automation/provider-}" >> "${GITHUB_OUTPUT}"
 
       - name: Verify upstream schema is current
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: dart run repodoc schema:check --provider "${{ steps.provider.outputs.name }}" --fail-on-drift
 
       - name: Regenerate provider SDK package
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: dart run repodoc packages:generate --provider "${{ steps.provider.outputs.name }}"
 
       - name: Verify generated provider is committed
