@@ -12,16 +12,16 @@ class PrivateEndpointConnectionArgs {
   final pulumi.Input<String?>? privateEndpointConnectionName;
   /// Approval state of the private link connection.
   final pulumi.Input<PrivateLinkServiceConnectionState?>? privateLinkServiceConnectionState;
-  /// Name of the resource group that contains the key vault.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
-  /// The name of the key vault.
+  /// The name of the vault.
   final pulumi.Input<String> vaultName;
 
   /// Creates a new [PrivateEndpointConnectionArgs].
   /// [privateEndpointConnectionName] Name of the private endpoint connection associated with the key vault.
   /// [privateLinkServiceConnectionState] Approval state of the private link connection.
-  /// [resourceGroupName] Name of the resource group that contains the key vault.
-  /// [vaultName] The name of the key vault.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
+  /// [vaultName] The name of the vault.
   const PrivateEndpointConnectionArgs({
     this.privateEndpointConnectionName,
     this.privateLinkServiceConnectionState,

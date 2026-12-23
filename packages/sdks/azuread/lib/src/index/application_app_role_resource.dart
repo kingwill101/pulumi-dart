@@ -103,7 +103,7 @@ import 'application_app_role_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationAppRole(ctx, "example_administer", &azuread.ApplicationAppRoleArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			RoleId:        exampleAdministrator.Id,
 /// 			AllowedMemberTypes: pulumi.StringArray{
 /// 				pulumi.String("User"),
@@ -275,7 +275,7 @@ import 'application_app_role_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationAppRole(ctx, "example_administer", &azuread.ApplicationAppRoleArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -391,7 +391,7 @@ class ApplicationAppRoleResource extends pulumi.CustomResource {
           'azuread:index/applicationAppRole:ApplicationAppRole',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     allowedMemberTypes = registerOutput<List<String>>('allowedMemberTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     applicationId = registerOutput<String>('applicationId');

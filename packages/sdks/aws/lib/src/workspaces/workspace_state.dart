@@ -5,47 +5,47 @@ import 'workspace_workspace_properties.dart';
 
 /// Input properties used for looking up and filtering Workspace resources.
 class WorkspaceState {
-  /// The ID of the bundle for the WorkSpace.
+  /// ID of the bundle for the WorkSpace.
   final pulumi.Input<String?>? bundleId;
-  /// The name of the WorkSpace, as seen by the operating system.
+  /// Name of the WorkSpace, as seen by the operating system.
   final pulumi.Input<String?>? computerName;
-  /// The ID of the directory for the WorkSpace.
+  /// ID of the directory for the WorkSpace.
   final pulumi.Input<String?>? directoryId;
-  /// The IP address of the WorkSpace.
+  /// IP address of the WorkSpace.
   final pulumi.Input<String?>? ipAddress;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// Indicates whether the data stored on the root volume is encrypted.
+  /// Whether the data stored on the root volume is encrypted.
   final pulumi.Input<bool?>? rootVolumeEncryptionEnabled;
-  /// The operational state of the WorkSpace.
+  /// Operational state of the WorkSpace.
   final pulumi.Input<String?>? state;
-  /// The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
-  /// The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+  /// User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
   final pulumi.Input<String?>? userName;
-  /// Indicates whether the data stored on the user volume is encrypted.
+  /// Whether the data stored on the user volume is encrypted.
   final pulumi.Input<bool?>? userVolumeEncryptionEnabled;
-  /// The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+  /// ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
   final pulumi.Input<String?>? volumeEncryptionKey;
-  /// The WorkSpace properties.
+  /// WorkSpace properties. Defined below.
   final pulumi.Input<WorkspaceWorkspaceProperties?>? workspaceProperties;
 
   /// Creates a new [WorkspaceState].
-  /// [bundleId] The ID of the bundle for the WorkSpace.
-  /// [computerName] The name of the WorkSpace, as seen by the operating system.
-  /// [directoryId] The ID of the directory for the WorkSpace.
-  /// [ipAddress] The IP address of the WorkSpace.
+  /// [bundleId] ID of the bundle for the WorkSpace.
+  /// [computerName] Name of the WorkSpace, as seen by the operating system.
+  /// [directoryId] ID of the directory for the WorkSpace.
+  /// [ipAddress] IP address of the WorkSpace.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [rootVolumeEncryptionEnabled] Indicates whether the data stored on the root volume is encrypted.
-  /// [state] The operational state of the WorkSpace.
-  /// [tags] The tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [userName] The user name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
-  /// [userVolumeEncryptionEnabled] Indicates whether the data stored on the user volume is encrypted.
-  /// [volumeEncryptionKey] The ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
-  /// [workspaceProperties] The WorkSpace properties.
+  /// [rootVolumeEncryptionEnabled] Whether the data stored on the root volume is encrypted.
+  /// [state] Operational state of the WorkSpace.
+  /// [tags] Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [userName] User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
+  /// [userVolumeEncryptionEnabled] Whether the data stored on the user volume is encrypted.
+  /// [volumeEncryptionKey] ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
+  /// [workspaceProperties] WorkSpace properties. Defined below.
   const WorkspaceState({
     this.bundleId,
     this.computerName,

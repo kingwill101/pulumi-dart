@@ -46,6 +46,7 @@ export 'lambda/event_source_mapping_self_managed_kafka_event_source_config_schem
 export 'lambda/event_source_mapping_self_managed_kafka_event_source_config_schema_registry_config_schema_validation_config.dart';
 export 'lambda/event_source_mapping_source_access_configuration.dart';
 export 'lambda/event_source_mapping_state.dart';
+export 'lambda/function_accelerator_config.dart';
 export 'lambda/function_args.dart';
 export 'lambda/function_capacity_provider_config.dart';
 export 'lambda/function_capacity_provider_config_lambda_managed_instances_capacity_provider_config.dart';
@@ -87,6 +88,7 @@ export 'lambda/get_code_signing_config_allowed_publisher.dart';
 export 'lambda/get_code_signing_config_args.dart';
 export 'lambda/get_code_signing_config_policy.dart';
 export 'lambda/get_code_signing_config_result.dart';
+export 'lambda/get_function_accelerator_config.dart';
 export 'lambda/get_function_args.dart';
 export 'lambda/get_function_capacity_provider_config.dart';
 export 'lambda/get_function_capacity_provider_config_lambda_managed_instances_capacity_provider_config.dart';

@@ -7,33 +7,33 @@ import 'parameter_group_parameter.dart';
 class ParameterGroupState {
   /// Neptune parameter group ARN.
   final pulumi.Input<String?>? arn;
-  /// The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+  /// Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
   final pulumi.Input<String?>? description;
-  /// The family of the Neptune parameter group.
+  /// Family of the Neptune parameter group.
   final pulumi.Input<String?>? family;
-  /// The name of the Neptune parameter.
+  /// Name of the Neptune parameter group.
   final pulumi.Input<String?>? name;
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   final pulumi.Input<String?>? namePrefix;
-  /// A list of Neptune parameters to apply.
+  /// List of Neptune parameters to apply.
   final pulumi.Input<List<ParameterGroupParameter>?>? parameters;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
 
   /// Creates a new [ParameterGroupState].
   /// [arn] Neptune parameter group ARN.
-  /// [description] The description of the Neptune parameter group. Defaults to "Managed by Pulumi".
-  /// [family] The family of the Neptune parameter group.
-  /// [name] The name of the Neptune parameter.
+  /// [description] Description of the Neptune parameter group. Defaults to "Managed by Pulumi".
+  /// [family] Family of the Neptune parameter group.
+  /// [name] Name of the Neptune parameter group.
   /// [namePrefix] Creates a unique name beginning with the specified prefix. Conflicts with `name`.
-  /// [parameters] A list of Neptune parameters to apply.
+  /// [parameters] List of Neptune parameters to apply.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   const ParameterGroupState({
     this.arn,
     this.description,

@@ -4,16 +4,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_firewall_policy_firewall_policy_stateful_rule_group_reference_override.dart';
 
 class GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference {
+  /// Whether deep threat inspection is enabled for active threat defense managed rule groups.
   final pulumi.Input<String> deepThreatInspection;
+  /// Override values applied to the rule group. See `override` Block below.
   final pulumi.Input<List<GetFirewallPolicyFirewallPolicyStatefulRuleGroupReferenceOverride>> overrides;
+  /// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
   final pulumi.Input<int> priority;
+  /// ARN of the stateless rule group.
   final pulumi.Input<String> resourceArn;
 
   /// Creates a new [GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference].
-  /// [deepThreatInspection] Required.
-  /// [overrides] Required.
-  /// [priority] Required.
-  /// [resourceArn] Required.
+  /// [deepThreatInspection] Whether deep threat inspection is enabled for active threat defense managed rule groups.
+  /// [overrides] Override values applied to the rule group. See `override` Block below.
+  /// [priority] Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+  /// [resourceArn] ARN of the stateless rule group.
   const GetFirewallPolicyFirewallPolicyStatefulRuleGroupReference({
     required this.deepThreatInspection,
     required this.overrides,

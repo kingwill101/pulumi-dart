@@ -3,17 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation {
-  /// The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+  /// AWS Region code for the first edge location in the association (e.g., `us-east-1`).
   final pulumi.Input<String> edgeLocation;
-  /// The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+  /// AWS Region code for the second edge location in the association (e.g., `us-west-2`).
   final pulumi.Input<String> peerEdgeLocation;
-  /// A set of routing policy names to apply to this edge location pair.
+  /// Set of routing policy names to apply to this edge location pair.
   final pulumi.Input<List<String>> routingPolicyNames;
 
   /// Creates a new [GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation].
-  /// [edgeLocation] The AWS Region code for the first edge location in the association (e.g., `us-east-1`).
-  /// [peerEdgeLocation] The AWS Region code for the second edge location in the association (e.g., `us-west-2`).
-  /// [routingPolicyNames] A set of routing policy names to apply to this edge location pair.
+  /// [edgeLocation] AWS Region code for the first edge location in the association (e.g., `us-east-1`).
+  /// [peerEdgeLocation] AWS Region code for the second edge location in the association (e.g., `us-west-2`).
+  /// [routingPolicyNames] Set of routing policy names to apply to this edge location pair.
   const GetCoreNetworkPolicyDocumentSegmentActionEdgeLocationAssociation({
     required this.edgeLocation,
     required this.peerEdgeLocation,

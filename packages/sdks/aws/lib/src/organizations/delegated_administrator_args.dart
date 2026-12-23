@@ -7,14 +7,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_organizations_delegated_administrator_delegated_administrator_args_doc}
 class DelegatedAdministratorArgs {
-  /// The account ID number of the member account in the organization to register as a delegated administrator.
+  /// Account ID number of the member account in the organization to register as a delegated administrator.
   final pulumi.Input<String> accountId;
-  /// The service principal of the AWS service for which you want to make the member account a delegated administrator.
+  /// Service principal of the AWS service for which you want to make the member account a delegated administrator.
   final pulumi.Input<String> servicePrincipal;
 
   /// Creates a new [DelegatedAdministratorArgs].
-  /// [accountId] The account ID number of the member account in the organization to register as a delegated administrator.
-  /// [servicePrincipal] The service principal of the AWS service for which you want to make the member account a delegated administrator.
+  /// [accountId] Account ID number of the member account in the organization to register as a delegated administrator.
+  /// [servicePrincipal] Service principal of the AWS service for which you want to make the member account a delegated administrator.
   const DelegatedAdministratorArgs({
     required this.accountId,
     required this.servicePrincipal,

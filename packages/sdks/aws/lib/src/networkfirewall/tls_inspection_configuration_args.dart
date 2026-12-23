@@ -18,6 +18,7 @@ class TlsInspectionConfigurationArgs {
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
+  /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
   final pulumi.Input<TlsInspectionConfigurationTimeouts?>? timeouts;
   /// TLS inspection configuration block. Detailed below.
@@ -30,7 +31,7 @@ class TlsInspectionConfigurationArgs {
   /// [encryptionConfigurations] Encryption configuration block. Detailed below.
   /// [name] Descriptive name of the TLS inspection configuration.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Optional.
+  /// [tags] Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [timeouts] Optional.
   /// [tlsInspectionConfiguration] TLS inspection configuration block. Detailed below.
   const TlsInspectionConfigurationArgs({

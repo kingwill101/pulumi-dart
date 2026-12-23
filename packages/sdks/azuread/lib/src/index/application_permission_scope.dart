@@ -262,7 +262,7 @@ import 'application_permission_scope_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationPermissionScope(ctx, "example", &azuread.ApplicationPermissionScopeArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -382,7 +382,7 @@ class ApplicationPermissionScope extends pulumi.CustomResource {
           'azuread:index/applicationPermissionScope:ApplicationPermissionScope',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     adminConsentDescription = registerOutput<String>('adminConsentDescription');
     adminConsentDisplayName = registerOutput<String>('adminConsentDisplayName');

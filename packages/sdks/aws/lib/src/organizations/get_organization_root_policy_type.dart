@@ -5,11 +5,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class GetOrganizationRootPolicyType {
   /// Status of the policy type as it relates to the associated root.
   final pulumi.Input<String> status;
+  /// Type of the policy.
   final pulumi.Input<String> type;
 
   /// Creates a new [GetOrganizationRootPolicyType].
   /// [status] Status of the policy type as it relates to the associated root.
-  /// [type] Required.
+  /// [type] Type of the policy.
   const GetOrganizationRootPolicyType({
     required this.status,
     required this.type,

@@ -117,7 +117,7 @@ import 'privileged_access_group_eligibility_schedule_state.dart';
 /// 		}
 /// 		_, err = azuread.NewPrivilegedAccessGroupEligibilitySchedule(ctx, "example", &azuread.PrivilegedAccessGroupEligibilityScheduleArgs{
 /// 			GroupId:        pulumi.Any(pim.Id),
-/// 			PrincipalId:    member.ID().ToIDOutput().ToStringOutput(),
+/// 			PrincipalId:    member.ID(),
 /// 			AssignmentType: pulumi.String("member"),
 /// 			Duration:       pulumi.String("P30D"),
 /// 			Justification:  pulumi.String("as requested"),
@@ -284,7 +284,7 @@ class PrivilegedAccessGroupEligibilitySchedule extends pulumi.CustomResource {
           'azuread:index/privilegedAccessGroupEligibilitySchedule:PrivilegedAccessGroupEligibilitySchedule',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     assignmentType = registerOutput<String>('assignmentType');
     duration = registerOutput<String?>('duration');

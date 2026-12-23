@@ -119,7 +119,7 @@ import 'instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -128,6 +128,9 @@ import 'instance_state.dart';
 /// }
 ///
 /// resource "aws_rds_instance" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocated_storage    = 10
 ///   db_name              = "mydb"
 ///   engine               = "mysql"
@@ -165,7 +168,7 @@ import 'instance_state.dart';
 ///             .dbName("mydb")
 ///             .engine("mysql")
 ///             .engineVersion("8.0")
-///             .instanceClass("db.t3.micro")
+///             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T3_Micro)
 ///             .username("foo")
 ///             .password("foobarbaz")
 ///             .parameterGroupName("default.mysql8.0")
@@ -224,7 +227,7 @@ import 'instance_state.dart';
 ///     engine: custom_oracle.then(custom_oracle => custom_oracle.engine),
 ///     engineVersion: custom_oracle.then(custom_oracle => custom_oracle.engineVersion),
 ///     identifier: "ee-instance-demo",
-///     instanceClass: aws.rds.InstanceType[custom_oracle.then(custom_oracle => custom_oracle.instanceClass)],
+///     instanceClass: custom_oracle.then(custom_oracle => custom_oracle.instanceClass),
 ///     kmsKeyId: byId.then(byId => byId.arn),
 ///     licenseModel: custom_oracle.then(custom_oracle => custom_oracle.licenseModel),
 ///     multiAz: false,
@@ -245,7 +248,7 @@ import 'instance_state.dart';
 ///     customIamInstanceProfile: "AWSRDSCustomInstanceProfile",
 ///     backupRetentionPeriod: 7,
 ///     identifier: "ee-instance-replica",
-///     instanceClass: aws.rds.InstanceType[custom_oracle.then(custom_oracle => custom_oracle.instanceClass)],
+///     instanceClass: custom_oracle.then(custom_oracle => custom_oracle.instanceClass),
 ///     kmsKeyId: byId.then(byId => byId.arn),
 ///     multiAz: false,
 ///     skipFinalSnapshot: true,
@@ -283,7 +286,7 @@ import 'instance_state.dart';
 ///     engine=custom_oracle.engine,
 ///     engine_version=custom_oracle.engine_version,
 ///     identifier="ee-instance-demo",
-///     instance_class=aws.rds.InstanceType(custom_oracle.instance_class),
+///     instance_class=custom_oracle.instance_class,
 ///     kms_key_id=by_id.arn,
 ///     license_model=custom_oracle.license_model,
 ///     multi_az=False,
@@ -298,7 +301,7 @@ import 'instance_state.dart';
 ///     custom_iam_instance_profile="AWSRDSCustomInstanceProfile",
 ///     backup_retention_period=7,
 ///     identifier="ee-instance-replica",
-///     instance_class=aws.rds.InstanceType(custom_oracle.instance_class),
+///     instance_class=custom_oracle.instance_class,
 ///     kms_key_id=by_id.arn,
 ///     multi_az=False,
 ///     skip_final_snapshot=True,
@@ -344,13 +347,16 @@ import 'instance_state.dart';
 ///         Engine = custom_oracle.Apply(custom_oracle => custom_oracle.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.Engine)),
 ///         EngineVersion = custom_oracle.Apply(custom_oracle => custom_oracle.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.EngineVersion)),
 ///         Identifier = "ee-instance-demo",
-///         InstanceClass = custom_oracle.Apply(custom_oracle => custom_oracle.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.InstanceClass)).Apply(System.Enum.Parse<Aws.Rds.InstanceType>),
+///         InstanceClass = custom_oracle.Apply(custom_oracle => custom_oracle.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.InstanceClass)),
 ///         KmsKeyId = byId.Apply(getKeyResult => getKeyResult.Arn),
 ///         LicenseModel = custom_oracle.Apply(custom_oracle => custom_oracle.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.LicenseModel)),
 ///         MultiAz = false,
 ///         Password = "avoid-plaintext-passwords",
 ///         Username = "test",
 ///         StorageEncrypted = true,
+///     }, new CustomResourceOptions
+///     {
+///         CustomTimeouts = CustomTimeouts.FromStrings(create: "3h", delete: "3h", update: "3h"),
 ///     });
 ///
 ///     var test_replica = new Aws.Rds.Instance("test-replica", new()
@@ -361,11 +367,14 @@ import 'instance_state.dart';
 ///         CustomIamInstanceProfile = "AWSRDSCustomInstanceProfile",
 ///         BackupRetentionPeriod = 7,
 ///         Identifier = "ee-instance-replica",
-///         InstanceClass = custom_oracle.Apply(custom_oracle => custom_oracle.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.InstanceClass)).Apply(System.Enum.Parse<Aws.Rds.InstanceType>),
+///         InstanceClass = custom_oracle.Apply(custom_oracle => custom_oracle.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.InstanceClass)),
 ///         KmsKeyId = byId.Apply(getKeyResult => getKeyResult.Arn),
 ///         MultiAz = false,
 ///         SkipFinalSnapshot = true,
 ///         StorageEncrypted = true,
+///     }, new CustomResourceOptions
+///     {
+///         CustomTimeouts = CustomTimeouts.FromStrings(create: "3h", delete: "3h", update: "3h"),
 ///     });
 ///
 /// });
@@ -412,7 +421,7 @@ import 'instance_state.dart';
 /// 			Engine:                   pulumi.String(custom_oracle.Engine),
 /// 			EngineVersion:            pulumi.String(custom_oracle.EngineVersion),
 /// 			Identifier:               pulumi.String("ee-instance-demo"),
-/// 			InstanceClass:            custom_oracle.InstanceClass.ApplyT(func(x *string) rds.InstanceType { return rds.InstanceType(*x) }).(rds.InstanceTypeOutput),
+/// 			InstanceClass:            pulumi.String(custom_oracle.InstanceClass),
 /// 			KmsKeyId:                 pulumi.String(byId.Arn),
 /// 			LicenseModel:             pulumi.String(custom_oracle.LicenseModel),
 /// 			MultiAz:                  pulumi.Bool(false),
@@ -430,7 +439,7 @@ import 'instance_state.dart';
 /// 			CustomIamInstanceProfile: pulumi.String("AWSRDSCustomInstanceProfile"),
 /// 			BackupRetentionPeriod:    pulumi.Int(7),
 /// 			Identifier:               pulumi.String("ee-instance-replica"),
-/// 			InstanceClass:            custom_oracle.InstanceClass.ApplyT(func(x *string) rds.InstanceType { return rds.InstanceType(*x) }).(rds.InstanceTypeOutput),
+/// 			InstanceClass:            pulumi.String(custom_oracle.InstanceClass),
 /// 			KmsKeyId:                 pulumi.String(byId.Arn),
 /// 			MultiAz:                  pulumi.Bool(false),
 /// 			SkipFinalSnapshot:        pulumi.Bool(true),
@@ -444,7 +453,7 @@ import 'instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -452,18 +461,21 @@ import 'instance_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_rds_getorderabledbinstance" "custom-oracle" {
+/// data "aws_rds_orderable_db_instance" "custom-oracle" {
 ///   engine                     = "custom-oracle-ee"
 ///   engine_version             = "19.c.ee.002"
 ///   license_model              = "bring-your-own-license"
 ///   storage_type               = "gp3"
 ///   preferred_instance_classes = ["db.r5.xlarge", "db.r5.2xlarge", "db.r5.4xlarge"]
 /// }
-/// data "aws_kms_getkey" "byId" {
+/// data "aws_kms_key" "byId" {
 ///   key_id = "example-ef278353ceba4a5a97de6784565b9f78"
 /// }
 ///
 /// resource "aws_rds_instance" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   timeouts {
 ///     create = "3h"
 ///     delete = "3h"
@@ -474,18 +486,21 @@ import 'instance_state.dart';
 ///   custom_iam_instance_profile = "AWSRDSCustomInstanceProfile"
 ///   backup_retention_period     = 7
 ///   db_subnet_group_name        = dbSubnetGroupName
-///   engine                      = data.aws_rds_getorderabledbinstance.custom-oracle.engine
-///   engine_version              = data.aws_rds_getorderabledbinstance.custom-oracle.engine_version
+///   engine                      = data.aws_rds_orderable_db_instance.custom-oracle.engine
+///   engine_version              = data.aws_rds_orderable_db_instance.custom-oracle.engine_version
 ///   identifier                  = "ee-instance-demo"
-///   instance_class              = data.aws_rds_getorderabledbinstance.custom-oracle.instance_class
-///   kms_key_id                  = data.aws_kms_getkey.byId.arn
-///   license_model               = data.aws_rds_getorderabledbinstance.custom-oracle.license_model
+///   instance_class              = data.aws_rds_orderable_db_instance.custom-oracle.instance_class
+///   kms_key_id                  = data.aws_kms_key.byId.arn
+///   license_model               = data.aws_rds_orderable_db_instance.custom-oracle.license_model
 ///   multi_az                    = false # Custom for Oracle does not support multi-az
 ///   password                    = "avoid-plaintext-passwords"
 ///   username                    = "test"
 ///   storage_encrypted           = true
 /// }
 /// resource "aws_rds_instance" "test-replica" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   timeouts {
 ///     create = "3h"
 ///     delete = "3h"
@@ -497,8 +512,8 @@ import 'instance_state.dart';
 ///   custom_iam_instance_profile = "AWSRDSCustomInstanceProfile"
 ///   backup_retention_period     = 7
 ///   identifier                  = "ee-instance-replica"
-///   instance_class              = data.aws_rds_getorderabledbinstance.custom-oracle.instance_class
-///   kms_key_id                  = data.aws_kms_getkey.byId.arn
+///   instance_class              = data.aws_rds_orderable_db_instance.custom-oracle.instance_class
+///   kms_key_id                  = data.aws_kms_key.byId.arn
 ///   multi_az                    = false # Custom for Oracle does not support multi-az
 ///   skip_final_snapshot         = true
 ///   storage_encrypted           = true
@@ -666,6 +681,140 @@ import 'instance_state.dart';
 /// ```
 ///
 ///
+/// ### Read Replica of a Multi-AZ DB Cluster
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const replica = new aws.rds.Instance("replica", {
+///     identifier: "example-replica",
+///     instanceClass: example.dbClusterInstanceClass,
+///     replicateSourceDbCluster: example.clusterIdentifier,
+///     skipFinalSnapshot: true,
+///     storageEncrypted: example.storageEncrypted,
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// replica = aws.rds.Instance("replica",
+///     identifier="example-replica",
+///     instance_class=example["dbClusterInstanceClass"],
+///     replicate_source_db_cluster=example["clusterIdentifier"],
+///     skip_final_snapshot=True,
+///     storage_encrypted=example["storageEncrypted"])
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var replica = new Aws.Rds.Instance("replica", new()
+///     {
+///         Identifier = "example-replica",
+///         InstanceClass = example.DbClusterInstanceClass,
+///         ReplicateSourceDbCluster = example.ClusterIdentifier,
+///         SkipFinalSnapshot = true,
+///         StorageEncrypted = example.StorageEncrypted,
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/rds"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		_, err := rds.NewInstance(ctx, "replica", &rds.InstanceArgs{
+/// 			Identifier:               pulumi.String("example-replica"),
+/// 			InstanceClass:            pulumi.Any(example.DbClusterInstanceClass),
+/// 			ReplicateSourceDbCluster: pulumi.Any(example.ClusterIdentifier),
+/// 			SkipFinalSnapshot:        pulumi.Bool(true),
+/// 			StorageEncrypted:         pulumi.Any(example.StorageEncrypted),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// resource "aws_rds_instance" "replica" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   identifier                  = "example-replica"
+///   instance_class              = example.dbClusterInstanceClass
+///   replicate_source_db_cluster = example.clusterIdentifier
+///   skip_final_snapshot         = true
+///   storage_encrypted           = example.storageEncrypted
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.rds.Instance;
+/// import com.pulumi.aws.rds.InstanceArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var replica = new Instance("replica", InstanceArgs.builder()
+///             .identifier("example-replica")
+///             .instanceClass(example.get("dbClusterInstanceClass"))
+///             .replicateSourceDbCluster(example.get("clusterIdentifier"))
+///             .skipFinalSnapshot(true)
+///             .storageEncrypted(example.get("storageEncrypted"))
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   replica:
+///     type: aws:rds:Instance
+///     properties:
+///       identifier: example-replica
+///       instanceClass: ${example.dbClusterInstanceClass}
+///       replicateSourceDbCluster: ${example.clusterIdentifier}
+///       skipFinalSnapshot: true
+///       storageEncrypted: ${example.storageEncrypted}
+/// ```
+///
+///
 /// ### RDS Custom for SQL Server
 ///
 ///
@@ -697,7 +846,7 @@ import 'instance_state.dart';
 ///     engine: custom_sqlserver.then(custom_sqlserver => custom_sqlserver.engine),
 ///     engineVersion: custom_sqlserver.then(custom_sqlserver => custom_sqlserver.engineVersion),
 ///     identifier: "sql-instance-demo",
-///     instanceClass: aws.rds.InstanceType[custom_sqlserver.then(custom_sqlserver => custom_sqlserver.instanceClass)],
+///     instanceClass: custom_sqlserver.then(custom_sqlserver => custom_sqlserver.instanceClass),
 ///     kmsKeyId: byId.then(byId => byId.arn),
 ///     multiAz: false,
 ///     password: "avoid-plaintext-passwords",
@@ -735,7 +884,7 @@ import 'instance_state.dart';
 ///     engine=custom_sqlserver.engine,
 ///     engine_version=custom_sqlserver.engine_version,
 ///     identifier="sql-instance-demo",
-///     instance_class=aws.rds.InstanceType(custom_sqlserver.instance_class),
+///     instance_class=custom_sqlserver.instance_class,
 ///     kms_key_id=by_id.arn,
 ///     multi_az=False,
 ///     password="avoid-plaintext-passwords",
@@ -781,12 +930,15 @@ import 'instance_state.dart';
 ///         Engine = custom_sqlserver.Apply(custom_sqlserver => custom_sqlserver.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.Engine)),
 ///         EngineVersion = custom_sqlserver.Apply(custom_sqlserver => custom_sqlserver.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.EngineVersion)),
 ///         Identifier = "sql-instance-demo",
-///         InstanceClass = custom_sqlserver.Apply(custom_sqlserver => custom_sqlserver.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.InstanceClass)).Apply(System.Enum.Parse<Aws.Rds.InstanceType>),
+///         InstanceClass = custom_sqlserver.Apply(custom_sqlserver => custom_sqlserver.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.InstanceClass)),
 ///         KmsKeyId = byId.Apply(getKeyResult => getKeyResult.Arn),
 ///         MultiAz = false,
 ///         Password = "avoid-plaintext-passwords",
 ///         StorageEncrypted = true,
 ///         Username = "test",
+///     }, new CustomResourceOptions
+///     {
+///         CustomTimeouts = CustomTimeouts.FromStrings(create: "3h", delete: "3h", update: "3h"),
 ///     });
 ///
 /// });
@@ -832,7 +984,7 @@ import 'instance_state.dart';
 /// 			Engine:                   pulumi.String(custom_sqlserver.Engine),
 /// 			EngineVersion:            pulumi.String(custom_sqlserver.EngineVersion),
 /// 			Identifier:               pulumi.String("sql-instance-demo"),
-/// 			InstanceClass:            custom_sqlserver.InstanceClass.ApplyT(func(x *string) rds.InstanceType { return rds.InstanceType(*x) }).(rds.InstanceTypeOutput),
+/// 			InstanceClass:            pulumi.String(custom_sqlserver.InstanceClass),
 /// 			KmsKeyId:                 pulumi.String(byId.Arn),
 /// 			MultiAz:                  pulumi.Bool(false),
 /// 			Password:                 pulumi.String("avoid-plaintext-passwords"),
@@ -847,7 +999,7 @@ import 'instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -855,17 +1007,20 @@ import 'instance_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_rds_getorderabledbinstance" "custom-sqlserver" {
+/// data "aws_rds_orderable_db_instance" "custom-sqlserver" {
 ///   engine                     = "custom-sqlserver-se"
 ///   engine_version             = "15.00.4249.2.v1"
 ///   storage_type               = "gp3"
 ///   preferred_instance_classes = ["db.r5.xlarge", "db.r5.2xlarge", "db.r5.4xlarge"]
 /// }
-/// data "aws_kms_getkey" "byId" {
+/// data "aws_kms_key" "byId" {
 ///   key_id = "example-ef278353ceba4a5a97de6784565b9f78"
 /// }
 ///
 /// resource "aws_rds_instance" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   timeouts {
 ///     create = "3h"
 ///     delete = "3h"
@@ -876,11 +1031,11 @@ import 'instance_state.dart';
 ///   custom_iam_instance_profile = "AWSRDSCustomSQLServerInstanceProfile"
 ///   backup_retention_period     = 7
 ///   db_subnet_group_name        = dbSubnetGroupName
-///   engine                      = data.aws_rds_getorderabledbinstance.custom-sqlserver.engine
-///   engine_version              = data.aws_rds_getorderabledbinstance.custom-sqlserver.engine_version
+///   engine                      = data.aws_rds_orderable_db_instance.custom-sqlserver.engine
+///   engine_version              = data.aws_rds_orderable_db_instance.custom-sqlserver.engine_version
 ///   identifier                  = "sql-instance-demo"
-///   instance_class              = data.aws_rds_getorderabledbinstance.custom-sqlserver.instance_class
-///   kms_key_id                  = data.aws_kms_getkey.byId.arn
+///   instance_class              = data.aws_rds_orderable_db_instance.custom-sqlserver.instance_class
+///   kms_key_id                  = data.aws_kms_key.byId.arn
 ///   multi_az                    = false # Custom for SQL Server does support multi-az
 ///   password                    = "avoid-plaintext-passwords"
 ///   storage_encrypted           = true
@@ -1046,7 +1201,7 @@ import 'instance_state.dart';
 ///     name: "db-db2-params",
 ///     family: _default.then(_default => _default.parameterGroupFamily),
 /// });
-/// // Create the RDS Db2 instance, use the data sources defined to set attributes
+/// // Create the RDS Db2 instance, use the functions defined to set attributes
 /// const exampleInstance = new aws.rds.Instance("example", {
 ///     allocatedStorage: 100,
 ///     backupRetentionPeriod: 7,
@@ -1054,7 +1209,7 @@ import 'instance_state.dart';
 ///     engine: example.then(example => example.engine),
 ///     engineVersion: example.then(example => example.engineVersion),
 ///     identifier: "db2-instance-demo",
-///     instanceClass: aws.rds.InstanceType[example.then(example => example.instanceClass)],
+///     instanceClass: example.then(example => example.instanceClass),
 ///     parameterGroupName: exampleParameterGroup.name,
 ///     password: "avoid-plaintext-passwords",
 ///     username: "test",
@@ -1092,7 +1247,7 @@ import 'instance_state.dart';
 ///     ],
 ///     name="db-db2-params",
 ///     family=default.parameter_group_family)
-/// # Create the RDS Db2 instance, use the data sources defined to set attributes
+/// # Create the RDS Db2 instance, use the functions defined to set attributes
 /// example_instance = aws.rds.Instance("example",
 ///     allocated_storage=100,
 ///     backup_retention_period=7,
@@ -1100,7 +1255,7 @@ import 'instance_state.dart';
 ///     engine=example.engine,
 ///     engine_version=example.engine_version,
 ///     identifier="db2-instance-demo",
-///     instance_class=aws.rds.InstanceType(example.instance_class),
+///     instance_class=example.instance_class,
 ///     parameter_group_name=example_parameter_group.name,
 ///     password="avoid-plaintext-passwords",
 ///     username="test")
@@ -1156,7 +1311,7 @@ import 'instance_state.dart';
 ///         Family = @default.Apply(@default => @default.Apply(getEngineVersionResult => getEngineVersionResult.ParameterGroupFamily)),
 ///     });
 ///
-///     // Create the RDS Db2 instance, use the data sources defined to set attributes
+///     // Create the RDS Db2 instance, use the functions defined to set attributes
 ///     var exampleInstance = new Aws.Rds.Instance("example", new()
 ///     {
 ///         AllocatedStorage = 100,
@@ -1165,7 +1320,7 @@ import 'instance_state.dart';
 ///         Engine = example.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.Engine),
 ///         EngineVersion = example.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.EngineVersion),
 ///         Identifier = "db2-instance-demo",
-///         InstanceClass = example.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.InstanceClass).Apply(System.Enum.Parse<Aws.Rds.InstanceType>),
+///         InstanceClass = example.Apply(getOrderableDbInstanceResult => getOrderableDbInstanceResult.InstanceClass),
 ///         ParameterGroupName = exampleParameterGroup.Name,
 ///         Password = "avoid-plaintext-passwords",
 ///         Username = "test",
@@ -1225,7 +1380,7 @@ import 'instance_state.dart';
 /// 		if err != nil {
 /// 			return err
 /// 		}
-/// 		// Create the RDS Db2 instance, use the data sources defined to set attributes
+/// 		// Create the RDS Db2 instance, use the functions defined to set attributes
 /// 		_, err = rds.NewInstance(ctx, "example", &rds.InstanceArgs{
 /// 			AllocatedStorage:      pulumi.Int(100),
 /// 			BackupRetentionPeriod: pulumi.Int(7),
@@ -1233,7 +1388,7 @@ import 'instance_state.dart';
 /// 			Engine:                pulumi.String(example.Engine),
 /// 			EngineVersion:         pulumi.String(example.EngineVersion),
 /// 			Identifier:            pulumi.String("db2-instance-demo"),
-/// 			InstanceClass:         example.InstanceClass.ApplyT(func(x *string) rds.InstanceType { return rds.InstanceType(*x) }).(rds.InstanceTypeOutput),
+/// 			InstanceClass:         pulumi.String(example.InstanceClass),
 /// 			ParameterGroupName:    exampleParameterGroup.Name,
 /// 			Password:              pulumi.String("avoid-plaintext-passwords"),
 /// 			Username:              pulumi.String("test"),
@@ -1246,7 +1401,7 @@ import 'instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1254,19 +1409,22 @@ import 'instance_state.dart';
 ///   }
 /// }
 ///
-/// data "aws_rds_getengineversion" "default" {
+/// data "aws_rds_engine_version" "default" {
 ///   engine = "db2-se"
 /// }
-/// data "aws_rds_getorderabledbinstance" "example" {
-///   engine                     = data.aws_rds_getengineversion.default.engine
-///   engine_version             = data.aws_rds_getengineversion.default.version
+/// data "aws_rds_orderable_db_instance" "example" {
+///   engine                     = data.aws_rds_engine_version.default.engine
+///   engine_version             = data.aws_rds_engine_version.default.version
 ///   license_model              = "bring-your-own-license"
 ///   storage_type               = "gp3"
 ///   preferred_instance_classes = ["db.t3.small", "db.r6i.large", "db.m6i.large"]
 /// }
 ///
 /// # The RDS Db2 instance resource requires licensing information. Create a new parameter group using the default parameter group as a source, and set license information.
-/// resource "aws_rds_parametergroup" "example" {
+/// resource "aws_rds_parameter_group" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   parameters {
 ///     apply_method = "immediate"
 ///     name         = "rds.ibm_customer_id"
@@ -1278,18 +1436,21 @@ import 'instance_state.dart';
 ///     value        = 0
 ///   }
 ///   name   = "db-db2-params"
-///   family = data.aws_rds_getengineversion.default.parameter_group_family
+///   family = data.aws_rds_engine_version.default.parameter_group_family
 /// }
-/// # Create the RDS Db2 instance, use the data sources defined to set attributes
+/// # Create the RDS Db2 instance, use the functions defined to set attributes
 /// resource "aws_rds_instance" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocated_storage       = 100
 ///   backup_retention_period = 7
 ///   db_name                 = "test"
-///   engine                  = data.aws_rds_getorderabledbinstance.example.engine
-///   engine_version          = data.aws_rds_getorderabledbinstance.example.engine_version
+///   engine                  = data.aws_rds_orderable_db_instance.example.engine
+///   engine_version          = data.aws_rds_orderable_db_instance.example.engine_version
 ///   identifier              = "db2-instance-demo"
-///   instance_class          = data.aws_rds_getorderabledbinstance.example.instance_class
-///   parameter_group_name    = aws_rds_parametergroup.example.name
+///   instance_class          = data.aws_rds_orderable_db_instance.example.instance_class
+///   parameter_group_name    = aws_rds_parameter_group.example.name
 ///   password                = "avoid-plaintext-passwords"
 ///   username                = "test"
 /// }
@@ -1357,7 +1518,7 @@ import 'instance_state.dart';
 ///             .family(default_.parameterGroupFamily())
 ///             .build());
 ///
-///         // Create the RDS Db2 instance, use the data sources defined to set attributes
+///         // Create the RDS Db2 instance, use the functions defined to set attributes
 ///         var exampleInstance = new Instance("exampleInstance", InstanceArgs.builder()
 ///             .allocatedStorage(100)
 ///             .backupRetentionPeriod(7)
@@ -1390,7 +1551,7 @@ import 'instance_state.dart';
 ///           value: 0
 ///       name: db-db2-params
 ///       family: ${default.parameterGroupFamily}
-///   # Create the RDS Db2 instance, use the data sources defined to set attributes
+///   # Create the RDS Db2 instance, use the functions defined to set attributes
 ///   exampleInstance:
 ///     type: aws:rds:Instance
 ///     name: example
@@ -1488,7 +1649,7 @@ import 'instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1497,6 +1658,9 @@ import 'instance_state.dart';
 /// }
 ///
 /// resource "aws_rds_instance" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocated_storage     = 50
 ///   max_allocated_storage = 100
 /// }
@@ -1626,7 +1790,7 @@ import 'instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1635,6 +1799,9 @@ import 'instance_state.dart';
 /// }
 ///
 /// resource "aws_rds_instance" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocated_storage           = 10
 ///   db_name                     = "mydb"
 ///   engine                      = "mysql"
@@ -1671,7 +1838,7 @@ import 'instance_state.dart';
 ///             .dbName("mydb")
 ///             .engine("mysql")
 ///             .engineVersion("8.0")
-///             .instanceClass("db.t3.micro")
+///             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T3_Micro)
 ///             .manageMasterUserPassword(true)
 ///             .username("foo")
 ///             .parameterGroupName("default.mysql8.0")
@@ -1800,7 +1967,7 @@ import 'instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -1809,9 +1976,15 @@ import 'instance_state.dart';
 /// }
 ///
 /// resource "aws_kms_key" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   description = "Example KMS Key"
 /// }
 /// resource "aws_rds_instance" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocated_storage             = 10
 ///   db_name                       = "mydb"
 ///   engine                        = "mysql"
@@ -1855,7 +2028,7 @@ import 'instance_state.dart';
 ///             .dbName("mydb")
 ///             .engine("mysql")
 ///             .engineVersion("8.0")
-///             .instanceClass("db.t3.micro")
+///             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T3_Micro)
 ///             .manageMasterUserPassword(true)
 ///             .masterUserSecretKmsKeyId(example.keyId())
 ///             .username("foo")
@@ -1995,7 +2168,7 @@ import 'instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -2004,6 +2177,9 @@ import 'instance_state.dart';
 /// }
 ///
 /// resource "aws_rds_instance" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   allocated_storage           = 10
 ///   db_name                     = "mydb"
 ///   engine                      = "mysql"
@@ -2013,7 +2189,10 @@ import 'instance_state.dart';
 ///   username                    = "foo"
 ///   parameter_group_name        = "default.mysql8.0"
 /// }
-/// resource "aws_secretsmanager_secretrotation" "default" {
+/// resource "aws_secretsmanager_secret_rotation" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   secret_id        = aws_rds_instance.default.master_user_secrets[0].secret_arn
 ///   rotation_enabled = false
 /// }
@@ -2046,14 +2225,14 @@ import 'instance_state.dart';
 ///             .dbName("mydb")
 ///             .engine("mysql")
 ///             .engineVersion("8.0")
-///             .instanceClass("db.t3.micro")
+///             .instanceClass(com.pulumi.aws.rds.enums.InstanceType.T3_Micro)
 ///             .manageMasterUserPassword(true)
 ///             .username("foo")
 ///             .parameterGroupName("default.mysql8.0")
 ///             .build());
 ///
 ///         var defaultSecretRotation = new SecretRotation("defaultSecretRotation", SecretRotationArgs.builder()
-///             .secretId(default_.masterUserSecrets().applyValue(_masterUserSecrets -> _masterUserSecrets[0].secretArn()))
+///             .secretId(default_.masterUserSecrets().applyValue(_masterUserSecrets -> _masterUserSecrets.get(0).secretArn()))
 ///             .rotationEnabled(false)
 ///             .build());
 ///
@@ -2160,7 +2339,7 @@ import 'instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -2169,6 +2348,9 @@ import 'instance_state.dart';
 /// }
 ///
 /// resource "aws_rds_instance" "db" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   s3_import = {
 ///     source_engine         = "mysql"
 ///     source_engine_version = "5.6"
@@ -2227,7 +2409,7 @@ import 'instance_state.dart';
 /// ```
 ///
 ///
-/// &gt; **NOTE:** Removing the `replicateSourceDb` attribute from an existing RDS Replicate database managed by the provider will promote the database to a fully standalone database.
+/// &gt; **NOTE:** Removing the `replicateSourceDb` or `replicateSourceDbCluster` attribute from an existing RDS Replicate database managed by the provider will promote the database to a fully standalone database.
 ///
 /// For more detailed documentation about each argument, refer to the [AWS official documentation](http://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html).
 ///
@@ -2253,7 +2435,7 @@ import 'instance_state.dart';
 class Instance extends pulumi.CustomResource {
   /// DNS address of the DB instance.
   late final pulumi.Output<String> address;
-  /// Allocated storage in gibibytes. If `maxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicateSourceDb` is set, the value is ignored during the creation of the instance.
+  /// Allocated storage in gibibytes. Required unless a `snapshotIdentifier`, `replicateSourceDb`, or `replicateSourceDbCluster` is provided. If `maxAllocatedStorage` is configured, this argument represents the initial storage allocation and differences from the configuration will be ignored automatically when Storage Autoscaling occurs. If `replicateSourceDb` or `replicateSourceDbCluster` is set, the value is ignored during the creation of the instance.
   late final pulumi.Output<int> allocatedStorage;
   /// Whether major version upgrades are allowed. Changing this parameter does not result in an outage and the change is asynchronously applied as soon as possible.
   late final pulumi.Output<bool?> allowMajorVersionUpgrade;
@@ -2275,7 +2457,7 @@ class Instance extends pulumi.CustomResource {
   late final pulumi.Output<InstanceBlueGreenUpdate?> blueGreenUpdate;
   /// Identifier of the CA certificate for the DB instance.
   late final pulumi.Output<String> caCertIdentifier;
-  /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicateSourceDb`, `restoreToPointInTime`, `s3Import`, or `snapshotIdentifier`.
+  /// Character set name to use for DB encoding in Oracle and Microsoft SQL instances (collation). This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html) or [Server-Level Collation for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.SQLServer.CommonDBATasks.Collation.html) for more information. Cannot be set with `replicateSourceDb`, `replicateSourceDbCluster`, `restoreToPointInTime`, `s3Import`, or `snapshotIdentifier`.
   late final pulumi.Output<String> characterSetName;
   /// Copy all Instance `tags` to snapshots. Default is `false`.
   late final pulumi.Output<bool?> copyTagsToSnapshot;
@@ -2311,7 +2493,7 @@ class Instance extends pulumi.CustomResource {
   late final pulumi.Output<List<String>?> enabledCloudwatchLogsExports;
   /// Connection endpoint in `address:port` format.
   late final pulumi.Output<String> endpoint;
-  /// Database engine to use. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
+  /// Database engine to use. Required unless a `snapshotIdentifier`, `replicateSourceDb`, or `replicateSourceDbCluster` is provided. For supported values, see the Engine parameter in [API action CreateDBInstance](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html). Note that for Amazon Aurora instances the engine must match the DB cluster's engine'. For information on the difference between the available Aurora MySQL engines see [Comparison between Aurora MySQL 1 and Aurora MySQL 2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AuroraMySQL.Updates.20180206.html) in the Amazon RDS User Guide.
   late final pulumi.Output<String> engine;
   /// Life cycle type for this DB instance. This setting applies only to RDS for MySQL and RDS for PostgreSQL. Valid values are `open-source-rds-extended-support`, `open-source-rds-extended-support-disabled`. Default value is `open-source-rds-extended-support`. [Using Amazon RDS Extended Support]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
   late final pulumi.Output<String> engineLifecycleSupport;
@@ -2357,6 +2539,8 @@ class Instance extends pulumi.CustomResource {
   late final pulumi.Output<String> monitoringRoleArn;
   /// Whether the RDS instance is multi-AZ.
   late final pulumi.Output<bool> multiAz;
+  /// Whether to use the multi-tenant configuration of the Oracle CDB architecture. Only valid for RDS for Oracle CDB engines (`oracle-ee-cdb` and `oracle-se2-cdb`). Changing from `false` to `true` converts the instance in place and requires `applyImmediately = true`; RDS also applies any pending modifications at that time. Restored instances and read replicas are converted after creation. Conversion is irreversible, so changing from `true` to `false` forces a new resource. After conversion, RDS rejects changes to `password`, `passwordWo`, and `manageMasterUserPassword` on the instance; manage master user credentials on the tenant database instead. Additional tenant databases are managed outside this resource. See the [AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.CDBs.html) for details.
+  late final pulumi.Output<bool> multiTenant;
   /// National character set is used in the NCHAR, NVARCHAR2, and NCLOB data types for Oracle instances. This can't be changed. See [Oracle Character Sets Supported in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.OracleCharacterSets.html).
   late final pulumi.Output<String> ncharCharacterSetName;
   /// Network type of the DB instance. Valid values: `IPV4`, `DUAL`.
@@ -2368,7 +2552,7 @@ class Instance extends pulumi.CustomResource {
   /// Password for the master DB user. Note that this may show up in logs, and it will be stored in the state file. Cannot be set if `manageMasterUserPassword` is set to `true`.
   late final pulumi.Output<String?> password;
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-  /// Password for the master DB user. Note that this may show up in logs, and it will be stored in the state file. Cannot be set if `manageMasterUserPassword` is set to `true`. If set, requires `passwordWoVersion` to be set.
+  /// Password for the master DB user. Note that this may show up in logs. Cannot be set if `manageMasterUserPassword` is set to `true`. If set, requires `passwordWoVersion` to be set.
   late final pulumi.Output<String?> passwordWo;
   /// Required when `passwordWo` is set. Changing this value triggers an update to `passwordWo`.
   late final pulumi.Output<int?> passwordWoVersion;
@@ -2390,6 +2574,8 @@ class Instance extends pulumi.CustomResource {
   late final pulumi.Output<List<String>> replicas;
   /// Set this to specify that this resource is a Replica database, and to use this value as the source database. If replicating an Amazon RDS Database Instance in the same region, use the `identifier` of the source DB, unless also specifying the `dbSubnetGroupName`. If specifying the `dbSubnetGroupName` in the same region, use the `arn` of the source DB. If replicating an Instance in a different region, use the `arn` of the source DB. Note that if you are creating a cross-region replica of an encrypted database you will also need to specify a `kmsKeyId`. See [DB Instance Replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Replication.html) and [Working with PostgreSQL and MySQL Read Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html) for more information on using Replication.
   late final pulumi.Output<String?> replicateSourceDb;
+  /// Identifier of a Multi-AZ DB cluster to use as the source for this read replica. Use the cluster's `clusterIdentifier`, not its ARN. The source cluster must be in the same region as the replica and have a `backupRetentionPeriod` greater than `0`. Conflicts with `replicateSourceDb`. The replica inherits encryption from the source cluster, so set `storageEncrypted` to match the cluster, otherwise Pulumi plans to replace the replica. See [Creating a DB instance read replica from a Multi-AZ DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_MultiAZDBCluster_ReadRepl.html) for more information.
+  late final pulumi.Output<String?> replicateSourceDbCluster;
   /// RDS Resource ID of this instance.
   late final pulumi.Output<String> resourceId;
   /// Configuration block for restoring a DB instance to an arbitrary point in time. Requires the `identifier` argument to be set with the name of the new DB instance to be created. See `restoreToPointInTime` Block below for details.
@@ -2418,7 +2604,7 @@ class Instance extends pulumi.CustomResource {
   late final pulumi.Output<String> upgradeRolloutOrder;
   /// Whether to upgrade the storage file system configuration on the read replica. Can only be set with `replicateSourceDb`.
   late final pulumi.Output<bool?> upgradeStorageConfig;
-  /// Username for the master DB user. Cannot be specified for a replica.
+  /// Username for the master DB user. Required unless a `snapshotIdentifier`, `replicateSourceDb`, or `replicateSourceDbCluster` is provided. Cannot be specified for a replica.
   late final pulumi.Output<String> username;
   /// List of VPC security groups to associate.
   late final pulumi.Output<List<String>> vpcSecurityGroupIds;
@@ -2437,7 +2623,7 @@ class Instance extends pulumi.CustomResource {
           'aws:rds/instance:Instance',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
           additionalSecretOutputs: const ['password', 'passwordWo'],
         ) {
     address = registerOutput<String>('address');
@@ -2493,6 +2679,7 @@ class Instance extends pulumi.CustomResource {
     monitoringInterval = registerOutput<int?>('monitoringInterval');
     monitoringRoleArn = registerOutput<String>('monitoringRoleArn');
     multiAz = registerOutput<bool>('multiAz');
+    multiTenant = registerOutput<bool>('multiTenant');
     ncharCharacterSetName = registerOutput<String>('ncharCharacterSetName');
     networkType = registerOutput<String>('networkType');
     optionGroupName = registerOutput<String>('optionGroupName');
@@ -2509,6 +2696,7 @@ class Instance extends pulumi.CustomResource {
     replicaMode = registerOutput<String>('replicaMode');
     replicas = registerOutput<List<String>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     replicateSourceDb = registerOutput<String?>('replicateSourceDb');
+    replicateSourceDbCluster = registerOutput<String?>('replicateSourceDbCluster');
     resourceId = registerOutput<String>('resourceId');
     restoreToPointInTime = registerOutput<InstanceRestoreToPointInTime?>('restoreToPointInTime', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceRestoreToPointInTime.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     s3Import = registerOutput<InstanceS3Import?>('s3Import', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceS3Import.fromMap((guardedValue as Map).cast<String, dynamic>()); });
@@ -2605,6 +2793,7 @@ class Instance extends pulumi.CustomResource {
     monitoringInterval = registerOutput<int?>('monitoringInterval');
     monitoringRoleArn = registerOutput<String>('monitoringRoleArn');
     multiAz = registerOutput<bool>('multiAz');
+    multiTenant = registerOutput<bool>('multiTenant');
     ncharCharacterSetName = registerOutput<String>('ncharCharacterSetName');
     networkType = registerOutput<String>('networkType');
     optionGroupName = registerOutput<String>('optionGroupName');
@@ -2621,6 +2810,7 @@ class Instance extends pulumi.CustomResource {
     replicaMode = registerOutput<String>('replicaMode');
     replicas = registerOutput<List<String>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     replicateSourceDb = registerOutput<String?>('replicateSourceDb');
+    replicateSourceDbCluster = registerOutput<String?>('replicateSourceDbCluster');
     resourceId = registerOutput<String>('resourceId');
     restoreToPointInTime = registerOutput<InstanceRestoreToPointInTime?>('restoreToPointInTime', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceRestoreToPointInTime.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     s3Import = registerOutput<InstanceS3Import?>('s3Import', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceS3Import.fromMap((guardedValue as Map).cast<String, dynamic>()); });
@@ -2703,6 +2893,7 @@ class Instance extends pulumi.CustomResource {
     monitoringInterval = registerOutput<int?>('monitoringInterval');
     monitoringRoleArn = registerOutput<String>('monitoringRoleArn');
     multiAz = registerOutput<bool>('multiAz');
+    multiTenant = registerOutput<bool>('multiTenant');
     ncharCharacterSetName = registerOutput<String>('ncharCharacterSetName');
     networkType = registerOutput<String>('networkType');
     optionGroupName = registerOutput<String>('optionGroupName');
@@ -2719,6 +2910,7 @@ class Instance extends pulumi.CustomResource {
     replicaMode = registerOutput<String>('replicaMode');
     replicas = registerOutput<List<String>>('replicas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     replicateSourceDb = registerOutput<String?>('replicateSourceDb');
+    replicateSourceDbCluster = registerOutput<String?>('replicateSourceDbCluster');
     resourceId = registerOutput<String>('resourceId');
     restoreToPointInTime = registerOutput<InstanceRestoreToPointInTime?>('restoreToPointInTime', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceRestoreToPointInTime.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     s3Import = registerOutput<InstanceS3Import?>('s3Import', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceS3Import.fromMap((guardedValue as Map).cast<String, dynamic>()); });

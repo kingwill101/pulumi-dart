@@ -39,9 +39,33 @@ class ScheduledDeployment extends pulumi.CustomResource {
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           options ?? pulumi.CustomResourceOptions(),
+          additionalSecretOutputs: const ['definition'],
         ) {
     created = registerOutput<String>('created');
-    definition = registerOutput<Map<String, dynamic>>('definition');
+    definition = registerOutput<Map<String, dynamic>>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); }, isSecret: true);
+    kind = registerOutput<String>('kind');
+    lastExecuted = registerOutput<String>('lastExecuted');
+    modified = registerOutput<String>('modified');
+    nextExecution = registerOutput<String>('nextExecution');
+    orgID = registerOutput<String>('orgID');
+    paused = registerOutput<bool>('paused');
+    scheduleCron = registerOutput<String?>('scheduleCron');
+    scheduleID = registerOutput<String>('scheduleID');
+    scheduleOnce = registerOutput<String?>('scheduleOnce');
+  }
+
+  /// Creates a typed reference to an existing [ScheduledDeployment] resource.
+  ScheduledDeployment.reference(String urn)
+    : super(
+        'pulumiservice:api/deployments:ScheduledDeployment',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+          additionalSecretOutputs: const ['definition'],
+        isResourceReference: true,
+      ) {
+    created = registerOutput<String>('created');
+    definition = registerOutput<Map<String, dynamic>>('definition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); }, isSecret: true);
     kind = registerOutput<String>('kind');
     lastExecuted = registerOutput<String>('lastExecuted');
     modified = registerOutput<String>('modified');

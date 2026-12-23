@@ -8,25 +8,25 @@ import 'rate_based_rule_predicate.dart';
 /// {@endtemplate}
 /// {@macro pulumi_waf_rate_based_rule_rate_based_rule_args_doc}
 class RateBasedRuleArgs {
-  /// The name or description for the Amazon CloudWatch metric of this rule.
+  /// Name or description for the Amazon CloudWatch metric of this rule.
   final pulumi.Input<String> metricName;
-  /// The name or description of the rule.
+  /// Name or description of the rule.
   final pulumi.Input<String?>? name;
-  /// The objects to include in a rule (documented below).
+  /// Objects to include in a rule. See `predicates` Block below for details.
   final pulumi.Input<List<RateBasedRulePredicate>?>? predicates;
   /// Valid value is IP.
   final pulumi.Input<String> rateKey;
-  /// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+  /// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
   final pulumi.Input<int> rateLimit;
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [RateBasedRuleArgs].
-  /// [metricName] The name or description for the Amazon CloudWatch metric of this rule.
-  /// [name] The name or description of the rule.
-  /// [predicates] The objects to include in a rule (documented below).
+  /// [metricName] Name or description for the Amazon CloudWatch metric of this rule.
+  /// [name] Name or description of the rule.
+  /// [predicates] Objects to include in a rule. See `predicates` Block below for details.
   /// [rateKey] Valid value is IP.
-  /// [rateLimit] The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+  /// [rateLimit] Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
   /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const RateBasedRuleArgs({
     required this.metricName,

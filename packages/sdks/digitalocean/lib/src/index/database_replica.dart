@@ -129,7 +129,7 @@ import 'database_replica_state.dart';
 /// 			return err
 /// 		}
 /// 		replica_example, err := digitalocean.NewDatabaseReplica(ctx, "replica-example", &digitalocean.DatabaseReplicaArgs{
-/// 			ClusterId: postgres_example.ID().ToIDOutput().ToStringOutput(),
+/// 			ClusterId: postgres_example.ID(),
 /// 			Name:      pulumi.String("replica-example"),
 /// 			Size:      pulumi.String(digitalocean.DatabaseSlug_DB_1VPCU1GB),
 /// 			Region:    pulumi.String(digitalocean.RegionNYC1),
@@ -156,7 +156,7 @@ import 'database_replica_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -164,7 +164,10 @@ import 'database_replica_state.dart';
 ///   }
 /// }
 ///
-/// resource "digitalocean_databasecluster" "postgres-example" {
+/// resource "digitalocean_database_cluster" "postgres-example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name       = "example-postgres-cluster"
 ///   engine     = "pg"
 ///   version    = "15"
@@ -172,22 +175,28 @@ import 'database_replica_state.dart';
 ///   region     = "nyc1"
 ///   node_count = 1
 /// }
-/// resource "digitalocean_databasereplica" "replica-example" {
-///   cluster_id = digitalocean_databasecluster.postgres-example.id
+/// resource "digitalocean_database_replica" "replica-example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   cluster_id = digitalocean_database_cluster.postgres-example.id
 ///   name       = "replica-example"
 ///   size       = "db-s-1vcpu-1gb"
 ///   region     = "nyc1"
 /// }
 /// # Create firewall rule for database replica
-/// resource "digitalocean_databasefirewall" "example-fw" {
-///   cluster_id = digitalocean_databasereplica.replica-example.uuid
-///   rules {
+/// resource "digitalocean_database_firewall" "example-fw" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   cluster_id = digitalocean_database_replica.replica-example.uuid
+///   rule {
 ///     type  = "ip_addr"
 ///     value = "192.168.1.1"
 ///   }
 /// }
 /// output "UUID" {
-///   value = digitalocean_databasereplica.replica-example.uuid
+///   value = digitalocean_database_replica.replica-example.uuid
 /// }
 /// ```
 /// ```java
@@ -220,16 +229,16 @@ import 'database_replica_state.dart';
 ///             .name("example-postgres-cluster")
 ///             .engine("pg")
 ///             .version("15")
-///             .size("db-s-1vcpu-1gb")
-///             .region("nyc1")
+///             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+///             .region(com.pulumi.digitalocean.enums.Region.NYC1)
 ///             .nodeCount(1)
 ///             .build());
 ///
 ///         var replica_example = new DatabaseReplica("replica-example", DatabaseReplicaArgs.builder()
 ///             .clusterId(postgres_example.id())
 ///             .name("replica-example")
-///             .size("db-s-1vcpu-1gb")
-///             .region("nyc1")
+///             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+///             .region(com.pulumi.digitalocean.enums.Region.NYC1)
 ///             .build());
 ///
 ///         ctx.export("UUID", replica_example.uuid());
@@ -307,6 +316,8 @@ class DatabaseReplica extends pulumi.CustomResource {
   late final pulumi.Output<String?> region;
   /// Database Droplet size associated with the replica (ex. `db-s-1vcpu-1gb`). Note that when resizing an existing replica, its size can only be increased. Decreasing its size is not supported.
   late final pulumi.Output<String?> size;
+  /// When `true`, `password`, `uri`, and `privateUri` are not stored in state. Turning this on does not remove credentials from earlier state snapshots. Default: `false`
+  late final pulumi.Output<bool?> skipCredentials;
   late final pulumi.Output<String> storageSizeMib;
   /// A list of tag names to be applied to the database replica.
   late final pulumi.Output<List<String>?> tags;
@@ -329,22 +340,24 @@ class DatabaseReplica extends pulumi.CustomResource {
           'digitalocean:index/databaseReplica:DatabaseReplica',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
+          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+          additionalSecretOutputs: const ['password', 'privateUri', 'uri'],
         ) {
     clusterId = registerOutput<String>('clusterId');
     database = registerOutput<String>('database');
     host = registerOutput<String>('host');
     this.name = registerOutput<String>('name');
-    password = registerOutput<String>('password');
+    password = registerOutput<String>('password', isSecret: true);
     port = registerOutput<int>('port');
     privateHost = registerOutput<String>('privateHost');
     privateNetworkUuid = registerOutput<String>('privateNetworkUuid');
-    privateUri = registerOutput<String>('privateUri');
+    privateUri = registerOutput<String>('privateUri', isSecret: true);
     region = registerOutput<String?>('region');
     size = registerOutput<String?>('size');
+    skipCredentials = registerOutput<bool?>('skipCredentials');
     storageSizeMib = registerOutput<String>('storageSizeMib');
-    tags = registerOutput<List<String>?>('tags');
-    uri = registerOutput<String>('uri');
+    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    uri = registerOutput<String>('uri', isSecret: true);
     user = registerOutput<String>('user');
     uuid = registerOutput<String>('uuid');
   }
@@ -354,11 +367,12 @@ class DatabaseReplica extends pulumi.CustomResource {
     String name,
     pulumi.Input<String> id, {
     DatabaseReplicaState? state,
+    pulumi.CustomResourceOptions? options,
   }) {
     return DatabaseReplica._get(
       name,
       state: state?.toMap(),
-      options: pulumi.CustomResourceOptions(id: id),
+      options: pulumi.CustomResourceOptions(id: id).merge(options),
     );
   }
 
@@ -376,16 +390,46 @@ class DatabaseReplica extends pulumi.CustomResource {
     database = registerOutput<String>('database');
     host = registerOutput<String>('host');
     this.name = registerOutput<String>('name');
-    password = registerOutput<String>('password');
+    password = registerOutput<String>('password', isSecret: true);
     port = registerOutput<int>('port');
     privateHost = registerOutput<String>('privateHost');
     privateNetworkUuid = registerOutput<String>('privateNetworkUuid');
-    privateUri = registerOutput<String>('privateUri');
+    privateUri = registerOutput<String>('privateUri', isSecret: true);
     region = registerOutput<String?>('region');
     size = registerOutput<String?>('size');
+    skipCredentials = registerOutput<bool?>('skipCredentials');
     storageSizeMib = registerOutput<String>('storageSizeMib');
-    tags = registerOutput<List<String>?>('tags');
-    uri = registerOutput<String>('uri');
+    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    uri = registerOutput<String>('uri', isSecret: true);
+    user = registerOutput<String>('user');
+    uuid = registerOutput<String>('uuid');
+  }
+
+  /// Creates a typed reference to an existing [DatabaseReplica] resource.
+  DatabaseReplica.reference(String urn)
+    : super(
+        'digitalocean:index/databaseReplica:DatabaseReplica',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+          additionalSecretOutputs: const ['password', 'privateUri', 'uri'],
+        isResourceReference: true,
+      ) {
+    clusterId = registerOutput<String>('clusterId');
+    database = registerOutput<String>('database');
+    host = registerOutput<String>('host');
+    this.name = registerOutput<String>('name');
+    password = registerOutput<String>('password', isSecret: true);
+    port = registerOutput<int>('port');
+    privateHost = registerOutput<String>('privateHost');
+    privateNetworkUuid = registerOutput<String>('privateNetworkUuid');
+    privateUri = registerOutput<String>('privateUri', isSecret: true);
+    region = registerOutput<String?>('region');
+    size = registerOutput<String?>('size');
+    skipCredentials = registerOutput<bool?>('skipCredentials');
+    storageSizeMib = registerOutput<String>('storageSizeMib');
+    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    uri = registerOutput<String>('uri', isSecret: true);
     user = registerOutput<String>('user');
     uuid = registerOutput<String>('uuid');
   }

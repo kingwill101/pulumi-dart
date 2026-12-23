@@ -6,14 +6,14 @@ import 'get_firewall_firewall_status_capacity_usage_summary_cidr_ip_set_referenc
 class GetFirewallFirewallStatusCapacityUsageSummaryCidr {
   /// Available number of CIDR blocks available for use by the IP set references in a firewall.
   final pulumi.Input<int> availableCidrCount;
-  /// The list of IP set references used by a firewall.
+  /// List of IP set references used by a firewall.
   final pulumi.Input<List<GetFirewallFirewallStatusCapacityUsageSummaryCidrIpSetReference>> ipSetReferences;
   /// Number of CIDR blocks used by the IP set references in a firewall.
   final pulumi.Input<int> utilizedCidrCount;
 
   /// Creates a new [GetFirewallFirewallStatusCapacityUsageSummaryCidr].
   /// [availableCidrCount] Available number of CIDR blocks available for use by the IP set references in a firewall.
-  /// [ipSetReferences] The list of IP set references used by a firewall.
+  /// [ipSetReferences] List of IP set references used by a firewall.
   /// [utilizedCidrCount] Number of CIDR blocks used by the IP set references in a firewall.
   const GetFirewallFirewallStatusCapacityUsageSummaryCidr({
     required this.availableCidrCount,

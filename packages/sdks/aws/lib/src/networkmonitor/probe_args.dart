@@ -7,31 +7,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_networkmonitor_probe_probe_args_doc}
 class ProbeArgs {
-  /// The destination IP address. This must be either IPV4 or IPV6.
+  /// Destination IP address. This must be either IPV4 or IPV6.
   final pulumi.Input<String> destination;
-  /// The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+  /// Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
   final pulumi.Input<int?>? destinationPort;
-  /// The name of the monitor.
+  /// Name of the monitor.
   final pulumi.Input<String> monitorName;
-  /// The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+  /// Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
   final pulumi.Input<int?>? packetSize;
-  /// The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+  /// Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
   final pulumi.Input<String> protocol;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// The ARN of the subnet.
+  /// ARN of the subnet.
   final pulumi.Input<String> sourceArn;
   /// Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [ProbeArgs].
-  /// [destination] The destination IP address. This must be either IPV4 or IPV6.
-  /// [destinationPort] The port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
-  /// [monitorName] The name of the monitor.
-  /// [packetSize] The size of the packets sent between the source and destination. This must be a number between 56 and 8500.
-  /// [protocol] The protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
+  /// [destination] Destination IP address. This must be either IPV4 or IPV6.
+  /// [destinationPort] Port associated with the destination. This is required only if the protocol is TCP and must be a number between 1 and 65536.
+  /// [monitorName] Name of the monitor.
+  /// [packetSize] Size of the packets sent between the source and destination. This must be a number between 56 and 8500.
+  /// [protocol] Protocol used for the network traffic between the source and destination. This must be either TCP or ICMP.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [sourceArn] The ARN of the subnet.
+  /// [sourceArn] ARN of the subnet.
   /// [tags] Key-value tags for the monitor. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const ProbeArgs({
     required this.destination,

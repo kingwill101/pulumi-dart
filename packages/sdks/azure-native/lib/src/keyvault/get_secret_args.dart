@@ -7,7 +7,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_get_secret_args_doc}
 class GetSecretArgs {
-  /// The name of the Resource Group to which the vault belongs.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
   /// The name of the secret.
   final pulumi.Input<String> secretName;
@@ -15,7 +15,7 @@ class GetSecretArgs {
   final pulumi.Input<String> vaultName;
 
   /// Creates a new [GetSecretArgs].
-  /// [resourceGroupName] The name of the Resource Group to which the vault belongs.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [secretName] The name of the secret.
   /// [vaultName] The name of the vault.
   const GetSecretArgs({

@@ -119,7 +119,7 @@ import 'regex_pattern_set_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -127,11 +127,14 @@ import 'regex_pattern_set_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_wafv2_regexpatternset" "example" {
-///   regular_expressions {
+/// resource "aws_wafv2_regex_pattern_set" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   regular_expression {
 ///     regex_string = "one"
 ///   }
-///   regular_expressions {
+///   regular_expression {
 ///     regex_string = "two"
 ///   }
 ///   name        = "example"
@@ -210,24 +213,25 @@ import 'regex_pattern_set_state.dart';
 /// $ pulumi import aws:wafv2/regexPatternSet:RegexPatternSet example a1b2c3d4-d5f6-7777-8888-9999aaaabbbbcccc/example/REGIONAL
 /// ```
 class RegexPatternSet extends pulumi.CustomResource {
-  /// ARN that identifies the cluster.
+  /// ARN that identifies the set.
   late final pulumi.Output<String> arn;
-  /// A friendly description of the regular expression pattern set.
+  /// Friendly description of the regular expression pattern set.
   late final pulumi.Output<String?> description;
+  /// Token used for optimistic locking of the regex pattern set.
   late final pulumi.Output<String> lockToken;
-  /// A friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+  /// Friendly name of the regular expression pattern set. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
   late final pulumi.Output<String> name;
   /// Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`. See Regular Expression below for details.
+  /// One or more blocks of regular expression patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`. See `regularExpression` Block below for details.
   late final pulumi.Output<List<RegexPatternSetRegularExpression>?> regularExpressions;
-  /// Specifies whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
+  /// Whether this is for an AWS CloudFront distribution or for a regional application. Valid values are `CLOUDFRONT` or `REGIONAL`. To work with CloudFront, you must also specify the region `us-east-1` (N. Virginia) on the AWS provider.
   late final pulumi.Output<String> scope;
-  /// An array of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [RegexPatternSet].
@@ -242,7 +246,7 @@ class RegexPatternSet extends pulumi.CustomResource {
           'aws:wafv2/regexPatternSet:RegexPatternSet',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');

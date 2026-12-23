@@ -527,7 +527,7 @@ import 'group_without_members_state.dart';
 ///   owners           = [data.azuread_client_config.current.object_id]
 ///   security_enabled = true
 ///   types            = ["DynamicMembership"]
-///   dynamic_membership = {
+///   dynamic_membership {
 ///     enabled = true
 ///     rule    = "user.department -eq \"Sales\""
 ///   }
@@ -691,7 +691,7 @@ class GroupWithoutMembers extends pulumi.CustomResource {
           'azuread:index/groupWithoutMembers:GroupWithoutMembers',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     administrativeUnitIds = registerOutput<List<String>?>('administrativeUnitIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     assignableToRole = registerOutput<bool?>('assignableToRole');

@@ -93,7 +93,7 @@ import 'app_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -102,10 +102,13 @@ import 'app_state.dart';
 /// }
 ///
 /// resource "aws_pinpoint_app" "example" {
-///   limits = {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   limits {
 ///     maximum_duration = 600
 ///   }
-///   quiet_time = {
+///   quiet_time {
 ///     start = "00:00"
 ///     end   = "06:00"
 ///   }
@@ -174,15 +177,6 @@ class App extends pulumi.CustomResource {
   /// Application ID of the End User Messaging App.
   late final pulumi.Output<String> applicationId;
   /// ARN of the PinPoint Application.
-  /// * `campaign_hook[0].lambda_function_name` - Lambda function name or ARN to be called for delivery.
-  /// * `campaign_hook[0].mode` - What mode Lambda should be invoked in.
-  /// * `campaign_hook[0].web_url` - Web URL to call for hook.
-  /// * `limits[0].daily` - Maximum number of messages that the campaign can send daily.
-  /// * `limits[0].maximum_duration` - Length of time (in seconds) that the campaign can run before it ends and message deliveries stop.
-  /// * `limits[0].messages_per_second` - Number of messages that the campaign can send per second.
-  /// * `limits[0].total` - Maximum total number of messages that the campaign can send.
-  /// * `quiet_time[0].end` - Default end time for quiet time in ISO 8601 format.
-  /// * `quiet_time[0].start` - Default start time for quiet time in ISO 8601 format.
   late final pulumi.Output<String> arn;
   /// Settings for invoking an AWS Lambda function that customizes a segment for a campaign. See below.
   late final pulumi.Output<AppCampaignHook?> campaignHook;
@@ -213,7 +207,7 @@ class App extends pulumi.CustomResource {
           'aws:pinpoint/app:App',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     applicationId = registerOutput<String>('applicationId');
     arn = registerOutput<String>('arn');

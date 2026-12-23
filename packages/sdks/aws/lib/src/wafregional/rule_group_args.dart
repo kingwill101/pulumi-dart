@@ -8,11 +8,11 @@ import 'rule_group_activated_rule.dart';
 /// {@endtemplate}
 /// {@macro pulumi_wafregional_rule_group_rule_group_args_doc}
 class RuleGroupArgs {
-  /// A list of activated rules, see below
+  /// List of activated rules. See `activatedRule` Block below for details.
   final pulumi.Input<List<RuleGroupActivatedRule>?>? activatedRules;
-  /// A friendly name for the metrics from the rule group
+  /// Friendly name for the metrics from the rule group.
   final pulumi.Input<String> metricName;
-  /// A friendly name of the rule group
+  /// Friendly name of the rule group.
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -20,9 +20,9 @@ class RuleGroupArgs {
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [RuleGroupArgs].
-  /// [activatedRules] A list of activated rules, see below
-  /// [metricName] A friendly name for the metrics from the rule group
-  /// [name] A friendly name of the rule group
+  /// [activatedRules] List of activated rules. See `activatedRule` Block below for details.
+  /// [metricName] Friendly name for the metrics from the rule group.
+  /// [name] Friendly name of the rule group.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const RuleGroupArgs({

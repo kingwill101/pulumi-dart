@@ -13,6 +13,8 @@ class PipelineState {
   final pulumi.Input<String?>? modifiedAt;
   /// Specifies the name of the Pipeline.
   final pulumi.Input<String?>? name;
+  /// Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
+  final pulumi.Input<bool?>? outdated;
   /// Specifies SQL for the Pipeline processing flow.
   final pulumi.Input<String?>? sql;
   /// Indicates the current status of the Pipeline.
@@ -26,6 +28,7 @@ class PipelineState {
   /// [failureReason] Indicates the reason for the failure of the Pipeline.
   /// [modifiedAt] Optional.
   /// [name] Specifies the name of the Pipeline.
+  /// [outdated] Indicates that a stream or sink has a newer version than the one this pipeline uses. Update Pipeline Tables moves the pipeline to the latest versions.
   /// [sql] Specifies SQL for the Pipeline processing flow.
   /// [status] Indicates the current status of the Pipeline.
   /// [tables] List of streams and sinks used by this pipeline.
@@ -35,6 +38,7 @@ class PipelineState {
     this.failureReason,
     this.modifiedAt,
     this.name,
+    this.outdated,
     this.sql,
     this.status,
     this.tables,
@@ -47,6 +51,7 @@ class PipelineState {
       'failureReason': ?failureReason,
       'modifiedAt': ?modifiedAt,
       'name': ?name,
+      'outdated': ?outdated,
       'sql': ?sql,
       'status': ?status,
       'tables': ?pulumi.Input.mapOptionalInputValue<List<PipelineTable>, List<Map<String, dynamic>>>(tables, (value) => pulumi.Input.encodeList<PipelineTable, Map<String, dynamic>>(value, (value) => value.toMap())),
@@ -60,6 +65,7 @@ class PipelineState {
       failureReason: (() { final guardedValue = map['failureReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       modifiedAt: (() { final guardedValue = map['modifiedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      outdated: (() { final guardedValue = map['outdated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
       sql: (() { final guardedValue = map['sql']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       tables: (() { final guardedValue = map['tables']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<PipelineTable>(guardedValue, (value) => PipelineTable.fromMap((value as Map).cast<String, dynamic>()))); })(),

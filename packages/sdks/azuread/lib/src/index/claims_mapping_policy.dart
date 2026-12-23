@@ -177,7 +177,7 @@ import 'claims_mapping_policy_state.dart';
 ///   lifecycle {
 ///     create_before_destroy = true
 ///   }
-///   definitions = [jsonencode({
+///   definition = [jsonencode({
 ///     "ClaimsMappingPolicy" = {
 ///       "ClaimsSchema" = [{
 ///         "ID"            = "employeeid"
@@ -296,7 +296,7 @@ class ClaimsMappingPolicy extends pulumi.CustomResource {
           'azuread:index/claimsMappingPolicy:ClaimsMappingPolicy',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     definitions = registerOutput<List<String>>('definitions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     displayName = registerOutput<String>('displayName');

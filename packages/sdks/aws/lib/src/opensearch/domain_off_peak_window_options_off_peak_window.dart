@@ -4,11 +4,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'domain_off_peak_window_options_off_peak_window_window_start_time.dart';
 
 class DomainOffPeakWindowOptionsOffPeakWindow {
-  /// 10h window for updates
+  /// Configuration block for the 10-hour window for updates. Detailed below.
   final pulumi.Input<DomainOffPeakWindowOptionsOffPeakWindowWindowStartTime?>? windowStartTime;
 
   /// Creates a new [DomainOffPeakWindowOptionsOffPeakWindow].
-  /// [windowStartTime] 10h window for updates
+  /// [windowStartTime] Configuration block for the 10-hour window for updates. Detailed below.
   const DomainOffPeakWindowOptionsOffPeakWindow({
     this.windowStartTime,
   });

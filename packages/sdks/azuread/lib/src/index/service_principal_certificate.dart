@@ -110,7 +110,7 @@ import 'service_principal_certificate_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewServicePrincipalCertificate(ctx, "example", &azuread.ServicePrincipalCertificateArgs{
-/// 			ServicePrincipalId: exampleServicePrincipal.ID().ToIDOutput().ToStringOutput(),
+/// 			ServicePrincipalId: exampleServicePrincipal.ID(),
 /// 			Type:               pulumi.String("AsymmetricX509Cert"),
 /// 			Value:              pulumi.String(invokeFile.Result),
 /// 			EndDate:            pulumi.String("2021-05-01T01:02:03Z"),
@@ -334,7 +334,7 @@ import 'service_principal_certificate_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewServicePrincipalCertificate(ctx, "example", &azuread.ServicePrincipalCertificateArgs{
-/// 			ServicePrincipalId: exampleServicePrincipal.ID().ToIDOutput().ToStringOutput(),
+/// 			ServicePrincipalId: exampleServicePrincipal.ID(),
 /// 			Type:               pulumi.String("AsymmetricX509Cert"),
 /// 			Encoding:           pulumi.String("base64"),
 /// 			Value:              pulumi.String(invokeBase64encode.Result),
@@ -509,7 +509,7 @@ class ServicePrincipalCertificate extends pulumi.CustomResource {
           'azuread:index/servicePrincipalCertificate:ServicePrincipalCertificate',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
           additionalSecretOutputs: const ['value'],
         ) {
     encoding = registerOutput<String?>('encoding');

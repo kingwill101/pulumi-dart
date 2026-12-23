@@ -4,31 +4,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'workers_script_placement_target.dart';
 
 class WorkersScriptPlacement {
-  /// TCP host and port for targeted placement.
+  /// Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
   final pulumi.Input<String?>? host;
-  /// HTTP hostname for targeted placement.
+  /// Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
   final pulumi.Input<String?>? hostname;
   /// The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
   final pulumi.Input<String?>? lastAnalyzedAt;
-  /// Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+  /// Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
   /// Available values: "smart", "targeted".
   final pulumi.Input<String?>? mode;
-  /// Cloud region for targeted placement in format 'provider:region'.
+  /// Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
   final pulumi.Input<String?>? region;
   /// Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
   /// Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
   final pulumi.Input<String?>? status;
-  /// Array of placement targets (currently limited to single target).
+  /// Array of placement targets (currently limited to single target). Requires mode='targeted'.
   final pulumi.Input<List<WorkersScriptPlacementTarget>?>? targets;
 
   /// Creates a new [WorkersScriptPlacement].
-  /// [host] TCP host and port for targeted placement.
-  /// [hostname] HTTP hostname for targeted placement.
+  /// [host] Not supported: setting it fails validation. Use mode='targeted' and target = [{ host = "db.example.com:5432" }] instead.
+  /// [hostname] Not supported: setting it fails validation. Use mode='targeted' and target = [{ hostname = "api.example.com" }] instead.
   /// [lastAnalyzedAt] The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-  /// [mode] Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-  /// [region] Cloud region for targeted placement in format 'provider:region'.
+  /// [mode] Placement mode. "smart" enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). "targeted" runs the Worker near the one entry in target, which is required.
+  /// [region] Not supported: setting it fails validation. Use mode='targeted' and target = [{ region = "aws:us-east-1" }] instead.
   /// [status] Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
-  /// [targets] Array of placement targets (currently limited to single target).
+  /// [targets] Array of placement targets (currently limited to single target). Requires mode='targeted'.
   const WorkersScriptPlacement({
     this.host,
     this.hostname,

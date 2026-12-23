@@ -7,19 +7,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_identitystore_group_membership_group_membership_args_doc}
 class GroupMembershipArgs {
-  /// The identifier for a group in the Identity Store.
+  /// Identifier for a group in the Identity Store.
   final pulumi.Input<String> groupId;
   /// Identity Store ID associated with the Single Sign-On Instance.
   final pulumi.Input<String> identityStoreId;
-  /// The identifier for a user in the Identity Store.
+  /// Identifier for a user in the Identity Store.
   final pulumi.Input<String> memberId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
 
   /// Creates a new [GroupMembershipArgs].
-  /// [groupId] The identifier for a group in the Identity Store.
+  /// [groupId] Identifier for a group in the Identity Store.
   /// [identityStoreId] Identity Store ID associated with the Single Sign-On Instance.
-  /// [memberId] The identifier for a user in the Identity Store.
+  /// [memberId] Identifier for a user in the Identity Store.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const GroupMembershipArgs({
     required this.groupId,

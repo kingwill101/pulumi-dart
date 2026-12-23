@@ -3,26 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class RuleGroupRuleGroupRulesSourceStatefulRuleHeader {
-  /// The destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
+  /// Destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
   final pulumi.Input<String> destination;
-  /// The destination port to inspect for. To match with any address, specify `ANY`.
+  /// Destination port to inspect for. To match with any address, specify `ANY`.
   final pulumi.Input<String> destinationPort;
-  /// The direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
+  /// Direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
   final pulumi.Input<String> direction;
-  /// The protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
+  /// Protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
   final pulumi.Input<String> protocol;
-  /// The source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
+  /// Source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
   final pulumi.Input<String> source;
-  /// The source port to inspect for. To match with any address, specify `ANY`.
+  /// Source port to inspect for. To match with any address, specify `ANY`.
   final pulumi.Input<String> sourcePort;
 
   /// Creates a new [RuleGroupRuleGroupRulesSourceStatefulRuleHeader].
-  /// [destination] The destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
-  /// [destinationPort] The destination port to inspect for. To match with any address, specify `ANY`.
-  /// [direction] The direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
-  /// [protocol] The protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
-  /// [source] The source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
-  /// [sourcePort] The source port to inspect for. To match with any address, specify `ANY`.
+  /// [destination] Destination IP address or address range to inspect for, in CIDR notation. To match with any address, specify `ANY`.
+  /// [destinationPort] Destination port to inspect for. To match with any address, specify `ANY`.
+  /// [direction] Direction of traffic flow to inspect. Valid values: `ANY` or `FORWARD`.
+  /// [protocol] Protocol to inspect. Valid values: `IP`, `TCP`, `UDP`, `ICMP`, `HTTP`, `FTP`, `TLS`, `SMB`, `DNS`, `DCERPC`, `SSH`, `SMTP`, `IMAP`, `MSN`, `KRB5`, `IKEV2`, `TFTP`, `NTP`, `DHCP`.
+  /// [source] Source IP address or address range for, in CIDR notation. To match with any address, specify `ANY`.
+  /// [sourcePort] Source port to inspect for. To match with any address, specify `ANY`.
   const RuleGroupRuleGroupRulesSourceStatefulRuleHeader({
     required this.destination,
     required this.destinationPort,

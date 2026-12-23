@@ -5,12 +5,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ApplicationDataSource {
   /// ARN of the OpenSearch domain or collection. Must be between 20 and 2048 characters.
   final pulumi.Input<String?>? dataSourceArn;
-  /// A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
+  /// Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
   final pulumi.Input<String?>? dataSourceDescription;
 
   /// Creates a new [ApplicationDataSource].
   /// [dataSourceArn] ARN of the OpenSearch domain or collection. Must be between 20 and 2048 characters.
-  /// [dataSourceDescription] A detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
+  /// [dataSourceDescription] Detailed description of the data source. Must be at most 1000 characters and contain only alphanumeric characters, underscores, spaces, and the following special characters: `@#%*+=:?./!-`.
   const ApplicationDataSource({
     this.dataSourceArn,
     this.dataSourceDescription,

@@ -25,6 +25,10 @@ class GitLabIntegration extends pulumi.CustomResource {
   late final pulumi.Output<String?> groupPath;
   /// Whether the integration has been fully installed.
   late final pulumi.Output<bool> installed;
+  /// The identifier of the GitLab instance the integration is on.
+  late final pulumi.Output<String> instanceId;
+  /// The web URL of the GitLab instance the integration is on.
+  late final pulumi.Output<String> instanceUrl;
   /// Whether the integration is currently valid (tokens, hooks, etc.).
   late final pulumi.Output<bool> valid;
 
@@ -53,6 +57,33 @@ class GitLabIntegration extends pulumi.CustomResource {
     groupName = registerOutput<String?>('groupName');
     groupPath = registerOutput<String?>('groupPath');
     installed = registerOutput<bool>('installed');
+    instanceId = registerOutput<String>('instanceId');
+    instanceUrl = registerOutput<String>('instanceUrl');
+    valid = registerOutput<bool>('valid');
+  }
+
+  /// Creates a typed reference to an existing [GitLabIntegration] resource.
+  GitLabIntegration.reference(String urn)
+    : super(
+        'pulumiservice:api/integrations:GitLabIntegration',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+        isResourceReference: true,
+      ) {
+    authUser = registerOutput<dynamic>('authUser');
+    avatarUrl = registerOutput<String?>('avatarUrl');
+    disableDetailedDiff = registerOutput<bool>('disableDetailedDiff');
+    disableNeoSummaries = registerOutput<bool>('disableNeoSummaries');
+    disablePRComments = registerOutput<bool>('disablePRComments');
+    gitLabGroupId = registerOutput<int>('gitLabGroupId');
+    gitLabOrg = registerOutput<dynamic>('gitLabOrg');
+    groupAccessTokenExpiration = registerOutput<String?>('groupAccessTokenExpiration');
+    groupName = registerOutput<String?>('groupName');
+    groupPath = registerOutput<String?>('groupPath');
+    installed = registerOutput<bool>('installed');
+    instanceId = registerOutput<String>('instanceId');
+    instanceUrl = registerOutput<String>('instanceUrl');
     valid = registerOutput<bool>('valid');
   }
 }

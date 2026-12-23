@@ -3,12 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference {
+  /// Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
   final pulumi.Input<int> priority;
+  /// ARN of the stateless rule group.
   final pulumi.Input<String> resourceArn;
 
   /// Creates a new [GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference].
-  /// [priority] Required.
-  /// [resourceArn] Required.
+  /// [priority] Integer setting that indicates the order in which the stateless rule groups are run in a single policy.
+  /// [resourceArn] ARN of the stateless rule group.
   const GetFirewallPolicyFirewallPolicyStatelessRuleGroupReference({
     required this.priority,
     required this.resourceArn,

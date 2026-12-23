@@ -11,7 +11,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
   final pulumi.Input<bool?>? enableRegexInPath;
   /// Path of the account registration endpoint for your application. This is the page on your website that presents the registration form to new users. This page must accept GET text/html requests.
   final pulumi.Input<String> registrationPagePath;
-  /// Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+  /// Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetRequestInspection?>? requestInspection;
   /// Criteria for inspecting responses to login requests, used by the ATP rule group to track login failure rates. Note that Response Inspection is available only on web ACLs that protect CloudFront distributions. See below.
   final pulumi.Input<WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSetResponseInspection?>? responseInspection;
@@ -20,7 +20,7 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
   /// [creationPath] Path of the account creation endpoint for your application. This is the page on your website that accepts the completed registration form for a new user. This page must accept POST requests.
   /// [enableRegexInPath] Whether or not to allow the use of regular expressions in the login page path.
   /// [registrationPagePath] Path of the account registration endpoint for your application. This is the page on your website that presents the registration form to new users. This page must accept GET text/html requests.
-  /// [requestInspection] Criteria for inspecting login requests, used by the ATP rule group to validate credentials usage. See below.
+  /// [requestInspection] Criteria for inspecting login requests, used by the ACFP rule group to validate credentials usage. See below.
   /// [responseInspection] Criteria for inspecting responses to login requests, used by the ATP rule group to track login failure rates. Note that Response Inspection is available only on web ACLs that protect CloudFront distributions. See below.
   const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAcfpRuleSet({
     required this.creationPath,

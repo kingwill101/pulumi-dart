@@ -3,17 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class OutboundConnectionLocalDomainInfo {
-  /// The name of the local domain.
+  /// Name of the local domain.
   final pulumi.Input<String> domainName;
-  /// The Account ID of the owner of the local domain.
+  /// Account ID of the owner of the local domain.
   final pulumi.Input<String> ownerId;
-  /// The region of the local domain.
+  /// Region of the local domain.
   final pulumi.Input<String> region;
 
   /// Creates a new [OutboundConnectionLocalDomainInfo].
-  /// [domainName] The name of the local domain.
-  /// [ownerId] The Account ID of the owner of the local domain.
-  /// [region] The region of the local domain.
+  /// [domainName] Name of the local domain.
+  /// [ownerId] Account ID of the owner of the local domain.
+  /// [region] Region of the local domain.
   const OutboundConnectionLocalDomainInfo({
     required this.domainName,
     required this.ownerId,

@@ -11,12 +11,13 @@ class GetLinkArgs {
   final pulumi.Input<String> linkIdentifier;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
+  /// Map of tags assigned to the resource.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [GetLinkArgs].
   /// [linkIdentifier] ARN of the link.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Optional.
+  /// [tags] Map of tags assigned to the resource.
   const GetLinkArgs({
     required this.linkIdentifier,
     this.region,

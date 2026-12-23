@@ -3,10 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class WebAclRuleOverrideAction {
+  /// How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
   final pulumi.Input<String> type;
 
   /// Creates a new [WebAclRuleOverrideAction].
-  /// [type] Required.
+  /// [type] How you want AWS WAF Regional to respond to requests that match the settings in a rule. Valid values for `action` are `ALLOW`, `BLOCK` or `COUNT`. Valid values for `overrideAction` are `COUNT` and `NONE`.
   const WebAclRuleOverrideAction({
     required this.type,
   });

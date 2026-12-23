@@ -89,6 +89,9 @@ import 'firewall_subnet_mapping.dart';
 ///             { "Tag1", "Value1" },
 ///             { "Tag2", "Value2" },
 ///         },
+///     }, new CustomResourceOptions
+///     {
+///         CustomTimeouts = CustomTimeouts.FromStrings(create: "40m", update: "50m", delete: "1h"),
 ///     });
 ///
 /// });
@@ -129,7 +132,7 @@ import 'firewall_subnet_mapping.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -138,12 +141,15 @@ import 'firewall_subnet_mapping.dart';
 /// }
 ///
 /// resource "aws_networkfirewall_firewall" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   timeouts {
 ///     create = "40m"
 ///     update = "50m"
 ///     delete = "1h"
 ///   }
-///   subnet_mappings {
+///   subnet_mapping {
 ///     subnet_id = exampleAwsSubnet.id
 ///   }
 ///   name                   = "example"
@@ -182,11 +188,11 @@ import 'firewall_subnet_mapping.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new Firewall("example", FirewallArgs.builder()
 ///             .subnetMappings(FirewallSubnetMappingArgs.builder()
-///                 .subnetId(exampleAwsSubnet.id())
+///                 .subnetId(exampleAwsSubnet.get("id"))
 ///                 .build())
 ///             .name("example")
-///             .firewallPolicyArn(exampleAwsNetworkfirewallFirewallPolicy.arn())
-///             .vpcId(exampleAwsVpc.id())
+///             .firewallPolicyArn(exampleAwsNetworkfirewallFirewallPolicy.get("arn"))
+///             .vpcId(exampleAwsVpc.get("id"))
 ///             .enabledAnalysisTypes(
 ///                 "TLS_SNI",
 ///                 "HTTP_HOST")
@@ -342,7 +348,7 @@ import 'firewall_subnet_mapping.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -350,16 +356,19 @@ import 'firewall_subnet_mapping.dart';
 ///   }
 /// }
 ///
-/// data "aws_getavailabilityzones" "example" {
+/// data "aws_availability_zones" "example" {
 ///   state = "available"
 /// }
 ///
 /// resource "aws_networkfirewall_firewall" "example" {
-///   availability_zone_mappings {
-///     availability_zone_id = data.aws_getavailabilityzones.example.zone_ids[0]
+///   lifecycle {
+///     create_before_destroy = true
 ///   }
-///   availability_zone_mappings {
-///     availability_zone_id = data.aws_getavailabilityzones.example.zone_ids[1]
+///   availability_zone_mapping {
+///     availability_zone_id = data.aws_availability_zones.example.zone_ids[0]
+///   }
+///   availability_zone_mapping {
+///     availability_zone_id = data.aws_availability_zones.example.zone_ids[1]
 ///   }
 ///   name                = "example"
 ///   firewall_policy_arn = exampleAwsNetworkfirewallFirewallPolicy.arn
@@ -403,8 +412,8 @@ import 'firewall_subnet_mapping.dart';
 ///                     .availabilityZoneId(example.zoneIds()[1])
 ///                     .build())
 ///             .name("example")
-///             .firewallPolicyArn(exampleAwsNetworkfirewallFirewallPolicy.arn())
-///             .transitGatewayId(exampleAwsEc2TransitGateway.id())
+///             .firewallPolicyArn(exampleAwsNetworkfirewallFirewallPolicy.get("arn"))
+///             .transitGatewayId(exampleAwsEc2TransitGateway.get("id"))
 ///             .build());
 ///
 ///     }
@@ -433,7 +442,531 @@ import 'firewall_subnet_mapping.dart';
 ///
 /// ### Transit Gateway Attached Firewall (Cross Account)
 ///
-/// A full example of how to create a Transit Gateway in one AWS account, share it with a second AWS account, and create Network Firewall in the second account to the Transit Gateway via the `aws.networkfirewall.Firewall` and `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resources can be found in the `./examples/network-firewall-cross-account-transit-gateway` directory within the Github Repository
+/// This example creates a Transit Gateway in one AWS account, shares it with a second AWS account using Resource Access Manager (RAM), creates a Network Firewall attached to the Transit Gateway in the second account, and accepts the attachment in the first account with the `aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter` resource.
+///
+/// &gt; **Note:** This example requires both AWS accounts to be in the same AWS Organization with [RAM sharing with AWS Organizations enabled](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs). Availability Zone IDs are used rather than names because Availability Zone names can map to different physical locations in each account.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const firewallOwner = aws.getCallerIdentity({});
+/// const available = aws.getAvailabilityZones({
+///     filters: [{
+///         name: "opt-in-status",
+///         values: ["opt-in-not-required"],
+///     }],
+///     state: "available",
+/// });
+/// // Accepter's side: create and share the Transit Gateway.
+/// const example = new aws.ec2transitgateway.TransitGateway("example", {});
+/// const exampleResourceShare = new aws.ram.ResourceShare("example", {name: "example"});
+/// const exampleResourceAssociation = new aws.ram.ResourceAssociation("example", {
+///     resourceArn: example.arn,
+///     resourceShareArn: exampleResourceShare.arn,
+/// });
+/// const examplePrincipalAssociation = new aws.ram.PrincipalAssociation("example", {
+///     principal: firewallOwner.then(firewallOwner => firewallOwner.accountId),
+///     resourceShareArn: exampleResourceShare.arn,
+/// });
+/// // Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+/// const exampleFirewallPolicy = new aws.networkfirewall.FirewallPolicy("example", {
+///     firewallPolicy: {
+///         statelessFragmentDefaultActions: ["aws:drop"],
+///         statelessDefaultActions: ["aws:pass"],
+///     },
+///     name: "example",
+/// });
+/// const exampleFirewall = new aws.networkfirewall.Firewall("example", {
+///     availabilityZoneMappings: [{
+///         availabilityZoneId: available.then(available => available.zoneIds?.[0]),
+///     }],
+///     name: "example",
+///     firewallPolicyArn: exampleFirewallPolicy.arn,
+///     transitGatewayId: example.id,
+/// }, {
+///     dependsOn: [
+///         examplePrincipalAssociation,
+///         exampleResourceAssociation,
+///     ],
+/// });
+/// // Accepter's side: accept the attachment.
+/// const exampleFirewallTransitGatewayAttachmentAccepter = new aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", {transitGatewayAttachmentId: exampleFirewall.firewallStatuses.apply(firewallStatuses => firewallStatuses[0].transitGatewayAttachmentSyncStates?.[0]?.attachmentId)});
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// firewall_owner = aws.get_caller_identity()
+/// available = aws.get_availability_zones(filters=[{
+///         "name": "opt-in-status",
+///         "values": ["opt-in-not-required"],
+///     }],
+///     state="available")
+/// # Accepter's side: create and share the Transit Gateway.
+/// example = aws.ec2transitgateway.TransitGateway("example")
+/// example_resource_share = aws.ram.ResourceShare("example", name="example")
+/// example_resource_association = aws.ram.ResourceAssociation("example",
+///     resource_arn=example.arn,
+///     resource_share_arn=example_resource_share.arn)
+/// example_principal_association = aws.ram.PrincipalAssociation("example",
+///     principal=firewall_owner.account_id,
+///     resource_share_arn=example_resource_share.arn)
+/// # Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+/// example_firewall_policy = aws.networkfirewall.FirewallPolicy("example",
+///     firewall_policy={
+///         "stateless_fragment_default_actions": ["aws:drop"],
+///         "stateless_default_actions": ["aws:pass"],
+///     },
+///     name="example")
+/// example_firewall = aws.networkfirewall.Firewall("example",
+///     availability_zone_mappings=[{
+///         "availability_zone_id": available.zone_ids[0],
+///     }],
+///     name="example",
+///     firewall_policy_arn=example_firewall_policy.arn,
+///     transit_gateway_id=example.id,
+///     opts = pulumi.ResourceOptions(depends_on=[
+///             example_principal_association,
+///             example_resource_association,
+///         ]))
+/// # Accepter's side: accept the attachment.
+/// example_firewall_transit_gateway_attachment_accepter = aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter("example", transit_gateway_attachment_id=example_firewall.firewall_statuses[0].transit_gateway_attachment_sync_states[0].attachment_id)
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var firewallOwner = Aws.GetCallerIdentity.Invoke();
+///
+///     var available = Aws.GetAvailabilityZones.Invoke(new()
+///     {
+///         Filters = new[]
+///         {
+///             new Aws.Inputs.GetAvailabilityZonesFilterInputArgs
+///             {
+///                 Name = "opt-in-status",
+///                 Values = new[]
+///                 {
+///                     "opt-in-not-required",
+///                 },
+///             },
+///         },
+///         State = "available",
+///     });
+///
+///     // Accepter's side: create and share the Transit Gateway.
+///     var example = new Aws.Ec2TransitGateway.TransitGateway("example");
+///
+///     var exampleResourceShare = new Aws.Ram.ResourceShare("example", new()
+///     {
+///         Name = "example",
+///     });
+///
+///     var exampleResourceAssociation = new Aws.Ram.ResourceAssociation("example", new()
+///     {
+///         ResourceArn = example.Arn,
+///         ResourceShareArn = exampleResourceShare.Arn,
+///     });
+///
+///     var examplePrincipalAssociation = new Aws.Ram.PrincipalAssociation("example", new()
+///     {
+///         Principal = firewallOwner.Apply(getCallerIdentityResult => getCallerIdentityResult.AccountId),
+///         ResourceShareArn = exampleResourceShare.Arn,
+///     });
+///
+///     // Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+///     var exampleFirewallPolicy = new Aws.NetworkFirewall.FirewallPolicy("example", new()
+///     {
+///         FirewallPolicyConfiguration = new Aws.NetworkFirewall.Inputs.FirewallPolicyFirewallPolicyArgs
+///         {
+///             StatelessFragmentDefaultActions = new[]
+///             {
+///                 "aws:drop",
+///             },
+///             StatelessDefaultActions = new[]
+///             {
+///                 "aws:pass",
+///             },
+///         },
+///         Name = "example",
+///     });
+///
+///     var exampleFirewall = new Aws.NetworkFirewall.Firewall("example", new()
+///     {
+///         AvailabilityZoneMappings = new[]
+///         {
+///             new Aws.NetworkFirewall.Inputs.FirewallAvailabilityZoneMappingArgs
+///             {
+///                 AvailabilityZoneId = available.Apply(getAvailabilityZonesResult => getAvailabilityZonesResult.ZoneIds[0]),
+///             },
+///         },
+///         Name = "example",
+///         FirewallPolicyArn = exampleFirewallPolicy.Arn,
+///         TransitGatewayId = example.Id,
+///     }, new CustomResourceOptions
+///     {
+///         DependsOn =
+///         {
+///             examplePrincipalAssociation,
+///             exampleResourceAssociation,
+///         },
+///     });
+///
+///     // Accepter's side: accept the attachment.
+///     var exampleFirewallTransitGatewayAttachmentAccepter = new Aws.NetworkFirewall.FirewallTransitGatewayAttachmentAccepter("example", new()
+///     {
+///         TransitGatewayAttachmentId = exampleFirewall.FirewallStatuses.Apply(firewallStatuses => firewallStatuses[0].TransitGatewayAttachmentSyncStates[0]?.AttachmentId),
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2transitgateway"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/networkfirewall"
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ram"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		firewallOwner, err := aws.GetCallerIdentity(ctx, &aws.GetCallerIdentityArgs{}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		available, err := aws.GetAvailabilityZones(ctx, &aws.GetAvailabilityZonesArgs{
+/// 			Filters: []aws.GetAvailabilityZonesFilter{
+/// 				{
+/// 					Name: "opt-in-status",
+/// 					Values: []string{
+/// 						"opt-in-not-required",
+/// 					},
+/// 				},
+/// 			},
+/// 			State: pulumi.StringRef("available"),
+/// 		}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		// Accepter's side: create and share the Transit Gateway.
+/// 		example, err := ec2transitgateway.NewTransitGateway(ctx, "example", nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleResourceShare, err := ram.NewResourceShare(ctx, "example", &ram.ResourceShareArgs{
+/// 			Name: pulumi.String("example"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleResourceAssociation, err := ram.NewResourceAssociation(ctx, "example", &ram.ResourceAssociationArgs{
+/// 			ResourceArn:      example.Arn,
+/// 			ResourceShareArn: exampleResourceShare.Arn,
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		examplePrincipalAssociation, err := ram.NewPrincipalAssociation(ctx, "example", &ram.PrincipalAssociationArgs{
+/// 			Principal:        pulumi.String(firewallOwner.AccountId),
+/// 			ResourceShareArn: exampleResourceShare.Arn,
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		// Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+/// 		exampleFirewallPolicy, err := networkfirewall.NewFirewallPolicy(ctx, "example", &networkfirewall.FirewallPolicyArgs{
+/// 			FirewallPolicy: &networkfirewall.FirewallPolicyFirewallPolicyArgs{
+/// 				StatelessFragmentDefaultActions: pulumi.StringArray{
+/// 					pulumi.String("aws:drop"),
+/// 				},
+/// 				StatelessDefaultActions: pulumi.StringArray{
+/// 					pulumi.String("aws:pass"),
+/// 				},
+/// 			},
+/// 			Name: pulumi.String("example"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		exampleFirewall, err := networkfirewall.NewFirewall(ctx, "example", &networkfirewall.FirewallArgs{
+/// 			AvailabilityZoneMappings: networkfirewall.FirewallAvailabilityZoneMappingArray{
+/// 				&networkfirewall.FirewallAvailabilityZoneMappingArgs{
+/// 					AvailabilityZoneId: pulumi.String(available.ZoneIds[0]),
+/// 				},
+/// 			},
+/// 			Name:              pulumi.String("example"),
+/// 			FirewallPolicyArn: exampleFirewallPolicy.Arn,
+/// 			TransitGatewayId:  example.ID(),
+/// 		}, pulumi.DependsOn([]pulumi.Resource{
+/// 			examplePrincipalAssociation,
+/// 			exampleResourceAssociation,
+/// 		}))
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		// Accepter's side: accept the attachment.
+/// 		_, err = networkfirewall.NewFirewallTransitGatewayAttachmentAccepter(ctx, "example", &networkfirewall.FirewallTransitGatewayAttachmentAccepterArgs{
+/// 			TransitGatewayAttachmentId: exampleFirewall.FirewallStatuses.ApplyT(func(firewallStatuses []networkfirewall.FirewallFirewallStatus) (*string, error) {
+/// 				return firewallStatuses[0].TransitGatewayAttachmentSyncStates[0].AttachmentId, nil
+/// 			}).(pulumi.StringPtrOutput),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// data "aws_caller_identity" "firewallOwner" {
+/// }
+/// data "aws_availability_zones" "available" {
+///   filter {
+///     name   = "opt-in-status"
+///     values = ["opt-in-not-required"]
+///   }
+///   state = "available"
+/// }
+///
+/// # Accepter's side: create and share the Transit Gateway.
+/// resource "aws_ec2transitgateway_transit_gateway" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+/// }
+/// resource "aws_ram_resource_share" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name = "example"
+/// }
+/// resource "aws_ram_resource_association" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   resource_arn       = aws_ec2transitgateway_transit_gateway.example.arn
+///   resource_share_arn = aws_ram_resource_share.example.arn
+/// }
+/// resource "aws_ram_principal_association" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   principal          = data.aws_caller_identity.firewallOwner.account_id
+///   resource_share_arn = aws_ram_resource_share.example.arn
+/// }
+/// # Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+/// resource "aws_networkfirewall_firewall_policy" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   firewall_policy {
+///     stateless_fragment_default_actions = ["aws:drop"]
+///     stateless_default_actions          = ["aws:pass"]
+///   }
+///   name = "example"
+/// }
+/// resource "aws_networkfirewall_firewall" "example" {
+///   depends_on = [aws_ram_principal_association.example, aws_ram_resource_association.example]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   availability_zone_mapping {
+///     availability_zone_id = data.aws_availability_zones.available.zone_ids[0]
+///   }
+///   name                = "example"
+///   firewall_policy_arn = aws_networkfirewall_firewall_policy.example.arn
+///   transit_gateway_id  = aws_ec2transitgateway_transit_gateway.example.id
+/// }
+/// # Accepter's side: accept the attachment.
+/// resource "aws_networkfirewall_firewall_transit_gateway_attachment_accepter" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   transit_gateway_attachment_id = aws_networkfirewall_firewall.example.firewall_status[0].transit_gateway_attachment_sync_states[0].attachment_id
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.AwsFunctions;
+/// import com.pulumi.aws.inputs.GetCallerIdentityArgs;
+/// import com.pulumi.aws.inputs.GetAvailabilityZonesArgs;
+/// import com.pulumi.aws.inputs.GetAvailabilityZonesFilterArgs;
+/// import com.pulumi.aws.ec2transitgateway.TransitGateway;
+/// import com.pulumi.aws.ram.ResourceShare;
+/// import com.pulumi.aws.ram.ResourceShareArgs;
+/// import com.pulumi.aws.ram.ResourceAssociation;
+/// import com.pulumi.aws.ram.ResourceAssociationArgs;
+/// import com.pulumi.aws.ram.PrincipalAssociation;
+/// import com.pulumi.aws.ram.PrincipalAssociationArgs;
+/// import com.pulumi.aws.networkfirewall.FirewallPolicy;
+/// import com.pulumi.aws.networkfirewall.FirewallPolicyArgs;
+/// import com.pulumi.aws.networkfirewall.inputs.FirewallPolicyFirewallPolicyArgs;
+/// import com.pulumi.aws.networkfirewall.Firewall;
+/// import com.pulumi.aws.networkfirewall.FirewallArgs;
+/// import com.pulumi.aws.networkfirewall.inputs.FirewallAvailabilityZoneMappingArgs;
+/// import com.pulumi.aws.networkfirewall.FirewallTransitGatewayAttachmentAccepter;
+/// import com.pulumi.aws.networkfirewall.FirewallTransitGatewayAttachmentAccepterArgs;
+/// import com.pulumi.resources.CustomResourceOptions;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         final var firewallOwner = AwsFunctions.getCallerIdentity(GetCallerIdentityArgs.builder()
+///             .build());
+///
+///         final var available = AwsFunctions.getAvailabilityZones(GetAvailabilityZonesArgs.builder()
+///             .filters(GetAvailabilityZonesFilterArgs.builder()
+///                 .name("opt-in-status")
+///                 .values("opt-in-not-required")
+///                 .build())
+///             .state("available")
+///             .build());
+///
+///         // Accepter's side: create and share the Transit Gateway.
+///         var example = new TransitGateway("example");
+///
+///         var exampleResourceShare = new ResourceShare("exampleResourceShare", ResourceShareArgs.builder()
+///             .name("example")
+///             .build());
+///
+///         var exampleResourceAssociation = new ResourceAssociation("exampleResourceAssociation", ResourceAssociationArgs.builder()
+///             .resourceArn(example.arn())
+///             .resourceShareArn(exampleResourceShare.arn())
+///             .build());
+///
+///         var examplePrincipalAssociation = new PrincipalAssociation("examplePrincipalAssociation", PrincipalAssociationArgs.builder()
+///             .principal(firewallOwner.accountId())
+///             .resourceShareArn(exampleResourceShare.arn())
+///             .build());
+///
+///         // Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+///         var exampleFirewallPolicy = new FirewallPolicy("exampleFirewallPolicy", FirewallPolicyArgs.builder()
+///             .firewallPolicy(FirewallPolicyFirewallPolicyArgs.builder()
+///                 .statelessFragmentDefaultActions("aws:drop")
+///                 .statelessDefaultActions("aws:pass")
+///                 .build())
+///             .name("example")
+///             .build());
+///
+///         var exampleFirewall = new Firewall("exampleFirewall", FirewallArgs.builder()
+///             .availabilityZoneMappings(FirewallAvailabilityZoneMappingArgs.builder()
+///                 .availabilityZoneId(available.zoneIds()[0])
+///                 .build())
+///             .name("example")
+///             .firewallPolicyArn(exampleFirewallPolicy.arn())
+///             .transitGatewayId(example.id())
+///             .build(), CustomResourceOptions.builder()
+///                 .dependsOn(
+///                     examplePrincipalAssociation,
+///                     exampleResourceAssociation)
+///                 .build());
+///
+///         // Accepter's side: accept the attachment.
+///         var exampleFirewallTransitGatewayAttachmentAccepter = new FirewallTransitGatewayAttachmentAccepter("exampleFirewallTransitGatewayAttachmentAccepter", FirewallTransitGatewayAttachmentAccepterArgs.builder()
+///             .transitGatewayAttachmentId(exampleFirewall.firewallStatuses().applyValue(_firewallStatuses -> _firewallStatuses.get(0).transitGatewayAttachmentSyncStates().get(0).attachmentId()))
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   # Accepter's side: create and share the Transit Gateway.
+///   example:
+///     type: aws:ec2transitgateway:TransitGateway
+///   exampleResourceShare:
+///     type: aws:ram:ResourceShare
+///     name: example
+///     properties:
+///       name: example
+///   exampleResourceAssociation:
+///     type: aws:ram:ResourceAssociation
+///     name: example
+///     properties:
+///       resourceArn: ${example.arn}
+///       resourceShareArn: ${exampleResourceShare.arn}
+///   examplePrincipalAssociation:
+///     type: aws:ram:PrincipalAssociation
+///     name: example
+///     properties:
+///       principal: ${firewallOwner.accountId}
+///       resourceShareArn: ${exampleResourceShare.arn}
+///   # Firewall owner's side: create the firewall attached to the shared Transit Gateway.
+///   exampleFirewallPolicy:
+///     type: aws:networkfirewall:FirewallPolicy
+///     name: example
+///     properties:
+///       firewallPolicy:
+///         statelessFragmentDefaultActions:
+///           - aws:drop
+///         statelessDefaultActions:
+///           - aws:pass
+///       name: example
+///   exampleFirewall:
+///     type: aws:networkfirewall:Firewall
+///     name: example
+///     properties:
+///       availabilityZoneMappings:
+///         - availabilityZoneId: ${available.zoneIds[0]}
+///       name: example
+///       firewallPolicyArn: ${exampleFirewallPolicy.arn}
+///       transitGatewayId: ${example.id}
+///     options:
+///       dependsOn:
+///         - ${examplePrincipalAssociation}
+///         - ${exampleResourceAssociation}
+///   # Accepter's side: accept the attachment.
+///   exampleFirewallTransitGatewayAttachmentAccepter:
+///     type: aws:networkfirewall:FirewallTransitGatewayAttachmentAccepter
+///     name: example
+///     properties:
+///       transitGatewayAttachmentId: ${exampleFirewall.firewallStatuses[0].transitGatewayAttachmentSyncStates[0].attachmentId}
+/// variables:
+///   firewallOwner:
+///     fn::invoke:
+///       function: aws:getCallerIdentity
+///       arguments: {}
+///   available:
+///     fn::invoke:
+///       function: aws:getAvailabilityZones
+///       arguments:
+///         filters:
+///           - name: opt-in-status
+///             values:
+///               - opt-in-not-required
+///         state: available
+/// ```
+///
 ///
 /// ## Import
 ///
@@ -445,41 +978,41 @@ import 'firewall_subnet_mapping.dart';
 class Firewall extends pulumi.CustomResource {
   /// ARN that identifies the firewall.
   late final pulumi.Output<String> arn;
-  /// A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
+  /// Whether the firewall is protected against changes to its Availability Zone configuration. When set to `true`, you must first disable this protection before adding or removing Availability Zones.
   late final pulumi.Output<bool?> availabilityZoneChangeProtection;
-  /// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the availability availability where you want to create firewall endpoints for a transit gateway-attached firewall.
+  /// Required when creating a transit gateway-attached firewall. Set of configuration blocks describing the Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall.
   late final pulumi.Output<List<FirewallAvailabilityZoneMapping>> availabilityZoneMappings;
-  /// A flag indicating whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
+  /// Whether the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. Defaults to `false`.
   late final pulumi.Output<bool?> deleteProtection;
-  /// A friendly description of the firewall.
+  /// Friendly description of the firewall.
   late final pulumi.Output<String?> description;
   /// Set of types for which to collect analysis metrics. See [Reporting on network traffic in Network Firewall](https://docs.aws.amazon.com/network-firewall/latest/developerguide/reporting.html) for details on how to use the data. Valid values: `TLS_SNI`, `HTTP_HOST`. Defaults to `[]`.
   late final pulumi.Output<List<String>?> enabledAnalysisTypes;
-  /// KMS encryption configuration settings. See Encryption Configuration below for details.
+  /// KMS encryption configuration settings. See `encryptionConfiguration` Block below for details.
   late final pulumi.Output<FirewallEncryptionConfiguration?> encryptionConfiguration;
   /// ARN of the VPC Firewall policy.
   late final pulumi.Output<String> firewallPolicyArn;
-  /// A flag indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
+  /// Whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. Defaults to `false`.
   late final pulumi.Output<bool?> firewallPolicyChangeProtection;
   /// Nested list of information about the current status of the firewall.
   late final pulumi.Output<List<FirewallFirewallStatus>> firewallStatuses;
-  /// A friendly name of the firewall.
+  /// Friendly name of the firewall.
   late final pulumi.Output<String> name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// A flag indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
+  /// Whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. Defaults to `false`.
   late final pulumi.Output<bool?> subnetChangeProtection;
-  /// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See Subnet Mapping below for details.
+  /// Required when creating a VPC attached firewall. Set of configuration blocks describing the public subnets. Each subnet must belong to a different Availability Zone in the VPC. AWS Network Firewall creates a firewall endpoint in each subnet. See `subnetMapping` Block below for details.
   late final pulumi.Output<List<FirewallSubnetMapping>?> subnetMappings;
   /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   /// . Required when creating a transit gateway-attached firewall. The unique identifier of the transit gateway to attach to this firewall. You can provide either a transit gateway from your account or one that has been shared with you through AWS Resource Access Manager
   late final pulumi.Output<String?> transitGatewayId;
-  /// The AWS account ID that owns the transit gateway.
+  /// AWS account ID that owns the transit gateway.
   late final pulumi.Output<String> transitGatewayOwnerAccountId;
-  /// A string token used when updating a firewall.
+  /// String token used when updating a firewall.
   late final pulumi.Output<String> updateToken;
   /// Required when creating a VPC attached firewall. The unique identifier of the VPC where AWS Network Firewall should create the firewall.
   late final pulumi.Output<String?> vpcId;
@@ -496,7 +1029,7 @@ class Firewall extends pulumi.CustomResource {
           'aws:networkfirewall/firewall:Firewall',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     availabilityZoneChangeProtection = registerOutput<bool?>('availabilityZoneChangeProtection');

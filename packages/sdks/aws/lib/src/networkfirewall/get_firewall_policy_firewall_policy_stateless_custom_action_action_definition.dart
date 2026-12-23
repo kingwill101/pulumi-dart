@@ -4,10 +4,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_firewall_policy_firewall_policy_stateless_custom_action_action_definition_publish_metric_action.dart';
 
 class GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition {
+  /// Stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. See `publishMetricAction` Block below.
   final pulumi.Input<List<GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricAction>> publishMetricActions;
 
   /// Creates a new [GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition].
-  /// [publishMetricActions] Required.
+  /// [publishMetricActions] Stateless inspection criteria that publishes the specified metrics to Amazon CloudWatch for the matching packet. See `publishMetricAction` Block below.
   const GetFirewallPolicyFirewallPolicyStatelessCustomActionActionDefinition({
     required this.publishMetricActions,
   });

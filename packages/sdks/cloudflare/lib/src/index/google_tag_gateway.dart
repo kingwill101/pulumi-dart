@@ -19,8 +19,8 @@ import 'google_tag_gateway_state.dart';
 ///     zoneId: "023e105f4ecef8ad9ca31a8372d0c353",
 ///     enabled: true,
 ///     endpoint: "/metrics",
-///     hideOriginalIp: true,
 ///     measurementId: "GTM-P2F3N47Q",
+///     hideOriginalIp: true,
 ///     setUpTag: true,
 /// });
 /// ```
@@ -32,8 +32,8 @@ import 'google_tag_gateway_state.dart';
 ///     zone_id="023e105f4ecef8ad9ca31a8372d0c353",
 ///     enabled=True,
 ///     endpoint="/metrics",
-///     hide_original_ip=True,
 ///     measurement_id="GTM-P2F3N47Q",
+///     hide_original_ip=True,
 ///     set_up_tag=True)
 /// ```
 /// ```csharp
@@ -49,8 +49,8 @@ import 'google_tag_gateway_state.dart';
 ///         ZoneId = "023e105f4ecef8ad9ca31a8372d0c353",
 ///         Enabled = true,
 ///         Endpoint = "/metrics",
-///         HideOriginalIp = true,
 ///         MeasurementId = "GTM-P2F3N47Q",
+///         HideOriginalIp = true,
 ///         SetUpTag = true,
 ///     });
 ///
@@ -70,8 +70,8 @@ import 'google_tag_gateway_state.dart';
 /// 			ZoneId:         pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
 /// 			Enabled:        pulumi.Bool(true),
 /// 			Endpoint:       pulumi.String("/metrics"),
-/// 			HideOriginalIp: pulumi.Bool(true),
 /// 			MeasurementId:  pulumi.String("GTM-P2F3N47Q"),
+/// 			HideOriginalIp: pulumi.Bool(true),
 /// 			SetUpTag:       pulumi.Bool(true),
 /// 		})
 /// 		if err != nil {
@@ -82,7 +82,7 @@ import 'google_tag_gateway_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -90,12 +90,15 @@ import 'google_tag_gateway_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_googletaggateway" "example_google_tag_gateway" {
+/// resource "cloudflare_google_tag_gateway" "example_google_tag_gateway" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id          = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   enabled          = true
 ///   endpoint         = "/metrics"
-///   hide_original_ip = true
 ///   measurement_id   = "GTM-P2F3N47Q"
+///   hide_original_ip = true
 ///   set_up_tag       = true
 /// }
 /// ```
@@ -124,8 +127,8 @@ import 'google_tag_gateway_state.dart';
 ///             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
 ///             .enabled(true)
 ///             .endpoint("/metrics")
-///             .hideOriginalIp(true)
 ///             .measurementId("GTM-P2F3N47Q")
+///             .hideOriginalIp(true)
 ///             .setUpTag(true)
 ///             .build());
 ///
@@ -141,8 +144,8 @@ import 'google_tag_gateway_state.dart';
 ///       zoneId: 023e105f4ecef8ad9ca31a8372d0c353
 ///       enabled: true
 ///       endpoint: /metrics
-///       hideOriginalIp: true
 ///       measurementId: GTM-P2F3N47Q
+///       hideOriginalIp: true
 ///       setUpTag: true
 /// ```
 ///
@@ -157,7 +160,7 @@ class GoogleTagGateway extends pulumi.CustomResource {
   late final pulumi.Output<bool> enabled;
   /// Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics).
   late final pulumi.Output<String> endpoint;
-  /// Hides the original client IP address from Google when enabled.
+  /// Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
   late final pulumi.Output<bool> hideOriginalIp;
   /// Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or G-XXXXXXXXXX).
   late final pulumi.Output<String> measurementId;
@@ -178,7 +181,7 @@ class GoogleTagGateway extends pulumi.CustomResource {
           'cloudflare:index/googleTagGateway:GoogleTagGateway',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     enabled = registerOutput<bool>('enabled');
     endpoint = registerOutput<String>('endpoint');

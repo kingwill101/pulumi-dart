@@ -11,9 +11,9 @@ import 'tls_inspection_configuration_tls_inspection_configuration.dart';
 class TlsInspectionConfigurationState {
   /// ARN of the TLS Inspection Configuration.
   final pulumi.Input<String?>? arn;
-  /// Certificate Manager certificate block. See Certificate Authority below for details.
+  /// Certificate Manager certificate block. See `certificateAuthority` Block below for details.
   final pulumi.Input<List<TlsInspectionConfigurationCertificateAuthority>?>? certificateAuthorities;
-  /// List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+  /// List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
   final pulumi.Input<List<TlsInspectionConfigurationCertificate>?>? certificates;
   /// Description of the TLS inspection configuration.
   final pulumi.Input<String?>? description;
@@ -25,6 +25,7 @@ class TlsInspectionConfigurationState {
   final pulumi.Input<int?>? numberOfAssociations;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
+  /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
   final pulumi.Input<Map<String, String>?>? tagsAll;
   final pulumi.Input<TlsInspectionConfigurationTimeouts?>? timeouts;
@@ -32,25 +33,25 @@ class TlsInspectionConfigurationState {
   ///
   /// The following arguments are optional:
   final pulumi.Input<TlsInspectionConfigurationTlsInspectionConfiguration?>? tlsInspectionConfiguration;
-  /// A unique identifier for the TLS inspection configuration.
+  /// Unique identifier for the TLS inspection configuration.
   final pulumi.Input<String?>? tlsInspectionConfigurationId;
   /// String token used when updating the rule group.
   final pulumi.Input<String?>? updateToken;
 
   /// Creates a new [TlsInspectionConfigurationState].
   /// [arn] ARN of the TLS Inspection Configuration.
-  /// [certificateAuthorities] Certificate Manager certificate block. See Certificate Authority below for details.
-  /// [certificates] List of certificate blocks describing certificates associated with the TLS inspection configuration. See Certificates below for details.
+  /// [certificateAuthorities] Certificate Manager certificate block. See `certificateAuthority` Block below for details.
+  /// [certificates] List of certificate blocks describing certificates associated with the TLS inspection configuration. See `certificates` Block below for details.
   /// [description] Description of the TLS inspection configuration.
   /// [encryptionConfigurations] Encryption configuration block. Detailed below.
   /// [name] Descriptive name of the TLS inspection configuration.
   /// [numberOfAssociations] Number of firewall policies that use this TLS inspection configuration.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Optional.
+  /// [tags] Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [tagsAll] Optional.
   /// [timeouts] Optional.
   /// [tlsInspectionConfiguration] TLS inspection configuration block. Detailed below.
-  /// [tlsInspectionConfigurationId] A unique identifier for the TLS inspection configuration.
+  /// [tlsInspectionConfigurationId] Unique identifier for the TLS inspection configuration.
   /// [updateToken] String token used when updating the rule group.
   const TlsInspectionConfigurationState({
     this.arn,

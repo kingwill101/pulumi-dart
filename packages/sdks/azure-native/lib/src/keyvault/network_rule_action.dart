@@ -2,8 +2,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated.
 enum NetworkRuleAction implements pulumi.PulumiEnum<String> {
-  valueAllow("Allow"),
-  valueDeny("Deny");
+  allow("Allow"),
+  deny("Deny");
 
   const NetworkRuleAction(this.wireValue);
   @override

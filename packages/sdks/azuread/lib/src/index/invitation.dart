@@ -213,7 +213,7 @@ import 'invitation_state.dart';
 ///   }
 ///   user_email_address = "jdoe@example.com"
 ///   redirect_url       = "https://portal.azure.com"
-///   message = {
+///   message {
 ///     language = "en-US"
 ///   }
 /// }
@@ -357,7 +357,7 @@ import 'invitation_state.dart';
 ///   user_display_name  = "Bob Bobson"
 ///   user_email_address = "bbobson@example.com"
 ///   redirect_url       = "https://portal.azure.com"
-///   message = {
+///   message {
 ///     additional_recipients = "aaliceberg@example.com"
 ///     body                  = "Hello there! You are invited to join my Azure tenant!"
 ///   }
@@ -443,7 +443,7 @@ class Invitation extends pulumi.CustomResource {
           'azuread:index/invitation:Invitation',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     message = registerOutput<InvitationMessage?>('message', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InvitationMessage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     redeemUrl = registerOutput<String>('redeemUrl');

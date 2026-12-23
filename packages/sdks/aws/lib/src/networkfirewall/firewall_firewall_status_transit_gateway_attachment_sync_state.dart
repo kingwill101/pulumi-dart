@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class FirewallFirewallStatusTransitGatewayAttachmentSyncState {
-  /// The unique identifier of the transit gateway attachment.
+  /// Unique identifier of the transit gateway attachment.
   final pulumi.Input<String?>? attachmentId;
 
   /// Creates a new [FirewallFirewallStatusTransitGatewayAttachmentSyncState].
-  /// [attachmentId] The unique identifier of the transit gateway attachment.
+  /// [attachmentId] Unique identifier of the transit gateway attachment.
   const FirewallFirewallStatusTransitGatewayAttachmentSyncState({
     this.attachmentId,
   });

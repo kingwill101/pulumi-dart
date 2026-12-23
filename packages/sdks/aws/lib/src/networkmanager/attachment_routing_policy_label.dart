@@ -66,7 +66,7 @@ import 'attachment_routing_policy_label_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -74,7 +74,10 @@ import 'attachment_routing_policy_label_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_networkmanager_attachmentroutingpolicylabel" "example" {
+/// resource "aws_networkmanager_attachment_routing_policy_label" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   core_network_id      = exampleAwsNetworkmanagerCoreNetwork.id
 ///   attachment_id        = exampleAwsNetworkmanagerVpcAttachment.id
 ///   routing_policy_label = "attachmentPolicyLabel"
@@ -102,8 +105,8 @@ import 'attachment_routing_policy_label_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example = new AttachmentRoutingPolicyLabel("example", AttachmentRoutingPolicyLabelArgs.builder()
-///             .coreNetworkId(exampleAwsNetworkmanagerCoreNetwork.id())
-///             .attachmentId(exampleAwsNetworkmanagerVpcAttachment.id())
+///             .coreNetworkId(exampleAwsNetworkmanagerCoreNetwork.get("id"))
+///             .attachmentId(exampleAwsNetworkmanagerVpcAttachment.get("id"))
 ///             .routingPolicyLabel("attachmentPolicyLabel")
 ///             .build());
 ///
@@ -129,11 +132,11 @@ import 'attachment_routing_policy_label_state.dart';
 /// $ pulumi import aws:networkmanager/attachmentRoutingPolicyLabel:AttachmentRoutingPolicyLabel example core-network-0fab1c1e1e1e1e1e1,attachment-0fab2c2e2e2e2e2e2
 /// ```
 class AttachmentRoutingPolicyLabel extends pulumi.CustomResource {
-  /// The ID of the attachment to apply the routing policy label to.
+  /// ID of the attachment to apply the routing policy label to.
   late final pulumi.Output<String> attachmentId;
-  /// The ID of the core network containing the attachment.
+  /// ID of the core network containing the attachment.
   late final pulumi.Output<String> coreNetworkId;
-  /// The routing policy label to apply to the attachment.
+  /// Routing policy label to apply to the attachment.
   late final pulumi.Output<String> routingPolicyLabel;
 
   /// Creates a new [AttachmentRoutingPolicyLabel].
@@ -148,7 +151,7 @@ class AttachmentRoutingPolicyLabel extends pulumi.CustomResource {
           'aws:networkmanager/attachmentRoutingPolicyLabel:AttachmentRoutingPolicyLabel',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     attachmentId = registerOutput<String>('attachmentId');
     coreNetworkId = registerOutput<String>('coreNetworkId');

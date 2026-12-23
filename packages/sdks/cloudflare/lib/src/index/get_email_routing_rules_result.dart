@@ -11,7 +11,7 @@ class GetEmailRoutingRulesResult {
   final pulumi.Input<bool> enabled;
   /// Routing rule identifier.
   final pulumi.Input<String> id;
-  /// Matching patterns to forward to your actions.
+  /// Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
   final pulumi.Input<List<GetEmailRoutingRulesResultMatcher>> matchers;
   /// Routing rule name.
   final pulumi.Input<String> name;
@@ -24,7 +24,7 @@ class GetEmailRoutingRulesResult {
   /// [actions] List actions patterns.
   /// [enabled] Routing rule status.
   /// [id] Routing rule identifier.
-  /// [matchers] Matching patterns to forward to your actions.
+  /// [matchers] Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher.
   /// [name] Routing rule name.
   /// [priority] Priority of the routing rule.
   /// [tag] Routing rule tag. (Deprecated, replaced by routing rule identifier)

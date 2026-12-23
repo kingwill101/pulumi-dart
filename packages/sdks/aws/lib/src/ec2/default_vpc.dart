@@ -1,5 +1,6 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'default_vpc_args.dart';
+import 'default_vpc_network_firewall_association.dart';
 import 'default_vpc_state.dart';
 
 /// Provides a resource to manage the [default AWS VPC](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/default-vpc.html)
@@ -76,7 +77,7 @@ import 'default_vpc_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -84,7 +85,10 @@ import 'default_vpc_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_defaultvpc" "default" {
+/// resource "aws_ec2_default_vpc" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   tags = {
 ///     "Name" = "Default VPC"
 ///   }
@@ -170,6 +174,8 @@ class DefaultVpc extends pulumi.CustomResource {
   late final pulumi.Output<String?> ipv6IpamPoolId;
   late final pulumi.Output<int?> ipv6NetmaskLength;
   late final pulumi.Output<String> mainRouteTableId;
+  /// Automated Internet Firewall that AWS Network Security Manager manages for the VPC. Empty if the VPC doesn't have one. See `aws.ec2.Vpc` for its attributes.
+  late final pulumi.Output<List<DefaultVpcNetworkFirewallAssociation>> networkFirewallAssociations;
   late final pulumi.Output<String> ownerId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the [provider configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#aws-configuration-reference).
   late final pulumi.Output<String> region;
@@ -188,7 +194,7 @@ class DefaultVpc extends pulumi.CustomResource {
           'aws:ec2/defaultVpc:DefaultVpc',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     assignGeneratedIpv6CidrBlock = registerOutput<bool?>('assignGeneratedIpv6CidrBlock');
@@ -209,6 +215,7 @@ class DefaultVpc extends pulumi.CustomResource {
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
     mainRouteTableId = registerOutput<String>('mainRouteTableId');
+    networkFirewallAssociations = registerOutput<List<DefaultVpcNetworkFirewallAssociation>>('networkFirewallAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultVpcNetworkFirewallAssociation>(guardedValue, (value) => DefaultVpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); });
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
@@ -258,6 +265,7 @@ class DefaultVpc extends pulumi.CustomResource {
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
     mainRouteTableId = registerOutput<String>('mainRouteTableId');
+    networkFirewallAssociations = registerOutput<List<DefaultVpcNetworkFirewallAssociation>>('networkFirewallAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultVpcNetworkFirewallAssociation>(guardedValue, (value) => DefaultVpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); });
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
@@ -292,6 +300,7 @@ class DefaultVpc extends pulumi.CustomResource {
     ipv6IpamPoolId = registerOutput<String?>('ipv6IpamPoolId');
     ipv6NetmaskLength = registerOutput<int?>('ipv6NetmaskLength');
     mainRouteTableId = registerOutput<String>('mainRouteTableId');
+    networkFirewallAssociations = registerOutput<List<DefaultVpcNetworkFirewallAssociation>>('networkFirewallAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DefaultVpcNetworkFirewallAssociation>(guardedValue, (value) => DefaultVpcNetworkFirewallAssociation.fromMap((value as Map).cast<String, dynamic>())); });
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });

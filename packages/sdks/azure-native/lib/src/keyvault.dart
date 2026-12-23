@@ -62,6 +62,8 @@ export 'keyvault/mhsmprivate_endpoint_connection_item_response.dart';
 export 'keyvault/mhsmprivate_endpoint_response.dart';
 export 'keyvault/mhsmprivate_link_service_connection_state.dart';
 export 'keyvault/mhsmprivate_link_service_connection_state_response.dart';
+export 'keyvault/mhsmservice_tag_rule.dart';
+export 'keyvault/mhsmservice_tag_rule_response.dart';
 export 'keyvault/mhsmvirtual_network_rule.dart';
 export 'keyvault/mhsmvirtual_network_rule_response.dart';
 export 'keyvault/network_rule_action.dart';

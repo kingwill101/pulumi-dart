@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GraphVectorSearchConfiguration {
-  /// Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+  /// Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
   final pulumi.Input<int?>? vectorSearchDimension;
 
   /// Creates a new [GraphVectorSearchConfiguration].
-  /// [vectorSearchDimension] Specifies the number of dimensions for vector embeddings.  Value must be between 1 and 65,535.
+  /// [vectorSearchDimension] Number of dimensions for vector embeddings. Value must be between 1 and 65,535.
   const GraphVectorSearchConfiguration({
     this.vectorSearchDimension,
   });

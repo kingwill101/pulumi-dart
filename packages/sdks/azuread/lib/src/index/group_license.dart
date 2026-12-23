@@ -326,7 +326,7 @@ class GroupLicense extends pulumi.CustomResource {
           'azuread:index/groupLicense:GroupLicense',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     disabledPlans = registerOutput<List<String>?>('disabledPlans', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     groupObjectId = registerOutput<String>('groupObjectId');

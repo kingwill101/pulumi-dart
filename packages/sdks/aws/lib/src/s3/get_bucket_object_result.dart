@@ -51,7 +51,6 @@ class GetBucketObjectResult {
   final String? storageClass;
   /// Map of tags assigned to the object.
   final Map<String, String>? tags;
-  /// Latest version ID of the object returned.
   final String? versionId;
   /// If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata.
   final String? websiteRedirectLocation;
@@ -83,7 +82,7 @@ class GetBucketObjectResult {
   /// [sseKmsKeyId] If present, specifies the ID of the KMS master encryption key that was used for the object.
   /// [storageClass] [Storage class](http://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html) information of the object. Available for all objects except for `Standard` storage class objects.
   /// [tags] Map of tags assigned to the object.
-  /// [versionId] Latest version ID of the object returned.
+  /// [versionId] Optional.
   /// [websiteRedirectLocation] If the bucket is configured as a website, redirects requests for this object to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the object metadata.
   const GetBucketObjectResult({
     this.arn,

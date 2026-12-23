@@ -7,20 +7,20 @@ import 'centralization_rule_for_organization_rule_destination_destination_logs_c
 import 'centralization_rule_for_organization_rule_destination_destination_logs_configuration_tag_propagation_configuration.dart';
 
 class CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration {
-  /// Configuration block for backup settings. See `backupConfiguration` below.
+  /// Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationBackupConfiguration?>? backupConfiguration;
-  /// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
+  /// Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogGroupNameConfiguration?>? logGroupNameConfiguration;
-  /// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
+  /// Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationLogsEncryptionConfiguration?>? logsEncryptionConfiguration;
-  /// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+  /// Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfigurationTagPropagationConfiguration?>? tagPropagationConfiguration;
 
   /// Creates a new [CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration].
-  /// [backupConfiguration] Configuration block for backup settings. See `backupConfiguration` below.
-  /// [logGroupNameConfiguration] Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` below.
-  /// [logsEncryptionConfiguration] Configuration block for logs encryption settings. See `logsEncryptionConfiguration` below.
-  /// [tagPropagationConfiguration] Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` below.
+  /// [backupConfiguration] Configuration block for backup settings. See `destination_logs_configuration.backup_configuration` Block below.
+  /// [logGroupNameConfiguration] Configuration block for a naming pattern for destination log groups created during centralization. See `logGroupNameConfiguration` Block below.
+  /// [logsEncryptionConfiguration] Configuration block for logs encryption settings. See `logsEncryptionConfiguration` Block below.
+  /// [tagPropagationConfiguration] Configuration block for propagating source resource tags to centralized destination log groups. See `tagPropagationConfiguration` Block below.
   const CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration({
     this.backupConfiguration,
     this.logGroupNameConfiguration,

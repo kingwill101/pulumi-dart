@@ -7,34 +7,32 @@ import 'get_bundle_user_storage.dart';
 
 /// Result data returned by getBundle.
 class GetBundleResult {
-  /// The ID of the bundle.
   final String? bundleId;
-  /// The compute type. See supported fields below.
+  /// Compute type. See supported fields below.
   final List<GetBundleComputeType>? computeTypes;
-  /// The description of the bundle.
+  /// Description of the bundle.
   final String? description;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
   /// Name of the compute type.
   final String? name;
-  /// The owner of the bundle.
   final String? owner;
   final String? region;
-  /// The root volume. See supported fields below.
+  /// Root volume. See supported fields below.
   final List<GetBundleRootStorage>? rootStorages;
-  /// The user storage. See supported fields below.
+  /// User storage. See supported fields below.
   final List<GetBundleUserStorage>? userStorages;
 
   /// Creates a new [GetBundleResult].
-  /// [bundleId] The ID of the bundle.
-  /// [computeTypes] The compute type. See supported fields below.
-  /// [description] The description of the bundle.
+  /// [bundleId] Optional.
+  /// [computeTypes] Compute type. See supported fields below.
+  /// [description] Description of the bundle.
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [name] Name of the compute type.
-  /// [owner] The owner of the bundle.
+  /// [owner] Optional.
   /// [region] Optional.
-  /// [rootStorages] The root volume. See supported fields below.
-  /// [userStorages] The user storage. See supported fields below.
+  /// [rootStorages] Root volume. See supported fields below.
+  /// [userStorages] User storage. See supported fields below.
   const GetBundleResult({
     this.bundleId,
     this.computeTypes,

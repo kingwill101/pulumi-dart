@@ -10,10 +10,10 @@ class GetServerlessCollectionArgs {
   /// ID of the collection.
   final pulumi.Input<String?>? id;
   /// Name of the collection.
-  ///
-  /// &gt; Exactly one of `id` or `name` is required.
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+  ///
+  /// &gt; Exactly one of `id` or `name` is required.
   final pulumi.Input<String?>? region;
 
   /// Creates a new [GetServerlessCollectionArgs].

@@ -4,10 +4,18 @@ import 'zone_setting_state.dart';
 
 /// Accepted Permissions
 ///
+/// - `Workers Admin`
+/// - `Workers Content Read-Only`
+/// - `Workers Editor`
+/// - `Workers Metadata Read-Only`
+/// - `Workers Routes Read`
+/// - `Workers Routes Write`
 /// - `Zone Settings Read`
 /// - `Zone Settings Write`
 ///
 /// &gt; If using the `sslRecommender` zone setting, use the `enabled` attribute instead of `value`.
+///
+/// &gt; Set `proxyReadTimeout` as a string of seconds, such as `value = "300"`. The API returns it as a string, so a bare number shows a diff on every plan.
 ///
 /// ## Available Setting IDs
 ///
@@ -18,13 +26,14 @@ import 'zone_setting_state.dart';
 ///
 /// | Setting ID | Value Type | Description |
 /// |---|---|---|
-/// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. |
+/// | `0rtt` | `"on"` / `"off"` | 0-RTT session resumption enabled for this zone. Changing this setting does no... |
 /// | `advancedDdos` | `"on"` / `"off"` | Advanced protection from Distributed Denial of Service (DDoS) attacks on your... |
 /// | `aegis` | Object | Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your... |
 /// | `alwaysOnline` | `"on"` / `"off"` | When enabled, Cloudflare serves limited copies of web pages available from th... |
 /// | `alwaysUseHttps` | `"on"` / `"off"` | Reply to all requests for URLs that use "http" with a 301 redirect to the equ... |
 /// | `automaticHttpsRewrites` | `"on"` / `"off"` | Enable the Automatic HTTPS Rewrites feature for this zone. |
 /// | `automaticPlatformOptimization` | Object | [Automatic Platform Optimization for WordPress](https://developers.cloudflare... |
+/// | `avif` | `"on"` / `"off"` | When the client requesting the image supports the AVIF image codec, and AVIF ... |
 /// | `brotli` | `"on"` / `"off"` | When the client requesting an asset supports the Brotli compression algorithm... |
 /// | `browserCacheTtl` | Number | Browser Cache TTL (in seconds) specifies how long Cloudflare-cached resources... |
 /// | `browserCheck` | `"on"` / `"off"` | Browser Integrity Check is similar to Bad Behavior and looks for common HTTP ... |
@@ -44,7 +53,7 @@ import 'zone_setting_state.dart';
 /// | `imageResizing` | `"on"`, `"off"`, `"open"` | Image Transformations provides on-demand resizing, conversion and optimizatio... |
 /// | `ipGeolocation` | `"on"` / `"off"` | Enable IP Geolocation to have Cloudflare geolocate visitors to your website a... |
 /// | `ipv6` | `"on"` / `"off"` | Enable IPv6 on all subdomains that are Cloudflare enabled.  (https://support.... |
-/// | `maxUpload` | Number (18 values) | Maximum size of an allowable upload. |
+/// | `maxUpload` | Number (26 values) | Maximum size of an allowable upload. |
 /// | `minTlsVersion` | `"1.0"`, `"1.1"`, `"1.2"`, `"1.3"` | Only accepts HTTPS requests that use at least the TLS protocol version specif... |
 /// | `mirage` | `"on"` / `"off"` | Automatically optimize image loading for website visitors on mobile devices. ... |
 /// | `nel` | Object | Enable Network Error Logging reporting on your zone. (Beta) |
@@ -55,9 +64,10 @@ import 'zone_setting_state.dart';
 /// | `originH2MaxStreams` | Number | Origin H2 Max Streams configures the max number of concurrent requests that C... |
 /// | `originMaxHttpVersion` | `"2"`, `"1"` | Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare will... |
 /// | `polish` | `"off"`, `"lossless"`, `"lossy"` | Removes metadata and compresses your images for faster page load times. Basic... |
+/// | `preRender` | `"on"` / `"off"` | When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI c... |
 /// | `prefetchPreload` | `"on"` / `"off"` | Cloudflare will prefetch any URLs that are included in the response headers. ... |
 /// | `privacyPass` | `"on"` / `"off"` | Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to... |
-/// | `proxyReadTimeout` | Number | Maximum time between two read operations from origin. |
+/// | `proxyReadTimeout` | String | Maximum time in seconds between two read operations from origin, from `"1"` to `"6000"`. |
 /// | `pseudoIpv4` | `"off"`, `"addHeader"`, `"overwriteHeader"` | The value set for the Pseudo IPv4 setting. |
 /// | `redirectsForAiTraining` | `"on"` / `"off"` | When enabled, Cloudflare will redirect verified AI training crawlers to canon... |
 /// | `replaceInsecureJs` | `"on"` / `"off"` | Automatically replace insecure JavaScript libraries with safer and faster alt... |
@@ -72,18 +82,348 @@ import 'zone_setting_state.dart';
 /// | `ssl` | `"off"`, `"flexible"`, `"full"`, `"strict"` | SSL encrypts your visitor's connection and safeguards credit card numbers and... |
 /// | `sslRecommender` | Uses `enabled` attr | Enrollment in the SSL/TLS Recommender service which tries to detect and recom... |
 /// | `tls12Only` | `"on"` / `"off"` | Only allows TLS1.2. |
-/// | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. |
+/// | `tls13` | `"on"`, `"off"`, `"zrt"` | Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. ... |
 /// | `tlsClientAuth` | `"on"` / `"off"` | TLS Client Auth requires Cloudflare to connect to your origin server using a ... |
 /// | `transformations` | `"on"`, `"off"`, `"open"` | Media Transformations provides on-demand resizing, conversion and optimizatio... |
 /// | `transformationsAllowedOrigins` | String | Media Transformations Allowed Origins restricts transformations for images an... |
 /// | `trueClientIpHeader` | `"on"` / `"off"` | Allows customer to continue to use True Client IP (Akamai feature) in the hea... |
 /// | `waf` | `"on"` / `"off"` | The WAF examines HTTP requests to your website.  It inspects both GET and POS... |
 /// | `webmcpEnabled` | `"on"` / `"off"` | When enabled, Cloudflare injects the WebMCP bridge (bridge.js) into HTML resp... |
+/// | `webmcpMcpUrl` | String | Optional per-zone path of the site's own MCP server, used by the WebMCP mcp-s... |
 /// | `webmcpPacks` | String | Optional per-zone override of which bundled WebMCP tool packs the injected br... |
 /// | `webp` | `"on"` / `"off"` | When the client requesting the image supports the WebP image codec, and WebP ... |
 /// | `websockets` | `"on"` / `"off"` | WebSockets are open connections sustained between the client and the origin s... |
 ///
 /// &lt;!-- END_ZONE_SETTING_IDS --&gt;
+///
+/// ## TLS 1.3 and 0-RTT
+///
+/// The `tls13` and `0rtt` settings are not independent. The zone stores two flags, TLS 1.3 and 0-RTT, and writing `tls13` sets both:
+///
+/// | `tls13` value written | TLS 1.3 | 0-RTT |
+/// |---|---|---|
+/// | `"off"` | off | off |
+/// | `"on"` | on | off |
+/// | `"zrt"` | on | on |
+///
+/// Writing `0rtt` changes only the 0-RTT flag. Reading `tls13` returns `"zrt"` when both flags are on, `"on"` when only TLS 1.3 is on, and `"off"` when TLS 1.3 is off.
+///
+/// This has two effects:
+///
+/// - `tls13 = "on"` turns 0-RTT off. A configuration with `tls13 = "on"` and `0rtt = "on"` never settles: each apply undoes the other resource, and the result depends on which one the API receives last.
+/// - If 0-RTT is turned on anywhere else (the `0rtt` setting, the dashboard or the API), a `tls13` resource set to `"on"` plans a change from `"zrt"` to `"on"`. Applying it turns 0-RTT off.
+///
+/// &gt; Manage TLS 1.3 and 0-RTT with a single `tls13` resource: `value = "zrt"` for TLS 1.3 with 0-RTT, `"on"` for TLS 1.3 without it, and `"off"` for neither. Don't add a `0rtt` resource. Removing a `cloudflare.ZoneSetting` resource from your configuration does not change the setting on the zone, so an existing `0rtt` resource can be dropped safely.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as cloudflare from "@pulumi/cloudflare";
+///
+/// // TLS 1.3 with 0-RTT
+/// const tls13 = new cloudflare.ZoneSetting("tls_1_3", {
+///     zoneId: zoneId,
+///     settingId: "tls_1_3",
+///     value: "zrt",
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_cloudflare as cloudflare
+///
+/// # TLS 1.3 with 0-RTT
+/// tls13 = cloudflare.ZoneSetting("tls_1_3",
+///     zone_id=zone_id,
+///     setting_id="tls_1_3",
+///     value="zrt")
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Cloudflare = Pulumi.Cloudflare;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     // TLS 1.3 with 0-RTT
+///     var tls13 = new Cloudflare.ZoneSetting("tls_1_3", new()
+///     {
+///         ZoneId = zoneId,
+///         SettingId = "tls_1_3",
+///         Value = "zrt",
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		// TLS 1.3 with 0-RTT
+/// 		_, err := cloudflare.NewZoneSetting(ctx, "tls_1_3", &cloudflare.ZoneSettingArgs{
+/// 			ZoneId:    pulumi.Any(zoneId),
+/// 			SettingId: pulumi.String("tls_1_3"),
+/// 			Value:     pulumi.Any("zrt"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     cloudflare = {
+///       source = "pulumi/cloudflare"
+///     }
+///   }
+/// }
+///
+/// # TLS 1.3 with 0-RTT
+/// resource "cloudflare_zone_setting" "tls_1_3" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   zone_id    = zoneId
+///   setting_id = "tls_1_3"
+///   value      = "zrt"
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.cloudflare.ZoneSetting;
+/// import com.pulumi.cloudflare.ZoneSettingArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         // TLS 1.3 with 0-RTT
+///         var tls13 = new ZoneSetting("tls13", ZoneSettingArgs.builder()
+///             .zoneId(zoneId)
+///             .settingId("tls_1_3")
+///             .value("zrt")
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   # TLS 1.3 with 0-RTT
+///   tls13:
+///     type: cloudflare:ZoneSetting
+///     name: tls_1_3
+///     properties:
+///       zoneId: ${zoneId}
+///       settingId: tls_1_3
+///       value: zrt
+/// ```
+///
+///
+/// If you must keep both resources, use a matching pair (`"zrt"` with `"on"`, `"on"` with `"off"`, or `"off"` with `"off"`) and make `0rtt` depend on `tls13`. Without `dependsOn`, Terraform sends both writes at once, and they can race: the API then rejects one with error 83182, `TLSv1.3 is already enabled with zero rtt.` Run `pulumi up` again to recover. The zone already has the intended state.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as cloudflare from "@pulumi/cloudflare";
+///
+/// const tls13 = new cloudflare.ZoneSetting("tls_1_3", {
+///     zoneId: zoneId,
+///     settingId: "tls_1_3",
+///     value: "zrt",
+/// });
+/// const zeroRtt = new cloudflare.ZoneSetting("zero_rtt", {
+///     zoneId: zoneId,
+///     settingId: "0rtt",
+///     value: "on",
+/// }, {
+///     dependsOn: [tls13],
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_cloudflare as cloudflare
+///
+/// tls13 = cloudflare.ZoneSetting("tls_1_3",
+///     zone_id=zone_id,
+///     setting_id="tls_1_3",
+///     value="zrt")
+/// zero_rtt = cloudflare.ZoneSetting("zero_rtt",
+///     zone_id=zone_id,
+///     setting_id="0rtt",
+///     value="on",
+///     opts = pulumi.ResourceOptions(depends_on=[tls13]))
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Cloudflare = Pulumi.Cloudflare;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var tls13 = new Cloudflare.ZoneSetting("tls_1_3", new()
+///     {
+///         ZoneId = zoneId,
+///         SettingId = "tls_1_3",
+///         Value = "zrt",
+///     });
+///
+///     var zeroRtt = new Cloudflare.ZoneSetting("zero_rtt", new()
+///     {
+///         ZoneId = zoneId,
+///         SettingId = "0rtt",
+///         Value = "on",
+///     }, new CustomResourceOptions
+///     {
+///         DependsOn =
+///         {
+///             tls13,
+///         },
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-cloudflare/sdk/v6/go/cloudflare"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		tls13, err := cloudflare.NewZoneSetting(ctx, "tls_1_3", &cloudflare.ZoneSettingArgs{
+/// 			ZoneId:    pulumi.Any(zoneId),
+/// 			SettingId: pulumi.String("tls_1_3"),
+/// 			Value:     pulumi.Any("zrt"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = cloudflare.NewZoneSetting(ctx, "zero_rtt", &cloudflare.ZoneSettingArgs{
+/// 			ZoneId:    pulumi.Any(zoneId),
+/// 			SettingId: pulumi.String("0rtt"),
+/// 			Value:     pulumi.Any("on"),
+/// 		}, pulumi.DependsOn([]pulumi.Resource{
+/// 			tls13,
+/// 		}))
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     cloudflare = {
+///       source = "pulumi/cloudflare"
+///     }
+///   }
+/// }
+///
+/// resource "cloudflare_zone_setting" "tls_1_3" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   zone_id    = zoneId
+///   setting_id = "tls_1_3"
+///   value      = "zrt"
+/// }
+/// resource "cloudflare_zone_setting" "zero_rtt" {
+///   depends_on = [cloudflare_zone_setting.tls_1_3]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   zone_id    = zoneId
+///   setting_id = "0rtt"
+///   value      = "on"
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.cloudflare.ZoneSetting;
+/// import com.pulumi.cloudflare.ZoneSettingArgs;
+/// import com.pulumi.resources.CustomResourceOptions;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var tls13 = new ZoneSetting("tls13", ZoneSettingArgs.builder()
+///             .zoneId(zoneId)
+///             .settingId("tls_1_3")
+///             .value("zrt")
+///             .build());
+///
+///         var zeroRtt = new ZoneSetting("zeroRtt", ZoneSettingArgs.builder()
+///             .zoneId(zoneId)
+///             .settingId("0rtt")
+///             .value("on")
+///             .build(), CustomResourceOptions.builder()
+///                 .dependsOn(tls13)
+///                 .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   tls13:
+///     type: cloudflare:ZoneSetting
+///     name: tls_1_3
+///     properties:
+///       zoneId: ${zoneId}
+///       settingId: tls_1_3
+///       value: zrt
+///   zeroRtt:
+///     type: cloudflare:ZoneSetting
+///     name: zero_rtt
+///     properties:
+///       zoneId: ${zoneId}
+///       settingId: 0rtt
+///       value: on
+///     options:
+///       dependsOn:
+///         - ${tls13}
+/// ```
+///
 ///
 /// ## Example Usage
 ///
@@ -338,7 +678,7 @@ import 'zone_setting_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -347,31 +687,46 @@ import 'zone_setting_state.dart';
 /// }
 ///
 /// # Basic on/off setting
-/// resource "cloudflare_zonesetting" "always_online" {
+/// resource "cloudflare_zone_setting" "always_online" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "always_online"
 ///   value      = "on"
 /// }
 /// # String value with specific choices
-/// resource "cloudflare_zonesetting" "min_tls_version" {
+/// resource "cloudflare_zone_setting" "min_tls_version" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "min_tls_version"
 ///   value      = "1.2"
 /// }
 /// # Numeric value
-/// resource "cloudflare_zonesetting" "browser_cache_ttl" {
+/// resource "cloudflare_zone_setting" "browser_cache_ttl" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "browser_cache_ttl"
 ///   value      = 14400 # 4 hours in seconds
 /// }
 /// # Array/List value
-/// resource "cloudflare_zonesetting" "ciphers" {
+/// resource "cloudflare_zone_setting" "ciphers" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "ciphers"
 ///   value      = ["ECDHE-ECDSA-AES128-GCM-SHA256", "ECDHE-ECDSA-CHACHA20-POLY1305"]
 /// }
 /// # Nested object value
-/// resource "cloudflare_zonesetting" "security_header" {
+/// resource "cloudflare_zone_setting" "security_header" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "security_header"
 ///   value = {
@@ -385,7 +740,10 @@ import 'zone_setting_state.dart';
 ///   }
 /// }
 /// # Special case: ssl_recommender uses 'enabled' instead of 'value'
-/// resource "cloudflare_zonesetting" "ssl_recommender" {
+/// resource "cloudflare_zone_setting" "ssl_recommender" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "ssl_recommender"
 ///   enabled    = true
@@ -676,7 +1034,7 @@ import 'zone_setting_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -685,25 +1043,37 @@ import 'zone_setting_state.dart';
 /// }
 ///
 /// # Minimum TLS Version
-/// resource "cloudflare_zonesetting" "min_tls" {
+/// resource "cloudflare_zone_setting" "min_tls" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "min_tls_version"
 ///   value      = "1.2"
 /// }
 /// # SSL/TLS Mode
-/// resource "cloudflare_zonesetting" "ssl" {
+/// resource "cloudflare_zone_setting" "ssl" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "ssl"
 ///   value      = "strict"
 /// }
 /// # Security Level
-/// resource "cloudflare_zonesetting" "security_level" {
+/// resource "cloudflare_zone_setting" "security_level" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "security_level"
 ///   value      = "medium"
 /// }
 /// # Cache Level
-/// resource "cloudflare_zonesetting" "cache_level" {
+/// resource "cloudflare_zone_setting" "cache_level" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "cache_level"
 ///   value      = "aggressive"
@@ -918,7 +1288,7 @@ import 'zone_setting_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -927,19 +1297,28 @@ import 'zone_setting_state.dart';
 /// }
 ///
 /// # Browser Cache TTL
-/// resource "cloudflare_zonesetting" "browser_cache_ttl" {
+/// resource "cloudflare_zone_setting" "browser_cache_ttl" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "browser_cache_ttl"
 ///   value      = 14400 # Seconds (4 hours). Common values: 30, 60, 120, 300, 1200, 1800, 3600, 7200, 10800, 14400, 18000, 28800, 43200, 57600, 72000, 86400, 172800, 259200, 345600, 432000, 691200, 1382400, 2073600, 2678400, 5356800, 16070400, 31536000
 /// }
 /// # Challenge TTL
-/// resource "cloudflare_zonesetting" "challenge_ttl" {
+/// resource "cloudflare_zone_setting" "challenge_ttl" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "challenge_ttl"
 ///   value      = 1800 # Seconds (30 minutes). Range: 300-2592000
 /// }
 /// # Max Upload Size
-/// resource "cloudflare_zonesetting" "max_upload" {
+/// resource "cloudflare_zone_setting" "max_upload" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "max_upload"
 ///   value      = 100 # MB. Range: 1-5000 (depending on plan)
@@ -1026,10 +1405,11 @@ import 'zone_setting_state.dart';
 /// import * as cloudflare from "@pulumi/cloudflare";
 ///
 /// // 0-RTT (Zero Round Trip Time)
-/// const zeroRtt = new cloudflare.ZoneSetting("zero_rtt", {
+/// // Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+/// const tls13ZeroRtt = new cloudflare.ZoneSetting("tls_1_3_zero_rtt", {
 ///     zoneId: "023e105f4ecef8ad9ca31a8372d0c353",
-///     settingId: "0rtt",
-///     value: "on",
+///     settingId: "tls_1_3",
+///     value: "zrt",
 /// });
 /// // Network Error Logging (NEL)
 /// const nel = new cloudflare.ZoneSetting("nel", {
@@ -1045,10 +1425,11 @@ import 'zone_setting_state.dart';
 /// import pulumi_cloudflare as cloudflare
 ///
 /// # 0-RTT (Zero Round Trip Time)
-/// zero_rtt = cloudflare.ZoneSetting("zero_rtt",
+/// # Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+/// tls13_zero_rtt = cloudflare.ZoneSetting("tls_1_3_zero_rtt",
 ///     zone_id="023e105f4ecef8ad9ca31a8372d0c353",
-///     setting_id="0rtt",
-///     value="on")
+///     setting_id="tls_1_3",
+///     value="zrt")
 /// # Network Error Logging (NEL)
 /// nel = cloudflare.ZoneSetting("nel",
 ///     zone_id="023e105f4ecef8ad9ca31a8372d0c353",
@@ -1066,11 +1447,12 @@ import 'zone_setting_state.dart';
 /// return await Deployment.RunAsync(() =>
 /// {
 ///     // 0-RTT (Zero Round Trip Time)
-///     var zeroRtt = new Cloudflare.ZoneSetting("zero_rtt", new()
+///     // Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+///     var tls13ZeroRtt = new Cloudflare.ZoneSetting("tls_1_3_zero_rtt", new()
 ///     {
 ///         ZoneId = "023e105f4ecef8ad9ca31a8372d0c353",
-///         SettingId = "0rtt",
-///         Value = "on",
+///         SettingId = "tls_1_3",
+///         Value = "zrt",
 ///     });
 ///
 ///     // Network Error Logging (NEL)
@@ -1097,10 +1479,11 @@ import 'zone_setting_state.dart';
 /// func main() {
 /// 	pulumi.Run(func(ctx *pulumi.Context) error {
 /// 		// 0-RTT (Zero Round Trip Time)
-/// 		_, err := cloudflare.NewZoneSetting(ctx, "zero_rtt", &cloudflare.ZoneSettingArgs{
+/// 		// Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+/// 		_, err := cloudflare.NewZoneSetting(ctx, "tls_1_3_zero_rtt", &cloudflare.ZoneSettingArgs{
 /// 			ZoneId:    pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
-/// 			SettingId: pulumi.String("0rtt"),
-/// 			Value:     pulumi.Any("on"),
+/// 			SettingId: pulumi.String("tls_1_3"),
+/// 			Value:     pulumi.Any("zrt"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -1121,7 +1504,7 @@ import 'zone_setting_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -1130,13 +1513,20 @@ import 'zone_setting_state.dart';
 /// }
 ///
 /// # 0-RTT (Zero Round Trip Time)
-/// resource "cloudflare_zonesetting" "zero_rtt" {
+/// # Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+/// resource "cloudflare_zone_setting" "tls_1_3_zero_rtt" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
-///   setting_id = "0rtt"
-///   value      = "on"
+///   setting_id = "tls_1_3"
+///   value      = "zrt"
 /// }
 /// # Network Error Logging (NEL)
-/// resource "cloudflare_zonesetting" "nel" {
+/// resource "cloudflare_zone_setting" "nel" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   setting_id = "nel"
 ///   value = {
@@ -1166,10 +1556,11 @@ import 'zone_setting_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         // 0-RTT (Zero Round Trip Time)
-///         var zeroRtt = new ZoneSetting("zeroRtt", ZoneSettingArgs.builder()
+///         // Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+///         var tls13ZeroRtt = new ZoneSetting("tls13ZeroRtt", ZoneSettingArgs.builder()
 ///             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
-///             .settingId("0rtt")
-///             .value("on")
+///             .settingId("tls_1_3")
+///             .value("zrt")
 ///             .build());
 ///
 ///         // Network Error Logging (NEL)
@@ -1185,13 +1576,14 @@ import 'zone_setting_state.dart';
 /// ```yaml
 /// resources:
 ///   # 0-RTT (Zero Round Trip Time)
-///   zeroRtt:
+///   # Set through tls_1_3. See "TLS 1.3 and 0-RTT" above.
+///   tls13ZeroRtt:
 ///     type: cloudflare:ZoneSetting
-///     name: zero_rtt
+///     name: tls_1_3_zero_rtt
 ///     properties:
 ///       zoneId: 023e105f4ecef8ad9ca31a8372d0c353
-///       settingId: 0rtt
-///       value: on
+///       settingId: tls_1_3
+///       value: zrt
 ///   # Network Error Logging (NEL)
 ///   nel:
 ///     type: cloudflare:ZoneSetting
@@ -1382,7 +1774,7 @@ import 'zone_setting_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -1391,31 +1783,46 @@ import 'zone_setting_state.dart';
 /// }
 ///
 /// # Enable HTTPS everywhere
-/// resource "cloudflare_zonesetting" "always_use_https" {
+/// resource "cloudflare_zone_setting" "always_use_https" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "always_use_https"
 ///   value      = "on"
 /// }
 /// # Automatic HTTPS Rewrites
-/// resource "cloudflare_zonesetting" "automatic_https_rewrites" {
+/// resource "cloudflare_zone_setting" "automatic_https_rewrites" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "automatic_https_rewrites"
 ///   value      = "on"
 /// }
 /// # Minimum TLS 1.2
-/// resource "cloudflare_zonesetting" "min_tls_version" {
+/// resource "cloudflare_zone_setting" "min_tls_version" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "min_tls_version"
 ///   value      = "1.2"
 /// }
 /// # Enable TLS 1.3
-/// resource "cloudflare_zonesetting" "tls_1_3" {
+/// resource "cloudflare_zone_setting" "tls_1_3" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "tls_1_3"
 ///   value      = "on"
 /// }
 /// # Strict SSL
-/// resource "cloudflare_zonesetting" "ssl" {
+/// resource "cloudflare_zone_setting" "ssl" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "ssl"
 ///   value      = "strict"
@@ -1701,7 +2108,7 @@ import 'zone_setting_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -1710,31 +2117,46 @@ import 'zone_setting_state.dart';
 /// }
 ///
 /// # Enable HTTP/3
-/// resource "cloudflare_zonesetting" "http3" {
+/// resource "cloudflare_zone_setting" "http3" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "http3"
 ///   value      = "on"
 /// }
 /// # Enable Brotli Compression
-/// resource "cloudflare_zonesetting" "brotli" {
+/// resource "cloudflare_zone_setting" "brotli" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "brotli"
 ///   value      = "on"
 /// }
 /// # Early Hints
-/// resource "cloudflare_zonesetting" "early_hints" {
+/// resource "cloudflare_zone_setting" "early_hints" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "early_hints"
 ///   value      = "on"
 /// }
 /// # Aggressive Caching
-/// resource "cloudflare_zonesetting" "cache_level" {
+/// resource "cloudflare_zone_setting" "cache_level" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "cache_level"
 ///   value      = "aggressive"
 /// }
 /// # Browser Cache TTL
-/// resource "cloudflare_zonesetting" "browser_cache" {
+/// resource "cloudflare_zone_setting" "browser_cache" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id    = zoneId
 ///   setting_id = "browser_cache_ttl"
 ///   value      = 14400 # 4 hours
@@ -1848,15 +2270,15 @@ import 'zone_setting_state.dart';
 /// $ pulumi import cloudflare:index/zoneSetting:ZoneSetting example '<zone_id>/<setting_id>'
 /// ```
 class ZoneSetting extends pulumi.CustomResource {
-  /// Whether or not this setting can be modified for this zone (based on your Cloudflare plan level).
+  /// For `id: 0rtt` or `id: advancedDdos` or `id: alwaysOnline` or `id: alwaysUseHttps` or `id: automaticHttpsRewrites` or `id: brotli` or `id: browserCacheTtl` or `id: browserCheck` or `id: cacheLevel` or `id: challengeTtl` or `id: chinaNetworkEnabled` or `id: contentConverter` or `id: ciphers` or `id: cnameFlattening` or `id: developmentMode` or `id: earlyHints` or `id: edgeCacheTtl` or `id: emailObfuscation` or `id: h2Prioritization` or `id: hotlinkProtection` or `id: http2` or `id: http3` or `id: imageResizing` or `id: ipGeolocation` or `id: ipv6` or `id: maxUpload` or `id: minTlsVersion` or `id: mirage` or `id: nel` or `id: opportunisticEncryption` or `id: opportunisticOnion` or `id: orangeToOrange` or `id: originErrorPagePassThru` or `id: polish` or `id: prefetchPreload` or `id: preRender` or `id: privacyPass` or `id: proxyReadTimeout` or `id: pseudoIpv4` or `id: redirectsForAiTraining` or `id: replaceInsecureJs` or `id: responseBuffering` or `id: rocketLoader` or `id: automaticPlatformOptimization` or `id: searchForAgents` or `id: securityHeader` or `id: securityLevel` or `id: serverSideExclude` or `id: sha1Support` or `id: sortQueryStringForCache` or `id: ssl` or `id: tls12Only` or `id: tls13` or `id: tlsClientAuth` or `id: transformations` or `id: transformationsAllowedOrigins` or `id: trueClientIpHeader` or `id: waf` or `id: webmcpEnabled` or `id: webmcpMcpUrl` or `id: webmcpPacks` or `id: webp` or `id: avif` or `id: websockets`: Whether or not this setting can be modified for this zone (based on your Cloudflare plan level).
   late final pulumi.Output<bool> editable;
   /// ssl-recommender enrollment setting.
   late final pulumi.Output<bool> enabled;
-  /// last time this setting was modified.
+  /// For `id: 0rtt` or `id: advancedDdos` or `id: alwaysOnline` or `id: alwaysUseHttps` or `id: automaticHttpsRewrites` or `id: brotli` or `id: browserCacheTtl` or `id: browserCheck` or `id: cacheLevel` or `id: challengeTtl` or `id: chinaNetworkEnabled` or `id: contentConverter` or `id: ciphers` or `id: cnameFlattening` or `id: developmentMode` or `id: earlyHints` or `id: edgeCacheTtl` or `id: emailObfuscation` or `id: h2Prioritization` or `id: hotlinkProtection` or `id: http2` or `id: http3` or `id: imageResizing` or `id: ipGeolocation` or `id: ipv6` or `id: maxUpload` or `id: minTlsVersion` or `id: mirage` or `id: nel` or `id: opportunisticEncryption` or `id: opportunisticOnion` or `id: orangeToOrange` or `id: originErrorPagePassThru` or `id: polish` or `id: prefetchPreload` or `id: preRender` or `id: privacyPass` or `id: proxyReadTimeout` or `id: pseudoIpv4` or `id: redirectsForAiTraining` or `id: replaceInsecureJs` or `id: responseBuffering` or `id: rocketLoader` or `id: automaticPlatformOptimization` or `id: searchForAgents` or `id: securityHeader` or `id: securityLevel` or `id: serverSideExclude` or `id: sha1Support` or `id: sortQueryStringForCache` or `id: ssl` or `id: tls12Only` or `id: tls13` or `id: tlsClientAuth` or `id: transformations` or `id: transformationsAllowedOrigins` or `id: trueClientIpHeader` or `id: waf` or `id: webmcpEnabled` or `id: webmcpMcpUrl` or `id: webmcpPacks` or `id: webp` or `id: avif` or `id: websockets`: last time this setting was modified.
   late final pulumi.Output<String> modifiedOn;
   /// Setting name
   late final pulumi.Output<String> settingId;
-  /// Value of the zone setting.
+  /// For `id: developmentMode`: Value of the zone setting.
   /// Notes: The interval (in seconds) from when development mode expires (positive integer) or last expired (negative integer) for the domain. If development mode has never been enabled, this value is false.
   late final pulumi.Output<double> timeRemaining;
   /// Current value of the zone setting.
@@ -1876,7 +2298,7 @@ class ZoneSetting extends pulumi.CustomResource {
           'cloudflare:index/zoneSetting:ZoneSetting',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     editable = registerOutput<bool>('editable');
     enabled = registerOutput<bool>('enabled');

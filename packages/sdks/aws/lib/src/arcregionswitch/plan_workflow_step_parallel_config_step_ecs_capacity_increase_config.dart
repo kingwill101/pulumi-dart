@@ -15,6 +15,8 @@ class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
   final pulumi.Input<int?>? timeoutMinutes;
   /// Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
   final pulumi.Input<PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful?>? ungraceful;
+  /// Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
+  final pulumi.Input<String?>? waitElbTargetGroupHealthy;
 
   /// Creates a new [PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig].
   /// [capacityMonitoringApproach] Capacity monitoring approach. Valid values: `sampledMaxInLast24Hours`, `containerInsightsMaxInLast24Hours`.
@@ -22,12 +24,14 @@ class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
   /// [targetPercent] Target capacity percentage.
   /// [timeoutMinutes] Timeout in minutes.
   /// [ungraceful] Ungraceful behavior configuration. See `workflow.step.ecs_capacity_increase_config.ungraceful` Block for details.
+  /// [waitElbTargetGroupHealthy] Whether the step waits for tasks to be healthy in the service's ELB target groups before completing. Valid values: `enabled`, `disabled`.
   const PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig({
     required this.capacityMonitoringApproach,
     this.services,
     this.targetPercent,
     this.timeoutMinutes,
     this.ungraceful,
+    this.waitElbTargetGroupHealthy,
   });
 
   Map<String, dynamic> toMap() {
@@ -37,6 +41,7 @@ class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
       'targetPercent': ?targetPercent,
       'timeoutMinutes': ?timeoutMinutes,
       'ungraceful': ?pulumi.Input.mapOptionalInputValue<PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful, Map<String, dynamic>>(ungraceful, (value) => value.toMap()),
+      'waitElbTargetGroupHealthy': ?waitElbTargetGroupHealthy,
     };
   }
 
@@ -47,6 +52,7 @@ class PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfig {
       targetPercent: (() { final guardedValue = map['targetPercent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       timeoutMinutes: (() { final guardedValue = map['timeoutMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       ungraceful: (() { final guardedValue = map['ungraceful']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PlanWorkflowStepParallelConfigStepEcsCapacityIncreaseConfigUngraceful.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+      waitElbTargetGroupHealthy: (() { final guardedValue = map['waitElbTargetGroupHealthy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
     );
   }
 }

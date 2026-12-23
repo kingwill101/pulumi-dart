@@ -46,6 +46,8 @@ class ClusterArgs {
   final pulumi.Input<String?>? neptuneInstanceParameterGroupName;
   /// Neptune subnet group to associate with this Neptune instance.
   final pulumi.Input<String?>? neptuneSubnetGroupName;
+  /// Network type of the Neptune cluster. Valid values: `IPV4`, `DUAL`. Default: `IPV4`. Specifying `DUAL` enables dual-stack IPv4/IPv6 connectivity. The Neptune DB subnet group associated with the cluster must be backed by IPv6-capable subnets. See the [Neptune dual-stack documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-dualstack-db-cluster.html) for prerequisites.
+  final pulumi.Input<String?>? networkType;
   /// Port on which the Neptune accepts connections. Default is `8182`.
   final pulumi.Input<int?>? port;
   /// Daily time range during which automated backups are created if automated backups are enabled using the BackupRetentionPeriod parameter. Time in UTC. Default: A 30-minute window selected at random from an 8-hour block of time per regionE.g., 04:00-09:00
@@ -56,7 +58,7 @@ class ClusterArgs {
   final pulumi.Input<String?>? region;
   /// ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
   final pulumi.Input<String?>? replicationSourceIdentifier;
-  /// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+  /// If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
   final pulumi.Input<ClusterServerlessV2ScalingConfiguration?>? serverlessV2ScalingConfiguration;
   /// Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `finalSnapshotIdentifier`. Default is `false`.
   final pulumi.Input<bool?>? skipFinalSnapshot;
@@ -91,12 +93,13 @@ class ClusterArgs {
   /// [neptuneClusterParameterGroupName] Cluster parameter group to associate with the cluster.
   /// [neptuneInstanceParameterGroupName] Name of DB parameter group to apply to all instances in the cluster. When upgrading, AWS does not return this value, so do not reference it in other arguments—either leave it unset, configure each instance directly, or ensure it matches the `engineVersion`.
   /// [neptuneSubnetGroupName] Neptune subnet group to associate with this Neptune instance.
+  /// [networkType] Network type of the Neptune cluster. Valid values: `IPV4`, `DUAL`. Default: `IPV4`. Specifying `DUAL` enables dual-stack IPv4/IPv6 connectivity. The Neptune DB subnet group associated with the cluster must be backed by IPv6-capable subnets. See the [Neptune dual-stack documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-dualstack-db-cluster.html) for prerequisites.
   /// [port] Port on which the Neptune accepts connections. Default is `8182`.
   /// [preferredBackupWindow] Daily time range during which automated backups are created if automated backups are enabled using the BackupRetentionPeriod parameter. Time in UTC. Default: A 30-minute window selected at random from an 8-hour block of time per regionE.g., 04:00-09:00
   /// [preferredMaintenanceWindow] Weekly time range during which system maintenance can occur, in (UTC) e.g., wed:04:00-wed:04:30
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [replicationSourceIdentifier] ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
-  /// [serverlessV2ScalingConfiguration] If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+  /// [serverlessV2ScalingConfiguration] If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
   /// [skipFinalSnapshot] Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `finalSnapshotIdentifier`. Default is `false`.
   /// [snapshotIdentifier] Whether or not to create this cluster from a snapshot. You can use either the name or ARN when specifying a Neptune cluster snapshot, or the ARN when specifying a Neptune snapshot. Automated snapshots **should not** be used for this attribute, unless from a different cluster. Automated snapshots are deleted as part of cluster destruction when the resource is replaced.
   /// [storageEncrypted] Whether the Neptune cluster is encrypted. The default is `false` if not specified.
@@ -123,6 +126,7 @@ class ClusterArgs {
     this.neptuneClusterParameterGroupName,
     this.neptuneInstanceParameterGroupName,
     this.neptuneSubnetGroupName,
+    this.networkType,
     this.port,
     this.preferredBackupWindow,
     this.preferredMaintenanceWindow,
@@ -158,6 +162,7 @@ class ClusterArgs {
       'neptuneClusterParameterGroupName': ?neptuneClusterParameterGroupName,
       'neptuneInstanceParameterGroupName': ?neptuneInstanceParameterGroupName,
       'neptuneSubnetGroupName': ?neptuneSubnetGroupName,
+      'networkType': ?networkType,
       'port': ?port,
       'preferredBackupWindow': ?preferredBackupWindow,
       'preferredMaintenanceWindow': ?preferredMaintenanceWindow,
@@ -194,6 +199,7 @@ class ClusterArgs {
       neptuneClusterParameterGroupName: (() { final guardedValue = map['neptuneClusterParameterGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       neptuneInstanceParameterGroupName: (() { final guardedValue = map['neptuneInstanceParameterGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       neptuneSubnetGroupName: (() { final guardedValue = map['neptuneSubnetGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      networkType: (() { final guardedValue = map['networkType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       preferredBackupWindow: (() { final guardedValue = map['preferredBackupWindow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       preferredMaintenanceWindow: (() { final guardedValue = map['preferredMaintenanceWindow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),

@@ -11,9 +11,9 @@ class GetOrganizationResult {
   final List<GetOrganizationAccount>? accounts;
   /// ARN of the root.
   final String? arn;
-  /// A list of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
+  /// List of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
   final List<String>? awsServiceAccessPrincipals;
-  /// A list of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
+  /// List of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
   final List<String>? enabledPolicyTypes;
   /// FeatureSet of the organization.
   final String? featureSet;
@@ -21,7 +21,7 @@ class GetOrganizationResult {
   final String? id;
   /// ARN of the account that is designated as the master account for the organization.
   final String? masterAccountArn;
-  /// The email address that is associated with the AWS account that is designated as the master account for the organization.
+  /// Email address that is associated with the AWS account that is designated as the master account for the organization.
   final String? masterAccountEmail;
   /// Unique identifier (ID) of the master account of an organization.
   final String? masterAccountId;
@@ -36,12 +36,12 @@ class GetOrganizationResult {
   /// Creates a new [GetOrganizationResult].
   /// [accounts] List of organization accounts including the master account. For a list excluding the master account, see the `nonMasterAccounts` attribute. All elements have these attributes:
   /// [arn] ARN of the root.
-  /// [awsServiceAccessPrincipals] A list of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
-  /// [enabledPolicyTypes] A list of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
+  /// [awsServiceAccessPrincipals] List of AWS service principal names that have integration enabled with your organization. Organization must have `featureSet` set to `ALL`. For additional information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html).
+  /// [enabledPolicyTypes] List of Organizations policy types that are enabled in the Organization Root. Organization must have `featureSet` set to `ALL`. For additional information about valid policy types (e.g., `SERVICE_CONTROL_POLICY`), see the [AWS Organizations API Reference](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
   /// [featureSet] FeatureSet of the organization.
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [masterAccountArn] ARN of the account that is designated as the master account for the organization.
-  /// [masterAccountEmail] The email address that is associated with the AWS account that is designated as the master account for the organization.
+  /// [masterAccountEmail] Email address that is associated with the AWS account that is designated as the master account for the organization.
   /// [masterAccountId] Unique identifier (ID) of the master account of an organization.
   /// [masterAccountName] Name of the master account of an organization.
   /// [nonMasterAccounts] List of organization accounts excluding the master account. For a list including the master account, see the `accounts` attribute. All elements have these attributes:

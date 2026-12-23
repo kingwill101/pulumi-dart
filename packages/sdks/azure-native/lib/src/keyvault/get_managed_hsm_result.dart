@@ -9,36 +9,36 @@ import 'system_data_response.dart';
 class GetManagedHsmResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
-  /// The Azure Resource Manager resource ID for the managed HSM Pool.
+  /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
-  /// Managed service identity (system assigned and/or user assigned identities)
+  /// Managed service identity
   final ManagedServiceIdentityResponse? identity;
-  /// The supported Azure location where the managed HSM Pool should be created.
+  /// The geo-location where the resource lives
   final String? location;
-  /// The name of the managed HSM Pool.
+  /// The name of the resource
   final String? name;
   /// Properties of the managed HSM
   final ManagedHsmPropertiesResponse? properties;
   /// SKU details
   final ManagedHsmSkuResponse? sku;
-  /// Metadata pertaining to creation and last modification of the key vault resource.
+  /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
-  /// Resource tags
+  /// Resource tags.
   final Map<String, String>? tags;
-  /// The resource type of the managed HSM Pool.
+  /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
   /// Creates a new [GetManagedHsmResult].
   /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] The Azure Resource Manager resource ID for the managed HSM Pool.
-  /// [identity] Managed service identity (system assigned and/or user assigned identities)
-  /// [location] The supported Azure location where the managed HSM Pool should be created.
-  /// [name] The name of the managed HSM Pool.
+  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+  /// [identity] Managed service identity
+  /// [location] The geo-location where the resource lives
+  /// [name] The name of the resource
   /// [properties] Properties of the managed HSM
   /// [sku] SKU details
-  /// [systemData] Metadata pertaining to creation and last modification of the key vault resource.
-  /// [tags] Resource tags
-  /// [type] The resource type of the managed HSM Pool.
+  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
+  /// [tags] Resource tags.
+  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   const GetManagedHsmResult({
     this.azureApiVersion,
     this.id,

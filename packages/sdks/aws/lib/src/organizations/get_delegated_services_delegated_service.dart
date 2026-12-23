@@ -3,14 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetDelegatedServicesDelegatedService {
-  /// The date that the account became a delegated administrator for this service.
+  /// Date that the account became a delegated administrator for this service.
   final pulumi.Input<String> delegationEnabledDate;
-  /// The name of an AWS service that can request an operation for the specified service.
+  /// Name of an AWS service that can request an operation for the specified service.
   final pulumi.Input<String> servicePrincipal;
 
   /// Creates a new [GetDelegatedServicesDelegatedService].
-  /// [delegationEnabledDate] The date that the account became a delegated administrator for this service.
-  /// [servicePrincipal] The name of an AWS service that can request an operation for the specified service.
+  /// [delegationEnabledDate] Date that the account became a delegated administrator for this service.
+  /// [servicePrincipal] Name of an AWS service that can request an operation for the specified service.
   const GetDelegatedServicesDelegatedService({
     required this.delegationEnabledDate,
     required this.servicePrincipal,

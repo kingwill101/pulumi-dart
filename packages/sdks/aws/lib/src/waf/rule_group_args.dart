@@ -8,19 +8,19 @@ import 'rule_group_activated_rule.dart';
 /// {@endtemplate}
 /// {@macro pulumi_waf_rule_group_rule_group_args_doc}
 class RuleGroupArgs {
-  /// A list of activated rules, see below
+  /// Set of activated rules. See `activatedRule` Block below for details.
   final pulumi.Input<List<RuleGroupActivatedRule>?>? activatedRules;
-  /// A friendly name for the metrics from the rule group
+  /// Friendly name for the metrics from the rule group.
   final pulumi.Input<String> metricName;
-  /// Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+  /// Name of the rule group.
   final pulumi.Input<String?>? name;
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [RuleGroupArgs].
-  /// [activatedRules] A list of activated rules, see below
-  /// [metricName] A friendly name for the metrics from the rule group
-  /// [name] Name of the rule group. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
+  /// [activatedRules] Set of activated rules. See `activatedRule` Block below for details.
+  /// [metricName] Friendly name for the metrics from the rule group.
+  /// [name] Name of the rule group.
   /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const RuleGroupArgs({
     this.activatedRules,

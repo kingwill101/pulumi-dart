@@ -3,12 +3,12 @@
 
 /// Result data returned by getServerlessLifecyclePolicy.
 class GetServerlessLifecyclePolicyResult {
-  /// The date the lifecycle policy was created.
+  /// Date the lifecycle policy was created.
   final String? createdDate;
   /// Description of the policy. Typically used to store information about the permissions defined in the policy.
   final String? description;
   final String? id;
-  /// The date the lifecycle policy was last modified.
+  /// Date the lifecycle policy was last modified.
   final String? lastModifiedDate;
   final String? name;
   /// JSON policy document to use as the content for the new policy.
@@ -19,10 +19,10 @@ class GetServerlessLifecyclePolicyResult {
   final String? type;
 
   /// Creates a new [GetServerlessLifecyclePolicyResult].
-  /// [createdDate] The date the lifecycle policy was created.
+  /// [createdDate] Date the lifecycle policy was created.
   /// [description] Description of the policy. Typically used to store information about the permissions defined in the policy.
   /// [id] Optional.
-  /// [lastModifiedDate] The date the lifecycle policy was last modified.
+  /// [lastModifiedDate] Date the lifecycle policy was last modified.
   /// [name] Optional.
   /// [policy] JSON policy document to use as the content for the new policy.
   /// [policyVersion] Version of the policy.

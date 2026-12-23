@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'get_zero_trust_access_application_destination_override.dart';
 
 class GetZeroTrustAccessApplicationDestination {
   /// The CIDR range of the destination. Single IPs will be computed as /32.
@@ -12,6 +13,8 @@ class GetZeroTrustAccessApplicationDestination {
   final pulumi.Input<String> l4Protocol;
   /// A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
   final pulumi.Input<String?>? mcpServerId;
+  /// Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
+  final pulumi.Input<List<GetZeroTrustAccessApplicationDestinationOverride>> overrides;
   /// The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
   final pulumi.Input<String> portRange;
   /// Available values: "public", "private", "via*mcp*server*portal", "worker", "preview*worker", "all*workers", "all*preview_workers".
@@ -28,6 +31,7 @@ class GetZeroTrustAccessApplicationDestination {
   /// [hostname] The hostname of the destination. Matches a valid SNI served by an HTTPS origin.
   /// [l4Protocol] The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match.
   /// [mcpServerId] A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal.
+  /// [overrides] Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations.
   /// [portRange] The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match.
   /// [type] Available values: "public", "private", "via*mcp*server*portal", "worker", "preview*worker", "all*workers", "all*preview_workers".
   /// [uri] The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
@@ -38,6 +42,7 @@ class GetZeroTrustAccessApplicationDestination {
     required this.hostname,
     required this.l4Protocol,
     this.mcpServerId,
+    required this.overrides,
     required this.portRange,
     required this.type,
     required this.uri,
@@ -51,6 +56,7 @@ class GetZeroTrustAccessApplicationDestination {
       'hostname': hostname,
       'l4Protocol': l4Protocol,
       'mcpServerId': ?mcpServerId,
+      'overrides': pulumi.Input.mapInputValue<List<GetZeroTrustAccessApplicationDestinationOverride>, List<Map<String, dynamic>>>(overrides, (value) => pulumi.Input.encodeList<GetZeroTrustAccessApplicationDestinationOverride, Map<String, dynamic>>(value, (value) => value.toMap())),
       'portRange': portRange,
       'type': type,
       'uri': uri,
@@ -65,6 +71,7 @@ class GetZeroTrustAccessApplicationDestination {
       hostname: pulumi.Input.fromValue(map['hostname'] as String),
       l4Protocol: pulumi.Input.fromValue(map['l4Protocol'] as String),
       mcpServerId: (() { final guardedValue = map['mcpServerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      overrides: pulumi.Input.fromValue(pulumi.Input.decodeList<GetZeroTrustAccessApplicationDestinationOverride>(map['overrides']!, (value) => GetZeroTrustAccessApplicationDestinationOverride.fromMap((value as Map).cast<String, dynamic>()))),
       portRange: pulumi.Input.fromValue(map['portRange'] as String),
       type: pulumi.Input.fromValue(map['type'] as String),
       uri: pulumi.Input.fromValue(map['uri'] as String),

@@ -4,13 +4,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'agentcore_oauth2_credential_provider_oauth2_provider_config_slack_oauth2_provider_config_oauth_discovery_authorization_server_metadata.dart';
 
 class AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscovery {
-  /// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+  /// OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
   final pulumi.Input<List<AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscoveryAuthorizationServerMetadata>> authorizationServerMetadatas;
   /// OpenID Connect discovery URL resolved by the service.
   final pulumi.Input<String> discoveryUrl;
 
   /// Creates a new [AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscovery].
-  /// [authorizationServerMetadatas] OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block below.
+  /// [authorizationServerMetadatas] OAuth2 authorization server metadata resolved by the service. See `authorizationServerMetadata` Block above.
   /// [discoveryUrl] OpenID Connect discovery URL resolved by the service.
   const AgentcoreOauth2CredentialProviderOauth2ProviderConfigSlackOauth2ProviderConfigOauthDiscovery({
     required this.authorizationServerMetadatas,

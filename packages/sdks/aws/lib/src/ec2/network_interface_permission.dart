@@ -111,7 +111,7 @@ import 'network_interface_permission_timeouts.dart';
 /// 			return err
 /// 		}
 /// 		_, err = ec2.NewNetworkInterfacePermission(ctx, "example", &ec2.NetworkInterfacePermissionArgs{
-/// 			NetworkInterfaceId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			NetworkInterfaceId: example.ID(),
 /// 			AwsAccountId:       pulumi.String("123456789012"),
 /// 			Permission:         pulumi.String("INSTANCE-ATTACH"),
 /// 		})
@@ -123,7 +123,7 @@ import 'network_interface_permission_timeouts.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -131,7 +131,10 @@ import 'network_interface_permission_timeouts.dart';
 ///   }
 /// }
 ///
-/// resource "aws_ec2_networkinterface" "example" {
+/// resource "aws_ec2_network_interface" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   attachments {
 ///     instance     = exampleAwsInstance.id
 ///     device_index = 1
@@ -140,8 +143,11 @@ import 'network_interface_permission_timeouts.dart';
 ///   private_ips     = ["10.0.0.50"]
 ///   security_groups = [exampleAwsSecurityGroup.id]
 /// }
-/// resource "aws_ec2_networkinterfacepermission" "example" {
-///   network_interface_id = aws_ec2_networkinterface.example.id
+/// resource "aws_ec2_network_interface_permission" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   network_interface_id = aws_ec2_network_interface.example.id
 ///   aws_account_id       = "123456789012"
 ///   permission           = "INSTANCE-ATTACH"
 /// }
@@ -172,12 +178,12 @@ import 'network_interface_permission_timeouts.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new NetworkInterface("example", NetworkInterfaceArgs.builder()
 ///             .attachments(NetworkInterfaceAttachmentArgs.builder()
-///                 .instance(exampleAwsInstance.id())
+///                 .instance(exampleAwsInstance.get("id"))
 ///                 .deviceIndex(1)
 ///                 .build())
-///             .subnetId(exampleAwsSubnet.id())
+///             .subnetId(exampleAwsSubnet.get("id"))
 ///             .privateIps("10.0.0.50")
-///             .securityGroups(exampleAwsSecurityGroup.id())
+///             .securityGroups(exampleAwsSecurityGroup.get("id"))
 ///             .build());
 ///
 ///         var exampleNetworkInterfacePermission = new NetworkInterfacePermission("exampleNetworkInterfacePermission", NetworkInterfacePermissionArgs.builder()
@@ -220,13 +226,13 @@ import 'network_interface_permission_timeouts.dart';
 /// $ pulumi import aws:ec2/networkInterfacePermission:NetworkInterfacePermission example eni-perm-056ad97ce2ac377ed
 /// ```
 class NetworkInterfacePermission extends pulumi.CustomResource {
-  /// The Amazon Web Services account ID.
+  /// Amazon Web Services account ID.
   late final pulumi.Output<String> awsAccountId;
-  /// The ID of the network interface.
+  /// ID of the network interface.
   late final pulumi.Output<String> networkInterfaceId;
   /// ENI permission ID.
   late final pulumi.Output<String> networkInterfacePermissionId;
-  /// The type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
+  /// Type of permission to grant. Valid values are `INSTANCE-ATTACH` or `EIP-ASSOCIATE`.
   late final pulumi.Output<String> permission;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
@@ -244,7 +250,7 @@ class NetworkInterfacePermission extends pulumi.CustomResource {
           'aws:ec2/networkInterfacePermission:NetworkInterfacePermission',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     awsAccountId = registerOutput<String>('awsAccountId');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');

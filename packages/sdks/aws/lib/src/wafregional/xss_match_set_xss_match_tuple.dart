@@ -4,13 +4,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'xss_match_set_xss_match_tuple_field_to_match.dart';
 
 class XssMatchSetXssMatchTuple {
-  /// Specifies where in a web request to look for cross-site scripting attacks.
+  /// Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
   final pulumi.Input<XssMatchSetXssMatchTupleFieldToMatch> fieldToMatch;
   /// Which text transformation, if any, to perform on the web request before inspecting the request for cross-site scripting attacks.
   final pulumi.Input<String> textTransformation;
 
   /// Creates a new [XssMatchSetXssMatchTuple].
-  /// [fieldToMatch] Specifies where in a web request to look for cross-site scripting attacks.
+  /// [fieldToMatch] Where in a web request to look for cross-site scripting attacks. See `fieldToMatch` Block below for details.
   /// [textTransformation] Which text transformation, if any, to perform on the web request before inspecting the request for cross-site scripting attacks.
   const XssMatchSetXssMatchTuple({
     required this.fieldToMatch,

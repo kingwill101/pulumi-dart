@@ -27,11 +27,11 @@ import 'telemetry_pipeline_timeouts.dart';
 class TelemetryPipeline extends pulumi.CustomResource {
   /// ARN of the telemetry pipeline.
   late final pulumi.Output<String> arn;
-  /// Configuration block for the telemetry pipeline. See `configuration` below.
-  ///
-  /// The following arguments are optional:
+  /// Configuration block for the telemetry pipeline. See `configuration` Block below.
   late final pulumi.Output<TelemetryPipelineConfiguration> configuration;
   /// Name of the telemetry pipeline. Must be between 3 and 28 characters, start with a lowercase letter, and contain only lowercase letters, digits, and hyphens.
+  ///
+  /// The following arguments are optional:
   late final pulumi.Output<String> name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
@@ -53,7 +53,7 @@ class TelemetryPipeline extends pulumi.CustomResource {
           'aws:observabilityadmin/telemetryPipeline:TelemetryPipeline',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     configuration = registerOutput<TelemetryPipelineConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TelemetryPipelineConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });

@@ -198,14 +198,14 @@ import 'database_online_migration_state.dart';
 /// 			return err
 /// 		}
 /// 		sourceDb, err := digitalocean.NewDatabaseDb(ctx, "source_db", &digitalocean.DatabaseDbArgs{
-/// 			ClusterId: source.ID().ToIDOutput().ToStringOutput(),
+/// 			ClusterId: source.ID(),
 /// 			Name:      pulumi.String("terraform-db-om-source"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
 /// 		_, err = digitalocean.NewDatabaseOnlineMigration(ctx, "foobar", &digitalocean.DatabaseOnlineMigrationArgs{
-/// 			ClusterId: destination.ID().ToIDOutput().ToStringOutput(),
+/// 			ClusterId: destination.ID(),
 /// 			Source: &digitalocean.DatabaseOnlineMigrationSourceArgs{
 /// 				Host:     source.Host,
 /// 				DbName:   sourceDb.Name,
@@ -226,7 +226,7 @@ import 'database_online_migration_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -234,7 +234,10 @@ import 'database_online_migration_state.dart';
 ///   }
 /// }
 ///
-/// resource "digitalocean_databasecluster" "source" {
+/// resource "digitalocean_database_cluster" "source" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name       = "st01"
 ///   engine     = "mysql"
 ///   version    = "8"
@@ -243,7 +246,10 @@ import 'database_online_migration_state.dart';
 ///   node_count = 1
 ///   tags       = ["production"]
 /// }
-/// resource "digitalocean_databasecluster" "destination" {
+/// resource "digitalocean_database_cluster" "destination" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name       = "dt01"
 ///   engine     = "mysql"
 ///   version    = "8"
@@ -252,19 +258,25 @@ import 'database_online_migration_state.dart';
 ///   node_count = 1
 ///   tags       = ["production"]
 /// }
-/// resource "digitalocean_databasedb" "source_db" {
-///   cluster_id = digitalocean_databasecluster.source.id
+/// resource "digitalocean_database_db" "source_db" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   cluster_id = digitalocean_database_cluster.source.id
 ///   name       = "terraform-db-om-source"
 /// }
-/// resource "digitalocean_databaseonlinemigration" "foobar" {
-///   depends_on = [digitalocean_databasecluster.destination, digitalocean_databasecluster.source, digitalocean_databasedb.source_db]
-///   cluster_id = digitalocean_databasecluster.destination.id
-///   source = {
-///     host     = digitalocean_databasecluster.source.host
-///     db_name  = digitalocean_databasedb.source_db.name
-///     port     = digitalocean_databasecluster.source.port
-///     username = digitalocean_databasecluster.source.user
-///     password = digitalocean_databasecluster.source.password
+/// resource "digitalocean_database_online_migration" "foobar" {
+///   depends_on = [digitalocean_database_cluster.destination, digitalocean_database_cluster.source, digitalocean_database_db.source_db]
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   cluster_id = digitalocean_database_cluster.destination.id
+///   source {
+///     host     = digitalocean_database_cluster.source.host
+///     db_name  = digitalocean_database_db.source_db.name
+///     port     = digitalocean_database_cluster.source.port
+///     username = digitalocean_database_cluster.source.user
+///     password = digitalocean_database_cluster.source.password
 ///   }
 /// }
 /// ```
@@ -299,8 +311,8 @@ import 'database_online_migration_state.dart';
 ///             .name("st01")
 ///             .engine("mysql")
 ///             .version("8")
-///             .size("db-s-1vcpu-1gb")
-///             .region("nyc1")
+///             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+///             .region(com.pulumi.digitalocean.enums.Region.NYC1)
 ///             .nodeCount(1)
 ///             .tags("production")
 ///             .build());
@@ -309,8 +321,8 @@ import 'database_online_migration_state.dart';
 ///             .name("dt01")
 ///             .engine("mysql")
 ///             .version("8")
-///             .size("db-s-1vcpu-1gb")
-///             .region("nyc1")
+///             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+///             .region(com.pulumi.digitalocean.enums.Region.NYC1)
 ///             .nodeCount(1)
 ///             .tags("production")
 ///             .build());
@@ -387,6 +399,169 @@ import 'database_online_migration_state.dart';
 /// ```
 ///
 ///
+/// To keep the source password out of state, use `passwordWo` and increment `passwordWoVersion` whenever the password changes:
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as digitalocean from "@pulumi/digitalocean";
+///
+/// const foobar = new digitalocean.DatabaseOnlineMigration("foobar", {
+///     clusterId: destination.id,
+///     source: {
+///         host: sourceHost,
+///         dbName: sourceDbName,
+///         port: sourcePort,
+///         username: sourceUsername,
+///         passwordWo: sourcePassword,
+///         passwordWoVersion: 1,
+///     },
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_digitalocean as digitalocean
+///
+/// foobar = digitalocean.DatabaseOnlineMigration("foobar",
+///     cluster_id=destination["id"],
+///     source={
+///         "host": source_host,
+///         "db_name": source_db_name,
+///         "port": source_port,
+///         "username": source_username,
+///         "password_wo": source_password,
+///         "password_wo_version": 1,
+///     })
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using DigitalOcean = Pulumi.DigitalOcean;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var foobar = new DigitalOcean.DatabaseOnlineMigration("foobar", new()
+///     {
+///         ClusterId = destination.Id,
+///         Source = new DigitalOcean.Inputs.DatabaseOnlineMigrationSourceArgs
+///         {
+///             Host = sourceHost,
+///             DbName = sourceDbName,
+///             Port = sourcePort,
+///             Username = sourceUsername,
+///             PasswordWo = sourcePassword,
+///             PasswordWoVersion = 1,
+///         },
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		_, err := digitalocean.NewDatabaseOnlineMigration(ctx, "foobar", &digitalocean.DatabaseOnlineMigrationArgs{
+/// 			ClusterId: pulumi.Any(destination.Id),
+/// 			Source: &digitalocean.DatabaseOnlineMigrationSourceArgs{
+/// 				Host:              pulumi.Any(sourceHost),
+/// 				DbName:            pulumi.Any(sourceDbName),
+/// 				Port:              pulumi.Any(sourcePort),
+/// 				Username:          pulumi.Any(sourceUsername),
+/// 				PasswordWo:        pulumi.Any(sourcePassword),
+/// 				PasswordWoVersion: pulumi.Int(1),
+/// 			},
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     digitalocean = {
+///       source = "pulumi/digitalocean"
+///     }
+///   }
+/// }
+///
+/// resource "digitalocean_database_online_migration" "foobar" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   cluster_id = destination.id
+///   source {
+///     host                = sourceHost
+///     db_name             = sourceDbName
+///     port                = sourcePort
+///     username            = sourceUsername
+///     password_wo         = sourcePassword
+///     password_wo_version = 1
+///   }
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.digitalocean.DatabaseOnlineMigration;
+/// import com.pulumi.digitalocean.DatabaseOnlineMigrationArgs;
+/// import com.pulumi.digitalocean.inputs.DatabaseOnlineMigrationSourceArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var foobar = new DatabaseOnlineMigration("foobar", DatabaseOnlineMigrationArgs.builder()
+///             .clusterId(destination.get("id"))
+///             .source(DatabaseOnlineMigrationSourceArgs.builder()
+///                 .host(sourceHost)
+///                 .dbName(sourceDbName)
+///                 .port(sourcePort)
+///                 .username(sourceUsername)
+///                 .passwordWo(sourcePassword)
+///                 .passwordWoVersion(1)
+///                 .build())
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   foobar:
+///     type: digitalocean:DatabaseOnlineMigration
+///     properties:
+///       clusterId: ${destination.id}
+///       source:
+///         host: ${sourceHost}
+///         dbName: ${sourceDbName}
+///         port: ${sourcePort}
+///         username: ${sourceUsername}
+///         passwordWo: ${sourcePassword}
+///         passwordWoVersion: 1
+/// ```
+///
+///
 /// ## Import
 ///
 /// A MySQL database cluster's onlineMigration can be imported using the `id` the parent cluster, e.g.
@@ -420,12 +595,12 @@ class DatabaseOnlineMigration extends pulumi.CustomResource {
           'digitalocean:index/databaseOnlineMigration:DatabaseOnlineMigration',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
+          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
         ) {
     clusterId = registerOutput<String>('clusterId');
     createdAt = registerOutput<String>('createdAt');
     disableSsl = registerOutput<bool?>('disableSsl');
-    ignoreDbs = registerOutput<List<String>?>('ignoreDbs');
+    ignoreDbs = registerOutput<List<String>?>('ignoreDbs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     source = registerOutput<DatabaseOnlineMigrationSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseOnlineMigrationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     status = registerOutput<String>('status');
   }
@@ -435,11 +610,12 @@ class DatabaseOnlineMigration extends pulumi.CustomResource {
     String name,
     pulumi.Input<String> id, {
     DatabaseOnlineMigrationState? state,
+    pulumi.CustomResourceOptions? options,
   }) {
     return DatabaseOnlineMigration._get(
       name,
       state: state?.toMap(),
-      options: pulumi.CustomResourceOptions(id: id),
+      options: pulumi.CustomResourceOptions(id: id).merge(options),
     );
   }
 
@@ -456,7 +632,24 @@ class DatabaseOnlineMigration extends pulumi.CustomResource {
     clusterId = registerOutput<String>('clusterId');
     createdAt = registerOutput<String>('createdAt');
     disableSsl = registerOutput<bool?>('disableSsl');
-    ignoreDbs = registerOutput<List<String>?>('ignoreDbs');
+    ignoreDbs = registerOutput<List<String>?>('ignoreDbs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    source = registerOutput<DatabaseOnlineMigrationSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseOnlineMigrationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    status = registerOutput<String>('status');
+  }
+
+  /// Creates a typed reference to an existing [DatabaseOnlineMigration] resource.
+  DatabaseOnlineMigration.reference(String urn)
+    : super(
+        'digitalocean:index/databaseOnlineMigration:DatabaseOnlineMigration',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+        isResourceReference: true,
+      ) {
+    clusterId = registerOutput<String>('clusterId');
+    createdAt = registerOutput<String>('createdAt');
+    disableSsl = registerOutput<bool?>('disableSsl');
+    ignoreDbs = registerOutput<List<String>?>('ignoreDbs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     source = registerOutput<DatabaseOnlineMigrationSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseOnlineMigrationSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     status = registerOutput<String>('status');
   }

@@ -20,7 +20,7 @@ class LinkArgs {
   ///
   /// The following arguments are optional:
   final pulumi.Input<String> sinkIdentifier;
-  /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [LinkArgs].
@@ -29,7 +29,7 @@ class LinkArgs {
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [resourceTypes] Types of data that the source account shares with the monitoring account.
   /// [sinkIdentifier] Identifier of the sink to use to create this link.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const LinkArgs({
     required this.labelTemplate,
     this.linkConfiguration,

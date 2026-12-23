@@ -186,6 +186,20 @@ void main() {
     },
   );
 
+  test(
+    'provider package versions bump the build for same-version refreshes',
+    () {
+      expect(
+        providerPackageVersion('0.32.0', currentPackageVersion: '0.32.0+1'),
+        '0.32.0+2',
+      );
+      expect(
+        providerPackageVersion('0.32.0', currentPackageVersion: '0.31.0+7'),
+        '0.32.0+1',
+      );
+    },
+  );
+
   test('provider regeneration prepends and preserves changelog history', () {
     final root = Directory.systemTemp.createTempSync('repodoc-changelog-');
     addTearDown(() => root.deleteSync(recursive: true));

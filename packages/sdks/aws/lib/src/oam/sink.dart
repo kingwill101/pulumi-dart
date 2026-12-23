@@ -73,7 +73,7 @@ import 'sink_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -82,6 +82,9 @@ import 'sink_state.dart';
 /// }
 ///
 /// resource "aws_oam_sink" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name = "ExampleSink"
 ///   tags = {
 ///     "Env" = "prod"
@@ -146,7 +149,7 @@ class Sink extends pulumi.CustomResource {
   late final pulumi.Output<String> region;
   /// ID string that AWS generated as part of the sink ARN.
   late final pulumi.Output<String> sinkId;
-  /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -162,7 +165,7 @@ class Sink extends pulumi.CustomResource {
           'aws:oam/sink:Sink',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');

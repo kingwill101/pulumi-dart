@@ -5,14 +5,14 @@ import 'rule_group_rule_group_rules_source_stateless_rules_and_custom_actions_cu
 import 'rule_group_rule_group_rules_source_stateless_rules_and_custom_actions_stateless_rule.dart';
 
 class RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions {
-  /// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
+  /// Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
   final pulumi.Input<List<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsCustomAction>?>? customActions;
-  /// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+  /// Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
   final pulumi.Input<List<RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActionsStatelessRule>> statelessRules;
 
   /// Creates a new [RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions].
-  /// [customActions] Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See Custom Action below for details.
-  /// [statelessRules] Set of configuration blocks containing the stateless rules for use in the stateless rule group. See Stateless Rule below for details.
+  /// [customActions] Set of configuration blocks containing custom action definitions that are available for use by the set of `stateless rule`. See `customAction` below for details.
+  /// [statelessRules] Set of configuration blocks containing the stateless rules for use in the stateless rule group. See `statelessRule` below for details.
   const RuleGroupRuleGroupRulesSourceStatelessRulesAndCustomActions({
     this.customActions,
     required this.statelessRules,

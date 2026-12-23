@@ -12,9 +12,9 @@ import 'outbound_connection_remote_domain_info.dart';
 class OutboundConnectionArgs {
   /// Accepts the connection.
   final pulumi.Input<bool?>? acceptConnection;
-  /// Specifies the connection alias that will be used by the customer for this connection.
+  /// Connection alias that will be used by the customer for this connection.
   final pulumi.Input<String> connectionAlias;
-  /// Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+  /// Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
   final pulumi.Input<String?>? connectionMode;
   /// Configuration block for the outbound connection.
   final pulumi.Input<OutboundConnectionConnectionProperties?>? connectionProperties;
@@ -27,8 +27,8 @@ class OutboundConnectionArgs {
 
   /// Creates a new [OutboundConnectionArgs].
   /// [acceptConnection] Accepts the connection.
-  /// [connectionAlias] Specifies the connection alias that will be used by the customer for this connection.
-  /// [connectionMode] Specifies the connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
+  /// [connectionAlias] Connection alias that will be used by the customer for this connection.
+  /// [connectionMode] Connection mode. Accepted values are `DIRECT` or `VPC_ENDPOINT`.
   /// [connectionProperties] Configuration block for the outbound connection.
   /// [localDomainInfo] Configuration block for the local Opensearch domain.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.

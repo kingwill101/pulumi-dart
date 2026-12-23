@@ -2,14 +2,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The permitted JSON web key operations of the key. For more information, see JsonWebKeyOperation.
 enum JsonWebKeyOperation implements pulumi.PulumiEnum<String> {
-  valueEncrypt("encrypt"),
-  valueDecrypt("decrypt"),
-  valueSign("sign"),
-  valueVerify("verify"),
-  valueWrapKey("wrapKey"),
-  valueUnwrapKey("unwrapKey"),
-  valueImport("import"),
-  valueRelease("release");
+  encrypt("encrypt"),
+  decrypt("decrypt"),
+  sign("sign"),
+  verify("verify"),
+  wrapKey("wrapKey"),
+  unwrapKey("unwrapKey"),
+  import("import"),
+  release("release");
 
   const JsonWebKeyOperation(this.wireValue);
   @override

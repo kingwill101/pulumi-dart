@@ -8,9 +8,9 @@ class DomainSamlOptionsSamlOptions {
   final pulumi.Input<bool?>? enabled;
   /// Information from your identity provider.
   final pulumi.Input<DomainSamlOptionsSamlOptionsIdp?>? idp;
-  /// This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+  /// Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
   final pulumi.Input<String?>? masterBackendRole;
-  /// This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+  /// Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
   final pulumi.Input<String?>? masterUserName;
   /// Element of the SAML assertion to use for backend roles. Default is roles.
   final pulumi.Input<String?>? rolesKey;
@@ -22,8 +22,8 @@ class DomainSamlOptionsSamlOptions {
   /// Creates a new [DomainSamlOptionsSamlOptions].
   /// [enabled] Whether SAML authentication is enabled.
   /// [idp] Information from your identity provider.
-  /// [masterBackendRole] This backend role from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
-  /// [masterUserName] This username from the SAML IdP receives full permissions to the cluster, equivalent to a new master user.
+  /// [masterBackendRole] Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
+  /// [masterUserName] Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
   /// [rolesKey] Element of the SAML assertion to use for backend roles. Default is roles.
   /// [sessionTimeoutMinutes] Duration of a session in minutes after a user logs in. Default is 60. Maximum value is 1,440.
   /// [subjectKey] Element of the SAML assertion to use for username. Default is NameID.

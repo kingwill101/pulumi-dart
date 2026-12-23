@@ -2,7 +2,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU family name
 enum SkuFamily implements pulumi.PulumiEnum<String> {
-  valueA("A");
+  a("A");
 
   const SkuFamily(this.wireValue);
   @override

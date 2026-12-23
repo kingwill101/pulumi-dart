@@ -4,10 +4,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'rule_group_rule_group_reference_sets_ip_set_reference.dart';
 
 class RuleGroupRuleGroupReferenceSets {
+  /// Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
   final pulumi.Input<List<RuleGroupRuleGroupReferenceSetsIpSetReference>?>? ipSetReferences;
 
   /// Creates a new [RuleGroupRuleGroupReferenceSets].
-  /// [ipSetReferences] Optional.
+  /// [ipSetReferences] Set of configuration blocks that define the IP Set Reference information. See `ipSetReferences` below for details.
   const RuleGroupRuleGroupReferenceSets({
     this.ipSetReferences,
   });

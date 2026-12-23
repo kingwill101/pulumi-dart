@@ -112,12 +112,12 @@ import 'service_principal_delegated_permission_grant_state.dart';
 ///                 {
 ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
 ///                     {
-///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds.Openid),
+///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds["openid"]),
 ///                         Type = "Scope",
 ///                     },
 ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
 ///                     {
-///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds.User_Read),
+///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds["User.Read"]),
 ///                         Type = "Scope",
 ///                     },
 ///                 },
@@ -226,7 +226,7 @@ import 'service_principal_delegated_permission_grant_state.dart';
 ///   lifecycle {
 ///     create_before_destroy = true
 ///   }
-///   client_id    = data.azuread_application_published_app_ids.wellKnown.result.microsoftGraph
+///   client_id    = data.azuread_application_published_app_ids.wellKnown.result["microsoftGraph"]
 ///   use_existing = true
 /// }
 /// resource "azuread_application" "example" {
@@ -234,13 +234,13 @@ import 'service_principal_delegated_permission_grant_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   display_name = "example"
-///   required_resource_accesses {
-///     resource_app_id = data.azuread_application_published_app_ids.wellKnown.result.microsoftGraph
-///     resource_accesses {
+///   required_resource_access {
+///     resource_app_id = data.azuread_application_published_app_ids.wellKnown.result["microsoftGraph"]
+///     resource_access {
 ///       id   = azuread_service_principal.msgraph.oauth2_permission_scope_ids["openid"]
 ///       type = "Scope"
 ///     }
-///     resource_accesses {
+///     resource_access {
 ///       id   = azuread_service_principal.msgraph.oauth2_permission_scope_ids["User.Read"]
 ///       type = "Scope"
 ///     }
@@ -478,12 +478,12 @@ import 'service_principal_delegated_permission_grant_state.dart';
 ///                 {
 ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
 ///                     {
-///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds.Openid),
+///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds["openid"]),
 ///                         Type = "Scope",
 ///                     },
 ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
 ///                     {
-///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds.User_Read),
+///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds["User.Read"]),
 ///                         Type = "Scope",
 ///                     },
 ///                 },
@@ -611,7 +611,7 @@ import 'service_principal_delegated_permission_grant_state.dart';
 ///   lifecycle {
 ///     create_before_destroy = true
 ///   }
-///   client_id    = data.azuread_application_published_app_ids.wellKnown.result.microsoftGraph
+///   client_id    = data.azuread_application_published_app_ids.wellKnown.result["microsoftGraph"]
 ///   use_existing = true
 /// }
 /// resource "azuread_application" "example" {
@@ -619,13 +619,13 @@ import 'service_principal_delegated_permission_grant_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   display_name = "example"
-///   required_resource_accesses {
-///     resource_app_id = data.azuread_application_published_app_ids.wellKnown.result.microsoftGraph
-///     resource_accesses {
+///   required_resource_access {
+///     resource_app_id = data.azuread_application_published_app_ids.wellKnown.result["microsoftGraph"]
+///     resource_access {
 ///       id   = azuread_service_principal.msgraph.oauth2_permission_scope_ids["openid"]
 ///       type = "Scope"
 ///     }
-///     resource_accesses {
+///     resource_access {
 ///       id   = azuread_service_principal.msgraph.oauth2_permission_scope_ids["User.Read"]
 ///       type = "Scope"
 ///     }
@@ -812,7 +812,7 @@ class ServicePrincipalDelegatedPermissionGrant extends pulumi.CustomResource {
           'azuread:index/servicePrincipalDelegatedPermissionGrant:ServicePrincipalDelegatedPermissionGrant',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     claimValues = registerOutput<List<String>>('claimValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     resourceServicePrincipalObjectId = registerOutput<String>('resourceServicePrincipalObjectId');

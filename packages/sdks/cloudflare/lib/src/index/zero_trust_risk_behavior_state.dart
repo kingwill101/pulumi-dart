@@ -6,11 +6,12 @@ import 'zero_trust_risk_behavior_behaviors.dart';
 /// Input properties used for looking up and filtering ZeroTrustRiskBehavior resources.
 class ZeroTrustRiskBehaviorState {
   final pulumi.Input<String?>? accountId;
+  /// Settings for each behavior to update, keyed by behavior ID.
   final pulumi.Input<Map<String, ZeroTrustRiskBehaviorBehaviors>?>? behaviors;
 
   /// Creates a new [ZeroTrustRiskBehaviorState].
   /// [accountId] Optional.
-  /// [behaviors] Optional.
+  /// [behaviors] Settings for each behavior to update, keyed by behavior ID.
   const ZeroTrustRiskBehaviorState({
     this.accountId,
     this.behaviors,

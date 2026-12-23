@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetFirewallSubnetMapping {
-  /// The unique identifier for the subnet.
+  /// Unique identifier for the subnet.
   final pulumi.Input<String> subnetId;
 
   /// Creates a new [GetFirewallSubnetMapping].
-  /// [subnetId] The unique identifier for the subnet.
+  /// [subnetId] Unique identifier for the subnet.
   const GetFirewallSubnetMapping({
     required this.subnetId,
   });

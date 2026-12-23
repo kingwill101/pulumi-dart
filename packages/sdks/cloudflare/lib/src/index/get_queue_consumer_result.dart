@@ -12,9 +12,11 @@ class GetQueueConsumerResult {
   /// Name of the dead letter queue, or empty string if not configured
   final String? deadLetterQueue;
   /// A Resource identifier.
+  final String? id;
+  /// A Resource identifier.
   final String? queueId;
   final String? queueName;
-  /// Name of a Worker
+  /// For `type: worker`: Name of a Worker
   final String? scriptName;
   final GetQueueConsumerSettings? settings;
   /// Available values: "worker", "httpPull".
@@ -25,9 +27,10 @@ class GetQueueConsumerResult {
   /// [consumerId] A Resource identifier.
   /// [createdOn] Optional.
   /// [deadLetterQueue] Name of the dead letter queue, or empty string if not configured
+  /// [id] A Resource identifier.
   /// [queueId] A Resource identifier.
   /// [queueName] Optional.
-  /// [scriptName] Name of a Worker
+  /// [scriptName] For `type: worker`: Name of a Worker
   /// [settings] Optional.
   /// [type] Available values: "worker", "httpPull".
   const GetQueueConsumerResult({
@@ -35,6 +38,7 @@ class GetQueueConsumerResult {
     this.consumerId,
     this.createdOn,
     this.deadLetterQueue,
+    this.id,
     this.queueId,
     this.queueName,
     this.scriptName,
@@ -48,6 +52,7 @@ class GetQueueConsumerResult {
       'consumerId': ?consumerId,
       'createdOn': ?createdOn,
       'deadLetterQueue': ?deadLetterQueue,
+      'id': ?id,
       'queueId': ?queueId,
       'queueName': ?queueName,
       'scriptName': ?scriptName,
@@ -62,6 +67,7 @@ class GetQueueConsumerResult {
       consumerId: (() { final guardedValue = map['consumerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       createdOn: (() { final guardedValue = map['createdOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
       deadLetterQueue: (() { final guardedValue = map['deadLetterQueue']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
       queueId: (() { final guardedValue = map['queueId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       queueName: (() { final guardedValue = map['queueName']; if (guardedValue == null) return null; return guardedValue as String; })(),
       scriptName: (() { final guardedValue = map['scriptName']; if (guardedValue == null) return null; return guardedValue as String; })(),

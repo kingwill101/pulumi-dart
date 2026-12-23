@@ -7,23 +7,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_risk_behavior_get_zero_trust_risk_behavior_args_doc}
 class GetZeroTrustRiskBehaviorArgs {
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String> accountId;
 
   /// Creates a new [GetZeroTrustRiskBehaviorArgs].
-  /// [accountId] Optional.
+  /// [accountId] Required.
   const GetZeroTrustRiskBehaviorArgs({
-    this.accountId,
+    required this.accountId,
   });
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accountId': ?accountId,
+      'accountId': accountId,
     };
   }
 
   factory GetZeroTrustRiskBehaviorArgs.fromMap(Map<String, dynamic> map) {
     return GetZeroTrustRiskBehaviorArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      accountId: pulumi.Input.fromValue(map['accountId'] as String),
     );
   }
 }

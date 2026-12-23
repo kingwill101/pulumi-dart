@@ -5,19 +5,20 @@ import 'size_constraint_set_size_constraint.dart';
 
 /// Input properties used for looking up and filtering SizeConstraintSet resources.
 class SizeConstraintSetState {
+  /// ARN of the WAF Size Constraint Set.
   final pulumi.Input<String?>? arn;
-  /// The name or description of the Size Constraint Set.
+  /// Name or description of the Size Constraint Set.
   final pulumi.Input<String?>? name;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// Specifies the parts of web requests that you want to inspect the size of.
+  /// Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
   final pulumi.Input<List<SizeConstraintSetSizeConstraint>?>? sizeConstraints;
 
   /// Creates a new [SizeConstraintSetState].
-  /// [arn] Optional.
-  /// [name] The name or description of the Size Constraint Set.
+  /// [arn] ARN of the WAF Size Constraint Set.
+  /// [name] Name or description of the Size Constraint Set.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [sizeConstraints] Specifies the parts of web requests that you want to inspect the size of.
+  /// [sizeConstraints] Parts of web requests that you want to inspect the size of. See `sizeConstraints` Block below for details.
   const SizeConstraintSetState({
     this.arn,
     this.name,

@@ -5,9 +5,9 @@ import 'vpc_endpoint_vpc_options.dart';
 
 /// Input properties used for looking up and filtering VpcEndpoint resources.
 class VpcEndpointState {
-  /// ARN of the domain to create the endpoint for
+  /// ARN of the domain to create the endpoint for.
   final pulumi.Input<String?>? domainArn;
-  /// The connection endpoint ID for connecting to the domain.
+  /// Connection endpoint ID for connecting to the domain.
   final pulumi.Input<String?>? endpoint;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -15,8 +15,8 @@ class VpcEndpointState {
   final pulumi.Input<VpcEndpointVpcOptions?>? vpcOptions;
 
   /// Creates a new [VpcEndpointState].
-  /// [domainArn] ARN of the domain to create the endpoint for
-  /// [endpoint] The connection endpoint ID for connecting to the domain.
+  /// [domainArn] ARN of the domain to create the endpoint for.
+  /// [endpoint] Connection endpoint ID for connecting to the domain.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [vpcOptions] Options to specify the subnets and security groups for the endpoint.
   const VpcEndpointState({

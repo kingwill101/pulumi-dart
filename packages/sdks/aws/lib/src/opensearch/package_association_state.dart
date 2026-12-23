@@ -8,6 +8,7 @@ class PackageAssociationState {
   final pulumi.Input<String?>? domainName;
   /// Internal ID of the package to associate with a domain.
   final pulumi.Input<String?>? packageId;
+  /// Reference path for the package.
   final pulumi.Input<String?>? referencePath;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -15,7 +16,7 @@ class PackageAssociationState {
   /// Creates a new [PackageAssociationState].
   /// [domainName] Name of the domain to associate the package with.
   /// [packageId] Internal ID of the package to associate with a domain.
-  /// [referencePath] Optional.
+  /// [referencePath] Reference path for the package.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const PackageAssociationState({
     this.domainName,

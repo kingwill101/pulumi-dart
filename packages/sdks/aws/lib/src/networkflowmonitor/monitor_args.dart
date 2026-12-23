@@ -10,29 +10,29 @@ import 'monitor_timeouts.dart';
 /// {@endtemplate}
 /// {@macro pulumi_networkflowmonitor_monitor_monitor_args_doc}
 class MonitorArgs {
-  /// The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+  /// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
   final pulumi.Input<List<MonitorLocalResource>> localResources;
-  /// The name of the monitor. Cannot be changed after creation.
+  /// Name of the monitor. Cannot be changed after creation.
   final pulumi.Input<String> monitorName;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+  /// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
   final pulumi.Input<List<MonitorRemoteResource>?>? remoteResources;
   /// ARN of the scope for the monitor. Cannot be changed after creation.
   ///
   /// The following arguments are optional:
   final pulumi.Input<String> scopeArn;
-  /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
   final pulumi.Input<MonitorTimeouts?>? timeouts;
 
   /// Creates a new [MonitorArgs].
-  /// [localResources] The local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
-  /// [monitorName] The name of the monitor. Cannot be changed after creation.
+  /// [localResources] Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
+  /// [monitorName] Name of the monitor. Cannot be changed after creation.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [remoteResources] The remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
+  /// [remoteResources] Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
   /// [scopeArn] ARN of the scope for the monitor. Cannot be changed after creation.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [timeouts] Optional.
   const MonitorArgs({
     required this.localResources,

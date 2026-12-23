@@ -8,6 +8,10 @@ import 'zone_subscription_state.dart';
 /// - `Billing Read`
 /// - `Billing Write`
 ///
+/// &gt; Zones on the Free plan normally have no zone subscription. For these zones the API returns `404 Not Found` with error code `1207` ("The zone does not have an active core subscription"), so this resource cannot create, import or read a Free plan subscription. Use it to manage paid plans.
+///
+/// &gt; Setting `rate_plan.id` to `"free"` on a paid zone requests a downgrade to the Free plan. Once the downgrade takes effect the subscription no longer exists, and Terraform removes the resource from state on the next refresh. Remove the resource from your configuration at that point. Destroying this resource does not cancel or change the zone's plan.
+///
 /// ## Example Usage
 ///
 ///
@@ -19,7 +23,7 @@ import 'zone_subscription_state.dart';
 ///     zoneId: "023e105f4ecef8ad9ca31a8372d0c353",
 ///     frequency: "monthly",
 ///     ratePlan: {
-///         id: "free",
+///         id: "business",
 ///         currency: "USD",
 ///         externallyManaged: false,
 ///         isContract: false,
@@ -37,7 +41,7 @@ import 'zone_subscription_state.dart';
 ///     zone_id="023e105f4ecef8ad9ca31a8372d0c353",
 ///     frequency="monthly",
 ///     rate_plan={
-///         "id": "free",
+///         "id": "business",
 ///         "currency": "USD",
 ///         "externally_managed": False,
 ///         "is_contract": False,
@@ -60,7 +64,7 @@ import 'zone_subscription_state.dart';
 ///         Frequency = "monthly",
 ///         RatePlan = new Cloudflare.Inputs.ZoneSubscriptionRatePlanArgs
 ///         {
-///             Id = "free",
+///             Id = "business",
 ///             Currency = "USD",
 ///             ExternallyManaged = false,
 ///             IsContract = false,
@@ -89,7 +93,7 @@ import 'zone_subscription_state.dart';
 /// 			ZoneId:    pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
 /// 			Frequency: pulumi.String("monthly"),
 /// 			RatePlan: &cloudflare.ZoneSubscriptionRatePlanArgs{
-/// 				Id:                pulumi.String("free"),
+/// 				Id:                pulumi.String("business"),
 /// 				Currency:          pulumi.String("USD"),
 /// 				ExternallyManaged: pulumi.Bool(false),
 /// 				IsContract:        pulumi.Bool(false),
@@ -108,7 +112,7 @@ import 'zone_subscription_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -116,11 +120,14 @@ import 'zone_subscription_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_zonesubscription" "example_zone_subscription" {
+/// resource "cloudflare_zone_subscription" "example_zone_subscription" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id   = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   frequency = "monthly"
 ///   rate_plan = {
-///     id                 = "free"
+///     id                 = "business"
 ///     currency           = "USD"
 ///     externally_managed = false
 ///     is_contract        = false
@@ -156,7 +163,7 @@ import 'zone_subscription_state.dart';
 ///             .zoneId("023e105f4ecef8ad9ca31a8372d0c353")
 ///             .frequency("monthly")
 ///             .ratePlan(ZoneSubscriptionRatePlanArgs.builder()
-///                 .id("free")
+///                 .id("business")
 ///                 .currency("USD")
 ///                 .externallyManaged(false)
 ///                 .isContract(false)
@@ -178,7 +185,7 @@ import 'zone_subscription_state.dart';
 ///       zoneId: 023e105f4ecef8ad9ca31a8372d0c353
 ///       frequency: monthly
 ///       ratePlan:
-///         id: free
+///         id: business
 ///         currency: USD
 ///         externallyManaged: false
 ///         isContract: false
@@ -227,7 +234,7 @@ class ZoneSubscription extends pulumi.CustomResource {
           'cloudflare:index/zoneSubscription:ZoneSubscription',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     currency = registerOutput<String>('currency');
     currentPeriodEnd = registerOutput<String>('currentPeriodEnd');

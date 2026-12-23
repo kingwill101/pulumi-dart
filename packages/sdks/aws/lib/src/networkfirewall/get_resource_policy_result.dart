@@ -5,14 +5,14 @@
 class GetResourcePolicyResult {
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
-  /// The policy for the resource.
+  /// Policy for the resource.
   final String? policy;
   final String? region;
   final String? resourceArn;
 
   /// Creates a new [GetResourcePolicyResult].
   /// [id] The provider-assigned unique ID for this managed resource.
-  /// [policy] The policy for the resource.
+  /// [policy] Policy for the resource.
   /// [region] Optional.
   /// [resourceArn] Optional.
   const GetResourcePolicyResult({

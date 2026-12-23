@@ -8,7 +8,7 @@ class GetFirewallPolicyResult {
   final String? arn;
   /// Description of the firewall policy.
   final String? description;
-  /// The policy for the specified firewall policy.
+  /// Configuration block describing the rule groups and policy actions in the firewall policy. See `firewallPolicy` Block below.
   final List<GetFirewallPolicyFirewallPolicy>? firewallPolicies;
   /// The provider-assigned unique ID for this managed resource.
   final String? id;
@@ -22,7 +22,7 @@ class GetFirewallPolicyResult {
   /// Creates a new [GetFirewallPolicyResult].
   /// [arn] Optional.
   /// [description] Description of the firewall policy.
-  /// [firewallPolicies] The policy for the specified firewall policy.
+  /// [firewallPolicies] Configuration block describing the rule groups and policy actions in the firewall policy. See `firewallPolicy` Block below.
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [name] Optional.
   /// [region] Optional.

@@ -19,7 +19,6 @@ class GetOntapStorageVirtualMachineResult {
   /// Identifier of the file system (e.g. `fs-12345678`).
   final String? fileSystemId;
   final List<GetOntapStorageVirtualMachineFilter>? filters;
-  /// SVM's system generated unique ID.
   final String? id;
   /// SVM's lifecycle status.
   final String? lifecycleStatus;
@@ -42,7 +41,7 @@ class GetOntapStorageVirtualMachineResult {
   /// [endpoints] Endpoints that are used to access data or to manage the SVM using the NetApp ONTAP CLI, REST API, or NetApp CloudManager. See `endpoints` Block below.
   /// [fileSystemId] Identifier of the file system (e.g. `fs-12345678`).
   /// [filters] Optional.
-  /// [id] SVM's system generated unique ID.
+  /// [id] Optional.
   /// [lifecycleStatus] SVM's lifecycle status.
   /// [lifecycleTransitionReasons] Reason why the SVM lifecycle state changed. See `lifecycleTransitionReason` Block below.
   /// [name] Name of the SVM, if provisioned.

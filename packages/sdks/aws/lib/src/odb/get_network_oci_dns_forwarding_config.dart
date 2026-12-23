@@ -3,12 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetNetworkOciDnsForwardingConfig {
+  /// Domain name for which the DNS queries are forwarded.
   final pulumi.Input<String> domainName;
+  /// IP address of the OCI DNS listener.
   final pulumi.Input<String> ociDnsListenerIp;
 
   /// Creates a new [GetNetworkOciDnsForwardingConfig].
-  /// [domainName] Required.
-  /// [ociDnsListenerIp] Required.
+  /// [domainName] Domain name for which the DNS queries are forwarded.
+  /// [ociDnsListenerIp] IP address of the OCI DNS listener.
   const GetNetworkOciDnsForwardingConfig({
     required this.domainName,
     required this.ociDnsListenerIp,

@@ -4,14 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'scope_target_target_identifier_target_id.dart';
 
 class ScopeTargetTargetIdentifier {
-  /// The identifier for a target, which is currently always an account ID.
+  /// Identifier for a target, which is currently always an account ID.
   final pulumi.Input<ScopeTargetTargetIdentifierTargetId> targetId;
-  /// The type of a target. A target type is currently always `ACCOUNT`.
+  /// Type of a target. A target type is currently always `ACCOUNT`.
   final pulumi.Input<String> targetType;
 
   /// Creates a new [ScopeTargetTargetIdentifier].
-  /// [targetId] The identifier for a target, which is currently always an account ID.
-  /// [targetType] The type of a target. A target type is currently always `ACCOUNT`.
+  /// [targetId] Identifier for a target, which is currently always an account ID.
+  /// [targetType] Type of a target. A target type is currently always `ACCOUNT`.
   const ScopeTargetTargetIdentifier({
     required this.targetId,
     required this.targetType,

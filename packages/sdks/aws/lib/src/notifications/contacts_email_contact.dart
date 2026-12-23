@@ -77,7 +77,7 @@ import 'contacts_email_contact_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -85,7 +85,10 @@ import 'contacts_email_contact_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_notifications_contactsemailcontact" "example" {
+/// resource "aws_notifications_contacts_email_contact" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name          = "example-contact"
 ///   email_address = "example@example.com"
 ///   tags = {
@@ -145,20 +148,15 @@ import 'contacts_email_contact_state.dart';
 class ContactsEmailContact extends pulumi.CustomResource {
   /// ARN of the Email Contact.
   late final pulumi.Output<String> arn;
-  /// Email address for the contact. Must be between 6 and 254 characters and match an email
-  /// pattern.
+  /// Email address for the contact. Must be between 6 and 254 characters and match an email pattern.
   late final pulumi.Output<String> emailAddress;
-  /// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric
-  /// characters, underscores, tildes, periods, and hyphens.
+  /// Name of the email contact. Must be between 1 and 64 characters and can contain alphanumeric characters, underscores, tildes, periods, and hyphens.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
-  /// Map of tags to assign to the resource. If configured with a provider
-  /// `defaultTags` configuration block
-  /// present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// Map of tags assigned to the resource, including those inherited from the provider
-  /// `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
   /// Creates a new [ContactsEmailContact].
@@ -173,7 +171,7 @@ class ContactsEmailContact extends pulumi.CustomResource {
           'aws:notifications/contactsEmailContact:ContactsEmailContact',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     arn = registerOutput<String>('arn');
     emailAddress = registerOutput<String>('emailAddress');

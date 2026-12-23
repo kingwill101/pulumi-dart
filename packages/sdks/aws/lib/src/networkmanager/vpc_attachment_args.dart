@@ -12,7 +12,7 @@ class VpcAttachmentArgs {
   final pulumi.Input<String> coreNetworkId;
   /// Options for the VPC attachment. See below.
   final pulumi.Input<VpcAttachmentOptions?>? options;
-  /// The routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
+  /// Routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
   final pulumi.Input<String?>? routingPolicyLabel;
   /// Subnet ARNs of the VPC attachment.
   final pulumi.Input<List<String>> subnetArns;
@@ -26,7 +26,7 @@ class VpcAttachmentArgs {
   /// Creates a new [VpcAttachmentArgs].
   /// [coreNetworkId] ID of a core network for the VPC attachment.
   /// [options] Options for the VPC attachment. See below.
-  /// [routingPolicyLabel] The routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
+  /// [routingPolicyLabel] Routing policy label to apply to the VPC attachment for traffic routing decisions. Maximum length of 256 characters.
   /// [subnetArns] Subnet ARNs of the VPC attachment.
   /// [tags] Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [vpcArn] ARN of the VPC.

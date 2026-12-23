@@ -95,7 +95,7 @@ import 'vpc_endpoint_association_vpc_endpoint_association_status.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -103,8 +103,11 @@ import 'vpc_endpoint_association_vpc_endpoint_association_status.dart';
 ///   }
 /// }
 ///
-/// resource "aws_networkfirewall_vpcendpointassociation" "example" {
-///   subnet_mapping = {
+/// resource "aws_networkfirewall_vpc_endpoint_association" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   subnet_mapping {
 ///     subnet_id = exampleAwsSubnet.id
 ///   }
 ///   firewall_arn = exampleAwsNetworkfirewallFirewall.arn
@@ -138,10 +141,10 @@ import 'vpc_endpoint_association_vpc_endpoint_association_status.dart';
 ///     public static void stack(Context ctx) {
 ///         var example = new VpcEndpointAssociation("example", VpcEndpointAssociationArgs.builder()
 ///             .subnetMapping(VpcEndpointAssociationSubnetMappingArgs.builder()
-///                 .subnetId(exampleAwsSubnet.id())
+///                 .subnetId(exampleAwsSubnet.get("id"))
 ///                 .build())
-///             .firewallArn(exampleAwsNetworkfirewallFirewall.arn())
-///             .vpcId(exampleAwsVpc.id())
+///             .firewallArn(exampleAwsNetworkfirewallFirewall.get("arn"))
+///             .vpcId(exampleAwsVpc.get("id"))
 ///             .tags(Map.of("Name", "example endpoint"))
 ///             .build());
 ///
@@ -170,26 +173,26 @@ import 'vpc_endpoint_association_vpc_endpoint_association_status.dart';
 /// $ pulumi import aws:networkfirewall/vpcEndpointAssociation:VpcEndpointAssociation example arn:aws:network-firewall:us-west-1:123456789012:vpc-endpoint-association/example
 /// ```
 class VpcEndpointAssociation extends pulumi.CustomResource {
-  /// A description of the VPC endpoint association.
+  /// Description of the VPC endpoint association.
   late final pulumi.Output<String?> description;
-  /// The ARN that identifies the firewall.
+  /// ARN that identifies the firewall.
   late final pulumi.Output<String> firewallArn;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// The ID for a subnet that's used in an association with a firewall. See Subnet Mapping below for details.
+  /// ID for a subnet that's used in an association with a firewall. See `subnetMapping` Block below for details.
   late final pulumi.Output<VpcEndpointAssociationSubnetMapping> subnetMapping;
   /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<VpcEndpointAssociationTimeouts?> timeouts;
   /// ARN of the VPC Endpoint Association.
   late final pulumi.Output<String> vpcEndpointAssociationArn;
-  /// The unique identifier of the VPC endpoint association.
+  /// Unique identifier of the VPC endpoint association.
   late final pulumi.Output<String> vpcEndpointAssociationId;
   /// Nested list of information about the current status of the VPC Endpoint Association.
   late final pulumi.Output<List<VpcEndpointAssociationVpcEndpointAssociationStatus>> vpcEndpointAssociationStatuses;
-  /// The unique identifier of the VPC for the endpoint association.
+  /// Unique identifier of the VPC for the endpoint association.
   late final pulumi.Output<String> vpcId;
 
   /// Creates a new [VpcEndpointAssociation].
@@ -204,7 +207,7 @@ class VpcEndpointAssociation extends pulumi.CustomResource {
           'aws:networkfirewall/vpcEndpointAssociation:VpcEndpointAssociation',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     description = registerOutput<String?>('description');
     firewallArn = registerOutput<String>('firewallArn');

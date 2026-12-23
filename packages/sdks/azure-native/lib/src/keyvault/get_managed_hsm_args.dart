@@ -9,12 +9,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class GetManagedHsmArgs {
   /// The name of the managed HSM Pool.
   final pulumi.Input<String> name;
-  /// Name of the resource group that contains the managed HSM pool.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
 
   /// Creates a new [GetManagedHsmArgs].
   /// [name] The name of the managed HSM Pool.
-  /// [resourceGroupName] Name of the resource group that contains the managed HSM pool.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   const GetManagedHsmArgs({
     required this.name,
     required this.resourceGroupName,

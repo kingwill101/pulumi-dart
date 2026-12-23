@@ -45,6 +45,8 @@ class SubnetState {
   final pulumi.Input<bool?>? mapCustomerOwnedIpOnLaunch;
   /// Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
   final pulumi.Input<bool?>? mapPublicIpOnLaunch;
+  /// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igwFirewallConfig`.
+  final pulumi.Input<String?>? networkFirewallConnectivityType;
   /// ARN of the Outpost.
   final pulumi.Input<String?>? outpostArn;
   /// The ID of the AWS account that owns the subnet.
@@ -80,6 +82,7 @@ class SubnetState {
   /// [ipv6NetmaskLength] Netmask. Requires specifying a `ipv6IpamPoolId`. Valid values are from 44 to 64 in increments of 4.
   /// [mapCustomerOwnedIpOnLaunch] Specify `true` to indicate that network interfaces created in the subnet should be assigned a customer owned IP address. The `customerOwnedIpv4Pool` and `outpostArn` arguments must be specified when set to `true`. Default is `false`.
   /// [mapPublicIpOnLaunch] Specify true to indicate that instances launched into the subnet should be assigned a public IP address. Default is `false`.
+  /// [networkFirewallConnectivityType] Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall. AWS Network Security Manager sets this from the policy's `igwFirewallConfig`.
   /// [outpostArn] ARN of the Outpost.
   /// [ownerId] The ID of the AWS account that owns the subnet.
   /// [privateDnsHostnameTypeOnLaunch] The type of hostnames to assign to instances in the subnet at launch. For IPv6-only subnets, an instance DNS name must be based on the instance ID. For dual-stack and IPv4-only subnets, you can specify whether DNS names use the instance IPv4 address or the instance ID. Valid values: `ip-name`, `resource-name`.
@@ -107,6 +110,7 @@ class SubnetState {
     this.ipv6NetmaskLength,
     this.mapCustomerOwnedIpOnLaunch,
     this.mapPublicIpOnLaunch,
+    this.networkFirewallConnectivityType,
     this.outpostArn,
     this.ownerId,
     this.privateDnsHostnameTypeOnLaunch,
@@ -137,6 +141,7 @@ class SubnetState {
       'ipv6NetmaskLength': ?ipv6NetmaskLength,
       'mapCustomerOwnedIpOnLaunch': ?mapCustomerOwnedIpOnLaunch,
       'mapPublicIpOnLaunch': ?mapPublicIpOnLaunch,
+      'networkFirewallConnectivityType': ?networkFirewallConnectivityType,
       'outpostArn': ?outpostArn,
       'ownerId': ?ownerId,
       'privateDnsHostnameTypeOnLaunch': ?privateDnsHostnameTypeOnLaunch,
@@ -168,6 +173,7 @@ class SubnetState {
       ipv6NetmaskLength: (() { final guardedValue = map['ipv6NetmaskLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       mapCustomerOwnedIpOnLaunch: (() { final guardedValue = map['mapCustomerOwnedIpOnLaunch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
       mapPublicIpOnLaunch: (() { final guardedValue = map['mapPublicIpOnLaunch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+      networkFirewallConnectivityType: (() { final guardedValue = map['networkFirewallConnectivityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       outpostArn: (() { final guardedValue = map['outpostArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       privateDnsHostnameTypeOnLaunch: (() { final guardedValue = map['privateDnsHostnameTypeOnLaunch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),

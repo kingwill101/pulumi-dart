@@ -4,6 +4,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'connect_peer_configuration_bgp_configuration.dart';
 
 class ConnectPeerConfiguration {
+  /// BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
   final pulumi.Input<List<ConnectPeerConfigurationBgpConfiguration>?>? bgpConfigurations;
   /// Connect peer core network address.
   final pulumi.Input<String?>? coreNetworkAddress;
@@ -13,14 +14,15 @@ class ConnectPeerConfiguration {
   ///
   /// The following arguments are optional:
   final pulumi.Input<String?>? peerAddress;
+  /// Tunnel protocol used for the Connect peer.
   final pulumi.Input<String?>? protocol;
 
   /// Creates a new [ConnectPeerConfiguration].
-  /// [bgpConfigurations] Optional.
+  /// [bgpConfigurations] BGP configurations of the Connect peer. See `bgpConfigurations` Block for details.
   /// [coreNetworkAddress] Connect peer core network address.
   /// [insideCidrBlocks] Inside IP addresses used for BGP peering. Required when the Connect attachment protocol is `GRE`. See `aws.networkmanager.ConnectAttachment` for details.
   /// [peerAddress] Connect peer address.
-  /// [protocol] Optional.
+  /// [protocol] Tunnel protocol used for the Connect peer.
   const ConnectPeerConfiguration({
     this.bgpConfigurations,
     this.coreNetworkAddress,

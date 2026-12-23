@@ -713,7 +713,7 @@ class DirectoryRoleAssignment extends pulumi.CustomResource {
           'azuread:index/directoryRoleAssignment:DirectoryRoleAssignment',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     appScopeId = registerOutput<String>('appScopeId');
     directoryScopeId = registerOutput<String>('directoryScopeId');

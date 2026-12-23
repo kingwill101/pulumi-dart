@@ -97,7 +97,7 @@ import 'application_certificate_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationCertificate(ctx, "example", &azuread.ApplicationCertificateArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			Type:          pulumi.String("AsymmetricX509Cert"),
 /// 			Value:         pulumi.String(invokeFile.Result),
 /// 			EndDate:       pulumi.String("2021-05-01T01:02:03Z"),
@@ -291,7 +291,7 @@ import 'application_certificate_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationCertificate(ctx, "example", &azuread.ApplicationCertificateArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			Type:          pulumi.String("AsymmetricX509Cert"),
 /// 			Encoding:      pulumi.String("base64"),
 /// 			Value:         pulumi.String(invokeBase64encode.Result),
@@ -721,7 +721,7 @@ import 'application_certificate_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationCertificate(ctx, "example", &azuread.ApplicationCertificateArgs{
-/// 			ApplicationId: exampleApplication.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: exampleApplication.ID(),
 /// 			Type:          pulumi.String("AsymmetricX509Cert"),
 /// 			Encoding:      pulumi.String("hex"),
 /// 			Value:         example.CertificateData,
@@ -970,7 +970,7 @@ class ApplicationCertificate extends pulumi.CustomResource {
           'azuread:index/applicationCertificate:ApplicationCertificate',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
           additionalSecretOutputs: const ['value'],
         ) {
     applicationId = registerOutput<String>('applicationId');

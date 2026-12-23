@@ -3,16 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain {
-  /// A description of the fallback domain, displayed in the client UI.
+  /// A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
   final pulumi.Input<String?>? description;
-  /// A list of IP addresses to handle domain resolution.
+  /// A list of IP addresses to handle domain resolution. Null is treated as an empty list.
   final pulumi.Input<List<String>?>? dnsServers;
   /// The domain suffix to match when resolving locally.
   final pulumi.Input<String> suffix;
 
   /// Creates a new [ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain].
-  /// [description] A description of the fallback domain, displayed in the client UI.
-  /// [dnsServers] A list of IP addresses to handle domain resolution.
+  /// [description] A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+  /// [dnsServers] A list of IP addresses to handle domain resolution. Null is treated as an empty list.
   /// [suffix] The domain suffix to match when resolving locally.
   const ZeroTrustDeviceCustomProfileLocalDomainFallbackDomain({
     this.description,

@@ -3,9 +3,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetKubernetesClusterKubeConfig {
-  /// The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+  /// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
   final pulumi.Input<String> clientCertificate;
-  /// The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+  /// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
   final pulumi.Input<String> clientKey;
   /// The base64 encoded public certificate for the cluster's certificate authority.
   final pulumi.Input<String> clusterCaCertificate;
@@ -19,8 +19,8 @@ class GetKubernetesClusterKubeConfig {
   final pulumi.Input<String> token;
 
   /// Creates a new [GetKubernetesClusterKubeConfig].
-  /// [clientCertificate] The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-  /// [clientKey] The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+  /// [clientCertificate] The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+  /// [clientKey] The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
   /// [clusterCaCertificate] The base64 encoded public certificate for the cluster's certificate authority.
   /// [expiresAt] The date and time when the credentials will expire and need to be regenerated.
   /// [host] The URL of the API server on the Kubernetes master node.

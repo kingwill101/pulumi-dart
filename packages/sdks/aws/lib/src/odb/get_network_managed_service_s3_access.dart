@@ -3,17 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetNetworkManagedServiceS3Access {
+  /// Domain name for which the DNS queries are forwarded.
   final pulumi.Input<String> domainName;
+  /// List of IPv4 addresses for the Amazon STS access.
   final pulumi.Input<List<String>> ipv4Addresses;
+  /// Endpoint policy for the Amazon S3 access.
   final pulumi.Input<String> s3PolicyDocument;
-  /// Status of the network resource.
+  /// Status of the Zero-ETL access.
   final pulumi.Input<String> status;
 
   /// Creates a new [GetNetworkManagedServiceS3Access].
-  /// [domainName] Required.
-  /// [ipv4Addresses] Required.
-  /// [s3PolicyDocument] Required.
-  /// [status] Status of the network resource.
+  /// [domainName] Domain name for which the DNS queries are forwarded.
+  /// [ipv4Addresses] List of IPv4 addresses for the Amazon STS access.
+  /// [s3PolicyDocument] Endpoint policy for the Amazon S3 access.
+  /// [status] Status of the Zero-ETL access.
   const GetNetworkManagedServiceS3Access({
     required this.domainName,
     required this.ipv4Addresses,

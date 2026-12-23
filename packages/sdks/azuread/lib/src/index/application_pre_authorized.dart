@@ -195,7 +195,7 @@ import 'application_pre_authorized_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationPreAuthorized(ctx, "example", &azuread.ApplicationPreAuthorizedArgs{
-/// 			ApplicationId:      authorizer.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId:      authorizer.ID(),
 /// 			AuthorizedClientId: authorized.ClientId,
 /// 			PermissionIds: pulumi.StringArray{
 /// 				pulumi.String("00000000-0000-0000-0000-000000000000"),
@@ -229,15 +229,16 @@ import 'application_pre_authorized_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   display_name = "example-authorizing-app"
-///   api = {
-///     oauth2_permission_scopes = [{
+///   api {
+///     oauth2_permission_scope {
 ///       admin_consent_description  = "Administer the application"
 ///       admin_consent_display_name = "Administer"
 ///       enabled                    = true
 ///       id                         = "00000000-0000-0000-0000-000000000000"
 ///       type                       = "Admin"
 ///       value                      = "administer"
-///       }, {
+///     }
+///     oauth2_permission_scope {
 ///       admin_consent_description  = "Access the application"
 ///       admin_consent_display_name = "Access"
 ///       enabled                    = true
@@ -246,7 +247,7 @@ import 'application_pre_authorized_state.dart';
 ///       user_consent_description   = "Access the application"
 ///       user_consent_display_name  = "Access"
 ///       value                      = "user_impersonation"
-///     }]
+///     }
 ///   }
 /// }
 /// resource "azuread_application_pre_authorized" "example" {
@@ -391,7 +392,7 @@ class ApplicationPreAuthorized extends pulumi.CustomResource {
           'azuread:index/applicationPreAuthorized:ApplicationPreAuthorized',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     applicationId = registerOutput<String>('applicationId');
     authorizedClientId = registerOutput<String>('authorizedClientId');

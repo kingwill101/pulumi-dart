@@ -23,7 +23,7 @@ class DxGatewayAttachmentState {
   final pulumi.Input<List<String>?>? edgeLocations;
   /// ID of the attachment account owner.
   final pulumi.Input<String?>? ownerAccountId;
-  /// The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+  /// Routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
   final pulumi.Input<String?>? routingPolicyLabel;
   /// Name of the segment attachment.
   final pulumi.Input<String?>? segmentName;
@@ -44,7 +44,7 @@ class DxGatewayAttachmentState {
   /// [directConnectGatewayArn] ARN of the Direct Connect gateway attachment.
   /// [edgeLocations] One or more core network edge locations to associate with the Direct Connect gateway attachment.
   /// [ownerAccountId] ID of the attachment account owner.
-  /// [routingPolicyLabel] The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
+  /// [routingPolicyLabel] Routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
   /// [segmentName] Name of the segment attachment.
   /// [state] State of the attachment.
   /// [tags] Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.

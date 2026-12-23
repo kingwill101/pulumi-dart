@@ -3,16 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess {
+  /// List of IPv4 addresses for the Amazon STS access.
   final pulumi.Input<List<String>> ipv4Addresses;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String> region;
-  /// Status of the network resource.
+  /// Status of the Zero-ETL access.
   final pulumi.Input<String> status;
 
   /// Creates a new [GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess].
-  /// [ipv4Addresses] Required.
+  /// [ipv4Addresses] List of IPv4 addresses for the Amazon STS access.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [status] Status of the network resource.
+  /// [status] Status of the Zero-ETL access.
   const GetNetworkManagedServiceCrossRegionS3RestoreSourcesAccess({
     required this.ipv4Addresses,
     required this.region,

@@ -225,7 +225,7 @@ import 'pipeline_vpc_options.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -233,12 +233,16 @@ import 'pipeline_vpc_options.dart';
 ///   }
 /// }
 ///
-/// data "aws_getregion" "current" {
+/// data "aws_region" "current" {
 /// }
 ///
 /// resource "aws_opensearchingest_pipeline" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   pipeline_name               = "example"
-///   pipeline_configuration_body ="version: \"2\"
+///   pipeline_configuration_body = <<-EOT
+/// version: \"2\"
 /// example-pipeline:
 ///   source:
 ///     http:
@@ -247,17 +251,21 @@ import 'pipeline_vpc_options.dart';
 ///     - s3:
 ///         aws:
 ///           sts_role_arn: \"${aws_iam_role.example.arn}\"
-///           region: \"${data.aws_getregion.current.region}\"
+///           region: \"${data.aws_region.current.region}\"
 ///         bucket: \"example\"
 ///         threshold:
 ///           event_collect_timeout: \"60s\"
 ///         codec:
 ///           ndjson:
-/// "
+/// EOT
+///
 ///   max_units                   = 1
 ///   min_units                   = 1
 /// }
 /// resource "aws_iam_role" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   assume_role_policy = jsonencode({
 ///     "Version" = "2012-10-17"
 ///     "Statement" = [{
@@ -467,7 +475,7 @@ import 'pipeline_vpc_options.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -479,6 +487,9 @@ import 'pipeline_vpc_options.dart';
 /// }
 ///
 /// resource "aws_opensearchingest_pipeline" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   pipeline_name               = "example"
 ///   pipeline_configuration_body = file("example.yaml")
 ///   max_units                   = 1
@@ -561,17 +572,17 @@ class Pipeline extends pulumi.CustomResource {
   late final pulumi.Output<PipelineBufferOptions?> bufferOptions;
   /// Key-value pairs to configure encryption for data that is written to a persistent buffer. See `encryptionAtRestOptions` below.
   late final pulumi.Output<PipelineEncryptionAtRestOptions?> encryptionAtRestOptions;
-  /// The list of ingestion endpoints for the pipeline, which you can send data to.
+  /// List of ingestion endpoints for the pipeline, which you can send data to.
   late final pulumi.Output<List<String>> ingestEndpointUrls;
   /// Key-value pairs to configure log publishing. See `logPublishingOptions` below.
   late final pulumi.Output<PipelineLogPublishingOptions?> logPublishingOptions;
-  /// The maximum pipeline capacity, in Ingestion Compute Units (ICUs).
+  /// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
   late final pulumi.Output<int> maxUnits;
-  /// The minimum pipeline capacity, in Ingestion Compute Units (ICUs).
+  /// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
   late final pulumi.Output<int> minUnits;
   /// ARN of the pipeline.
   late final pulumi.Output<String> pipelineArn;
-  /// The pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
+  /// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
   late final pulumi.Output<String> pipelineConfigurationBody;
   /// Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
   ///
@@ -581,7 +592,7 @@ class Pipeline extends pulumi.CustomResource {
   late final pulumi.Output<String> pipelineRoleArn;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// A map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<PipelineTimeouts?> timeouts;
@@ -600,7 +611,7 @@ class Pipeline extends pulumi.CustomResource {
           'aws:opensearchingest/pipeline:Pipeline',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     bufferOptions = registerOutput<PipelineBufferOptions?>('bufferOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineBufferOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     encryptionAtRestOptions = registerOutput<PipelineEncryptionAtRestOptions?>('encryptionAtRestOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEncryptionAtRestOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });

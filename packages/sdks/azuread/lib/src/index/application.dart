@@ -627,11 +627,11 @@ import 'application_web.dart';
 ///   logo_image       = filebase64("/path/to/logo.png")
 ///   owners           = [data.azuread_client_config.current.object_id]
 ///   sign_in_audience = "AzureADMultipleOrgs"
-///   api = {
+///   api {
 ///     mapped_claims_enabled          = true
 ///     requested_access_token_version = 2
 ///     known_client_applications      = [known1.clientId, known2.clientId]
-///     oauth2_permission_scopes = [{
+///     oauth2_permission_scope {
 ///       admin_consent_description  = "Allow the application to access example on behalf of the signed-in user."
 ///       admin_consent_display_name = "Access example"
 ///       enabled                    = true
@@ -640,16 +640,17 @@ import 'application_web.dart';
 ///       user_consent_description   = "Allow the application to access example on your behalf."
 ///       user_consent_display_name  = "Access example"
 ///       value                      = "user_impersonation"
-///       }, {
+///     }
+///     oauth2_permission_scope {
 ///       admin_consent_description  = "Administer the example application"
 ///       admin_consent_display_name = "Administer"
 ///       enabled                    = true
 ///       id                         = "be98fa3e-ab5b-4b11-83d9-04ba2b7946bc"
 ///       type                       = "Admin"
 ///       value                      = "administer"
-///     }]
+///     }
 ///   }
-///   app_roles {
+///   app_role {
 ///     allowed_member_types = ["User", "Application"]
 ///     description          = "Admins can manage roles and perform all task actions"
 ///     display_name         = "Admin"
@@ -657,7 +658,7 @@ import 'application_web.dart';
 ///     id                   = "1b19509b-32b1-4e9f-b71d-4992aa991967"
 ///     value                = "admin"
 ///   }
-///   app_roles {
+///   app_role {
 ///     allowed_member_types = ["User"]
 ///     description          = "ReadOnly roles have limited query access"
 ///     display_name         = "ReadOnly"
@@ -669,36 +670,37 @@ import 'application_web.dart';
 ///     enterprise = true
 ///     gallery    = true
 ///   }
-///   optional_claims = {
-///     access_tokens = [{
+///   optional_claims {
+///     access_token {
 ///       name = "myclaim"
-///       }, {
+///     }
+///     access_token {
 ///       name = "otherclaim"
-///     }]
-///     id_tokens = [{
+///     }
+///     id_token {
 ///       name                  = "userclaim"
 ///       source                = "user"
 ///       essential             = true
 ///       additional_properties = ["emit_as_roles"]
-///     }]
-///     saml2_tokens = [{
+///     }
+///     saml2_token {
 ///       name = "samlexample"
-///     }]
+///     }
 ///   }
-///   required_resource_accesses {
+///   required_resource_access {
 ///     resource_app_id = "00000003-0000-0000-c000-000000000000"
-///     resource_accesses {
+///     resource_access {
 ///       id   = "df021288-bdef-4463-88db-98f22de89214"
 ///       type = "Role"
 ///     }
-///     resource_accesses {
+///     resource_access {
 ///       id   = "b4e74841-8e56-480b-be8b-910348b18b4c"
 ///       type = "Scope"
 ///     }
 ///   }
-///   required_resource_accesses {
+///   required_resource_access {
 ///     resource_app_id = "c5393580-f805-4401-95e8-94b7a6ef2fc2"
-///     resource_accesses {
+///     resource_access {
 ///       id   = "594c1fb6-4f81-4475-ae41-0c394909246c"
 ///       type = "Role"
 ///     }
@@ -706,11 +708,11 @@ import 'application_web.dart';
 ///   # User.Read.All
 ///   # User.ReadWrite
 ///   # ActivityFeed.Read
-///   web = {
+///   web {
 ///     homepage_url  = "https://app.example.net"
 ///     logout_url    = "https://app.example.net/logout"
 ///     redirect_uris = ["https://app.example.net/account"]
-///     implicit_grant = {
+///     implicit_grant {
 ///       access_token_issuance_enabled = true
 ///       id_token_issuance_enabled     = true
 ///     }
@@ -1075,9 +1077,9 @@ import 'application_web.dart';
 /// },
 /// Password: &azuread.ApplicationPasswordTypeArgs{
 /// DisplayName: pulumi.String("MySecret-1"),
-/// StartDate: example.ID().ToIDOutput().ToStringOutput(),
+/// StartDate: example.ID(),
 /// EndDate: std.TimeaddOutput(ctx, std.TimeaddOutputArgs{
-/// Duration: example.ID().ToIDOutput().ToStringOutput(),
+/// Duration: example.ID(),
 /// Timestamp: pulumi.String("4320h"),
 /// }, nil).Result(),
 /// },
@@ -1085,7 +1087,7 @@ import 'application_web.dart';
 /// if err != nil {
 /// return err
 /// }
-/// ctx.Export("examplePassword", exampleApplication.Password.ApplyT(func(password azuread.ApplicationPasswordType) (*interface{}, error) {
+/// ctx.Export("examplePassword", exampleApplication.Password.ApplyT(func(password *azuread.ApplicationPasswordType) (*interface{}, error) {
 /// return &password[0].Value, nil
 /// }).(pulumi.Interface{}PtrOutput))
 /// return nil
@@ -1122,14 +1124,14 @@ import 'application_web.dart';
 ///   }
 ///   display_name = "example"
 ///   owners       = [data.azuread_client_config.current.object_id]
-///   password = {
+///   password {
 ///     display_name = "MySecret-1"
 ///     start_date   = time_rotating.example.id
 ///     end_date     = timeadd(time_rotating.example.id, "4320h")
 ///   }
 /// }
 /// output "examplePassword" {
-///   value = azuread_application.example.password[0].value
+///   value = one(azuread_application.example.password)[0].value
 /// }
 /// ```
 /// ```java
@@ -1505,7 +1507,7 @@ class Application extends pulumi.CustomResource {
           'azuread:index/application:Application',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     api = registerOutput<ApplicationApi?>('api', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationApi.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     appRoleIds = registerOutput<Map<String, String>>('appRoleIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });

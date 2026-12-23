@@ -26,6 +26,7 @@ import 'spectrum_application_state.dart';
 ///     protocol: "tcp/22",
 ///     trafficType: "direct",
 ///     argoSmartRouting: true,
+///     edgeAlpnProtocols: ["h2"],
 ///     edgeIps: {
 ///         connectivity: "all",
 ///         type: "dynamic",
@@ -38,8 +39,10 @@ import 'spectrum_application_state.dart';
 ///         type: "",
 ///     },
 ///     originPort: 22,
+///     originWorkerId: "277b7815c871434b960b60729659000a",
 ///     proxyProtocol: "off",
 ///     tls: "off",
+///     virtualNetworkId: "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 /// });
 /// ```
 /// ```python
@@ -55,6 +58,7 @@ import 'spectrum_application_state.dart';
 ///     protocol="tcp/22",
 ///     traffic_type="direct",
 ///     argo_smart_routing=True,
+///     edge_alpn_protocols=["h2"],
 ///     edge_ips={
 ///         "connectivity": "all",
 ///         "type": "dynamic",
@@ -67,8 +71,10 @@ import 'spectrum_application_state.dart';
 ///         "type": "",
 ///     },
 ///     origin_port=22,
+///     origin_worker_id="277b7815c871434b960b60729659000a",
 ///     proxy_protocol="off",
-///     tls="off")
+///     tls="off",
+///     virtual_network_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -89,6 +95,10 @@ import 'spectrum_application_state.dart';
 ///         Protocol = "tcp/22",
 ///         TrafficType = "direct",
 ///         ArgoSmartRouting = true,
+///         EdgeAlpnProtocols = new[]
+///         {
+///             "h2",
+///         },
 ///         EdgeIps = new Cloudflare.Inputs.SpectrumApplicationEdgeIpsArgs
 ///         {
 ///             Connectivity = "all",
@@ -106,8 +116,10 @@ import 'spectrum_application_state.dart';
 ///             Type = "",
 ///         },
 ///         OriginPort = 22,
+///         OriginWorkerId = "277b7815c871434b960b60729659000a",
 ///         ProxyProtocol = "off",
 ///         Tls = "off",
+///         VirtualNetworkId = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 ///     });
 ///
 /// });
@@ -131,6 +143,9 @@ import 'spectrum_application_state.dart';
 /// 			Protocol:         pulumi.String("tcp/22"),
 /// 			TrafficType:      pulumi.String("direct"),
 /// 			ArgoSmartRouting: pulumi.Bool(true),
+/// 			EdgeAlpnProtocols: pulumi.StringArray{
+/// 				pulumi.String("h2"),
+/// 			},
 /// 			EdgeIps: &cloudflare.SpectrumApplicationEdgeIpsArgs{
 /// 				Connectivity: pulumi.String("all"),
 /// 				Type:         pulumi.String("dynamic"),
@@ -144,9 +159,11 @@ import 'spectrum_application_state.dart';
 /// 				Ttl:  pulumi.Int(600),
 /// 				Type: pulumi.String(""),
 /// 			},
-/// 			OriginPort:    pulumi.Any(22),
-/// 			ProxyProtocol: pulumi.String("off"),
-/// 			Tls:           pulumi.String("off"),
+/// 			OriginPort:       pulumi.Any(22),
+/// 			OriginWorkerId:   pulumi.String("277b7815c871434b960b60729659000a"),
+/// 			ProxyProtocol:    pulumi.String("off"),
+/// 			Tls:              pulumi.String("off"),
+/// 			VirtualNetworkId: pulumi.String("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -156,7 +173,7 @@ import 'spectrum_application_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -164,29 +181,35 @@ import 'spectrum_application_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_spectrumapplication" "example_spectrum_application" {
+/// resource "cloudflare_spectrum_application" "example_spectrum_application" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   dns = {
 ///     name = "ssh.example.com"
 ///     type = "CNAME"
 ///   }
-///   protocol           = "tcp/22"
-///   traffic_type       = "direct"
-///   argo_smart_routing = true
+///   protocol            = "tcp/22"
+///   traffic_type        = "direct"
+///   argo_smart_routing  = true
+///   edge_alpn_protocols = ["h2"]
 ///   edge_ips = {
 ///     connectivity = "all"
 ///     type         = "dynamic"
 ///   }
-///   ip_firewall    = false
-///   origin_directs = ["tcp://127.0.0.1:8080"]
+///   ip_firewall   = false
+///   origin_direct = ["tcp://127.0.0.1:8080"]
 ///   origin_dns = {
 ///     name = "origin.example.com"
 ///     ttl  = 600
 ///     type = ""
 ///   }
-///   origin_port    = 22
-///   proxy_protocol = "off"
-///   tls            = "off"
+///   origin_port        = 22
+///   origin_worker_id   = "277b7815c871434b960b60729659000a"
+///   proxy_protocol     = "off"
+///   tls                = "off"
+///   virtual_network_id = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
 /// }
 /// ```
 /// ```java
@@ -222,6 +245,7 @@ import 'spectrum_application_state.dart';
 ///             .protocol("tcp/22")
 ///             .trafficType("direct")
 ///             .argoSmartRouting(true)
+///             .edgeAlpnProtocols("h2")
 ///             .edgeIps(SpectrumApplicationEdgeIpsArgs.builder()
 ///                 .connectivity("all")
 ///                 .type("dynamic")
@@ -234,8 +258,10 @@ import 'spectrum_application_state.dart';
 ///                 .type("")
 ///                 .build())
 ///             .originPort(22)
+///             .originWorkerId("277b7815c871434b960b60729659000a")
 ///             .proxyProtocol("off")
 ///             .tls("off")
+///             .virtualNetworkId("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
 ///             .build());
 ///
 ///     }
@@ -254,6 +280,8 @@ import 'spectrum_application_state.dart';
 ///       protocol: tcp/22
 ///       trafficType: direct
 ///       argoSmartRouting: true
+///       edgeAlpnProtocols:
+///         - h2
 ///       edgeIps:
 ///         connectivity: all
 ///         type: dynamic
@@ -265,8 +293,10 @@ import 'spectrum_application_state.dart';
 ///         ttl: 600
 ///         type: ""
 ///       originPort: 22
+///       originWorkerId: 277b7815c871434b960b60729659000a
 ///       proxyProtocol: off
 ///       tls: off
+///       virtualNetworkId: 182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e
 /// ```
 ///
 ///
@@ -277,12 +307,15 @@ import 'spectrum_application_state.dart';
 /// ```
 class SpectrumApplication extends pulumi.CustomResource {
   /// Enables Argo Smart Routing for this application.
-  /// Notes: Only available for TCP applications with trafficType set to "direct".
+  /// Notes: Only available for TCP or UDP applications with trafficType set to "direct".
   late final pulumi.Output<bool> argoSmartRouting;
   /// When the Application was created.
   late final pulumi.Output<String> createdOn;
   /// The name and type of DNS record for the Spectrum application.
   late final pulumi.Output<SpectrumApplicationDns> dns;
+  /// ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN.
+  /// Notes: Requires tls "flexible", "full" or "strict", and is not available with trafficType "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+  late final pulumi.Output<List<String>?> edgeAlpnProtocols;
   /// The anycast edge IP configuration for the hostname of this application.
   late final pulumi.Output<SpectrumApplicationEdgeIps> edgeIps;
   /// Enables IP Access Rules for this application.
@@ -297,6 +330,13 @@ class SpectrumApplication extends pulumi.CustomResource {
   /// The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example `1000`, or a string to specify a range of origin ports, for example `"1000-2000"`.
   /// Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.
   late final pulumi.Output<dynamic> originPort;
+  /// Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic*type "worker"; mutually exclusive with origin*direct, origin*dns, origin*port, proxy*protocol, and argo*smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
+  late final pulumi.Output<String?> originWorkerId;
+  /// Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved.
+  late final pulumi.Output<String> originWorkerName;
+  /// Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins.
+  /// Available values: "available", "notFound", "unknown".
+  late final pulumi.Output<String> originWorkerStatus;
   /// The port configuration at Cloudflare's edge. May specify a single port, for example `"tcp/1000"`, or a range of ports, for example `"tcp/1000-2000"`.
   late final pulumi.Output<String> protocol;
   /// Enables Proxy Protocol to the origin. Refer to [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/) for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol.
@@ -305,8 +345,7 @@ class SpectrumApplication extends pulumi.CustomResource {
   /// The type of TLS termination associated with the application.
   /// Available values: "off", "flexible", "full", "strict".
   late final pulumi.Output<String> tls;
-  /// Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly.
-  /// Available values: "direct", "http", "https".
+  /// Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the `protocol`. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by `originWorkerId`.
   late final pulumi.Output<String> trafficType;
   /// Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
   late final pulumi.Output<String?> virtualNetworkId;
@@ -325,17 +364,21 @@ class SpectrumApplication extends pulumi.CustomResource {
           'cloudflare:index/spectrumApplication:SpectrumApplication',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     argoSmartRouting = registerOutput<bool>('argoSmartRouting');
     createdOn = registerOutput<String>('createdOn');
     dns = registerOutput<SpectrumApplicationDns>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    edgeAlpnProtocols = registerOutput<List<String>?>('edgeAlpnProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     edgeIps = registerOutput<SpectrumApplicationEdgeIps>('edgeIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationEdgeIps.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     ipFirewall = registerOutput<bool>('ipFirewall');
     modifiedOn = registerOutput<String>('modifiedOn');
     originDirects = registerOutput<List<String>?>('originDirects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     originDns = registerOutput<SpectrumApplicationOriginDns?>('originDns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationOriginDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     originPort = registerOutput<dynamic>('originPort');
+    originWorkerId = registerOutput<String?>('originWorkerId');
+    originWorkerName = registerOutput<String>('originWorkerName');
+    originWorkerStatus = registerOutput<String>('originWorkerStatus');
     protocol = registerOutput<String>('protocol');
     proxyProtocol = registerOutput<String>('proxyProtocol');
     tls = registerOutput<String>('tls');
@@ -371,12 +414,16 @@ class SpectrumApplication extends pulumi.CustomResource {
     argoSmartRouting = registerOutput<bool>('argoSmartRouting');
     createdOn = registerOutput<String>('createdOn');
     dns = registerOutput<SpectrumApplicationDns>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    edgeAlpnProtocols = registerOutput<List<String>?>('edgeAlpnProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     edgeIps = registerOutput<SpectrumApplicationEdgeIps>('edgeIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationEdgeIps.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     ipFirewall = registerOutput<bool>('ipFirewall');
     modifiedOn = registerOutput<String>('modifiedOn');
     originDirects = registerOutput<List<String>?>('originDirects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     originDns = registerOutput<SpectrumApplicationOriginDns?>('originDns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationOriginDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     originPort = registerOutput<dynamic>('originPort');
+    originWorkerId = registerOutput<String?>('originWorkerId');
+    originWorkerName = registerOutput<String>('originWorkerName');
+    originWorkerStatus = registerOutput<String>('originWorkerStatus');
     protocol = registerOutput<String>('protocol');
     proxyProtocol = registerOutput<String>('proxyProtocol');
     tls = registerOutput<String>('tls');
@@ -397,12 +444,16 @@ class SpectrumApplication extends pulumi.CustomResource {
     argoSmartRouting = registerOutput<bool>('argoSmartRouting');
     createdOn = registerOutput<String>('createdOn');
     dns = registerOutput<SpectrumApplicationDns>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    edgeAlpnProtocols = registerOutput<List<String>?>('edgeAlpnProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     edgeIps = registerOutput<SpectrumApplicationEdgeIps>('edgeIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationEdgeIps.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     ipFirewall = registerOutput<bool>('ipFirewall');
     modifiedOn = registerOutput<String>('modifiedOn');
     originDirects = registerOutput<List<String>?>('originDirects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     originDns = registerOutput<SpectrumApplicationOriginDns?>('originDns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpectrumApplicationOriginDns.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     originPort = registerOutput<dynamic>('originPort');
+    originWorkerId = registerOutput<String?>('originWorkerId');
+    originWorkerName = registerOutput<String>('originWorkerName');
+    originWorkerStatus = registerOutput<String>('originWorkerStatus');
     protocol = registerOutput<String>('protocol');
     proxyProtocol = registerOutput<String>('proxyProtocol');
     tls = registerOutput<String>('tls');

@@ -99,7 +99,7 @@ import 'object_copy_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -107,8 +107,11 @@ import 'object_copy_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_s3_objectcopy" "test" {
-///   grants {
+/// resource "aws_s3_object_copy" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   grant {
 ///     uri         = "http://acs.amazonaws.com/groups/global/AllUsers"
 ///     type        = "Group"
 ///     permissions = ["READ"]
@@ -257,7 +260,7 @@ import 'object_copy_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -265,9 +268,12 @@ import 'object_copy_state.dart';
 ///   }
 /// }
 ///
-/// resource "aws_s3_objectcopy" "test" {
-///   override_provider = {
-///     default_tags = {
+/// resource "aws_s3_object_copy" "test" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   override_provider {
+///     default_tags {
 ///       tags = {}
 ///     }
 ///   }
@@ -337,7 +343,7 @@ class ObjectCopy extends pulumi.CustomResource {
   late final pulumi.Output<bool> bucketKeyEnabled;
   /// Caching behavior along the request/reply chain. Read [w3c cacheControl](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9) for further details.
   late final pulumi.Output<String> cacheControl;
-  /// Algorithm used to create the checksum for the object. If a value is specified and the object is encrypted with KMS, you must have permission to use the `kms:Decrypt` action. Valid values: `CRC32`, `CRC32C`, `CRC64NVME` `SHA1`, `SHA256`.
+  /// Algorithm used to create the checksum for the object. If a value is specified and the object is encrypted with KMS, you must have permission to use the `kms:Decrypt` action. Valid values: `CRC32`, `CRC32C`, `CRC64NVME`, `SHA1`, `SHA256`, `SHA512`, `MD5`, `XXHASH64`, `XXHASH3`, `XXHASH128`.
   late final pulumi.Output<String?> checksumAlgorithm;
   /// Base64-encoded, 32-bit CRC32 checksum of the object.
   late final pulumi.Output<String> checksumCrc32;
@@ -397,6 +403,12 @@ class ObjectCopy extends pulumi.CustomResource {
   late final pulumi.Output<Map<String, String>> metadata;
   /// Whether the metadata is copied from the source object or replaced with metadata provided in the request. Valid values are `COPY` and `REPLACE`.
   late final pulumi.Output<String?> metadataDirective;
+  /// [Event hold](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-overview.html) status to apply to this object. Valid values are `ON` and `OFF`. Requires `objectLockMode`. An event hold duration must not be set while this is `OFF`.
+  late final pulumi.Output<String> objectLockEventHold;
+  /// Number of days the object remains protected after its event hold is released. Valid values are between `1` and `36500`. Conflicts with `objectLockEventHoldDurationYears`.
+  late final pulumi.Output<int> objectLockEventHoldDurationDays;
+  /// Number of years the object remains protected after its event hold is released. Valid values are between `1` and `100`. Conflicts with `objectLockEventHoldDurationDays`.
+  late final pulumi.Output<int> objectLockEventHoldDurationYears;
   /// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status to apply to the specified object. Valid values are `ON` and `OFF`.
   late final pulumi.Output<String> objectLockLegalHoldStatus;
   /// Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
@@ -435,6 +447,8 @@ class ObjectCopy extends pulumi.CustomResource {
   /// Version ID of the newly created copy.
   late final pulumi.Output<String> versionId;
   /// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
+  ///
+  /// &gt; **NOTE:** While an event hold is active, S3 advances `objectLockRetainUntilDate` and freezes it on release. A configured date is a minimum rather than an exact value: once an event hold is in effect, whether configured or inherited from the bucket's `defaultEventHold`, a configured date that the reported date has already passed is ignored, including after release.
   late final pulumi.Output<String> websiteRedirect;
 
   /// Creates a new [ObjectCopy].
@@ -449,7 +463,7 @@ class ObjectCopy extends pulumi.CustomResource {
           'aws:s3/objectCopy:ObjectCopy',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
           additionalSecretOutputs: const ['customerKey', 'kmsEncryptionContext', 'kmsKeyId', 'sourceCustomerKey'],
         ) {
     acl = registerOutput<String>('acl');
@@ -487,6 +501,9 @@ class ObjectCopy extends pulumi.CustomResource {
     lastModified = registerOutput<String>('lastModified');
     metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     metadataDirective = registerOutput<String?>('metadataDirective');
+    objectLockEventHold = registerOutput<String>('objectLockEventHold');
+    objectLockEventHoldDurationDays = registerOutput<int>('objectLockEventHoldDurationDays');
+    objectLockEventHoldDurationYears = registerOutput<int>('objectLockEventHoldDurationYears');
     objectLockLegalHoldStatus = registerOutput<String>('objectLockLegalHoldStatus');
     objectLockMode = registerOutput<String>('objectLockMode');
     objectLockRetainUntilDate = registerOutput<String>('objectLockRetainUntilDate');
@@ -567,6 +584,9 @@ class ObjectCopy extends pulumi.CustomResource {
     lastModified = registerOutput<String>('lastModified');
     metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     metadataDirective = registerOutput<String?>('metadataDirective');
+    objectLockEventHold = registerOutput<String>('objectLockEventHold');
+    objectLockEventHoldDurationDays = registerOutput<int>('objectLockEventHoldDurationDays');
+    objectLockEventHoldDurationYears = registerOutput<int>('objectLockEventHoldDurationYears');
     objectLockLegalHoldStatus = registerOutput<String>('objectLockLegalHoldStatus');
     objectLockMode = registerOutput<String>('objectLockMode');
     objectLockRetainUntilDate = registerOutput<String>('objectLockRetainUntilDate');
@@ -633,6 +653,9 @@ class ObjectCopy extends pulumi.CustomResource {
     lastModified = registerOutput<String>('lastModified');
     metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     metadataDirective = registerOutput<String?>('metadataDirective');
+    objectLockEventHold = registerOutput<String>('objectLockEventHold');
+    objectLockEventHoldDurationDays = registerOutput<int>('objectLockEventHoldDurationDays');
+    objectLockEventHoldDurationYears = registerOutput<int>('objectLockEventHoldDurationYears');
     objectLockLegalHoldStatus = registerOutput<String>('objectLockLegalHoldStatus');
     objectLockMode = registerOutput<String>('objectLockMode');
     objectLockRetainUntilDate = registerOutput<String>('objectLockRetainUntilDate');

@@ -7,35 +7,33 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_neptune_cluster_instance_cluster_instance_args_doc}
 class ClusterInstanceArgs {
-  /// Specifies whether any instance modifications
-  /// are applied immediately, or during the next maintenance window. Default is`false`.
+  /// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
   final pulumi.Input<bool?>? applyImmediately;
-  /// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+  /// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
   final pulumi.Input<bool?>? autoMinorVersionUpgrade;
-  /// The EC2 Availability Zone that the neptune instance is created in.
+  /// EC2 Availability Zone that the neptune instance is created in.
   final pulumi.Input<String?>? availabilityZone;
-  /// The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+  /// Identifier of the `aws.neptune.Cluster` in which to launch this instance.
   final pulumi.Input<String> clusterIdentifier;
-  /// The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+  /// Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
   final pulumi.Input<String?>? engine;
-  /// The neptune engine version. Currently configuring this argument has no effect.
+  /// Neptune engine version. Currently configuring this argument has no effect.
   final pulumi.Input<String?>? engineVersion;
-  /// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+  /// Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
   final pulumi.Input<String?>? identifier;
   /// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
   final pulumi.Input<String?>? identifierPrefix;
-  /// The instance class to use.
+  /// Instance class to use.
   final pulumi.Input<String> instanceClass;
-  /// The name of the neptune parameter group to associate with this instance.
+  /// Name of the neptune parameter group to associate with this instance.
   final pulumi.Input<String?>? neptuneParameterGroupName;
-  /// A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+  /// Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
   final pulumi.Input<String?>? neptuneSubnetGroupName;
-  /// The port on which the DB accepts connections. Defaults to `8182`.
+  /// Port on which the DB accepts connections. Defaults to `8182`.
   final pulumi.Input<int?>? port;
-  /// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+  /// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
   final pulumi.Input<String?>? preferredBackupWindow;
-  /// The window to perform maintenance in.
-  /// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+  /// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
   final pulumi.Input<String?>? preferredMaintenanceWindow;
   /// Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
   final pulumi.Input<int?>? promotionTier;
@@ -43,31 +41,31 @@ class ClusterInstanceArgs {
   final pulumi.Input<bool?>? publiclyAccessible;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// Determines whether a final DB snapshot is created before the DB instance is deleted.
+  /// Whether a final DB snapshot is created before the DB instance is deleted.
   final pulumi.Input<bool?>? skipFinalSnapshot;
-  /// A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [ClusterInstanceArgs].
-  /// [applyImmediately] Specifies whether any instance modifications
-  /// [autoMinorVersionUpgrade] Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
-  /// [availabilityZone] The EC2 Availability Zone that the neptune instance is created in.
-  /// [clusterIdentifier] The identifier of the `aws.neptune.Cluster` in which to launch this instance.
-  /// [engine] The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
-  /// [engineVersion] The neptune engine version. Currently configuring this argument has no effect.
-  /// [identifier] The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+  /// [applyImmediately] Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
+  /// [autoMinorVersionUpgrade] Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+  /// [availabilityZone] EC2 Availability Zone that the neptune instance is created in.
+  /// [clusterIdentifier] Identifier of the `aws.neptune.Cluster` in which to launch this instance.
+  /// [engine] Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+  /// [engineVersion] Neptune engine version. Currently configuring this argument has no effect.
+  /// [identifier] Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
   /// [identifierPrefix] Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
-  /// [instanceClass] The instance class to use.
-  /// [neptuneParameterGroupName] The name of the neptune parameter group to associate with this instance.
-  /// [neptuneSubnetGroupName] A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
-  /// [port] The port on which the DB accepts connections. Defaults to `8182`.
-  /// [preferredBackupWindow] The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
-  /// [preferredMaintenanceWindow] The window to perform maintenance in.
+  /// [instanceClass] Instance class to use.
+  /// [neptuneParameterGroupName] Name of the neptune parameter group to associate with this instance.
+  /// [neptuneSubnetGroupName] Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+  /// [port] Port on which the DB accepts connections. Defaults to `8182`.
+  /// [preferredBackupWindow] Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+  /// [preferredMaintenanceWindow] Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
   /// [promotionTier] Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
   /// [publiclyAccessible] Bool to control if instance is publicly accessible. Default is `false`.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [skipFinalSnapshot] Determines whether a final DB snapshot is created before the DB instance is deleted.
-  /// [tags] A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [skipFinalSnapshot] Whether a final DB snapshot is created before the DB instance is deleted.
+  /// [tags] Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const ClusterInstanceArgs({
     this.applyImmediately,
     this.autoMinorVersionUpgrade,

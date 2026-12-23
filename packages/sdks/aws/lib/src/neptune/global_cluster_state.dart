@@ -23,6 +23,7 @@ class GlobalClusterState {
   final pulumi.Input<String?>? region;
   /// ARN to use as the primary DB Cluster of the Global Cluster on creation. Pulumi cannot perform drift detection of this value.
   final pulumi.Input<String?>? sourceDbClusterIdentifier;
+  /// Status of the Neptune Global Cluster.
   final pulumi.Input<String?>? status;
   /// Whether the DB cluster is encrypted. The default is `false` unless `sourceDbClusterIdentifier` is specified and encrypted. Pulumi will only perform drift detection if a configuration value is provided.
   final pulumi.Input<bool?>? storageEncrypted;
@@ -37,7 +38,7 @@ class GlobalClusterState {
   /// [globalClusterResourceId] AWS Region-unique, immutable identifier for the global database cluster. This identifier is found in AWS CloudTrail log entries whenever the AWS KMS key for the DB cluster is accessed.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [sourceDbClusterIdentifier] ARN to use as the primary DB Cluster of the Global Cluster on creation. Pulumi cannot perform drift detection of this value.
-  /// [status] Optional.
+  /// [status] Status of the Neptune Global Cluster.
   /// [storageEncrypted] Whether the DB cluster is encrypted. The default is `false` unless `sourceDbClusterIdentifier` is specified and encrypted. Pulumi will only perform drift detection if a configuration value is provided.
   const GlobalClusterState({
     this.arn,

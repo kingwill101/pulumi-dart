@@ -4,11 +4,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'centralization_rule_for_organization_rule_destination_destination_metrics_configuration_backup_configuration.dart';
 
 class CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration {
-  /// Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+  /// Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfigurationBackupConfiguration?>? backupConfiguration;
 
   /// Creates a new [CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration].
-  /// [backupConfiguration] Configuration block for metrics backup settings. See `destinationMetricsBackupConfiguration` below.
+  /// [backupConfiguration] Configuration block for metrics backup settings. See `destination_metrics_configuration.backup_configuration` Block below.
   const CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration({
     this.backupConfiguration,
   });

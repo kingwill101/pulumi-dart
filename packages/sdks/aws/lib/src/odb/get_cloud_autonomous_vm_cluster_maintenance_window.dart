@@ -5,20 +5,26 @@ import 'get_cloud_autonomous_vm_cluster_maintenance_window_days_of_week.dart';
 import 'get_cloud_autonomous_vm_cluster_maintenance_window_month.dart';
 
 class GetCloudAutonomousVmClusterMaintenanceWindow {
+  /// Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
   final pulumi.Input<List<GetCloudAutonomousVmClusterMaintenanceWindowDaysOfWeek>> daysOfWeeks;
+  /// Hours of the day when maintenance can be performed.
   final pulumi.Input<List<int>> hoursOfDays;
+  /// Lead time in weeks before the maintenance window.
   final pulumi.Input<int> leadTimeInWeeks;
+  /// Months when maintenance can be performed. See `months` Block below.
   final pulumi.Input<List<GetCloudAutonomousVmClusterMaintenanceWindowMonth>> months;
+  /// Preference for the maintenance window scheduling.
   final pulumi.Input<String> preference;
+  /// Weeks of the month when maintenance can be performed.
   final pulumi.Input<List<int>> weeksOfMonths;
 
   /// Creates a new [GetCloudAutonomousVmClusterMaintenanceWindow].
-  /// [daysOfWeeks] Required.
-  /// [hoursOfDays] Required.
-  /// [leadTimeInWeeks] Required.
-  /// [months] Required.
-  /// [preference] Required.
-  /// [weeksOfMonths] Required.
+  /// [daysOfWeeks] Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+  /// [hoursOfDays] Hours of the day when maintenance can be performed.
+  /// [leadTimeInWeeks] Lead time in weeks before the maintenance window.
+  /// [months] Months when maintenance can be performed. See `months` Block below.
+  /// [preference] Preference for the maintenance window scheduling.
+  /// [weeksOfMonths] Weeks of the month when maintenance can be performed.
   const GetCloudAutonomousVmClusterMaintenanceWindow({
     required this.daysOfWeeks,
     required this.hoursOfDays,

@@ -86,7 +86,7 @@ import 'application_flexible_federated_identity_credential_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationFlexibleFederatedIdentityCredential(ctx, "example", &azuread.ApplicationFlexibleFederatedIdentityCredentialArgs{
-/// 			ApplicationId:            example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId:            example.ID(),
 /// 			ClaimsMatchingExpression: pulumi.String("claims['sub'] matches 'repo:contoso/contoso-repo:ref:refs/heads/*' and claims['job_workflow_ref'] matches 'contoso/contoso-prod/.github/workflows/*.yml@refs/heads/main'"),
 /// 			DisplayName:              pulumi.String("my-repo-deploy"),
 /// 			Description:              pulumi.String("Deployments for my-repo"),
@@ -222,7 +222,7 @@ class ApplicationFlexibleFederatedIdentityCredential extends pulumi.CustomResour
           'azuread:index/applicationFlexibleFederatedIdentityCredential:ApplicationFlexibleFederatedIdentityCredential',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     applicationId = registerOutput<String>('applicationId');
     audience = registerOutput<String>('audience');

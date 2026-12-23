@@ -91,7 +91,7 @@ import 'cluster_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -100,6 +100,9 @@ import 'cluster_state.dart';
 /// }
 ///
 /// resource "aws_neptune_cluster" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cluster_identifier                  = "neptune-cluster-demo"
 ///   engine                              = "neptune"
 ///   backup_retention_period             = 5
@@ -161,6 +164,208 @@ import 'cluster_state.dart';
 /// &gt; **Note:** AWS Neptune does not support user name/password–based access control.
 /// See the AWS [Docs](https://docs.aws.amazon.com/neptune/latest/userguide/limits.html) for more information.
 ///
+/// ### Neptune Serverless
+///
+/// **Neptune serverless has some limitations. Please see the [limitations on the AWS documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless.html#neptune-serverless-limitations) before jumping into Neptune Serverless.**
+///
+/// Neptune serverless requires that the `engineVersion` attribute must be `1.2.0.1` or above. Also, you need to provide a cluster parameter group compatible with the family `neptune1.2`. In the example below, the default cluster parameter group is used.
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as aws from "@pulumi/aws";
+///
+/// const example = new aws.neptune.Cluster("example", {
+///     serverlessV2ScalingConfiguration: {},
+///     clusterIdentifier: "neptune-cluster-development",
+///     engine: "neptune",
+///     engineVersion: "1.2.0.1",
+///     neptuneClusterParameterGroupName: "default.neptune1.2",
+///     skipFinalSnapshot: true,
+///     applyImmediately: true,
+/// });
+/// const exampleClusterInstance = new aws.neptune.ClusterInstance("example", {
+///     clusterIdentifier: example.clusterIdentifier,
+///     instanceClass: "db.serverless",
+///     neptuneParameterGroupName: "default.neptune1.2",
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_aws as aws
+///
+/// example = aws.neptune.Cluster("example",
+///     serverless_v2_scaling_configuration={},
+///     cluster_identifier="neptune-cluster-development",
+///     engine="neptune",
+///     engine_version="1.2.0.1",
+///     neptune_cluster_parameter_group_name="default.neptune1.2",
+///     skip_final_snapshot=True,
+///     apply_immediately=True)
+/// example_cluster_instance = aws.neptune.ClusterInstance("example",
+///     cluster_identifier=example.cluster_identifier,
+///     instance_class="db.serverless",
+///     neptune_parameter_group_name="default.neptune1.2")
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using Aws = Pulumi.Aws;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var example = new Aws.Neptune.Cluster("example", new()
+///     {
+///         ServerlessV2ScalingConfiguration = new() { },
+///         ClusterIdentifier = "neptune-cluster-development",
+///         Engine = "neptune",
+///         EngineVersion = "1.2.0.1",
+///         NeptuneClusterParameterGroupName = "default.neptune1.2",
+///         SkipFinalSnapshot = true,
+///         ApplyImmediately = true,
+///     });
+///
+///     var exampleClusterInstance = new Aws.Neptune.ClusterInstance("example", new()
+///     {
+///         ClusterIdentifier = example.ClusterIdentifier,
+///         InstanceClass = "db.serverless",
+///         NeptuneParameterGroupName = "default.neptune1.2",
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/neptune"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		example, err := neptune.NewCluster(ctx, "example", &neptune.ClusterArgs{
+/// 			ServerlessV2ScalingConfiguration: &neptune.ClusterServerlessV2ScalingConfigurationArgs{},
+/// 			ClusterIdentifier:                pulumi.String("neptune-cluster-development"),
+/// 			Engine:                           pulumi.String("neptune"),
+/// 			EngineVersion:                    pulumi.String("1.2.0.1"),
+/// 			NeptuneClusterParameterGroupName: pulumi.String("default.neptune1.2"),
+/// 			SkipFinalSnapshot:                pulumi.Bool(true),
+/// 			ApplyImmediately:                 pulumi.Bool(true),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = neptune.NewClusterInstance(ctx, "example", &neptune.ClusterInstanceArgs{
+/// 			ClusterIdentifier:         example.ClusterIdentifier,
+/// 			InstanceClass:             pulumi.String("db.serverless"),
+/// 			NeptuneParameterGroupName: pulumi.String("default.neptune1.2"),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     aws = {
+///       source = "pulumi/aws"
+///     }
+///   }
+/// }
+///
+/// resource "aws_neptune_cluster" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   serverless_v2_scaling_configuration {
+///   }
+///   cluster_identifier                   = "neptune-cluster-development"
+///   engine                               = "neptune"
+///   engine_version                       = "1.2.0.1"
+///   neptune_cluster_parameter_group_name = "default.neptune1.2"
+///   skip_final_snapshot                  = true
+///   apply_immediately                    = true
+/// }
+/// resource "aws_neptune_cluster_instance" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   cluster_identifier           = aws_neptune_cluster.example.cluster_identifier
+///   instance_class               = "db.serverless"
+///   neptune_parameter_group_name = "default.neptune1.2"
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.aws.neptune.Cluster;
+/// import com.pulumi.aws.neptune.ClusterArgs;
+/// import com.pulumi.aws.neptune.inputs.ClusterServerlessV2ScalingConfigurationArgs;
+/// import com.pulumi.aws.neptune.ClusterInstance;
+/// import com.pulumi.aws.neptune.ClusterInstanceArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var example = new Cluster("example", ClusterArgs.builder()
+///             .serverlessV2ScalingConfiguration(ClusterServerlessV2ScalingConfigurationArgs.builder()
+///                 .build())
+///             .clusterIdentifier("neptune-cluster-development")
+///             .engine("neptune")
+///             .engineVersion("1.2.0.1")
+///             .neptuneClusterParameterGroupName("default.neptune1.2")
+///             .skipFinalSnapshot(true)
+///             .applyImmediately(true)
+///             .build());
+///
+///         var exampleClusterInstance = new ClusterInstance("exampleClusterInstance", ClusterInstanceArgs.builder()
+///             .clusterIdentifier(example.clusterIdentifier())
+///             .instanceClass("db.serverless")
+///             .neptuneParameterGroupName("default.neptune1.2")
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   example:
+///     type: aws:neptune:Cluster
+///     properties:
+///       serverlessV2ScalingConfiguration: {}
+///       clusterIdentifier: neptune-cluster-development
+///       engine: neptune
+///       engineVersion: 1.2.0.1
+///       neptuneClusterParameterGroupName: default.neptune1.2
+///       skipFinalSnapshot: true
+///       applyImmediately: true
+///   exampleClusterInstance:
+///     type: aws:neptune:ClusterInstance
+///     name: example
+///     properties:
+///       clusterIdentifier: ${example.clusterIdentifier}
+///       instanceClass: db.serverless
+///       neptuneParameterGroupName: default.neptune1.2
+/// ```
+///
+///
 /// ## Import
 ///
 /// Using `pulumi import`, import `aws.neptune.Cluster` using the cluster identifier. For example:
@@ -217,6 +422,8 @@ class Cluster extends pulumi.CustomResource {
   late final pulumi.Output<String?> neptuneInstanceParameterGroupName;
   /// Neptune subnet group to associate with this Neptune instance.
   late final pulumi.Output<String> neptuneSubnetGroupName;
+  /// Network type of the Neptune cluster. Valid values: `IPV4`, `DUAL`. Default: `IPV4`. Specifying `DUAL` enables dual-stack IPv4/IPv6 connectivity. The Neptune DB subnet group associated with the cluster must be backed by IPv6-capable subnets. See the [Neptune dual-stack documentation](https://docs.aws.amazon.com/neptune/latest/userguide/neptune-dualstack-db-cluster.html) for prerequisites.
+  late final pulumi.Output<String> networkType;
   /// Port on which the Neptune accepts connections. Default is `8182`.
   late final pulumi.Output<int?> port;
   /// Daily time range during which automated backups are created if automated backups are enabled using the BackupRetentionPeriod parameter. Time in UTC. Default: A 30-minute window selected at random from an 8-hour block of time per regionE.g., 04:00-09:00
@@ -229,7 +436,7 @@ class Cluster extends pulumi.CustomResource {
   late final pulumi.Output<String> region;
   /// ARN of a source Neptune cluster or Neptune instance if this Neptune cluster is to be created as a Read Replica.
   late final pulumi.Output<String?> replicationSourceIdentifier;
-  /// If set, create the Neptune cluster as a serverless one. See Serverless for example block attributes.
+  /// If set, create the Neptune cluster as a serverless one. See `serverlessV2ScalingConfiguration` Block below.
   late final pulumi.Output<ClusterServerlessV2ScalingConfiguration?> serverlessV2ScalingConfiguration;
   /// Whether a final Neptune snapshot is created before the Neptune cluster is deleted. If true is specified, no Neptune snapshot is created. If false is specified, a Neptune snapshot is created before the Neptune cluster is deleted, using the value from `finalSnapshotIdentifier`. Default is `false`.
   late final pulumi.Output<bool?> skipFinalSnapshot;
@@ -258,7 +465,7 @@ class Cluster extends pulumi.CustomResource {
           'aws:neptune/cluster:Cluster',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     allowMajorVersionUpgrade = registerOutput<bool>('allowMajorVersionUpgrade');
     applyImmediately = registerOutput<bool>('applyImmediately');
@@ -284,6 +491,7 @@ class Cluster extends pulumi.CustomResource {
     neptuneClusterParameterGroupName = registerOutput<String>('neptuneClusterParameterGroupName');
     neptuneInstanceParameterGroupName = registerOutput<String?>('neptuneInstanceParameterGroupName');
     neptuneSubnetGroupName = registerOutput<String>('neptuneSubnetGroupName');
+    networkType = registerOutput<String>('networkType');
     port = registerOutput<int?>('port');
     preferredBackupWindow = registerOutput<String>('preferredBackupWindow');
     preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
@@ -348,6 +556,7 @@ class Cluster extends pulumi.CustomResource {
     neptuneClusterParameterGroupName = registerOutput<String>('neptuneClusterParameterGroupName');
     neptuneInstanceParameterGroupName = registerOutput<String?>('neptuneInstanceParameterGroupName');
     neptuneSubnetGroupName = registerOutput<String>('neptuneSubnetGroupName');
+    networkType = registerOutput<String>('networkType');
     port = registerOutput<int?>('port');
     preferredBackupWindow = registerOutput<String>('preferredBackupWindow');
     preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');
@@ -397,6 +606,7 @@ class Cluster extends pulumi.CustomResource {
     neptuneClusterParameterGroupName = registerOutput<String>('neptuneClusterParameterGroupName');
     neptuneInstanceParameterGroupName = registerOutput<String?>('neptuneInstanceParameterGroupName');
     neptuneSubnetGroupName = registerOutput<String>('neptuneSubnetGroupName');
+    networkType = registerOutput<String>('networkType');
     port = registerOutput<int?>('port');
     preferredBackupWindow = registerOutput<String>('preferredBackupWindow');
     preferredMaintenanceWindow = registerOutput<String>('preferredMaintenanceWindow');

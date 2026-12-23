@@ -1,8 +1,10 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+import 'db_instance_db_backup_configuration.dart';
 import 'db_instance_log_delivery_configuration.dart';
 import 'db_instance_maintenance_schedule.dart';
+import 'db_instance_restore.dart';
 import 'db_instance_timeouts.dart';
 
 /// {@template pulumi_timestreaminfluxdb_db_instance_db_instance_args_doc}
@@ -11,11 +13,13 @@ import 'db_instance_timeouts.dart';
 /// {@macro pulumi_timestreaminfluxdb_db_instance_db_instance_args_doc}
 class DbInstanceArgs {
   /// Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. This argument is updatable. The argument `dbStorageType` places restrictions on this argument's minimum value. The following is a list of `dbStorageType` values and the corresponding minimum value for `allocatedStorage`: `"InfluxIOIncludedT1": `20`, `"InfluxIOIncludedT2" and `"InfluxIOIncludedT3": `400`.
-  final pulumi.Input<int> allocatedStorage;
+  final pulumi.Input<int?>? allocatedStorage;
   /// Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
-  final pulumi.Input<String> bucket;
+  final pulumi.Input<String?>? bucket;
+  /// Automated backup schedules for the DB instance. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
+  final pulumi.Input<List<DbInstanceDbBackupConfiguration>?>? dbBackupConfigurations;
   /// Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
-  final pulumi.Input<String> dbInstanceType;
+  final pulumi.Input<String?>? dbInstanceType;
   /// ID of the DB parameter group assigned to your DB instance. This argument is updatable. If added to an existing Timestream for InfluxDB instance or given a new value, will cause an in-place update to the instance. However, if an instance already has a value for `dbParameterGroupIdentifier`, removing `dbParameterGroupIdentifier` will cause the instance to be destroyed and recreated.
   final pulumi.Input<String?>? dbParameterGroupIdentifier;
   /// Timestream for InfluxDB DB storage type to read and write InfluxDB data. You can choose between 3 different types of provisioned Influx IOPS included storage according to your workloads requirements: Influx IO Included 3000 IOPS, Influx IO Included 12000 IOPS, Influx IO Included 16000 IOPS. Valid options are: `"InfluxIOIncludedT1"`, `"InfluxIOIncludedT2"`, and `"InfluxIOIncludedT3"`. If you use `"InfluxIOIncludedT2" or "InfluxIOIncludedT3", the minimum value for `allocatedStorage` is 400. This argument is updatable. For a single instance, after this argument has been updated once, it can only be updated again after 6 hours have passed.
@@ -27,34 +31,39 @@ class DbInstanceArgs {
   /// Maintenance schedule for the DB instance, including the preferred maintenance window and timezone. This argument is updatable.
   final pulumi.Input<DbInstanceMaintenanceSchedule?>? maintenanceSchedule;
   /// Name that uniquely identifies the DB instance when interacting with the Amazon Timestream for InfluxDB API and CLI commands. This name will also be a prefix included in the endpoint. DB instance names must be unique per customer and per region. The argument must start with a letter, cannot contain consecutive hyphens (`-`) and cannot end with a hyphen.
+  ///
+  /// &gt; **Note:** When the `restore` block is configured, `allocatedStorage`, `bucket`, `dbInstanceType`, `dbStorageType`, `organization`, `password`, and `username` are inherited from the backup and must be omitted when the DB instance is created. After creation, `allocatedStorage`, `dbInstanceType`, and `dbStorageType` can be set to update the DB instance in-place. `name` is always required, and `vpcSecurityGroupIds` and `vpcSubnetIds` may optionally be provided to override the values from the backup.
+  ///
+  /// The following arguments are optional:
   final pulumi.Input<String?>? name;
   /// Network type of the Timestream for InfluxDB instance. `IPV4` can communicate over IPv4 protocol only, and `DUAL` can communicate over both IPv4 and IPv6 protocols.
   final pulumi.Input<String?>? networkType;
   /// Name of the initial organization for the initial admin user in InfluxDB. An InfluxDB organization is a workspace for a group of users. Along with `bucket`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
-  final pulumi.Input<String> organization;
+  final pulumi.Input<String?>? organization;
   /// Password of the initial admin user created in InfluxDB. This password will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `username`, and `organization`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
-  final pulumi.Input<String> password;
+  final pulumi.Input<String?>? password;
   /// Port on which the instance accepts connections. Valid values: `1024`-`65535`. Cannot be `2375`-`2376`, `7788`-`7799`, `8090`, or `51678`-`51680`. This argument is updatable.
   final pulumi.Input<int?>? port;
   /// Whether to configure the DB instance with a public IP to facilitate access. Other resources, such as a VPC, a subnet, an internet gateway, and a route table with routes, are also required to enable public access, in addition to this argument. See "Usage with Public Internet Access Enabled" for an example configuration with all required resources for public internet access.
   final pulumi.Input<bool?>? publiclyAccessible;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
+  /// Restore the DB instance from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB instance. Removing the block after creation leaves the DB instance in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
+  final pulumi.Input<DbInstanceRestore?>? restore;
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
   final pulumi.Input<DbInstanceTimeouts?>? timeouts;
   /// Username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `organization`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
-  final pulumi.Input<String> username;
+  final pulumi.Input<String?>? username;
   /// List of VPC security group IDs to associate with the DB instance.
-  final pulumi.Input<List<String>> vpcSecurityGroupIds;
+  final pulumi.Input<List<String>?>? vpcSecurityGroupIds;
   /// List of VPC subnet IDs to associate with the DB instance. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
-  ///
-  /// The following arguments are optional:
-  final pulumi.Input<List<String>> vpcSubnetIds;
+  final pulumi.Input<List<String>?>? vpcSubnetIds;
 
   /// Creates a new [DbInstanceArgs].
   /// [allocatedStorage] Amount of storage in GiB (gibibytes). The minimum value is `20`, the maximum value is `16384`. This argument is updatable. The argument `dbStorageType` places restrictions on this argument's minimum value. The following is a list of `dbStorageType` values and the corresponding minimum value for `allocatedStorage`: `"InfluxIOIncludedT1": `20`, `"InfluxIOIncludedT2" and `"InfluxIOIncludedT3": `400`.
   /// [bucket] Name of the initial InfluxDB bucket. All InfluxDB data is stored in a bucket. A bucket combines the concept of a database and a retention period (the duration of time that each data point persists). A bucket belongs to an organization. Along with `organization`, `username`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
+  /// [dbBackupConfigurations] Automated backup schedules for the DB instance. Up to four blocks are supported. This argument is updatable. See `dbBackupConfiguration` Block below.
   /// [dbInstanceType] Timestream for InfluxDB DB instance type to run InfluxDB on. Valid options are: `"db.influx.medium"`, `"db.influx.large"`, `"db.influx.xlarge"`, `"db.influx.2xlarge"`, `"db.influx.4xlarge"`, `"db.influx.8xlarge"`, `"db.influx.12xlarge"`, and `"db.influx.16xlarge"`. This argument is updatable.
   /// [dbParameterGroupIdentifier] ID of the DB parameter group assigned to your DB instance. This argument is updatable. If added to an existing Timestream for InfluxDB instance or given a new value, will cause an in-place update to the instance. However, if an instance already has a value for `dbParameterGroupIdentifier`, removing `dbParameterGroupIdentifier` will cause the instance to be destroyed and recreated.
   /// [dbStorageType] Timestream for InfluxDB DB storage type to read and write InfluxDB data. You can choose between 3 different types of provisioned Influx IOPS included storage according to your workloads requirements: Influx IO Included 3000 IOPS, Influx IO Included 12000 IOPS, Influx IO Included 16000 IOPS. Valid options are: `"InfluxIOIncludedT1"`, `"InfluxIOIncludedT2"`, and `"InfluxIOIncludedT3"`. If you use `"InfluxIOIncludedT2" or "InfluxIOIncludedT3", the minimum value for `allocatedStorage` is 400. This argument is updatable. For a single instance, after this argument has been updated once, it can only be updated again after 6 hours have passed.
@@ -68,15 +77,17 @@ class DbInstanceArgs {
   /// [port] Port on which the instance accepts connections. Valid values: `1024`-`65535`. Cannot be `2375`-`2376`, `7788`-`7799`, `8090`, or `51678`-`51680`. This argument is updatable.
   /// [publiclyAccessible] Whether to configure the DB instance with a public IP to facilitate access. Other resources, such as a VPC, a subnet, an internet gateway, and a route table with routes, are also required to enable public access, in addition to this argument. See "Usage with Public Internet Access Enabled" for an example configuration with all required resources for public internet access.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+  /// [restore] Restore the DB instance from an existing backup instead of creating a new one. Adding the block or changing its arguments replaces the DB instance. Removing the block after creation leaves the DB instance in place, unless arguments for a normal create such as `bucket` or `password` are set at the same time, which replaces it. See `restore` Block below.
   /// [tags] Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   /// [timeouts] Optional.
   /// [username] Username of the initial admin user created in InfluxDB. Must start with a letter and can't end with a hyphen or contain two consecutive hyphens. This username will allow you to access the InfluxDB UI to perform various administrative tasks and also use the InfluxDB CLI to create an operator token. Along with `bucket`, `organization`, and `password`, this argument will be stored in the secret referred to by the `influxAuthParametersSecretArn` attribute.
   /// [vpcSecurityGroupIds] List of VPC security group IDs to associate with the DB instance.
   /// [vpcSubnetIds] List of VPC subnet IDs to associate with the DB instance. Provide at least two VPC subnet IDs in different availability zones when deploying with a Multi-AZ standby.
   const DbInstanceArgs({
-    required this.allocatedStorage,
-    required this.bucket,
-    required this.dbInstanceType,
+    this.allocatedStorage,
+    this.bucket,
+    this.dbBackupConfigurations,
+    this.dbInstanceType,
     this.dbParameterGroupIdentifier,
     this.dbStorageType,
     this.deploymentType,
@@ -84,23 +95,25 @@ class DbInstanceArgs {
     this.maintenanceSchedule,
     this.name,
     this.networkType,
-    required this.organization,
-    required this.password,
+    this.organization,
+    this.password,
     this.port,
     this.publiclyAccessible,
     this.region,
+    this.restore,
     this.tags,
     this.timeouts,
-    required this.username,
-    required this.vpcSecurityGroupIds,
-    required this.vpcSubnetIds,
+    this.username,
+    this.vpcSecurityGroupIds,
+    this.vpcSubnetIds,
   });
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'allocatedStorage': allocatedStorage,
-      'bucket': bucket,
-      'dbInstanceType': dbInstanceType,
+      'allocatedStorage': ?allocatedStorage,
+      'bucket': ?bucket,
+      'dbBackupConfigurations': ?pulumi.Input.mapOptionalInputValue<List<DbInstanceDbBackupConfiguration>, List<Map<String, dynamic>>>(dbBackupConfigurations, (value) => pulumi.Input.encodeList<DbInstanceDbBackupConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'dbInstanceType': ?dbInstanceType,
       'dbParameterGroupIdentifier': ?dbParameterGroupIdentifier,
       'dbStorageType': ?dbStorageType,
       'deploymentType': ?deploymentType,
@@ -108,24 +121,26 @@ class DbInstanceArgs {
       'maintenanceSchedule': ?pulumi.Input.mapOptionalInputValue<DbInstanceMaintenanceSchedule, Map<String, dynamic>>(maintenanceSchedule, (value) => value.toMap()),
       'name': ?name,
       'networkType': ?networkType,
-      'organization': organization,
-      'password': password,
+      'organization': ?organization,
+      'password': ?password,
       'port': ?port,
       'publiclyAccessible': ?publiclyAccessible,
       'region': ?region,
+      'restore': ?pulumi.Input.mapOptionalInputValue<DbInstanceRestore, Map<String, dynamic>>(restore, (value) => value.toMap()),
       'tags': ?tags,
       'timeouts': ?pulumi.Input.mapOptionalInputValue<DbInstanceTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
-      'username': username,
-      'vpcSecurityGroupIds': vpcSecurityGroupIds,
-      'vpcSubnetIds': vpcSubnetIds,
+      'username': ?username,
+      'vpcSecurityGroupIds': ?vpcSecurityGroupIds,
+      'vpcSubnetIds': ?vpcSubnetIds,
     };
   }
 
   factory DbInstanceArgs.fromMap(Map<String, dynamic> map) {
     return DbInstanceArgs(
-      allocatedStorage: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['allocatedStorage'])),
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      dbInstanceType: pulumi.Input.fromValue(map['dbInstanceType'] as String),
+      allocatedStorage: (() { final guardedValue = map['allocatedStorage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      dbBackupConfigurations: (() { final guardedValue = map['dbBackupConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DbInstanceDbBackupConfiguration>(guardedValue, (value) => DbInstanceDbBackupConfiguration.fromMap((value as Map).cast<String, dynamic>()))); })(),
+      dbInstanceType: (() { final guardedValue = map['dbInstanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       dbParameterGroupIdentifier: (() { final guardedValue = map['dbParameterGroupIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       dbStorageType: (() { final guardedValue = map['dbStorageType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       deploymentType: (() { final guardedValue = map['deploymentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
@@ -133,16 +148,17 @@ class DbInstanceArgs {
       maintenanceSchedule: (() { final guardedValue = map['maintenanceSchedule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DbInstanceMaintenanceSchedule.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       networkType: (() { final guardedValue = map['networkType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organization: pulumi.Input.fromValue(map['organization'] as String),
-      password: pulumi.Input.fromValue(map['password'] as String),
+      organization: (() { final guardedValue = map['organization']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
       port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       publiclyAccessible: (() { final guardedValue = map['publiclyAccessible']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
       region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      restore: (() { final guardedValue = map['restore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DbInstanceRestore.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
       timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DbInstanceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      username: pulumi.Input.fromValue(map['username'] as String),
-      vpcSecurityGroupIds: pulumi.Input.fromValue((map['vpcSecurityGroupIds'] as List).cast<String>()),
-      vpcSubnetIds: pulumi.Input.fromValue((map['vpcSubnetIds'] as List).cast<String>()),
+      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+      vpcSecurityGroupIds: (() { final guardedValue = map['vpcSecurityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      vpcSubnetIds: (() { final guardedValue = map['vpcSubnetIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
     );
   }
 }

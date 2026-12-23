@@ -5,26 +5,35 @@ import 'get_cloud_exadata_infrastructure_maintenance_window_days_of_week.dart';
 import 'get_cloud_exadata_infrastructure_maintenance_window_month.dart';
 
 class GetCloudExadataInfrastructureMaintenanceWindow {
+  /// Custom action timeout in minutes for the maintenance window.
   final pulumi.Input<int> customActionTimeoutInMins;
+  /// Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
   final pulumi.Input<List<GetCloudExadataInfrastructureMaintenanceWindowDaysOfWeek>> daysOfWeeks;
+  /// Hours of the day when maintenance can be performed.
   final pulumi.Input<List<int>> hoursOfDays;
+  /// Whether custom action timeout is enabled for the maintenance window.
   final pulumi.Input<bool> isCustomActionTimeoutEnabled;
+  /// Lead time in weeks before the maintenance window.
   final pulumi.Input<int> leadTimeInWeeks;
+  /// Months when maintenance can be performed. See `months` Block below.
   final pulumi.Input<List<GetCloudExadataInfrastructureMaintenanceWindowMonth>> months;
+  /// Patching mode for the maintenance window.
   final pulumi.Input<String> patchingMode;
+  /// Preference for the maintenance window scheduling.
   final pulumi.Input<String> preference;
+  /// Weeks of the month when maintenance can be performed.
   final pulumi.Input<List<int>> weeksOfMonths;
 
   /// Creates a new [GetCloudExadataInfrastructureMaintenanceWindow].
-  /// [customActionTimeoutInMins] Required.
-  /// [daysOfWeeks] Required.
-  /// [hoursOfDays] Required.
-  /// [isCustomActionTimeoutEnabled] Required.
-  /// [leadTimeInWeeks] Required.
-  /// [months] Required.
-  /// [patchingMode] Required.
-  /// [preference] Required.
-  /// [weeksOfMonths] Required.
+  /// [customActionTimeoutInMins] Custom action timeout in minutes for the maintenance window.
+  /// [daysOfWeeks] Days of the week when maintenance can be performed. See `daysOfWeek` Block below.
+  /// [hoursOfDays] Hours of the day when maintenance can be performed.
+  /// [isCustomActionTimeoutEnabled] Whether custom action timeout is enabled for the maintenance window.
+  /// [leadTimeInWeeks] Lead time in weeks before the maintenance window.
+  /// [months] Months when maintenance can be performed. See `months` Block below.
+  /// [patchingMode] Patching mode for the maintenance window.
+  /// [preference] Preference for the maintenance window scheduling.
+  /// [weeksOfMonths] Weeks of the month when maintenance can be performed.
   const GetCloudExadataInfrastructureMaintenanceWindow({
     required this.customActionTimeoutInMins,
     required this.daysOfWeeks,

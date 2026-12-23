@@ -7,17 +7,17 @@ import 'centralization_rule_for_organization_rule_destination_destination_metric
 class CentralizationRuleForOrganizationRuleDestination {
   /// AWS account ID where telemetry will be centralized.
   final pulumi.Input<String> account;
-  /// Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
+  /// Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRuleDestinationDestinationLogsConfiguration?>? destinationLogsConfiguration;
-  /// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+  /// Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRuleDestinationDestinationMetricsConfiguration?>? destinationMetricsConfiguration;
   /// AWS region where telemetry will be centralized.
   final pulumi.Input<String> region;
 
   /// Creates a new [CentralizationRuleForOrganizationRuleDestination].
   /// [account] AWS account ID where telemetry will be centralized.
-  /// [destinationLogsConfiguration] Configuration block for destination logs settings. See `destinationLogsConfiguration` below.
-  /// [destinationMetricsConfiguration] Configuration block for destination metrics settings. See `destinationMetricsConfiguration` below.
+  /// [destinationLogsConfiguration] Configuration block for destination logs settings. See `destinationLogsConfiguration` Block below.
+  /// [destinationMetricsConfiguration] Configuration block for destination metrics settings. See `destinationMetricsConfiguration` Block below.
   /// [region] AWS region where telemetry will be centralized.
   const CentralizationRuleForOrganizationRuleDestination({
     required this.account,

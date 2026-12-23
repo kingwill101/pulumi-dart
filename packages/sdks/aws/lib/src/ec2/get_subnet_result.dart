@@ -36,6 +36,8 @@ class GetSubnetResult {
   final bool? mapCustomerOwnedIpOnLaunch;
   /// Whether public IP addresses are assigned on instance launch.
   final bool? mapPublicIpOnLaunch;
+  /// Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
+  final String? networkFirewallConnectivityType;
   /// ARN of the Outpost.
   final String? outpostArn;
   /// ID of the AWS account that owns the subnet.
@@ -67,6 +69,7 @@ class GetSubnetResult {
   /// [ipv6Native] Whether this is an IPv6-only subnet.
   /// [mapCustomerOwnedIpOnLaunch] Whether customer owned IP addresses are assigned on network interface creation.
   /// [mapPublicIpOnLaunch] Whether public IP addresses are assigned on instance launch.
+  /// [networkFirewallConnectivityType] Internet connectivity that the Automated Internet Firewall applies to the subnet: `az-unsupported`, `bidirectional`, `exclude`, `flexible` or `outbound-only`. Only set if the subnet's VPC has a firewall.
   /// [outpostArn] ARN of the Outpost.
   /// [ownerId] ID of the AWS account that owns the subnet.
   /// [privateDnsHostnameTypeOnLaunch] The type of hostnames assigned to instances in the subnet at launch.
@@ -94,6 +97,7 @@ class GetSubnetResult {
     this.ipv6Native,
     this.mapCustomerOwnedIpOnLaunch,
     this.mapPublicIpOnLaunch,
+    this.networkFirewallConnectivityType,
     this.outpostArn,
     this.ownerId,
     this.privateDnsHostnameTypeOnLaunch,
@@ -124,6 +128,7 @@ class GetSubnetResult {
       'ipv6Native': ?ipv6Native,
       'mapCustomerOwnedIpOnLaunch': ?mapCustomerOwnedIpOnLaunch,
       'mapPublicIpOnLaunch': ?mapPublicIpOnLaunch,
+      'networkFirewallConnectivityType': ?networkFirewallConnectivityType,
       'outpostArn': ?outpostArn,
       'ownerId': ?ownerId,
       'privateDnsHostnameTypeOnLaunch': ?privateDnsHostnameTypeOnLaunch,
@@ -155,6 +160,7 @@ class GetSubnetResult {
       ipv6Native: (() { final guardedValue = map['ipv6Native']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       mapCustomerOwnedIpOnLaunch: (() { final guardedValue = map['mapCustomerOwnedIpOnLaunch']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       mapPublicIpOnLaunch: (() { final guardedValue = map['mapPublicIpOnLaunch']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+      networkFirewallConnectivityType: (() { final guardedValue = map['networkFirewallConnectivityType']; if (guardedValue == null) return null; return guardedValue as String; })(),
       outpostArn: (() { final guardedValue = map['outpostArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
       ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       privateDnsHostnameTypeOnLaunch: (() { final guardedValue = map['privateDnsHostnameTypeOnLaunch']; if (guardedValue == null) return null; return guardedValue as String; })(),

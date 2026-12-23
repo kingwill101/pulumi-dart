@@ -12,19 +12,19 @@ class VaultArgs {
   final pulumi.Input<String?>? location;
   /// Properties of the vault
   final pulumi.Input<VaultProperties> properties;
-  /// The name of the Resource Group to which the server belongs.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
   /// The tags that will be assigned to the key vault.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// Name of the vault
+  /// The name of the vault.
   final pulumi.Input<String?>? vaultName;
 
   /// Creates a new [VaultArgs].
   /// [location] The supported Azure location where the key vault should be created.
   /// [properties] Properties of the vault
-  /// [resourceGroupName] The name of the Resource Group to which the server belongs.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [tags] The tags that will be assigned to the key vault.
-  /// [vaultName] Name of the vault
+  /// [vaultName] The name of the vault.
   const VaultArgs({
     this.location,
     required this.properties,

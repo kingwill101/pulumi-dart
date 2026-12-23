@@ -4,14 +4,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_core_network_policy_document_segment_action_via_with_edge_override.dart';
 
 class GetCoreNetworkPolicyDocumentSegmentActionVia {
-  /// A list of strings. The network function group to use for the service insertion action.
+  /// List of strings. The network function group to use for the service insertion action.
   final pulumi.Input<List<String>?>? networkFunctionGroups;
-  /// Any edge overrides and the preferred edge to use.
+  /// Any edge overrides and the preferred edge to use. Detailed below.
   final pulumi.Input<List<GetCoreNetworkPolicyDocumentSegmentActionViaWithEdgeOverride>?>? withEdgeOverrides;
 
   /// Creates a new [GetCoreNetworkPolicyDocumentSegmentActionVia].
-  /// [networkFunctionGroups] A list of strings. The network function group to use for the service insertion action.
-  /// [withEdgeOverrides] Any edge overrides and the preferred edge to use.
+  /// [networkFunctionGroups] List of strings. The network function group to use for the service insertion action.
+  /// [withEdgeOverrides] Any edge overrides and the preferred edge to use. Detailed below.
   const GetCoreNetworkPolicyDocumentSegmentActionVia({
     this.networkFunctionGroups,
     this.withEdgeOverrides,

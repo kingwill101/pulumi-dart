@@ -4,6 +4,12 @@ import 'argo_smart_routing_state.dart';
 
 /// Accepted Permissions
 ///
+/// - `Workers Admin`
+/// - `Workers Content Read-Only`
+/// - `Workers Editor`
+/// - `Workers Metadata Read-Only`
+/// - `Workers Routes Read`
+/// - `Workers Routes Write`
 /// - `Zone Settings Read`
 /// - `Zone Settings Write`
 ///
@@ -65,7 +71,7 @@ import 'argo_smart_routing_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -73,7 +79,10 @@ import 'argo_smart_routing_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_argosmartrouting" "example_argo_smart_routing" {
+/// resource "cloudflare_argo_smart_routing" "example_argo_smart_routing" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   value   = "on"
 /// }
@@ -146,7 +155,7 @@ class ArgoSmartRouting extends pulumi.CustomResource {
           'cloudflare:index/argoSmartRouting:ArgoSmartRouting',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');

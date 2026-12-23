@@ -117,7 +117,7 @@ import 'cluster_instance_state.dart';
 /// 		for index := 0; index < 2; index++ {
 /// 			key0 := index
 /// 			__res, err := neptune.NewClusterInstance(ctx, fmt.Sprintf("example-%v", key0), &neptune.ClusterInstanceArgs{
-/// 				ClusterIdentifier: _default.ID().ToIDOutput().ToStringOutput(),
+/// 				ClusterIdentifier: _default.ID(),
 /// 				Engine:            pulumi.String("neptune"),
 /// 				InstanceClass:     pulumi.String("db.r4.large"),
 /// 				ApplyImmediately:  pulumi.Bool(true),
@@ -132,7 +132,7 @@ import 'cluster_instance_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     aws = {
 ///       source = "pulumi/aws"
@@ -141,6 +141,9 @@ import 'cluster_instance_state.dart';
 /// }
 ///
 /// resource "aws_neptune_cluster" "default" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cluster_identifier                  = "neptune-cluster-demo"
 ///   engine                              = "neptune"
 ///   backup_retention_period             = 5
@@ -149,8 +152,14 @@ import 'cluster_instance_state.dart';
 ///   iam_database_authentication_enabled = true
 ///   apply_immediately                   = true
 /// }
-/// resource "aws_neptune_clusterinstance" "example" {
-///   count              = 2
+/// resource "aws_neptune_cluster_instance" "example" {
+///   count = 2
+///   pulumi {
+///     name ="example-${count.index}"
+///   }
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cluster_identifier = aws_neptune_cluster.default.id
 ///   engine             = "neptune"
 ///   instance_class     = "db.r4.large"
@@ -235,45 +244,43 @@ import 'cluster_instance_state.dart';
 /// $ pulumi import aws:neptune/clusterInstance:ClusterInstance example my-instance
 /// ```
 class ClusterInstance extends pulumi.CustomResource {
-  /// The hostname of the instance. See also `endpoint` and `port`.
+  /// Hostname of the instance. See also `endpoint` and `port`.
   late final pulumi.Output<String> address;
-  /// Specifies whether any instance modifications
-  /// are applied immediately, or during the next maintenance window. Default is`false`.
+  /// Whether any instance modifications are applied immediately, or during the next maintenance window. Default is `false`.
   late final pulumi.Output<bool> applyImmediately;
   /// ARN of neptune instance
   late final pulumi.Output<String> arn;
-  /// Indicates that minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
+  /// Whether minor engine upgrades will be applied automatically to the instance during the maintenance window. Default is `true`.
   late final pulumi.Output<bool?> autoMinorVersionUpgrade;
-  /// The EC2 Availability Zone that the neptune instance is created in.
+  /// EC2 Availability Zone that the neptune instance is created in.
   late final pulumi.Output<String> availabilityZone;
-  /// The identifier of the `aws.neptune.Cluster` in which to launch this instance.
+  /// Identifier of the `aws.neptune.Cluster` in which to launch this instance.
   late final pulumi.Output<String> clusterIdentifier;
-  /// The region-unique, immutable identifier for the neptune instance.
+  /// Region-unique, immutable identifier for the neptune instance.
   late final pulumi.Output<String> dbiResourceId;
-  /// The connection endpoint in `address:port` format.
+  /// Connection endpoint in `address:port` format.
   late final pulumi.Output<String> endpoint;
-  /// The name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
+  /// Name of the database engine to be used for the neptune instance. Defaults to `neptune`. Valid Values: `neptune`.
   late final pulumi.Output<String?> engine;
-  /// The neptune engine version. Currently configuring this argument has no effect.
+  /// Neptune engine version. Currently configuring this argument has no effect.
   late final pulumi.Output<String> engineVersion;
-  /// The identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
+  /// Identifier for the neptune instance, if omitted, this provider will assign a random, unique identifier.
   late final pulumi.Output<String> identifier;
   /// Creates a unique identifier beginning with the specified prefix. Conflicts with `identifier`.
   late final pulumi.Output<String> identifierPrefix;
-  /// The instance class to use.
+  /// Instance class to use.
   late final pulumi.Output<String> instanceClass;
-  /// The ARN for the KMS encryption key if one is set to the neptune cluster.
+  /// ARN for the KMS encryption key if one is set to the neptune cluster.
   late final pulumi.Output<String> kmsKeyArn;
-  /// The name of the neptune parameter group to associate with this instance.
+  /// Name of the neptune parameter group to associate with this instance.
   late final pulumi.Output<String> neptuneParameterGroupName;
-  /// A subnet group to associate with this neptune instance. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
+  /// Subnet group to associate with this neptune instance. Required if `publiclyAccessible = false`. **NOTE:** This must match the `neptuneSubnetGroupName` of the attached `aws.neptune.Cluster`.
   late final pulumi.Output<String> neptuneSubnetGroupName;
-  /// The port on which the DB accepts connections. Defaults to `8182`.
+  /// Port on which the DB accepts connections. Defaults to `8182`.
   late final pulumi.Output<int?> port;
-  /// The daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
+  /// Daily time range during which automated backups are created if automated backups are enabled. Eg: "04:00-09:00"
   late final pulumi.Output<String> preferredBackupWindow;
-  /// The window to perform maintenance in.
-  /// Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
+  /// Window to perform maintenance in. Syntax: "ddd:hh24:mi-ddd:hh24:mi". Eg: "Mon:00:00-Mon:03:00".
   late final pulumi.Output<String> preferredMaintenanceWindow;
   /// Default 0. Failover Priority setting on instance level. The reader who has lower tier has higher priority to get promoter to writer.
   late final pulumi.Output<int?> promotionTier;
@@ -281,15 +288,15 @@ class ClusterInstance extends pulumi.CustomResource {
   late final pulumi.Output<bool?> publiclyAccessible;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
-  /// Determines whether a final DB snapshot is created before the DB instance is deleted.
+  /// Whether a final DB snapshot is created before the DB instance is deleted.
   late final pulumi.Output<bool?> skipFinalSnapshot;
-  /// Specifies whether the neptune cluster is encrypted.
+  /// Whether the neptune cluster is encrypted.
   late final pulumi.Output<bool> storageEncrypted;
   /// Storage type associated with the cluster `standard/iopt1`.
   late final pulumi.Output<String> storageType;
-  /// A map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the instance. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   /// Boolean indicating if this instance is writable. `False` indicates this instance is a read replica.
   late final pulumi.Output<bool> writer;
@@ -306,7 +313,7 @@ class ClusterInstance extends pulumi.CustomResource {
           'aws:neptune/clusterInstance:ClusterInstance',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.51.1').merge(options),
+          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
         ) {
     address = registerOutput<String>('address');
     applyImmediately = registerOutput<bool>('applyImmediately');

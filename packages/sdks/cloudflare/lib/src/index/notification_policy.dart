@@ -10,6 +10,8 @@ import 'notification_policy_state.dart';
 /// - `Account Settings Write`
 /// - `Notifications Read`
 /// - `Notifications Write`
+/// - `Observability Read`
+/// - `Observability Write`
 /// - `Zero Trust: PII Read`
 ///
 /// ## Example Usage
@@ -44,12 +46,18 @@ import 'notification_policy_state.dart';
 ///         affectedLocations: ["string"],
 ///         airportCodes: ["string"],
 ///         alertTriggerPreferences: ["string"],
+///         alertTriggerPreferencesLongWindows: ["4h"],
+///         alertTriggerPreferencesMinimumThresholds: ["string"],
+///         alertTriggerPreferencesOperators: [">"],
+///         alertTriggerPreferencesShortWindows: ["5m"],
 ///         alertTriggerPreferencesValues: ["string"],
+///         checkIds: ["699d9864-2c56-4d2e-855e-9661899b7252"],
 ///         enableds: ["string"],
 ///         environments: ["string"],
 ///         events: ["string"],
 ///         eventSources: ["string"],
 ///         eventTypes: ["string"],
+///         executionIntervals: ["5m"],
 ///         groupBies: ["string"],
 ///         healthCheckIds: ["string"],
 ///         incidentImpacts: ["INCIDENT_IMPACT_NONE"],
@@ -66,15 +74,19 @@ import 'notification_policy_state.dart';
 ///         products: ["string"],
 ///         projectIds: ["string"],
 ///         protocols: ["string"],
+///         queryIds: ["string"],
 ///         queryTags: ["string"],
 ///         requestsPerSeconds: ["string"],
 ///         selectors: ["string"],
 ///         services: ["string"],
 ///         slos: ["99.9"],
+///         sources: ["sql_api"],
 ///         statuses: ["string"],
 ///         targetHostnames: ["string"],
 ///         targetIps: ["string"],
 ///         targetZoneNames: ["string"],
+///         tokenIds: ["x"],
+///         totalSpendDollars: ["100"],
 ///         trafficExclusions: ["security_events"],
 ///         tunnelIds: ["string"],
 ///         tunnelNames: ["string"],
@@ -113,12 +125,18 @@ import 'notification_policy_state.dart';
 ///         "affected_locations": ["string"],
 ///         "airport_codes": ["string"],
 ///         "alert_trigger_preferences": ["string"],
+///         "alert_trigger_preferences_long_windows": ["4h"],
+///         "alert_trigger_preferences_minimum_thresholds": ["string"],
+///         "alert_trigger_preferences_operators": [">"],
+///         "alert_trigger_preferences_short_windows": ["5m"],
 ///         "alert_trigger_preferences_values": ["string"],
+///         "check_ids": ["699d9864-2c56-4d2e-855e-9661899b7252"],
 ///         "enableds": ["string"],
 ///         "environments": ["string"],
 ///         "events": ["string"],
 ///         "event_sources": ["string"],
 ///         "event_types": ["string"],
+///         "execution_intervals": ["5m"],
 ///         "group_bies": ["string"],
 ///         "health_check_ids": ["string"],
 ///         "incident_impacts": ["INCIDENT_IMPACT_NONE"],
@@ -135,15 +153,19 @@ import 'notification_policy_state.dart';
 ///         "products": ["string"],
 ///         "project_ids": ["string"],
 ///         "protocols": ["string"],
+///         "query_ids": ["string"],
 ///         "query_tags": ["string"],
 ///         "requests_per_seconds": ["string"],
 ///         "selectors": ["string"],
 ///         "services": ["string"],
 ///         "slos": ["99.9"],
+///         "sources": ["sql_api"],
 ///         "statuses": ["string"],
 ///         "target_hostnames": ["string"],
 ///         "target_ips": ["string"],
 ///         "target_zone_names": ["string"],
+///         "token_ids": ["x"],
+///         "total_spend_dollars": ["100"],
 ///         "traffic_exclusions": ["security_events"],
 ///         "tunnel_ids": ["string"],
 ///         "tunnel_names": ["string"],
@@ -218,9 +240,29 @@ import 'notification_policy_state.dart';
 ///             {
 ///                 "string",
 ///             },
+///             AlertTriggerPreferencesLongWindows = new[]
+///             {
+///                 "4h",
+///             },
+///             AlertTriggerPreferencesMinimumThresholds = new[]
+///             {
+///                 "string",
+///             },
+///             AlertTriggerPreferencesOperators = new[]
+///             {
+///                 ">",
+///             },
+///             AlertTriggerPreferencesShortWindows = new[]
+///             {
+///                 "5m",
+///             },
 ///             AlertTriggerPreferencesValues = new[]
 ///             {
 ///                 "string",
+///             },
+///             CheckIds = new[]
+///             {
+///                 "699d9864-2c56-4d2e-855e-9661899b7252",
 ///             },
 ///             Enableds = new[]
 ///             {
@@ -241,6 +283,10 @@ import 'notification_policy_state.dart';
 ///             EventTypes = new[]
 ///             {
 ///                 "string",
+///             },
+///             ExecutionIntervals = new[]
+///             {
+///                 "5m",
 ///             },
 ///             GroupBies = new[]
 ///             {
@@ -306,6 +352,10 @@ import 'notification_policy_state.dart';
 ///             {
 ///                 "string",
 ///             },
+///             QueryIds = new[]
+///             {
+///                 "string",
+///             },
 ///             QueryTags = new[]
 ///             {
 ///                 "string",
@@ -326,6 +376,10 @@ import 'notification_policy_state.dart';
 ///             {
 ///                 "99.9",
 ///             },
+///             Sources = new[]
+///             {
+///                 "sql_api",
+///             },
 ///             Statuses = new[]
 ///             {
 ///                 "string",
@@ -341,6 +395,14 @@ import 'notification_policy_state.dart';
 ///             TargetZoneNames = new[]
 ///             {
 ///                 "string",
+///             },
+///             TokenIds = new[]
+///             {
+///                 "x",
+///             },
+///             TotalSpendDollars = new[]
+///             {
+///                 "100",
 ///             },
 ///             TrafficExclusions = new[]
 ///             {
@@ -424,8 +486,23 @@ import 'notification_policy_state.dart';
 /// 				AlertTriggerPreferences: pulumi.StringArray{
 /// 					pulumi.String("string"),
 /// 				},
+/// 				AlertTriggerPreferencesLongWindows: pulumi.StringArray{
+/// 					pulumi.String("4h"),
+/// 				},
+/// 				AlertTriggerPreferencesMinimumThresholds: pulumi.StringArray{
+/// 					pulumi.String("string"),
+/// 				},
+/// 				AlertTriggerPreferencesOperators: pulumi.StringArray{
+/// 					pulumi.String(">"),
+/// 				},
+/// 				AlertTriggerPreferencesShortWindows: pulumi.StringArray{
+/// 					pulumi.String("5m"),
+/// 				},
 /// 				AlertTriggerPreferencesValues: pulumi.StringArray{
 /// 					pulumi.String("string"),
+/// 				},
+/// 				CheckIds: pulumi.StringArray{
+/// 					pulumi.String("699d9864-2c56-4d2e-855e-9661899b7252"),
 /// 				},
 /// 				Enableds: pulumi.StringArray{
 /// 					pulumi.String("string"),
@@ -441,6 +518,9 @@ import 'notification_policy_state.dart';
 /// 				},
 /// 				EventTypes: pulumi.StringArray{
 /// 					pulumi.String("string"),
+/// 				},
+/// 				ExecutionIntervals: pulumi.StringArray{
+/// 					pulumi.String("5m"),
 /// 				},
 /// 				GroupBies: pulumi.StringArray{
 /// 					pulumi.String("string"),
@@ -490,6 +570,9 @@ import 'notification_policy_state.dart';
 /// 				Protocols: pulumi.StringArray{
 /// 					pulumi.String("string"),
 /// 				},
+/// 				QueryIds: pulumi.StringArray{
+/// 					pulumi.String("string"),
+/// 				},
 /// 				QueryTags: pulumi.StringArray{
 /// 					pulumi.String("string"),
 /// 				},
@@ -505,6 +588,9 @@ import 'notification_policy_state.dart';
 /// 				Slos: pulumi.StringArray{
 /// 					pulumi.String("99.9"),
 /// 				},
+/// 				Sources: pulumi.StringArray{
+/// 					pulumi.String("sql_api"),
+/// 				},
 /// 				Statuses: pulumi.StringArray{
 /// 					pulumi.String("string"),
 /// 				},
@@ -516,6 +602,12 @@ import 'notification_policy_state.dart';
 /// 				},
 /// 				TargetZoneNames: pulumi.StringArray{
 /// 					pulumi.String("string"),
+/// 				},
+/// 				TokenIds: pulumi.StringArray{
+/// 					pulumi.String("x"),
+/// 				},
+/// 				TotalSpendDollars: pulumi.StringArray{
+/// 					pulumi.String("100"),
 /// 				},
 /// 				TrafficExclusions: pulumi.StringArray{
 /// 					pulumi.String("security_events"),
@@ -545,7 +637,7 @@ import 'notification_policy_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -553,68 +645,81 @@ import 'notification_policy_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_notificationpolicy" "example_notification_policy" {
+/// resource "cloudflare_notification_policy" "example_notification_policy" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   alert_type = "universal_ssl_event_type"
 ///   enabled    = true
 ///   mechanisms = {
 ///     emails = [{
-///       "id" = "id"
+///       id = "id"
 ///     }]
 ///     pagerduties = [{
-///       "id" = "f174e90afafe4643bbbc4a0ed4fc8415"
+///       id = "f174e90afafe4643bbbc4a0ed4fc8415"
 ///     }]
 ///     webhooks = [{
-///       "id" = "f174e90afafe4643bbbc4a0ed4fc8415"
+///       id = "f174e90afafe4643bbbc4a0ed4fc8415"
 ///     }]
 ///   }
 ///   name           = "SSL Notification Event Policy"
 ///   alert_interval = "30m"
 ///   description    = "Something describing the policy."
 ///   filters = {
-///     actions                          = ["string"]
-///     affected_asns                    = ["string"]
-///     affected_components              = ["string"]
-///     affected_locations               = ["string"]
-///     airport_codes                    = ["string"]
-///     alert_trigger_preferences        = ["string"]
-///     alert_trigger_preferences_values = ["string"]
-///     enableds                         = ["string"]
-///     environments                     = ["string"]
-///     events                           = ["string"]
-///     event_sources                    = ["string"]
-///     event_types                      = ["string"]
-///     group_bies                       = ["string"]
-///     health_check_ids                 = ["string"]
-///     incident_impacts                 = ["INCIDENT_IMPACT_NONE"]
-///     input_ids                        = ["string"]
-///     insight_classes                  = ["string"]
-///     limits                           = ["string"]
-///     logo_tags                        = ["string"]
-///     megabits_per_seconds             = ["string"]
-///     new_healths                      = ["string"]
-///     new_statuses                     = ["string"]
-///     packets_per_seconds              = ["string"]
-///     pool_ids                         = ["string"]
-///     pop_names                        = ["string"]
-///     products                         = ["string"]
-///     project_ids                      = ["string"]
-///     protocols                        = ["string"]
-///     query_tags                       = ["string"]
-///     requests_per_seconds             = ["string"]
-///     selectors                        = ["string"]
-///     services                         = ["string"]
-///     slos                             = ["99.9"]
-///     statuses                         = ["string"]
-///     target_hostnames                 = ["string"]
-///     target_ips                       = ["string"]
-///     target_zone_names                = ["string"]
-///     traffic_exclusions               = ["security_events"]
-///     tunnel_ids                       = ["string"]
-///     tunnel_names                     = ["string"]
-///     types                            = ["string"]
-///     wheres                           = ["string"]
-///     zones                            = ["string"]
+///     actions                                      = ["string"]
+///     affected_asns                                = ["string"]
+///     affected_components                          = ["string"]
+///     affected_locations                           = ["string"]
+///     airport_codes                                = ["string"]
+///     alert_trigger_preferences                    = ["string"]
+///     alert_trigger_preferences_long_windows       = ["4h"]
+///     alert_trigger_preferences_minimum_thresholds = ["string"]
+///     alert_trigger_preferences_operators          = [">"]
+///     alert_trigger_preferences_short_windows      = ["5m"]
+///     alert_trigger_preferences_values             = ["string"]
+///     check_ids                                    = ["699d9864-2c56-4d2e-855e-9661899b7252"]
+///     enableds                                     = ["string"]
+///     environments                                 = ["string"]
+///     events                                       = ["string"]
+///     event_sources                                = ["string"]
+///     event_types                                  = ["string"]
+///     execution_intervals                          = ["5m"]
+///     group_bies                                   = ["string"]
+///     health_check_ids                             = ["string"]
+///     incident_impacts                             = ["INCIDENT_IMPACT_NONE"]
+///     input_ids                                    = ["string"]
+///     insight_classes                              = ["string"]
+///     limits                                       = ["string"]
+///     logo_tags                                    = ["string"]
+///     megabits_per_seconds                         = ["string"]
+///     new_healths                                  = ["string"]
+///     new_statuses                                 = ["string"]
+///     packets_per_seconds                          = ["string"]
+///     pool_ids                                     = ["string"]
+///     pop_names                                    = ["string"]
+///     products                                     = ["string"]
+///     project_ids                                  = ["string"]
+///     protocols                                    = ["string"]
+///     query_ids                                    = ["string"]
+///     query_tags                                   = ["string"]
+///     requests_per_seconds                         = ["string"]
+///     selectors                                    = ["string"]
+///     services                                     = ["string"]
+///     slos                                         = ["99.9"]
+///     sources                                      = ["sql_api"]
+///     statuses                                     = ["string"]
+///     target_hostnames                             = ["string"]
+///     target_ips                                   = ["string"]
+///     target_zone_names                            = ["string"]
+///     token_ids                                    = ["x"]
+///     total_spend_dollars                          = ["100"]
+///     traffic_exclusions                           = ["security_events"]
+///     tunnel_ids                                   = ["string"]
+///     tunnel_names                                 = ["string"]
+///     types                                        = ["string"]
+///     wheres                                       = ["string"]
+///     zones                                        = ["string"]
 ///   }
 /// }
 /// ```
@@ -669,12 +774,18 @@ import 'notification_policy_state.dart';
 ///                 .affectedLocations("string")
 ///                 .airportCodes("string")
 ///                 .alertTriggerPreferences("string")
+///                 .alertTriggerPreferencesLongWindows("4h")
+///                 .alertTriggerPreferencesMinimumThresholds("string")
+///                 .alertTriggerPreferencesOperators(">")
+///                 .alertTriggerPreferencesShortWindows("5m")
 ///                 .alertTriggerPreferencesValues("string")
+///                 .checkIds("699d9864-2c56-4d2e-855e-9661899b7252")
 ///                 .enableds("string")
 ///                 .environments("string")
 ///                 .events("string")
 ///                 .eventSources("string")
 ///                 .eventTypes("string")
+///                 .executionIntervals("5m")
 ///                 .groupBies("string")
 ///                 .healthCheckIds("string")
 ///                 .incidentImpacts("INCIDENT_IMPACT_NONE")
@@ -691,15 +802,19 @@ import 'notification_policy_state.dart';
 ///                 .products("string")
 ///                 .projectIds("string")
 ///                 .protocols("string")
+///                 .queryIds("string")
 ///                 .queryTags("string")
 ///                 .requestsPerSeconds("string")
 ///                 .selectors("string")
 ///                 .services("string")
 ///                 .slos("99.9")
+///                 .sources("sql_api")
 ///                 .statuses("string")
 ///                 .targetHostnames("string")
 ///                 .targetIps("string")
 ///                 .targetZoneNames("string")
+///                 .tokenIds("x")
+///                 .totalSpendDollars("100")
 ///                 .trafficExclusions("security_events")
 ///                 .tunnelIds("string")
 ///                 .tunnelNames("string")
@@ -744,8 +859,18 @@ import 'notification_policy_state.dart';
 ///           - string
 ///         alertTriggerPreferences:
 ///           - string
+///         alertTriggerPreferencesLongWindows:
+///           - 4h
+///         alertTriggerPreferencesMinimumThresholds:
+///           - string
+///         alertTriggerPreferencesOperators:
+///           - '>'
+///         alertTriggerPreferencesShortWindows:
+///           - 5m
 ///         alertTriggerPreferencesValues:
 ///           - string
+///         checkIds:
+///           - 699d9864-2c56-4d2e-855e-9661899b7252
 ///         enableds:
 ///           - string
 ///         environments:
@@ -756,6 +881,8 @@ import 'notification_policy_state.dart';
 ///           - string
 ///         eventTypes:
 ///           - string
+///         executionIntervals:
+///           - 5m
 ///         groupBies:
 ///           - string
 ///         healthCheckIds:
@@ -788,6 +915,8 @@ import 'notification_policy_state.dart';
 ///           - string
 ///         protocols:
 ///           - string
+///         queryIds:
+///           - string
 ///         queryTags:
 ///           - string
 ///         requestsPerSeconds:
@@ -798,6 +927,8 @@ import 'notification_policy_state.dart';
 ///           - string
 ///         slos:
 ///           - '99.9'
+///         sources:
+///           - sql_api
 ///         statuses:
 ///           - string
 ///         targetHostnames:
@@ -806,6 +937,10 @@ import 'notification_policy_state.dart';
 ///           - string
 ///         targetZoneNames:
 ///           - string
+///         tokenIds:
+///           - x
+///         totalSpendDollars:
+///           - '100'
 ///         trafficExclusions:
 ///           - security_events
 ///         tunnelIds:
@@ -831,8 +966,8 @@ class NotificationPolicy extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   /// Optional specification of how often to re-alert from the same incident, not support on all alert types.
   late final pulumi.Output<String?> alertInterval;
-  /// Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values.
-  /// Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "bgp*hijack*notification", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "cloudforce*one*request*notification", "cni*maintenance*notification", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dos*attack*l4", "dos*attack*l7", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "logo*match*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "zone*aop*custom*certificate*expiration*type".
+  /// Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`.
+  /// Available values: "abuse*report*alert", "access*custom*certificate*expiration*type", "advanced*ddos*attack*l4*alert", "advanced*ddos*attack*l7*alert", "advanced*http*alert*error", "attack*lifecycle", "bgp*advertisement*change", "bgp*hijack*notification", "billing*budget*alert", "billing*usage*alert", "block*notification*block*removed", "block*notification*new*block", "block*notification*review*rejected", "bot*traffic*basic*alert", "brand*protection*alert", "brand*protection*digest", "casb*weekly*digest", "clickhouse*alert*fw*anomaly", "clickhouse*alert*fw*ent*anomaly", "closed*port*scan*alert", "cloudforce*one*request*notification", "cmd*managed*defense*notification", "cni*maintenance*notification", "containers*security*alert", "custom*analytics", "custom*bot*detection*alert", "custom*ssl*certificate*event*type", "dedicated*ssl*certificate*event*type", "device*connectivity*anomaly*alert", "dex*device*connectivity*alert", "dex*synthetic*test*availability*alert", "dex*synthetic*test*latency*alert", "dos*attack*l4", "dos*attack*l7", "executive*communications", "expiring*service*token*alert", "failing*logpush*job*disabled*alert", "fbm*auto*advertisement", "fbm*dosd*attack", "fbm*volumetric*attack", "health*check*status*notification", "hostname*aop*custom*certificate*expiration*type", "http*alert*edge*error", "http*alert*origin*error", "image*notification", "image*resizing*notification", "incident*alert", "leaked*service*token*alert", "load*balancing*health*alert", "load*balancing*pool*enablement*alert", "log*explorer*ingest*rate*limit", "log*explorer*scheduled*query*results*alert", "logo*match*alert", "magic*endpoint*healthcheck*alert", "magic*tunnel*health*check*event", "magic*wan*tunnel*health", "maintenance*event*notification", "mtls*certificate*store*certificate*expiration*type", "open*port*scan*alert", "pages*event*alert", "radar*notification", "real*origin*monitoring", "scriptmonitor*alert*new*code*change*detections", "scriptmonitor*alert*new*hosts", "scriptmonitor*alert*new*malicious*hosts", "scriptmonitor*alert*new*malicious*scripts", "scriptmonitor*alert*new*malicious*url", "scriptmonitor*alert*new*max*length*resource*url", "scriptmonitor*alert*new*resources", "secondary*dns*all*primaries*failing", "secondary*dns*primaries*failing", "secondary*dns*warning", "secondary*dns*zone*successfully*updated", "secondary*dns*zone*validation*warning", "security*insights*alert", "sentinel*alert", "stakeout*credential*leak*alert", "stakeout*saved*query*daily*digest*alert", "stakeout*saved*query*immediate*alert", "stream*live*notifications", "synthetic*test*latency*alert", "synthetic*test*low*availability*alert", "traffic*anomalies*alert", "tunnel*health*event", "tunnel*update*event", "universal*ssl*event*type", "web*analytics*metrics*update", "workers*for*platforms*security*alert", "workers*observability*alert", "workers*observability*real*time*issue", "zone*aop*custom*certificate*expiration_type".
   late final pulumi.Output<String> alertType;
   late final pulumi.Output<String> created;
   /// Optional description for the Notification policy.
@@ -840,7 +975,7 @@ class NotificationPolicy extends pulumi.CustomResource {
   /// Whether or not the Notification policy is enabled.
   late final pulumi.Output<bool> enabled;
   /// Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details.
-  late final pulumi.Output<NotificationPolicyFilters?> filters;
+  late final pulumi.Output<NotificationPolicyFilters> filters;
   /// List of IDs that will be used when dispatching a notification. IDs for email type will be the email address.
   late final pulumi.Output<NotificationPolicyMechanisms> mechanisms;
   late final pulumi.Output<String> modified;
@@ -859,7 +994,7 @@ class NotificationPolicy extends pulumi.CustomResource {
           'cloudflare:index/notificationPolicy:NotificationPolicy',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     alertInterval = registerOutput<String?>('alertInterval');
@@ -867,7 +1002,7 @@ class NotificationPolicy extends pulumi.CustomResource {
     created = registerOutput<String>('created');
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
-    filters = registerOutput<NotificationPolicyFilters?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationPolicyFilters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filters = registerOutput<NotificationPolicyFilters>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationPolicyFilters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     mechanisms = registerOutput<NotificationPolicyMechanisms>('mechanisms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationPolicyMechanisms.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     modified = registerOutput<String>('modified');
     this.name = registerOutput<String>('name');
@@ -903,7 +1038,7 @@ class NotificationPolicy extends pulumi.CustomResource {
     created = registerOutput<String>('created');
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
-    filters = registerOutput<NotificationPolicyFilters?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationPolicyFilters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filters = registerOutput<NotificationPolicyFilters>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationPolicyFilters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     mechanisms = registerOutput<NotificationPolicyMechanisms>('mechanisms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationPolicyMechanisms.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     modified = registerOutput<String>('modified');
     this.name = registerOutput<String>('name');
@@ -924,7 +1059,7 @@ class NotificationPolicy extends pulumi.CustomResource {
     created = registerOutput<String>('created');
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
-    filters = registerOutput<NotificationPolicyFilters?>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationPolicyFilters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filters = registerOutput<NotificationPolicyFilters>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationPolicyFilters.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     mechanisms = registerOutput<NotificationPolicyMechanisms>('mechanisms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NotificationPolicyMechanisms.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     modified = registerOutput<String>('modified');
     this.name = registerOutput<String>('name');

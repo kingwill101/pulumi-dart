@@ -3,21 +3,29 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class GetZeroTrustRiskBehaviorBehaviors {
+  /// Explains what the behavior detects.
   final pulumi.Input<String> description;
+  /// Whether the behavior counts toward the risk score.
   final pulumi.Input<bool> enabled;
+  /// Display name of the behavior.
   final pulumi.Input<String> name;
-  /// Available values: "low", "medium", "high".
+  /// Risk score points of a behavior.
+  final pulumi.Input<int> points;
+  /// Risk level of a behavior or an event.
+  /// Available values: "info", "low", "medium", "high".
   final pulumi.Input<String> riskLevel;
 
   /// Creates a new [GetZeroTrustRiskBehaviorBehaviors].
-  /// [description] Required.
-  /// [enabled] Required.
-  /// [name] Required.
-  /// [riskLevel] Available values: "low", "medium", "high".
+  /// [description] Explains what the behavior detects.
+  /// [enabled] Whether the behavior counts toward the risk score.
+  /// [name] Display name of the behavior.
+  /// [points] Risk score points of a behavior.
+  /// [riskLevel] Risk level of a behavior or an event.
   const GetZeroTrustRiskBehaviorBehaviors({
     required this.description,
     required this.enabled,
     required this.name,
+    required this.points,
     required this.riskLevel,
   });
 
@@ -26,6 +34,7 @@ class GetZeroTrustRiskBehaviorBehaviors {
       'description': description,
       'enabled': enabled,
       'name': name,
+      'points': points,
       'riskLevel': riskLevel,
     };
   }
@@ -35,6 +44,7 @@ class GetZeroTrustRiskBehaviorBehaviors {
       description: pulumi.Input.fromValue(map['description'] as String),
       enabled: pulumi.Input.fromValue(map['enabled'] as bool),
       name: pulumi.Input.fromValue(map['name'] as String),
+      points: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['points'])),
       riskLevel: pulumi.Input.fromValue(map['riskLevel'] as String),
     );
   }

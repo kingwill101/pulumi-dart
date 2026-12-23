@@ -24,7 +24,6 @@ class GetOntapFileSystemResult {
   final List<GetOntapFileSystemEndpoint>? endpoints;
   /// Number of HA pairs for the file system.
   final int? haPairs;
-  /// Identifier of the file system (e.g. `fs-12345678`).
   final String? id;
   /// ARN for the KMS Key to encrypt the file system at rest.
   final String? kmsKeyId;
@@ -66,7 +65,7 @@ class GetOntapFileSystemResult {
   /// [endpointIpAddressRange] (Multi-AZ only) IP address range in which the endpoints to access your file system exist.
   /// [endpoints] Management and Intercluster FileSystemEndpoints that are used to access data or to manage the file system using the NetApp ONTAP CLI, REST API, or NetApp SnapMirror. See `endpoints` below.
   /// [haPairs] Number of HA pairs for the file system.
-  /// [id] Identifier of the file system (e.g. `fs-12345678`).
+  /// [id] Optional.
   /// [kmsKeyId] ARN for the KMS Key to encrypt the file system at rest.
   /// [networkInterfaceIds] IDs of the elastic network interfaces from which a specific file system is accessible.
   /// [networkType] Network type (`IPV4` or `DUAL`).

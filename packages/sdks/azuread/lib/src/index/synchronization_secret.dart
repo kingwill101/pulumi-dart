@@ -184,11 +184,11 @@ import 'synchronization_secret_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   service_principal_id = data.azuread_service_principal.exampleGetServicePrincipal.id
-///   credentials {
+///   credential {
 ///     key   = "BaseAddress"
 ///     value = "abc"
 ///   }
-///   credentials {
+///   credential {
 ///     key   = "SecretToken"
 ///     value = "some-token"
 ///   }
@@ -303,7 +303,7 @@ class SynchronizationSecret extends pulumi.CustomResource {
           'azuread:index/synchronizationSecret:SynchronizationSecret',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     credentials = registerOutput<List<SynchronizationSecretCredential>?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationSecretCredential>(guardedValue, (value) => SynchronizationSecretCredential.fromMap((value as Map).cast<String, dynamic>())); });
     servicePrincipalId = registerOutput<String>('servicePrincipalId');

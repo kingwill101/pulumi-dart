@@ -10,7 +10,7 @@ import 'default_credit_specification_timeouts.dart';
 class DefaultCreditSpecificationArgs {
   /// Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
   final pulumi.Input<String> cpuCredits;
-  /// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+  /// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
   final pulumi.Input<String> instanceFamily;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -18,7 +18,7 @@ class DefaultCreditSpecificationArgs {
 
   /// Creates a new [DefaultCreditSpecificationArgs].
   /// [cpuCredits] Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
-  /// [instanceFamily] Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`.
+  /// [instanceFamily] Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [timeouts] Optional.
   const DefaultCreditSpecificationArgs({

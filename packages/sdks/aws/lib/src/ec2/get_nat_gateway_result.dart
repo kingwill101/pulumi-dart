@@ -11,11 +11,11 @@ class GetNatGatewayResult {
   final String? allocationId;
   /// Association ID of the Elastic IP address.
   final String? associationId;
-  /// (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+  /// (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
   final String? autoProvisionZones;
-  /// (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+  /// (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
   final String? autoScalingIps;
-  /// Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway.
+  /// Whether a zonal (single-AZ) or regional (multi-AZ) NAT gateway was created.
   final String? availabilityMode;
   /// (regional NAT gateways only) Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway.
   final List<GetNatGatewayAvailabilityZoneAddress>? availabilityZoneAddresses;
@@ -36,7 +36,7 @@ class GetNatGatewayResult {
   final String? routeTableId;
   /// (zonal NAT gateways only) Secondary allocation EIP IDs for the selected NAT Gateway.
   final List<String>? secondaryAllocationIds;
-  /// (zonal NAT gateways only) The number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
+  /// (zonal NAT gateways only) Number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
   final int? secondaryPrivateIpAddressCount;
   /// (zonal NAT gateways only) Secondary private IPv4 addresses assigned to the selected NAT Gateway.
   final List<String>? secondaryPrivateIpAddresses;
@@ -48,9 +48,9 @@ class GetNatGatewayResult {
   /// Creates a new [GetNatGatewayResult].
   /// [allocationId] Allocation ID of the Elastic IP address.
   /// [associationId] Association ID of the Elastic IP address.
-  /// [autoProvisionZones] (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
-  /// [autoScalingIps] (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
-  /// [availabilityMode] Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway.
+  /// [autoProvisionZones] (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
+  /// [autoScalingIps] (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+  /// [availabilityMode] Whether a zonal (single-AZ) or regional (multi-AZ) NAT gateway was created.
   /// [availabilityZoneAddresses] (regional NAT gateways only) Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway.
   /// [connectivityType] Connectivity type of the NAT Gateway.
   /// [filters] Optional.
@@ -62,7 +62,7 @@ class GetNatGatewayResult {
   /// [regionalNatGatewayAddresses] (regional NAT gateways only) Repeatable blocks for information about the IP addresses and network interface associated with the regional NAT gateway.
   /// [routeTableId] (regional NAT gateways only) ID of the automatically created route table.
   /// [secondaryAllocationIds] (zonal NAT gateways only) Secondary allocation EIP IDs for the selected NAT Gateway.
-  /// [secondaryPrivateIpAddressCount] (zonal NAT gateways only) The number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
+  /// [secondaryPrivateIpAddressCount] (zonal NAT gateways only) Number of secondary private IPv4 addresses assigned to the selected NAT Gateway.
   /// [secondaryPrivateIpAddresses] (zonal NAT gateways only) Secondary private IPv4 addresses assigned to the selected NAT Gateway.
   /// [state] Optional.
   /// [subnetId] Optional.

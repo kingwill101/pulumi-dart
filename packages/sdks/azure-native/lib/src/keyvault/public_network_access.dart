@@ -2,8 +2,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Control permission to the managed HSM from public networks.
 enum PublicNetworkAccess implements pulumi.PulumiEnum<String> {
-  valueEnabled("Enabled"),
-  valueDisabled("Disabled");
+  enabled("Enabled"),
+  disabled("Disabled");
 
   const PublicNetworkAccess(this.wireValue);
   @override

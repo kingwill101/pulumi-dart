@@ -5,7 +5,6 @@
 class GetBotAliasResult {
   /// ARN of the bot alias.
   final String? arn;
-  /// Name of the bot.
   final String? botName;
   /// Version of the bot that the alias points to.
   final String? botVersion;
@@ -19,20 +18,19 @@ class GetBotAliasResult {
   final String? id;
   /// Date that the bot alias was updated. When you create a resource, the creation date and the last updated date are the same.
   final String? lastUpdatedDate;
-  /// Name of the alias. The name is not case sensitive.
   final String? name;
   final String? region;
 
   /// Creates a new [GetBotAliasResult].
   /// [arn] ARN of the bot alias.
-  /// [botName] Name of the bot.
+  /// [botName] Optional.
   /// [botVersion] Version of the bot that the alias points to.
   /// [checksum] Checksum of the bot alias.
   /// [createdDate] Date that the bot alias was created.
   /// [description] Description of the alias.
   /// [id] The provider-assigned unique ID for this managed resource.
   /// [lastUpdatedDate] Date that the bot alias was updated. When you create a resource, the creation date and the last updated date are the same.
-  /// [name] Name of the alias. The name is not case sensitive.
+  /// [name] Optional.
   /// [region] Optional.
   const GetBotAliasResult({
     this.arn,

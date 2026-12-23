@@ -13,7 +13,7 @@ class KeyPairArgs {
   final pulumi.Input<String?>? namePrefix;
   /// PGP key to encrypt the resulting private key material. Only used when creating a new key pair.
   final pulumi.Input<String?>? pgpKey;
-  /// Public key material. This public key will be imported into Lightsail.
+  /// Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
   final pulumi.Input<String?>? publicKey;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
@@ -26,7 +26,7 @@ class KeyPairArgs {
   /// [name] Name of the Lightsail Key Pair. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
   /// [namePrefix] Creates a unique name beginning with the specified prefix. Conflicts with `name`.
   /// [pgpKey] PGP key to encrypt the resulting private key material. Only used when creating a new key pair.
-  /// [publicKey] Public key material. This public key will be imported into Lightsail.
+  /// [publicKey] Public key material. This public key will be imported into Lightsail. The exported value is base64 encoded.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [tags] Map of tags to assign to the resource. To create a key-only tag, use an empty string as the value. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   const KeyPairArgs({

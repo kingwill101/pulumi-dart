@@ -5,32 +5,32 @@ import 'rate_based_rule_predicate.dart';
 
 /// Input properties used for looking up and filtering RateBasedRule resources.
 class RateBasedRuleState {
-  /// ARN
+  /// ARN.
   final pulumi.Input<String?>? arn;
-  /// The name or description for the Amazon CloudWatch metric of this rule.
+  /// Name or description for the Amazon CloudWatch metric of this rule.
   final pulumi.Input<String?>? metricName;
-  /// The name or description of the rule.
+  /// Name or description of the rule.
   final pulumi.Input<String?>? name;
-  /// The objects to include in a rule (documented below).
+  /// Objects to include in a rule. See `predicates` Block below for details.
   final pulumi.Input<List<RateBasedRulePredicate>?>? predicates;
   /// Valid value is IP.
   final pulumi.Input<String?>? rateKey;
-  /// The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+  /// Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
   final pulumi.Input<int?>? rateLimit;
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
 
   /// Creates a new [RateBasedRuleState].
-  /// [arn] ARN
-  /// [metricName] The name or description for the Amazon CloudWatch metric of this rule.
-  /// [name] The name or description of the rule.
-  /// [predicates] The objects to include in a rule (documented below).
+  /// [arn] ARN.
+  /// [metricName] Name or description for the Amazon CloudWatch metric of this rule.
+  /// [name] Name or description of the rule.
+  /// [predicates] Objects to include in a rule. See `predicates` Block below for details.
   /// [rateKey] Valid value is IP.
-  /// [rateLimit] The maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
+  /// [rateLimit] Maximum number of requests, which have an identical value in the field specified by the RateKey, allowed in a five-minute period. Minimum value is 100.
   /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   const RateBasedRuleState({
     this.arn,
     this.metricName,

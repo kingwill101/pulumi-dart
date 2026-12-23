@@ -3,11 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension {
-  /// The string value to use in the custom metric dimension.
+  /// String value to use in the custom metric dimension.
   final pulumi.Input<String> value;
 
   /// Creates a new [FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension].
-  /// [value] The string value to use in the custom metric dimension.
+  /// [value] String value to use in the custom metric dimension.
   const FirewallPolicyFirewallPolicyStatelessCustomActionActionDefinitionPublishMetricActionDimension({
     required this.value,
   });

@@ -12,83 +12,83 @@ import 'directory_workspace_creation_properties.dart';
 class DirectoryState {
   /// Configuration for Active Directory integration when `workspaceType` is set to `POOLS`. Defined below.
   final pulumi.Input<DirectoryActiveDirectoryConfig?>? activeDirectoryConfig;
-  /// The directory alias.
+  /// Directory alias.
   final pulumi.Input<String?>? alias;
   /// Configuration of certificate-based authentication (CBA) integration. Requires SAML authentication to be enabled. Defined below.
   final pulumi.Input<DirectoryCertificateBasedAuthProperties?>? certificateBasedAuthProperties;
-  /// The user name for the service account.
+  /// User name for the service account.
   final pulumi.Input<String?>? customerUserName;
-  /// The directory identifier for registration in WorkSpaces service.
+  /// Directory identifier for registration in WorkSpaces service.
   final pulumi.Input<String?>? directoryId;
-  /// The name of the directory.
+  /// Name of the directory.
   final pulumi.Input<String?>? directoryName;
-  /// The directory type.
+  /// Directory type.
   final pulumi.Input<String?>? directoryType;
-  /// The IP addresses of the DNS servers for the directory.
+  /// IP addresses of the DNS servers for the directory.
   final pulumi.Input<List<String>?>? dnsIpAddresses;
-  /// The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+  /// Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
   final pulumi.Input<String?>? iamRoleId;
-  /// The identifiers of the IP access control groups associated with the directory.
+  /// Identifiers of the IP access control groups associated with the directory.
   final pulumi.Input<List<String>?>? ipGroupIds;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+  /// Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
   final pulumi.Input<String?>? registrationCode;
   /// Configuration of SAML authentication integration. Defined below.
   final pulumi.Input<DirectorySamlProperties?>? samlProperties;
-  /// Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
+  /// Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
   final pulumi.Input<DirectorySelfServicePermissions?>? selfServicePermissions;
-  /// The identifiers of the subnets where the directory resides.
+  /// Identifiers of the subnets where the directory resides.
   final pulumi.Input<List<String>?>? subnetIds;
-  /// A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
   /// Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
   final pulumi.Input<String?>? tenancy;
-  /// Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-  ///
-  /// &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
+  /// User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
   final pulumi.Input<String?>? userIdentityType;
-  /// Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+  /// Devices and operating systems that users can use to access their WorkSpaces. Defined below.
   final pulumi.Input<DirectoryWorkspaceAccessProperties?>? workspaceAccessProperties;
   /// Default properties that are used for creating WorkSpaces. Defined below.
   final pulumi.Input<DirectoryWorkspaceCreationProperties?>? workspaceCreationProperties;
-  /// The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+  /// Description of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
   final pulumi.Input<String?>? workspaceDirectoryDescription;
-  /// The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
+  /// Name of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
   final pulumi.Input<String?>? workspaceDirectoryName;
-  /// The identifier of the security group that is assigned to new WorkSpaces.
+  /// Identifier of the security group that is assigned to new WorkSpaces.
   final pulumi.Input<String?>? workspaceSecurityGroupId;
-  /// Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+  /// Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+  ///
+  /// &gt; **Note:** When `workspaceType` is set to `POOLS`, the `directoryId` is automatically generated and cannot be manually set.
   final pulumi.Input<String?>? workspaceType;
 
   /// Creates a new [DirectoryState].
   /// [activeDirectoryConfig] Configuration for Active Directory integration when `workspaceType` is set to `POOLS`. Defined below.
-  /// [alias] The directory alias.
+  /// [alias] Directory alias.
   /// [certificateBasedAuthProperties] Configuration of certificate-based authentication (CBA) integration. Requires SAML authentication to be enabled. Defined below.
-  /// [customerUserName] The user name for the service account.
-  /// [directoryId] The directory identifier for registration in WorkSpaces service.
-  /// [directoryName] The name of the directory.
-  /// [directoryType] The directory type.
-  /// [dnsIpAddresses] The IP addresses of the DNS servers for the directory.
-  /// [iamRoleId] The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
-  /// [ipGroupIds] The identifiers of the IP access control groups associated with the directory.
+  /// [customerUserName] User name for the service account.
+  /// [directoryId] Directory identifier for registration in WorkSpaces service.
+  /// [directoryName] Name of the directory.
+  /// [directoryType] Directory type.
+  /// [dnsIpAddresses] IP addresses of the DNS servers for the directory.
+  /// [iamRoleId] Identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.
+  /// [ipGroupIds] Identifiers of the IP access control groups associated with the directory.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [registrationCode] The registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
+  /// [registrationCode] Registration code for the directory. This is the code that users enter in their Amazon WorkSpaces client application to connect to the directory.
   /// [samlProperties] Configuration of SAML authentication integration. Defined below.
-  /// [selfServicePermissions] Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`.. Defined below.
-  /// [subnetIds] The identifiers of the subnets where the directory resides.
-  /// [tags] A map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [selfServicePermissions] Permissions to enable or disable self-service capabilities when `workspaceType` is set to `PERSONAL`. Defined below.
+  /// [subnetIds] Identifiers of the subnets where the directory resides.
+  /// [tags] Map of tags assigned to the WorkSpaces directory. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   /// [tenancy] Tenancy of the WorkSpaces directory. Valid values are `DEDICATED` or `SHARED`.
-  /// [userIdentityType] Specifies the user identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
-  /// [workspaceAccessProperties] Specifies which devices and operating systems users can use to access their WorkSpaces. Defined below.
+  /// [userIdentityType] User identity type for the WorkSpaces directory. Valid values are `CUSTOMER_MANAGED`, `AWS_DIRECTORY_SERVICE`, `AWS_IAM_IDENTITY_CENTER`.
+  /// [workspaceAccessProperties] Devices and operating systems that users can use to access their WorkSpaces. Defined below.
   /// [workspaceCreationProperties] Default properties that are used for creating WorkSpaces. Defined below.
-  /// [workspaceDirectoryDescription] The description of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
-  /// [workspaceDirectoryName] The name of the WorkSpaces directory when `workspaceType` is set to `POOLS`.
-  /// [workspaceSecurityGroupId] The identifier of the security group that is assigned to new WorkSpaces.
-  /// [workspaceType] Specifies the type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
+  /// [workspaceDirectoryDescription] Description of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
+  /// [workspaceDirectoryName] Name of the WorkSpaces directory. Required when `workspaceType` is set to `POOLS`.
+  /// [workspaceSecurityGroupId] Identifier of the security group that is assigned to new WorkSpaces.
+  /// [workspaceType] Type of WorkSpaces directory. Valid values are `PERSONAL` and `POOLS`. Default is `PERSONAL`.
   const DirectoryState({
     this.activeDirectoryConfig,
     this.alias,

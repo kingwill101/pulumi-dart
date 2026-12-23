@@ -7,16 +7,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_neptune_cluster_snapshot_cluster_snapshot_args_doc}
 class ClusterSnapshotArgs {
-  /// The DB Cluster Identifier from which to take the snapshot.
+  /// DB Cluster Identifier from which to take the snapshot.
   final pulumi.Input<String> dbClusterIdentifier;
-  /// The Identifier for the snapshot.
+  /// Identifier for the snapshot.
   final pulumi.Input<String> dbClusterSnapshotIdentifier;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
 
   /// Creates a new [ClusterSnapshotArgs].
-  /// [dbClusterIdentifier] The DB Cluster Identifier from which to take the snapshot.
-  /// [dbClusterSnapshotIdentifier] The Identifier for the snapshot.
+  /// [dbClusterIdentifier] DB Cluster Identifier from which to take the snapshot.
+  /// [dbClusterSnapshotIdentifier] Identifier for the snapshot.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const ClusterSnapshotArgs({
     required this.dbClusterIdentifier,

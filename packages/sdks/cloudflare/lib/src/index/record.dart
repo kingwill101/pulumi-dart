@@ -63,7 +63,7 @@ import 'record_state.dart';
 ///     {
 ///         ZoneId = "023e105f4ecef8ad9ca31a8372d0c353",
 ///         Name = "example.com",
-///         Ttl = 3600,
+///         Ttl = 3600.0,
 ///         Type = "A",
 ///         Comment = "Domain verification record",
 ///         Content = "198.51.100.4",
@@ -117,7 +117,7 @@ import 'record_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -125,7 +125,10 @@ import 'record_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_dnsrecord" "example_dns_record" {
+/// resource "cloudflare_dns_record" "example_dns_record" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   zone_id         = "023e105f4ecef8ad9ca31a8372d0c353"
 ///   name            = "example.com"
 ///   ttl             = 3600
@@ -204,6 +207,14 @@ import 'record_state.dart';
 /// ```
 ///
 ///
+/// ## Deleting Records and Their Zone
+///
+/// Set `zoneId` from the zone resource, such as `zoneId = cloudflare_zone.example.id`, so Terraform deletes the records before the zone. With a literal zone ID, Terraform doesn't know about the dependency and can delete the zone at the same time as its records.
+///
+/// If the zone is deleted before its records, by Terraform with a literal zone ID or in the dashboard, the API no longer answers for those records. The provider then looks up the zone. When the API reports that the zone no longer exists, the provider removes the records from state with a warning. If it can't confirm that, for example because the API token can't read the zone, it keeps the original error, and `terraform state rm` removes the records from state. If the zone is added back to the same account within about 7 days, Cloudflare restores it with its old records. Import those records instead of creating them again.
+///
+/// Records that Email Routing manages can't be deleted directly: the API returns error 1046. To remove them, destroy the `cloudflare.EmailRoutingDns` or `cloudflare.EmailRoutingSettings` resource first. That disables Email Routing and removes the records it manages.
+///
 /// ## Import
 ///
 /// ```sh
@@ -218,8 +229,10 @@ class Record extends pulumi.CustomResource {
   late final pulumi.Output<String> content;
   /// When the record was created.
   late final pulumi.Output<String> createdOn;
-  /// Components of a MX record.
+  /// For `type: CAA`: Components of a CAA record.
   late final pulumi.Output<RecordData?> data;
+  /// Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
+  late final pulumi.Output<bool> includeShadowMetadata;
   /// Extra Cloudflare-specific information about the record.
   late final pulumi.Output<String> meta;
   /// When the record was last modified.
@@ -228,7 +241,7 @@ class Record extends pulumi.CustomResource {
   late final pulumi.Output<String> name;
   /// Required for MX, SRV and URI records; unused by other record types. Records with lower priorities are preferred.
   late final pulumi.Output<double?> priority;
-  /// Enables private network routing to the origin.
+  /// For `type: A` or `type: AAAA`: Enables private network routing to the origin.
   late final pulumi.Output<bool?> privateRouting;
   /// Whether the record can be proxied by Cloudflare or not.
   late final pulumi.Output<bool> proxiable;
@@ -260,13 +273,14 @@ class Record extends pulumi.CustomResource {
           'cloudflare:index/record:Record',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     comment = registerOutput<String?>('comment');
     commentModifiedOn = registerOutput<String>('commentModifiedOn');
     content = registerOutput<String>('content');
     createdOn = registerOutput<String>('createdOn');
     data = registerOutput<RecordData?>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    includeShadowMetadata = registerOutput<bool>('includeShadowMetadata');
     meta = registerOutput<String>('meta');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
@@ -311,6 +325,7 @@ class Record extends pulumi.CustomResource {
     content = registerOutput<String>('content');
     createdOn = registerOutput<String>('createdOn');
     data = registerOutput<RecordData?>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    includeShadowMetadata = registerOutput<bool>('includeShadowMetadata');
     meta = registerOutput<String>('meta');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
@@ -340,6 +355,7 @@ class Record extends pulumi.CustomResource {
     content = registerOutput<String>('content');
     createdOn = registerOutput<String>('createdOn');
     data = registerOutput<RecordData?>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    includeShadowMetadata = registerOutput<bool>('includeShadowMetadata');
     meta = registerOutput<String>('meta');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');

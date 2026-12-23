@@ -6,15 +6,15 @@ import 'nat_gateway_regional_nat_gateway_address.dart';
 
 /// Input properties used for looking up and filtering NatGateway resources.
 class NatGatewayState {
-  /// The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+  /// Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
   final pulumi.Input<String?>? allocationId;
   /// Association ID of the Elastic IP address.
   final pulumi.Input<String?>? associationId;
-  /// (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
+  /// (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
   final pulumi.Input<String?>? autoProvisionZones;
-  /// (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+  /// (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
   final pulumi.Input<String?>? autoScalingIps;
-  /// Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+  /// Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
   final pulumi.Input<String?>? availabilityMode;
   /// Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway. When not specified, the regional NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface (auto mode). When specified, auto-expansion is disabled (manual mode). See `availabilityZoneAddress` below for details.
   final pulumi.Input<List<NatGatewayAvailabilityZoneAddress>?>? availabilityZoneAddresses;
@@ -22,7 +22,7 @@ class NatGatewayState {
   final pulumi.Input<String?>? connectivityType;
   /// ID of the network interface.
   final pulumi.Input<String?>? networkInterfaceId;
-  /// The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+  /// Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
   final pulumi.Input<String?>? privateIp;
   /// Public IP address.
   final pulumi.Input<String?>? publicIp;
@@ -30,45 +30,46 @@ class NatGatewayState {
   final pulumi.Input<String?>? region;
   /// (regional NAT gateways only) Repeatable blocks for information about the IP addresses and network interface associated with the regional NAT gateway.
   final pulumi.Input<List<NatGatewayRegionalNatGatewayAddress>?>? regionalNatGatewayAddresses;
+  /// (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
   final pulumi.Input<String?>? regionalNatGatewayAutoMode;
   /// (regional NAT gateways only) ID of the automatically created route table.
   final pulumi.Input<String?>? routeTableId;
-  /// A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+  /// List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
   final pulumi.Input<List<String>?>? secondaryAllocationIds;
-  /// The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+  /// Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
   final pulumi.Input<int?>? secondaryPrivateIpAddressCount;
-  /// A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+  /// List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
   final pulumi.Input<List<String>?>? secondaryPrivateIpAddresses;
-  /// The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
+  /// Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
   final pulumi.Input<String?>? subnetId;
-  /// A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags;
-  /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll;
   /// VPC ID where this NAT Gateway will be created. Required when `availabilityMode` is set to `regional`.
   final pulumi.Input<String?>? vpcId;
 
   /// Creates a new [NatGatewayState].
-  /// [allocationId] The Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
+  /// [allocationId] Allocation ID of the Elastic IP address for the NAT Gateway. Required when `connectivityType` is set to `public` and `availabilityMode` is set to `zonal`. When `availabilityMode` is set to `regional`, this must not be set; instead, use the `availabilityZoneAddress` block to specify EIPs for each AZ.
   /// [associationId] Association ID of the Elastic IP address.
-  /// [autoProvisionZones] (regional NAT gateways only) Indicates whether AWS automatically manages AZ coverage.
-  /// [autoScalingIps] (regional NAT gateways only) Indicates whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
-  /// [availabilityMode] Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
+  /// [autoProvisionZones] (regional NAT gateways only) Whether AWS automatically manages AZ coverage.
+  /// [autoScalingIps] (regional NAT gateways only) Whether AWS automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.
+  /// [availabilityMode] Whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Valid values are `zonal` and `regional`. Defaults to `zonal`.
   /// [availabilityZoneAddresses] Repeatable configuration block for the Elastic IP addresses (EIPs) and availability zones for the regional NAT gateway. When not specified, the regional NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface (auto mode). When specified, auto-expansion is disabled (manual mode). See `availabilityZoneAddress` below for details.
   /// [connectivityType] Connectivity type for the NAT Gateway. Valid values are `private` and `public`. When `availabilityMode` is set to `regional`, this must be set to `public`. Defaults to `public`.
   /// [networkInterfaceId] ID of the network interface.
-  /// [privateIp] The private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
+  /// [privateIp] Private IPv4 address to assign to the NAT Gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.
   /// [publicIp] Public IP address.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   /// [regionalNatGatewayAddresses] (regional NAT gateways only) Repeatable blocks for information about the IP addresses and network interface associated with the regional NAT gateway.
-  /// [regionalNatGatewayAutoMode] Optional.
+  /// [regionalNatGatewayAutoMode] (regional NAT gateways only) Internal attribute used to trigger recreation when the regional NAT gateway switches between auto and manual mode.
   /// [routeTableId] (regional NAT gateways only) ID of the automatically created route table.
-  /// [secondaryAllocationIds] A list of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
-  /// [secondaryPrivateIpAddressCount] The number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
-  /// [secondaryPrivateIpAddresses] A list of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
-  /// [subnetId] The Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
-  /// [tags] A map of tags to assign to the resource. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
+  /// [secondaryAllocationIds] List of secondary allocation EIP IDs for this NAT Gateway. To remove all secondary allocations an empty list should be specified.
+  /// [secondaryPrivateIpAddressCount] Number of secondary private IPv4 addresses you want to assign to the NAT Gateway.
+  /// [secondaryPrivateIpAddresses] List of secondary private IPv4 addresses to assign to the NAT Gateway. To remove all secondary private addresses an empty list should be specified.
+  /// [subnetId] Subnet ID of the subnet in which to place the NAT Gateway. Required when `availabilityMode` is set to `zonal`. Must not be set when `availabilityMode` is set to `regional`.
+  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   /// [vpcId] VPC ID where this NAT Gateway will be created. Required when `availabilityMode` is set to `regional`.
   const NatGatewayState({
     this.allocationId,

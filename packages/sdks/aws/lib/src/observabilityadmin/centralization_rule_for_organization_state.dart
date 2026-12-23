@@ -8,9 +8,7 @@ import 'centralization_rule_for_organization_timeouts.dart';
 class CentralizationRuleForOrganizationState {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
-  /// Configuration block for the centralization rule. See `rule` below.
-  ///
-  /// The following arguments are optional:
+  /// Configuration block for the centralization rule. See `rule` Block below.
   final pulumi.Input<CentralizationRuleForOrganizationRule?>? rule;
   /// ARN of the centralization rule.
   final pulumi.Input<String?>? ruleArn;
@@ -28,7 +26,7 @@ class CentralizationRuleForOrganizationState {
 
   /// Creates a new [CentralizationRuleForOrganizationState].
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [rule] Configuration block for the centralization rule. See `rule` below.
+  /// [rule] Configuration block for the centralization rule. See `rule` Block below.
   /// [ruleArn] ARN of the centralization rule.
   /// [ruleName] Name of the centralization rule. Must be unique within the organization.
   /// [tagPropagationFailureReason] Reason tag propagation is unhealthy, when applicable (for example, `RoleNotAssumable` or `RoleLacksPermissions`).

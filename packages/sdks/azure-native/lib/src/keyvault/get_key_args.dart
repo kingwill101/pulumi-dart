@@ -9,14 +9,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class GetKeyArgs {
   /// The name of the key to be retrieved.
   final pulumi.Input<String> keyName;
-  /// The name of the resource group which contains the specified key vault.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
   /// The name of the vault which contains the key to be retrieved.
   final pulumi.Input<String> vaultName;
 
   /// Creates a new [GetKeyArgs].
   /// [keyName] The name of the key to be retrieved.
-  /// [resourceGroupName] The name of the resource group which contains the specified key vault.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [vaultName] The name of the vault which contains the key to be retrieved.
   const GetKeyArgs({
     required this.keyName,

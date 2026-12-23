@@ -7,13 +7,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_opensearch_inbound_connection_accepter_inbound_connection_accepter_args_doc}
 class InboundConnectionAccepterArgs {
-  /// Specifies the ID of the connection to accept.
+  /// ID of the connection to accept.
   final pulumi.Input<String> connectionId;
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   final pulumi.Input<String?>? region;
 
   /// Creates a new [InboundConnectionAccepterArgs].
-  /// [connectionId] Specifies the ID of the connection to accept.
+  /// [connectionId] ID of the connection to accept.
   /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   const InboundConnectionAccepterArgs({
     required this.connectionId,

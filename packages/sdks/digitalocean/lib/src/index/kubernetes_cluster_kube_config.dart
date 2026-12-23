@@ -3,24 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class KubernetesClusterKubeConfig {
-  /// The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-  final pulumi.Input<String>? clientCertificate;
-  /// The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-  final pulumi.Input<String>? clientKey;
+  /// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+  final pulumi.Input<String?>? clientCertificate;
+  /// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+  final pulumi.Input<String?>? clientKey;
   /// The base64 encoded public certificate for the cluster's certificate authority.
-  final pulumi.Input<String>? clusterCaCertificate;
+  final pulumi.Input<String?>? clusterCaCertificate;
   /// The date and time when the credentials will expire and need to be regenerated.
-  final pulumi.Input<String>? expiresAt;
+  final pulumi.Input<String?>? expiresAt;
   /// The URL of the API server on the Kubernetes master node.
-  final pulumi.Input<String>? host;
+  final pulumi.Input<String?>? host;
   /// The full contents of the Kubernetes cluster's kubeconfig file.
-  final pulumi.Input<String>? rawConfig;
+  final pulumi.Input<String?>? rawConfig;
   /// The DigitalOcean API access token used by clients to access the cluster.
-  final pulumi.Input<String>? token;
+  final pulumi.Input<String?>? token;
 
   /// Creates a new [KubernetesClusterKubeConfig].
-  /// [clientCertificate] The base64 encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-  /// [clientKey] The base64 encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+  /// [clientCertificate] The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
+  /// [clientKey] The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
   /// [clusterCaCertificate] The base64 encoded public certificate for the cluster's certificate authority.
   /// [expiresAt] The date and time when the credentials will expire and need to be regenerated.
   /// [host] The URL of the API server on the Kubernetes master node.
