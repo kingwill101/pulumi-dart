@@ -9,12 +9,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class FloatingIpAssignmentArgs {
   /// ID of the Floating IP.
   final pulumi.Input<int> floatingIpId;
-  /// Server to assign the Floating IP to.
+  /// ID of the Server the Floating IP is assigned to.
   final pulumi.Input<int> serverId;
 
   /// Creates a new [FloatingIpAssignmentArgs].
   /// [floatingIpId] ID of the Floating IP.
-  /// [serverId] Server to assign the Floating IP to.
+  /// [serverId] ID of the Server the Floating IP is assigned to.
   const FloatingIpAssignmentArgs({
     required this.floatingIpId,
     required this.serverId,
@@ -29,8 +29,8 @@ class FloatingIpAssignmentArgs {
 
   factory FloatingIpAssignmentArgs.fromMap(Map<String, dynamic> map) {
     return FloatingIpAssignmentArgs(
-      floatingIpId: pulumi.Input.fromValue(map['floatingIpId'] as int),
-      serverId: pulumi.Input.fromValue(map['serverId'] as int),
+      floatingIpId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['floatingIpId'])),
+      serverId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['serverId'])),
     );
   }
 }

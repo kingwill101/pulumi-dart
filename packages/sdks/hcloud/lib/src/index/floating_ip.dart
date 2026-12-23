@@ -2,7 +2,9 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'floating_ip_args.dart';
 import 'floating_ip_state.dart';
 
-/// Provides a Hetzner Cloud Floating IP to represent a publicly-accessible static IP address that can be mapped to one of your servers.
+/// Provides a Hetzner Cloud Floating IP resource.
+///
+/// See the [Floating IP API documentation](https://docs.hetzner.cloud/reference/cloud#tag/floating-ips) for more details.
 ///
 /// ## Example Usage
 ///
@@ -11,27 +13,39 @@ import 'floating_ip_state.dart';
 /// import * as pulumi from "@pulumi/pulumi";
 /// import * as hcloud from "@pulumi/hcloud";
 ///
-/// const node1 = new hcloud.Server("node1", {
-///     name: "node1",
-///     image: "debian-12",
+/// const main = new hcloud.Server("main", {
+///     name: "server",
+///     image: "ubuntu-24.04",
 ///     serverType: "cx23",
+///     location: "hel1",
 /// });
-/// const master = new hcloud.FloatingIp("master", {
+/// const mainFloatingIp = new hcloud.FloatingIp("main", {
+///     name: "floating-ip",
 ///     type: "ipv4",
-///     serverId: node1.id.apply(x =>Number(x)),
+///     homeLocation: "hel1",
+///     labels: {
+///         key: "value",
+///     },
+///     serverId: main.id.apply(x =>Number(x)),
 /// });
 /// ```
 /// ```python
 /// import pulumi
 /// import pulumi_hcloud as hcloud
 ///
-/// node1 = hcloud.Server("node1",
-///     name="node1",
-///     image="debian-12",
-///     server_type="cx23")
-/// master = hcloud.FloatingIp("master",
+/// main = hcloud.Server("main",
+///     name="server",
+///     image="ubuntu-24.04",
+///     server_type="cx23",
+///     location="hel1")
+/// main_floating_ip = hcloud.FloatingIp("main",
+///     name="floating-ip",
 ///     type="ipv4",
-///     server_id=node1.id.apply(lambda x: int(x)))
+///     home_location="hel1",
+///     labels={
+///         "key": "value",
+///     },
+///     server_id=main.id.apply(lambda x: int(x)))
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -41,17 +55,24 @@ import 'floating_ip_state.dart';
 ///
 /// return await Deployment.RunAsync(() =>
 /// {
-///     var node1 = new HCloud.Server("node1", new()
+///     var main = new HCloud.Server("main", new()
 ///     {
-///         Name = "node1",
-///         Image = "debian-12",
+///         Name = "server",
+///         Image = "ubuntu-24.04",
 ///         ServerType = "cx23",
+///         Location = "hel1",
 ///     });
 ///
-///     var master = new HCloud.FloatingIp("master", new()
+///     var mainFloatingIp = new HCloud.FloatingIp("main", new()
 ///     {
+///         Name = "floating-ip",
 ///         Type = "ipv4",
-///         ServerId = node1.Id,
+///         HomeLocation = "hel1",
+///         Labels =
+///         {
+///             { "key", "value" },
+///         },
+///         ServerId = main.Id.Apply(x => int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
 ///     });
 ///
 /// });
@@ -60,23 +81,31 @@ import 'floating_ip_state.dart';
 /// package main
 ///
 /// import (
+/// 	"strconv"
+///
 /// 	"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud"
 /// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 /// )
 ///
 /// func main() {
 /// 	pulumi.Run(func(ctx *pulumi.Context) error {
-/// 		node1, err := hcloud.NewServer(ctx, "node1", &hcloud.ServerArgs{
-/// 			Name:       pulumi.String("node1"),
-/// 			Image:      pulumi.String("debian-12"),
+/// 		main, err := hcloud.NewServer(ctx, "main", &hcloud.ServerArgs{
+/// 			Name:       pulumi.String("server"),
+/// 			Image:      pulumi.String("ubuntu-24.04"),
 /// 			ServerType: pulumi.String("cx23"),
+/// 			Location:   pulumi.String("hel1"),
 /// 		})
 /// 		if err != nil {
 /// 			return err
 /// 		}
-/// 		_, err = hcloud.NewFloatingIp(ctx, "master", &hcloud.FloatingIpArgs{
-/// 			Type:     pulumi.String("ipv4"),
-/// 			ServerId: node1.ID(),
+/// 		_, err = hcloud.NewFloatingIp(ctx, "main", &hcloud.FloatingIpArgs{
+/// 			Name:         pulumi.String("floating-ip"),
+/// 			Type:         pulumi.String("ipv4"),
+/// 			HomeLocation: pulumi.String("hel1"),
+/// 			Labels: pulumi.StringMap{
+/// 				"key": pulumi.String("value"),
+/// 			},
+/// 			ServerId: main.ID().ToStringOutput().ApplyT(strconv.Atoi).(pulumi.IntOutput),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -86,7 +115,7 @@ import 'floating_ip_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     hcloud = {
 ///       source = "pulumi/hcloud"
@@ -94,14 +123,26 @@ import 'floating_ip_state.dart';
 ///   }
 /// }
 ///
-/// resource "hcloud_server" "node1" {
-///   name        = "node1"
-///   image       = "debian-12"
+/// resource "hcloud_server" "main" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name        = "server"
+///   image       = "ubuntu-24.04"
 ///   server_type = "cx23"
+///   location    = "hel1"
 /// }
-/// resource "hcloud_floatingip" "master" {
-///   type      = "ipv4"
-///   server_id = hcloud_server.node1.id
+/// resource "hcloud_floating_ip" "main" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   name          = "floating-ip"
+///   type          = "ipv4"
+///   home_location = "hel1"
+///   labels = {
+///     "key" = "value"
+///   }
+///   server_id = hcloud_server.main.id
 /// }
 /// ```
 /// ```java
@@ -127,15 +168,19 @@ import 'floating_ip_state.dart';
 ///     }
 ///
 ///     public static void stack(Context ctx) {
-///         var node1 = new Server("node1", ServerArgs.builder()
-///             .name("node1")
-///             .image("debian-12")
+///         var main = new Server("main", ServerArgs.builder()
+///             .name("server")
+///             .image("ubuntu-24.04")
 ///             .serverType("cx23")
+///             .location("hel1")
 ///             .build());
 ///
-///         var master = new FloatingIp("master", FloatingIpArgs.builder()
+///         var mainFloatingIp = new FloatingIp("mainFloatingIp", FloatingIpArgs.builder()
+///             .name("floating-ip")
 ///             .type("ipv4")
-///             .serverId(node1.id())
+///             .homeLocation("hel1")
+///             .labels(Map.of("key", "value"))
+///             .serverId(main.id())
 ///             .build());
 ///
 ///     }
@@ -143,45 +188,51 @@ import 'floating_ip_state.dart';
 /// ```
 /// ```yaml
 /// resources:
-///   node1:
+///   main:
 ///     type: hcloud:Server
 ///     properties:
-///       name: node1
-///       image: debian-12
+///       name: server
+///       image: ubuntu-24.04
 ///       serverType: cx23
-///   master:
+///       location: hel1
+///   mainFloatingIp:
 ///     type: hcloud:FloatingIp
+///     name: main
 ///     properties:
+///       name: floating-ip
 ///       type: ipv4
-///       serverId: ${node1.id}
+///       homeLocation: hel1
+///       labels:
+///         key: value
+///       serverId: ${main.id}
 /// ```
 ///
 ///
 /// ## Import
 ///
-/// Floating IPs can be imported using its `id`:
+/// The `pulumi import` command can be used, for example:
 ///
 /// ```sh
 /// $ pulumi import hcloud:index/floatingIp:FloatingIp example "$FLOATING_IP_ID"
 /// ```
 class FloatingIp extends pulumi.CustomResource {
-  /// Enable or disable delete protection. See "Delete Protection" in the Provider Docs for details.
-  late final pulumi.Output<bool?> deleteProtection;
+  /// Whether delete protection is enabled.
+  late final pulumi.Output<bool> deleteProtection;
   /// Description of the Floating IP.
-  late final pulumi.Output<String?> description;
-  /// Name of home location (routing is optimized for that location). Optional if `serverId` argument is passed.
+  late final pulumi.Output<String> description;
+  /// Name of the Location for the Floating IP (routing is optimized for that location). Optional if `serverId` attribute is passed. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
   late final pulumi.Output<String> homeLocation;
-  /// (string) IP Address of the Floating IP.
+  /// IP address of the Floating IP.
   late final pulumi.Output<String> ipAddress;
-  /// (string) IPv6 subnet. (Only set if `type` is `ipv6`)
+  /// IP network of the Floating IP for IPv6 addresses. Only set if `type` is `ipv6`.
   late final pulumi.Output<String> ipNetwork;
-  /// User-defined labels (key-value pairs) should be created with.
-  late final pulumi.Output<Map<String, String>?> labels;
+  /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
+  late final pulumi.Output<Map<String, String>> labels;
   /// Name of the Floating IP.
   late final pulumi.Output<String> name;
-  /// Server to assign the Floating IP to. Optional if `homeLocation` argument is passed.
+  /// ID of the Server the Floating IP should be assigned to. Optional if the `homeLocation` attribute is passed.
   late final pulumi.Output<int> serverId;
-  /// Type of the Floating IP. `ipv4` `ipv6`
+  /// Type of the Floating IP (`ipv4` or `ipv6`).
   late final pulumi.Output<String> type;
 
   /// Creates a new [FloatingIp].
@@ -196,14 +247,14 @@ class FloatingIp extends pulumi.CustomResource {
           'hcloud:index/floatingIp:FloatingIp',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
+          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
         ) {
-    deleteProtection = registerOutput<bool?>('deleteProtection');
-    description = registerOutput<String?>('description');
+    deleteProtection = registerOutput<bool>('deleteProtection');
+    description = registerOutput<String>('description');
     homeLocation = registerOutput<String>('homeLocation');
     ipAddress = registerOutput<String>('ipAddress');
     ipNetwork = registerOutput<String>('ipNetwork');
-    labels = registerOutput<Map<String, String>?>('labels');
+    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     this.name = registerOutput<String>('name');
     serverId = registerOutput<int>('serverId');
     type = registerOutput<String>('type');
@@ -214,11 +265,12 @@ class FloatingIp extends pulumi.CustomResource {
     String name,
     pulumi.Input<String> id, {
     FloatingIpState? state,
+    pulumi.CustomResourceOptions? options,
   }) {
     return FloatingIp._get(
       name,
       state: state?.toMap(),
-      options: pulumi.CustomResourceOptions(id: id),
+      options: pulumi.CustomResourceOptions(id: id).merge(options),
     );
   }
 
@@ -232,12 +284,32 @@ class FloatingIp extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
           options ?? pulumi.CustomResourceOptions(),
         ) {
-    deleteProtection = registerOutput<bool?>('deleteProtection');
-    description = registerOutput<String?>('description');
+    deleteProtection = registerOutput<bool>('deleteProtection');
+    description = registerOutput<String>('description');
     homeLocation = registerOutput<String>('homeLocation');
     ipAddress = registerOutput<String>('ipAddress');
     ipNetwork = registerOutput<String>('ipNetwork');
-    labels = registerOutput<Map<String, String>?>('labels');
+    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    this.name = registerOutput<String>('name');
+    serverId = registerOutput<int>('serverId');
+    type = registerOutput<String>('type');
+  }
+
+  /// Creates a typed reference to an existing [FloatingIp] resource.
+  FloatingIp.reference(String urn)
+    : super(
+        'hcloud:index/floatingIp:FloatingIp',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+        isResourceReference: true,
+      ) {
+    deleteProtection = registerOutput<bool>('deleteProtection');
+    description = registerOutput<String>('description');
+    homeLocation = registerOutput<String>('homeLocation');
+    ipAddress = registerOutput<String>('ipAddress');
+    ipNetwork = registerOutput<String>('ipNetwork');
+    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
     this.name = registerOutput<String>('name');
     serverId = registerOutput<int>('serverId');
     type = registerOutput<String>('type');
