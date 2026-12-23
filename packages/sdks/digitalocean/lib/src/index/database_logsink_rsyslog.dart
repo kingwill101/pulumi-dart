@@ -107,7 +107,7 @@ import 'database_logsink_rsyslog_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = digitalocean.NewDatabaseLogsinkRsyslog(ctx, "example", &digitalocean.DatabaseLogsinkRsyslogArgs{
-/// 			ClusterId: postgres_example.ID().ToIDOutput().ToStringOutput(),
+/// 			ClusterId: postgres_example.ID(),
 /// 			Name:      pulumi.String("rsyslog-prod"),
 /// 			Server:    pulumi.String("192.0.2.10"),
 /// 			Port:      pulumi.Int(514),
@@ -121,7 +121,7 @@ import 'database_logsink_rsyslog_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -129,14 +129,20 @@ import 'database_logsink_rsyslog_state.dart';
 ///   }
 /// }
 ///
-/// resource "digitalocean_databaselogsinkrsyslog" "example" {
-///   cluster_id = digitalocean_databasecluster.postgres-example.id
+/// resource "digitalocean_database_logsink_rsyslog" "example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   cluster_id = digitalocean_database_cluster.postgres-example.id
 ///   name       = "rsyslog-prod"
 ///   server     = "192.0.2.10"
 ///   port       = 514
 ///   format     = "rfc5424"
 /// }
-/// resource "digitalocean_databasecluster" "postgres-example" {
+/// resource "digitalocean_database_cluster" "postgres-example" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   name       = "example-postgres-cluster"
 ///   engine     = "pg"
 ///   version    = "15"
@@ -172,8 +178,8 @@ import 'database_logsink_rsyslog_state.dart';
 ///             .name("example-postgres-cluster")
 ///             .engine("pg")
 ///             .version("15")
-///             .size("db-s-1vcpu-1gb")
-///             .region("nyc1")
+///             .size(com.pulumi.digitalocean.enums.DatabaseSlug.DB_1VPCU1GB)
+///             .region(com.pulumi.digitalocean.enums.Region.NYC1)
 ///             .nodeCount(1)
 ///             .build());
 ///
@@ -303,7 +309,7 @@ import 'database_logsink_rsyslog_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -314,7 +320,10 @@ import 'database_logsink_rsyslog_state.dart';
 ///   }
 /// }
 ///
-/// resource "digitalocean_databaselogsinkrsyslog" "example-tls" {
+/// resource "digitalocean_database_logsink_rsyslog" "example-tls" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cluster_id = postgres-example.id
 ///   name       = "rsyslog-secure"
 ///   server     = "logs.example.com"
@@ -348,7 +357,7 @@ import 'database_logsink_rsyslog_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example_tls = new DatabaseLogsinkRsyslog("example-tls", DatabaseLogsinkRsyslogArgs.builder()
-///             .clusterId(postgres_example.id())
+///             .clusterId(postgres_example.get("id"))
 ///             .name("rsyslog-secure")
 ///             .server("logs.example.com")
 ///             .port(6514)
@@ -505,7 +514,7 @@ import 'database_logsink_rsyslog_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -516,7 +525,10 @@ import 'database_logsink_rsyslog_state.dart';
 ///   }
 /// }
 ///
-/// resource "digitalocean_databaselogsinkrsyslog" "example-mtls" {
+/// resource "digitalocean_database_logsink_rsyslog" "example-mtls" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cluster_id  = postgres-example.id
 ///   name        = "rsyslog-mtls"
 ///   server      = "secure-logs.example.com"
@@ -552,7 +564,7 @@ import 'database_logsink_rsyslog_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example_mtls = new DatabaseLogsinkRsyslog("example-mtls", DatabaseLogsinkRsyslogArgs.builder()
-///             .clusterId(postgres_example.id())
+///             .clusterId(postgres_example.get("id"))
 ///             .name("rsyslog-mtls")
 ///             .server("secure-logs.example.com")
 ///             .port(6514)
@@ -601,6 +613,231 @@ import 'database_logsink_rsyslog_state.dart';
 ///           arguments:
 ///             input: /path/to/client.key
 ///           return: result
+/// ```
+///
+///
+/// To keep the client key out of state, use `clientKeyWo` and increment `clientKeyWoVersion` whenever the key changes:
+///
+///
+/// ```typescript
+/// import * as pulumi from "@pulumi/pulumi";
+/// import * as digitalocean from "@pulumi/digitalocean";
+/// import * as std from "@pulumi/std";
+///
+/// const example_mtls_write_only = new digitalocean.DatabaseLogsinkRsyslog("example-mtls-write-only", {
+///     clusterId: postgres_example.id,
+///     name: "rsyslog-mtls",
+///     server: "secure-logs.example.com",
+///     port: 6514,
+///     tls: true,
+///     caCert: std.file({
+///         input: "/path/to/ca.pem",
+///     }).then(invoke => invoke.result),
+///     clientCert: std.file({
+///         input: "/path/to/client.crt",
+///     }).then(invoke => invoke.result),
+///     clientKeyWo: std.file({
+///         input: "/path/to/client.key",
+///     }).then(invoke => invoke.result),
+///     clientKeyWoVersion: 1,
+/// });
+/// ```
+/// ```python
+/// import pulumi
+/// import pulumi_digitalocean as digitalocean
+/// import pulumi_std as std
+///
+/// example_mtls_write_only = digitalocean.DatabaseLogsinkRsyslog("example-mtls-write-only",
+///     cluster_id=postgres_example["id"],
+///     name="rsyslog-mtls",
+///     server="secure-logs.example.com",
+///     port=6514,
+///     tls=True,
+///     ca_cert=std.file(input="/path/to/ca.pem").result,
+///     client_cert=std.file(input="/path/to/client.crt").result,
+///     client_key_wo=std.file(input="/path/to/client.key").result,
+///     client_key_wo_version=1)
+/// ```
+/// ```csharp
+/// using System.Collections.Generic;
+/// using System.Linq;
+/// using Pulumi;
+/// using DigitalOcean = Pulumi.DigitalOcean;
+/// using Std = Pulumi.Std;
+///
+/// return await Deployment.RunAsync(() =>
+/// {
+///     var example_mtls_write_only = new DigitalOcean.DatabaseLogsinkRsyslog("example-mtls-write-only", new()
+///     {
+///         ClusterId = postgres_example.Id,
+///         Name = "rsyslog-mtls",
+///         Server = "secure-logs.example.com",
+///         Port = 6514,
+///         Tls = true,
+///         CaCert = Std.File.Invoke(new()
+///         {
+///             Input = "/path/to/ca.pem",
+///         }).Apply(invoke => invoke.Result),
+///         ClientCert = Std.File.Invoke(new()
+///         {
+///             Input = "/path/to/client.crt",
+///         }).Apply(invoke => invoke.Result),
+///         ClientKeyWo = Std.File.Invoke(new()
+///         {
+///             Input = "/path/to/client.key",
+///         }).Apply(invoke => invoke.Result),
+///         ClientKeyWoVersion = 1,
+///     });
+///
+/// });
+/// ```
+/// ```go
+/// package main
+///
+/// import (
+/// 	"github.com/pulumi/pulumi-digitalocean/sdk/v4/go/digitalocean"
+/// 	"github.com/pulumi/pulumi-std/sdk/go/std"
+/// 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+/// )
+///
+/// func main() {
+/// 	pulumi.Run(func(ctx *pulumi.Context) error {
+/// 		invokeFile, err := std.File(ctx, &std.FileArgs{
+/// 			Input: "/path/to/ca.pem",
+/// 		}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		invokeFile1, err := std.File(ctx, &std.FileArgs{
+/// 			Input: "/path/to/client.crt",
+/// 		}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		invokeFile2, err := std.File(ctx, &std.FileArgs{
+/// 			Input: "/path/to/client.key",
+/// 		}, nil)
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		_, err = digitalocean.NewDatabaseLogsinkRsyslog(ctx, "example-mtls-write-only", &digitalocean.DatabaseLogsinkRsyslogArgs{
+/// 			ClusterId:          pulumi.Any(postgres_example.Id),
+/// 			Name:               pulumi.String("rsyslog-mtls"),
+/// 			Server:             pulumi.String("secure-logs.example.com"),
+/// 			Port:               pulumi.Int(6514),
+/// 			Tls:                pulumi.Bool(true),
+/// 			CaCert:             pulumi.String(invokeFile.Result),
+/// 			ClientCert:         pulumi.String(invokeFile1.Result),
+/// 			ClientKeyWo:        pulumi.String(invokeFile2.Result),
+/// 			ClientKeyWoVersion: pulumi.Int(1),
+/// 		})
+/// 		if err != nil {
+/// 			return err
+/// 		}
+/// 		return nil
+/// 	})
+/// }
+/// ```
+/// ```hcl
+/// terraform {
+///   required_providers {
+///     digitalocean = {
+///       source = "pulumi/digitalocean"
+///     }
+///     std = {
+///       source = "pulumi/std"
+///     }
+///   }
+/// }
+///
+/// resource "digitalocean_database_logsink_rsyslog" "example-mtls-write-only" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   cluster_id            = postgres-example.id
+///   name                  = "rsyslog-mtls"
+///   server                = "secure-logs.example.com"
+///   port                  = 6514
+///   tls                   = true
+///   ca_cert               = file("/path/to/ca.pem")
+///   client_cert           = file("/path/to/client.crt")
+///   client_key_wo         = file("/path/to/client.key")
+///   client_key_wo_version = 1
+/// }
+/// ```
+/// ```java
+/// package generated_program;
+///
+/// import com.pulumi.Context;
+/// import com.pulumi.Pulumi;
+/// import com.pulumi.core.Output;
+/// import com.pulumi.digitalocean.DatabaseLogsinkRsyslog;
+/// import com.pulumi.digitalocean.DatabaseLogsinkRsyslogArgs;
+/// import com.pulumi.std.StdFunctions;
+/// import com.pulumi.std.inputs.FileArgs;
+/// import java.util.ArrayList;
+/// import java.util.Arrays;
+/// import java.util.Map;
+/// import java.io.File;
+/// import java.nio.file.Files;
+/// import java.nio.file.Paths;
+///
+/// public class App {
+///     public static void main(String[] args) {
+///         Pulumi.run(App::stack);
+///     }
+///
+///     public static void stack(Context ctx) {
+///         var example_mtls_write_only = new DatabaseLogsinkRsyslog("example-mtls-write-only", DatabaseLogsinkRsyslogArgs.builder()
+///             .clusterId(postgres_example.get("id"))
+///             .name("rsyslog-mtls")
+///             .server("secure-logs.example.com")
+///             .port(6514)
+///             .tls(true)
+///             .caCert(StdFunctions.file(FileArgs.builder()
+///                 .input("/path/to/ca.pem")
+///                 .build()).result())
+///             .clientCert(StdFunctions.file(FileArgs.builder()
+///                 .input("/path/to/client.crt")
+///                 .build()).result())
+///             .clientKeyWo(StdFunctions.file(FileArgs.builder()
+///                 .input("/path/to/client.key")
+///                 .build()).result())
+///             .clientKeyWoVersion(1)
+///             .build());
+///
+///     }
+/// }
+/// ```
+/// ```yaml
+/// resources:
+///   example-mtls-write-only:
+///     type: digitalocean:DatabaseLogsinkRsyslog
+///     properties:
+///       clusterId: ${["postgres-example"].id}
+///       name: rsyslog-mtls
+///       server: secure-logs.example.com
+///       port: 6514
+///       tls: true
+///       caCert:
+///         fn::invoke:
+///           function: std:file
+///           arguments:
+///             input: /path/to/ca.pem
+///           return: result
+///       clientCert:
+///         fn::invoke:
+///           function: std:file
+///           arguments:
+///             input: /path/to/client.crt
+///           return: result
+///       clientKeyWo:
+///         fn::invoke:
+///           function: std:file
+///           arguments:
+///             input: /path/to/client.key
+///           return: result
+///       clientKeyWoVersion: 1
 /// ```
 ///
 ///
@@ -682,7 +919,7 @@ import 'database_logsink_rsyslog_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     digitalocean = {
 ///       source = "pulumi/digitalocean"
@@ -690,7 +927,10 @@ import 'database_logsink_rsyslog_state.dart';
 ///   }
 /// }
 ///
-/// resource "digitalocean_databaselogsinkrsyslog" "example-custom" {
+/// resource "digitalocean_database_logsink_rsyslog" "example-custom" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   cluster_id      = postgres-example.id
 ///   name            = "rsyslog-custom"
 ///   server          = "192.0.2.10"
@@ -722,7 +962,7 @@ import 'database_logsink_rsyslog_state.dart';
 ///
 ///     public static void stack(Context ctx) {
 ///         var example_custom = new DatabaseLogsinkRsyslog("example-custom", DatabaseLogsinkRsyslogArgs.builder()
-///             .clusterId(postgres_example.id())
+///             .clusterId(postgres_example.get("id"))
 ///             .name("rsyslog-custom")
 ///             .server("192.0.2.10")
 ///             .port(514)
@@ -763,8 +1003,13 @@ class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
   late final pulumi.Output<String?> caCert;
   /// Client certificate for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`.
   late final pulumi.Output<String?> clientCert;
-  /// Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive.
+  /// Client private key for mutual TLS authentication in PEM format. **Note**: Requires `tls` to be `true`. This field is marked as sensitive and is stored in the Terraform state. Conflicts with `clientKeyWo`.
   late final pulumi.Output<String?> clientKey;
+  /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+  /// Client private key for mutual TLS authentication in PEM format, as a write-only argument. It is never stored in the Terraform state. It is still recorded in plan files as part of the configuration snapshot, so treat plan files as sensitive. Requires Terraform 1.11 or later and must be used with `clientKeyWoVersion`. Conflicts with `clientKey`.
+  late final pulumi.Output<String?> clientKeyWo;
+  /// An integer version of `clientKeyWo`. Terraform cannot detect changes to write-only values, so change this value to update the key.
+  late final pulumi.Output<int?> clientKeyWoVersion;
   /// UUID of the source database cluster that will forward logs.
   late final pulumi.Output<String> clusterId;
   /// Log format to use. Must be one of `rfc5424` (default), `rfc3164`, or `custom`.
@@ -796,11 +1041,14 @@ class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
           'digitalocean:index/databaseLogsinkRsyslog:DatabaseLogsinkRsyslog',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
+          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+          additionalSecretOutputs: const ['caCert', 'clientKey', 'clientKeyWo'],
         ) {
-    caCert = registerOutput<String?>('caCert');
+    caCert = registerOutput<String?>('caCert', isSecret: true);
     clientCert = registerOutput<String?>('clientCert');
-    clientKey = registerOutput<String?>('clientKey');
+    clientKey = registerOutput<String?>('clientKey', isSecret: true);
+    clientKeyWo = registerOutput<String?>('clientKeyWo', isSecret: true);
+    clientKeyWoVersion = registerOutput<int?>('clientKeyWoVersion');
     clusterId = registerOutput<String>('clusterId');
     format = registerOutput<String?>('format');
     logline = registerOutput<String?>('logline');
@@ -817,11 +1065,12 @@ class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
     String name,
     pulumi.Input<String> id, {
     DatabaseLogsinkRsyslogState? state,
+    pulumi.CustomResourceOptions? options,
   }) {
     return DatabaseLogsinkRsyslog._get(
       name,
       state: state?.toMap(),
-      options: pulumi.CustomResourceOptions(id: id),
+      options: pulumi.CustomResourceOptions(id: id).merge(options),
     );
   }
 
@@ -835,9 +1084,37 @@ class DatabaseLogsinkRsyslog extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
           options ?? pulumi.CustomResourceOptions(),
         ) {
-    caCert = registerOutput<String?>('caCert');
+    caCert = registerOutput<String?>('caCert', isSecret: true);
     clientCert = registerOutput<String?>('clientCert');
-    clientKey = registerOutput<String?>('clientKey');
+    clientKey = registerOutput<String?>('clientKey', isSecret: true);
+    clientKeyWo = registerOutput<String?>('clientKeyWo', isSecret: true);
+    clientKeyWoVersion = registerOutput<int?>('clientKeyWoVersion');
+    clusterId = registerOutput<String>('clusterId');
+    format = registerOutput<String?>('format');
+    logline = registerOutput<String?>('logline');
+    logsinkId = registerOutput<String>('logsinkId');
+    this.name = registerOutput<String>('name');
+    port = registerOutput<int>('port');
+    server = registerOutput<String>('server');
+    structuredData = registerOutput<String?>('structuredData');
+    tls = registerOutput<bool?>('tls');
+  }
+
+  /// Creates a typed reference to an existing [DatabaseLogsinkRsyslog] resource.
+  DatabaseLogsinkRsyslog.reference(String urn)
+    : super(
+        'digitalocean:index/databaseLogsinkRsyslog:DatabaseLogsinkRsyslog',
+        pulumi.parseUrn(urn).urnName,
+        const <String, pulumi.Input<dynamic>>{},
+        pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
+          additionalSecretOutputs: const ['caCert', 'clientKey', 'clientKeyWo'],
+        isResourceReference: true,
+      ) {
+    caCert = registerOutput<String?>('caCert', isSecret: true);
+    clientCert = registerOutput<String?>('clientCert');
+    clientKey = registerOutput<String?>('clientKey', isSecret: true);
+    clientKeyWo = registerOutput<String?>('clientKeyWo', isSecret: true);
+    clientKeyWoVersion = registerOutput<int?>('clientKeyWoVersion');
     clusterId = registerOutput<String>('clusterId');
     format = registerOutput<String?>('format');
     logline = registerOutput<String?>('logline');
