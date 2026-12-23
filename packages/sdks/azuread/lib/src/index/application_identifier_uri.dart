@@ -76,7 +76,7 @@ import 'application_identifier_uri_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationIdentifierUri(ctx, "example", &azuread.ApplicationIdentifierUriArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			IdentifierUri: pulumi.String("https://app.example.com"),
 /// 		})
 /// 		if err != nil {
@@ -215,7 +215,7 @@ import 'application_identifier_uri_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationIdentifierUri(ctx, "example", &azuread.ApplicationIdentifierUriArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -319,7 +319,7 @@ class ApplicationIdentifierUri extends pulumi.CustomResource {
           'azuread:index/applicationIdentifierUri:ApplicationIdentifierUri',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     applicationId = registerOutput<String>('applicationId');
     identifierUri = registerOutput<String>('identifierUri');

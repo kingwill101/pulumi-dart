@@ -224,7 +224,7 @@ class AuthenticationStrengthPolicyFido2CombinationConfiguration extends pulumi.C
           'azuread:index/authenticationStrengthPolicyFido2CombinationConfiguration:AuthenticationStrengthPolicyFido2CombinationConfiguration',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     allowedAaguids = registerOutput<List<String>>('allowedAaguids', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     authenticationStrengthPolicyId = registerOutput<String>('authenticationStrengthPolicyId');

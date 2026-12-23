@@ -216,7 +216,7 @@ import 'access_package_assignment_policy_state.dart';
 /// 			return err
 /// 		}
 /// 		exampleAccessPackage, err := azuread.NewAccessPackage(ctx, "example", &azuread.AccessPackageArgs{
-/// 			CatalogId:   exampleAccessPackageCatalog.ID().ToIDOutput().ToStringOutput(),
+/// 			CatalogId:   exampleAccessPackageCatalog.ID(),
 /// 			DisplayName: pulumi.String("access-package"),
 /// 			Description: pulumi.String("Access Package"),
 /// 		})
@@ -224,7 +224,7 @@ import 'access_package_assignment_policy_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewAccessPackageAssignmentPolicy(ctx, "example", &azuread.AccessPackageAssignmentPolicyArgs{
-/// 			AccessPackageId: exampleAccessPackage.ID().ToIDOutput().ToStringOutput(),
+/// 			AccessPackageId: exampleAccessPackage.ID(),
 /// 			DisplayName:     pulumi.String("assignment-policy"),
 /// 			Description:     pulumi.String("My assignment policy"),
 /// 			DurationInDays:  pulumi.Int(90),
@@ -306,28 +306,28 @@ import 'access_package_assignment_policy_state.dart';
 ///   display_name      = "assignment-policy"
 ///   description       = "My assignment policy"
 ///   duration_in_days  = 90
-///   requestor_settings = {
+///   requestor_settings {
 ///     scope_type = "AllExistingDirectoryMemberUsers"
 ///   }
-///   approval_settings = {
+///   approval_settings {
 ///     approval_required = true
-///     approval_stages = [{
+///     approval_stage {
 ///       approval_timeout_in_days = 14
-///       primary_approvers = [{
+///       primary_approver {
 ///         object_id    = azuread_group.example.object_id
 ///         subject_type = "groupMembers"
-///       }]
-///     }]
+///       }
+///     }
 ///   }
-///   assignment_review_settings = {
+///   assignment_review_settings {
 ///     enabled                        = true
 ///     review_frequency               = "weekly"
 ///     duration_in_days               = 3
 ///     review_type                    = "Self"
 ///     access_review_timeout_behavior = "keepAccess"
 ///   }
-///   questions {
-///     text = {
+///   question {
+///     text {
 ///       default_text = "hello, how are you?"
 ///     }
 ///   }
@@ -508,7 +508,7 @@ class AccessPackageAssignmentPolicy extends pulumi.CustomResource {
           'azuread:index/accessPackageAssignmentPolicy:AccessPackageAssignmentPolicy',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     accessPackageId = registerOutput<String>('accessPackageId');
     approvalSettings = registerOutput<AccessPackageAssignmentPolicyApprovalSettings?>('approvalSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPackageAssignmentPolicyApprovalSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });

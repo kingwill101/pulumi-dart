@@ -106,12 +106,12 @@ import 'app_role_assignment_state.dart';
 ///                 {
 ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
 ///                     {
-///                         Id = msgraph.AppRoleIds.Apply(appRoleIds => appRoleIds.User_Read_All),
+///                         Id = msgraph.AppRoleIds.Apply(appRoleIds => appRoleIds["User.Read.All"]),
 ///                         Type = "Role",
 ///                     },
 ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
 ///                     {
-///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds.User_ReadWrite),
+///                         Id = msgraph.Oauth2PermissionScopeIds.Apply(oauth2PermissionScopeIds => oauth2PermissionScopeIds["User.ReadWrite"]),
 ///                         Type = "Scope",
 ///                     },
 ///                 },
@@ -126,7 +126,7 @@ import 'app_role_assignment_state.dart';
 ///
 ///     var exampleAppRoleAssignment = new AzureAD.AppRoleAssignment("example", new()
 ///     {
-///         AppRoleId = msgraph.AppRoleIds.Apply(appRoleIds => appRoleIds.User_Read_All),
+///         AppRoleId = msgraph.AppRoleIds.Apply(appRoleIds => appRoleIds["User.Read.All"]),
 ///         PrincipalObjectId = exampleServicePrincipal.ObjectId,
 ///         ResourceObjectId = msgraph.ObjectId,
 ///     });
@@ -215,7 +215,7 @@ import 'app_role_assignment_state.dart';
 ///   lifecycle {
 ///     create_before_destroy = true
 ///   }
-///   client_id    = data.azuread_application_published_app_ids.wellKnown.result.microsoftGraph
+///   client_id    = data.azuread_application_published_app_ids.wellKnown.result["microsoftGraph"]
 ///   use_existing = true
 /// }
 /// resource "azuread_application" "example" {
@@ -223,13 +223,13 @@ import 'app_role_assignment_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   display_name = "example"
-///   required_resource_accesses {
-///     resource_app_id = data.azuread_application_published_app_ids.wellKnown.result.microsoftGraph
-///     resource_accesses {
+///   required_resource_access {
+///     resource_app_id = data.azuread_application_published_app_ids.wellKnown.result["microsoftGraph"]
+///     resource_access {
 ///       id   = azuread_service_principal.msgraph.app_role_ids["User.Read.All"]
 ///       type = "Role"
 ///     }
-///     resource_accesses {
+///     resource_access {
 ///       id   = azuread_service_principal.msgraph.oauth2_permission_scope_ids["User.ReadWrite"]
 ///       type = "Scope"
 ///     }
@@ -463,7 +463,7 @@ import 'app_role_assignment_state.dart';
 ///                 {
 ///                     new AzureAD.Inputs.ApplicationRequiredResourceAccessResourceAccessArgs
 ///                     {
-///                         Id = internalServicePrincipal.AppRoleIds.Apply(appRoleIds => appRoleIds.Query_All),
+///                         Id = internalServicePrincipal.AppRoleIds.Apply(appRoleIds => appRoleIds["Query.All"]),
 ///                         Type = "Role",
 ///                     },
 ///                 },
@@ -478,7 +478,7 @@ import 'app_role_assignment_state.dart';
 ///
 ///     var exampleAppRoleAssignment = new AzureAD.AppRoleAssignment("example", new()
 ///     {
-///         AppRoleId = internalServicePrincipal.AppRoleIds.Apply(appRoleIds => appRoleIds.Query_All),
+///         AppRoleId = internalServicePrincipal.AppRoleIds.Apply(appRoleIds => appRoleIds["Query.All"]),
 ///         PrincipalObjectId = exampleServicePrincipal.ObjectId,
 ///         ResourceObjectId = internalServicePrincipal.ObjectId,
 ///     });
@@ -572,7 +572,7 @@ import 'app_role_assignment_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   display_name = "internal"
-///   app_roles {
+///   app_role {
 ///     allowed_member_types = ["Application"]
 ///     description          = "Apps can query the database"
 ///     display_name         = "Query"
@@ -592,9 +592,9 @@ import 'app_role_assignment_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   display_name = "example"
-///   required_resource_accesses {
+///   required_resource_access {
 ///     resource_app_id = azuread_application.internal.client_id
-///     resource_accesses {
+///     resource_access {
 ///       id   = azuread_service_principal.internal.app_role_ids["Query.All"]
 ///       type = "Role"
 ///     }
@@ -763,7 +763,7 @@ class AppRoleAssignment extends pulumi.CustomResource {
           'azuread:index/appRoleAssignment:AppRoleAssignment',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     appRoleId = registerOutput<String>('appRoleId');
     principalDisplayName = registerOutput<String>('principalDisplayName');

@@ -298,7 +298,7 @@ class AuthenticationStrengthPolicyX509CombinationConfiguration extends pulumi.Cu
           'azuread:index/authenticationStrengthPolicyX509CombinationConfiguration:AuthenticationStrengthPolicyX509CombinationConfiguration',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     allowedIssuerSkis = registerOutput<List<String>?>('allowedIssuerSkis', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     allowedPolicyOids = registerOutput<List<String>?>('allowedPolicyOids', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });

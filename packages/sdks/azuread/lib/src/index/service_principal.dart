@@ -518,7 +518,7 @@ import 'service_principal_state.dart';
 ///   lifecycle {
 ///     create_before_destroy = true
 ///   }
-///   client_id    = data.azuread_application_published_app_ids.wellKnown.result.microsoftGraph
+///   client_id    = data.azuread_application_published_app_ids.wellKnown.result["microsoftGraph"]
 ///   use_existing = true
 /// }
 /// ```
@@ -841,7 +841,7 @@ class ServicePrincipal extends pulumi.CustomResource {
           'azuread:index/servicePrincipal:ServicePrincipal',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     accountEnabled = registerOutput<bool?>('accountEnabled');
     alternativeNames = registerOutput<List<String>?>('alternativeNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });

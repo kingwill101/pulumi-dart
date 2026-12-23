@@ -257,7 +257,7 @@ import 'synchronization_job_provision_on_demand_state.dart';
 /// 		}
 /// 		_, err = azuread.NewSynchronizationJobProvisionOnDemand(ctx, "example", &azuread.SynchronizationJobProvisionOnDemandArgs{
 /// 			ServicePrincipalId:   exampleSynchronizationJob.ServicePrincipalId,
-/// 			SynchronizationJobId: exampleSynchronizationJob.ID().ToIDOutput().ToStringOutput(),
+/// 			SynchronizationJobId: exampleSynchronizationJob.ID(),
 /// 			Parameters: azuread.SynchronizationJobProvisionOnDemandParameterArray{
 /// 				&azuread.SynchronizationJobProvisionOnDemandParameterArgs{
 /// 					RuleId: pulumi.String(""),
@@ -315,11 +315,11 @@ import 'synchronization_job_provision_on_demand_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   service_principal_id = data.azuread_service_principal.exampleGetServicePrincipal.id
-///   credentials {
+///   credential {
 ///     key   = "BaseAddress"
 ///     value = "https://adb-example.azuredatabricks.net/api/2.0/preview/scim"
 ///   }
-///   credentials {
+///   credential {
 ///     key   = "SecretToken"
 ///     value = "some-token"
 ///   }
@@ -338,9 +338,9 @@ import 'synchronization_job_provision_on_demand_state.dart';
 ///   }
 ///   service_principal_id   = azuread_synchronization_job.example.service_principal_id
 ///   synchronization_job_id = azuread_synchronization_job.example.id
-///   parameters {
+///   parameter {
 ///     rule_id = ""
-///     subjects {
+///     subject {
 ///       object_id        = azuread_group.example.object_id
 ///       object_type_name = "Group"
 ///     }
@@ -524,7 +524,7 @@ class SynchronizationJobProvisionOnDemand extends pulumi.CustomResource {
           'azuread:index/synchronizationJobProvisionOnDemand:SynchronizationJobProvisionOnDemand',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     parameters = registerOutput<List<SynchronizationJobProvisionOnDemandParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationJobProvisionOnDemandParameter>(guardedValue, (value) => SynchronizationJobProvisionOnDemandParameter.fromMap((value as Map).cast<String, dynamic>())); });
     servicePrincipalId = registerOutput<String>('servicePrincipalId');

@@ -163,7 +163,7 @@ class UserFlowAttribute extends pulumi.CustomResource {
           'azuread:index/userFlowAttribute:UserFlowAttribute',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     attributeType = registerOutput<String>('attributeType');
     dataType = registerOutput<String>('dataType');

@@ -141,7 +141,7 @@ import 'application_optional_claims_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationOptionalClaims(ctx, "example", &azuread.ApplicationOptionalClaimsArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			AccessTokens: azuread.ApplicationOptionalClaimsAccessTokenArray{
 /// 				&azuread.ApplicationOptionalClaimsAccessTokenArgs{
 /// 					Name: pulumi.String("myclaim"),
@@ -193,19 +193,19 @@ import 'application_optional_claims_state.dart';
 ///     create_before_destroy = true
 ///   }
 ///   application_id = azuread_application_registration.example.id
-///   access_tokens {
+///   access_token {
 ///     name = "myclaim"
 ///   }
-///   access_tokens {
+///   access_token {
 ///     name = "otherclaim"
 ///   }
-///   id_tokens {
+///   id_token {
 ///     name                  = "userclaim"
 ///     source                = "user"
 ///     essential             = true
 ///     additional_properties = ["emit_as_roles"]
 ///   }
-///   saml2_tokens {
+///   saml2_token {
 ///     name = "samlexample"
 ///   }
 /// }
@@ -319,7 +319,7 @@ class ApplicationOptionalClaimsResource extends pulumi.CustomResource {
           'azuread:index/applicationOptionalClaims:ApplicationOptionalClaims',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     accessTokens = registerOutput<List<ApplicationOptionalClaimsAccessToken>?>('accessTokens', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationOptionalClaimsAccessToken>(guardedValue, (value) => ApplicationOptionalClaimsAccessToken.fromMap((value as Map).cast<String, dynamic>())); });
     applicationId = registerOutput<String>('applicationId');

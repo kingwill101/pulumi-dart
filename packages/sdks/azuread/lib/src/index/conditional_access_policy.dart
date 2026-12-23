@@ -309,38 +309,38 @@ import 'conditional_access_policy_state.dart';
 ///   }
 ///   display_name = "example policy"
 ///   state        = "disabled"
-///   conditions = {
+///   conditions {
 ///     client_app_types    = ["all"]
 ///     sign_in_risk_levels = ["medium"]
 ///     user_risk_levels    = ["medium"]
-///     applications = {
+///     applications {
 ///       included_applications = ["All"]
 ///       excluded_applications = []
 ///     }
-///     devices = {
-///       filter = {
+///     devices {
+///       filter {
 ///         mode = "exclude"
 ///         rule = "device.operatingSystem eq \"Doors\""
 ///       }
 ///     }
-///     locations = {
+///     locations {
 ///       included_locations = ["All"]
 ///       excluded_locations = ["AllTrusted"]
 ///     }
-///     platforms = {
+///     platforms {
 ///       included_platforms = ["android"]
 ///       excluded_platforms = ["iOS"]
 ///     }
-///     users = {
+///     users {
 ///       included_users = ["All"]
 ///       excluded_users = ["GuestsOrExternalUsers"]
 ///     }
 ///   }
-///   grant_controls = {
+///   grant_controls {
 ///     operator          = "OR"
 ///     built_in_controls = ["mfa"]
 ///   }
-///   session_controls = {
+///   session_controls {
 ///     application_enforced_restrictions_enabled = true
 ///     disable_resilience_defaults               = false
 ///     sign_in_frequency                         = 10
@@ -656,20 +656,20 @@ import 'conditional_access_policy_state.dart';
 ///   }
 ///   display_name = "example policy"
 ///   state        = "disabled"
-///   conditions = {
+///   conditions {
 ///     client_app_types = ["all"]
-///     applications = {
+///     applications {
 ///       included_applications = ["All"]
 ///     }
-///     client_applications = {
+///     client_applications {
 ///       included_service_principals = [data.azuread_client_config.current.object_id]
 ///       excluded_service_principals = []
 ///     }
-///     users = {
+///     users {
 ///       included_users = ["None"]
 ///     }
 ///   }
-///   grant_controls = {
+///   grant_controls {
 ///     operator          = "OR"
 ///     built_in_controls = ["block"]
 ///   }
@@ -947,20 +947,20 @@ import 'conditional_access_policy_state.dart';
 ///   }
 ///   display_name = "example policy"
 ///   state        = "disabled"
-///   conditions = {
+///   conditions {
 ///     client_app_types = ["all"]
-///     applications = {
+///     applications {
 ///       included_applications = ["All"]
 ///     }
-///     client_applications = {
+///     client_applications {
 ///       included_service_principals = ["ServicePrincipalsInMyTenant"]
 ///       excluded_service_principals = [data.azuread_client_config.current.object_id]
 ///     }
-///     users = {
+///     users {
 ///       included_users = ["None"]
 ///     }
 ///   }
-///   grant_controls = {
+///   grant_controls {
 ///     operator          = "OR"
 ///     built_in_controls = ["block"]
 ///   }
@@ -1088,7 +1088,7 @@ class ConditionalAccessPolicy extends pulumi.CustomResource {
           'azuread:index/conditionalAccessPolicy:ConditionalAccessPolicy',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     conditions = registerOutput<ConditionalAccessPolicyConditions>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConditionalAccessPolicyConditions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     displayName = registerOutput<String>('displayName');

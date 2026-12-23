@@ -92,7 +92,7 @@ import 'application_known_clients_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationKnownClients(ctx, "example", &azuread.ApplicationKnownClientsArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			KnownClientIds: pulumi.StringArray{
 /// 				client.ClientId,
 /// 			},
@@ -217,7 +217,7 @@ class ApplicationKnownClients extends pulumi.CustomResource {
           'azuread:index/applicationKnownClients:ApplicationKnownClients',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     applicationId = registerOutput<String>('applicationId');
     knownClientIds = registerOutput<List<String>>('knownClientIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });

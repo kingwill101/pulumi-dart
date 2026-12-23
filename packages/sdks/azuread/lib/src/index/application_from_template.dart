@@ -242,7 +242,7 @@ class ApplicationFromTemplate extends pulumi.CustomResource {
           'azuread:index/applicationFromTemplate:ApplicationFromTemplate',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     applicationId = registerOutput<String>('applicationId');
     applicationObjectId = registerOutput<String>('applicationObjectId');

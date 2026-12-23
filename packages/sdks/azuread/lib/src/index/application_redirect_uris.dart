@@ -156,7 +156,7 @@ import 'application_redirect_uris_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationRedirectUris(ctx, "example_public", &azuread.ApplicationRedirectUrisArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			Type:          pulumi.String("PublicClient"),
 /// 			RedirectUris: pulumi.StringArray{
 /// 				pulumi.String("myapp://auth"),
@@ -171,7 +171,7 @@ import 'application_redirect_uris_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationRedirectUris(ctx, "example_spa", &azuread.ApplicationRedirectUrisArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			Type:          pulumi.String("SPA"),
 /// 			RedirectUris: pulumi.StringArray{
 /// 				pulumi.String("https://mobile.example.com/"),
@@ -182,7 +182,7 @@ import 'application_redirect_uris_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationRedirectUris(ctx, "example_web", &azuread.ApplicationRedirectUrisArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			Type:          pulumi.String("Web"),
 /// 			RedirectUris: pulumi.StringArray{
 /// 				pulumi.String("https://app.example.com/"),
@@ -364,7 +364,7 @@ class ApplicationRedirectUris extends pulumi.CustomResource {
           'azuread:index/applicationRedirectUris:ApplicationRedirectUris',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     applicationId = registerOutput<String>('applicationId');
     redirectUris = registerOutput<List<String>>('redirectUris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });

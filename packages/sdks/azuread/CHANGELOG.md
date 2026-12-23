@@ -2,6 +2,10 @@
 
 All notable changes to this package will be documented in this file.
 
+## 6.11.4+1
+
+- Regenerate the Dart SDK from upstream provider schema.
+
 ## 6.11.1+1
 
 - Regenerate the Dart SDK from upstream provider schema.

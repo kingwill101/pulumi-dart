@@ -232,7 +232,7 @@ class DirectoryRoleEligibilityScheduleRequest extends pulumi.CustomResource {
           'azuread:index/directoryRoleEligibilityScheduleRequest:DirectoryRoleEligibilityScheduleRequest',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     directoryScopeId = registerOutput<String>('directoryScopeId');
     justification = registerOutput<String>('justification');

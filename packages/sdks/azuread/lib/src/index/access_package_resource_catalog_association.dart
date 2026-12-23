@@ -242,7 +242,7 @@ class AccessPackageResourceCatalogAssociation extends pulumi.CustomResource {
           'azuread:index/accessPackageResourceCatalogAssociation:AccessPackageResourceCatalogAssociation',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     catalogId = registerOutput<String>('catalogId');
     resourceOriginId = registerOutput<String>('resourceOriginId');

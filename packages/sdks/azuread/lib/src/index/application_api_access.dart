@@ -66,7 +66,7 @@ import 'application_api_access_state.dart';
 ///
 ///     var msgraph = AzureAD.GetServicePrincipal.Invoke(new()
 ///     {
-///         ClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult => getApplicationPublishedAppIdsResult.Result?.MicrosoftGraph),
+///         ClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult => getApplicationPublishedAppIdsResult.Result["MicrosoftGraph"]),
 ///     });
 ///
 ///     var example = new AzureAD.ApplicationRegistration("example", new()
@@ -77,15 +77,15 @@ import 'application_api_access_state.dart';
 ///     var exampleMsgraph = new AzureAD.ApplicationApiAccess("example_msgraph", new()
 ///     {
 ///         ApplicationId = example.Id,
-///         ApiClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult => getApplicationPublishedAppIdsResult.Result?.MicrosoftGraph),
+///         ApiClientId = wellKnown.Apply(getApplicationPublishedAppIdsResult => getApplicationPublishedAppIdsResult.Result["MicrosoftGraph"]),
 ///         RoleIds = new[]
 ///         {
-///             msgraph.Apply(getServicePrincipalResult => getServicePrincipalResult.AppRoleIds?.Group_Read_All),
-///             msgraph.Apply(getServicePrincipalResult => getServicePrincipalResult.AppRoleIds?.User_Read_All),
+///             msgraph.Apply(getServicePrincipalResult => getServicePrincipalResult.AppRoleIds["Group.Read.All"]),
+///             msgraph.Apply(getServicePrincipalResult => getServicePrincipalResult.AppRoleIds["User.Read.All"]),
 ///         },
 ///         ScopeIds = new[]
 ///         {
-///             msgraph.Apply(getServicePrincipalResult => getServicePrincipalResult.Oauth2PermissionScopeIds?.User_ReadWrite),
+///             msgraph.Apply(getServicePrincipalResult => getServicePrincipalResult.Oauth2PermissionScopeIds["User.ReadWrite"]),
 ///         },
 ///     });
 ///
@@ -118,7 +118,7 @@ import 'application_api_access_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationApiAccess(ctx, "example_msgraph", &azuread.ApplicationApiAccessArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 			ApiClientId:   pulumi.String(wellKnown.Result.MicrosoftGraph),
 /// 			RoleIds: pulumi.StringArray{
 /// 				pulumi.String(msgraph.AppRoleIds.Group.Read.All),
@@ -205,9 +205,9 @@ import 'application_api_access_state.dart';
 ///             .applicationId(example.id())
 ///             .apiClientId(wellKnown.result().MicrosoftGraph())
 ///             .roleIds(
-///                 msgraph.appRoleIds().Group.Read.All(),
-///                 msgraph.appRoleIds().User.Read.All())
-///             .scopeIds(msgraph.oauth2PermissionScopeIds().User.ReadWrite())
+///                 msgraph.appRoleIds().Group_Read_All(),
+///                 msgraph.appRoleIds().User_Read_All())
+///             .scopeIds(msgraph.oauth2PermissionScopeIds().User_ReadWrite())
 ///             .build());
 ///
 ///     }
@@ -299,7 +299,7 @@ import 'application_api_access_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewApplicationApiAccess(ctx, "example", &azuread.ApplicationApiAccessArgs{
-/// 			ApplicationId: example.ID().ToIDOutput().ToStringOutput(),
+/// 			ApplicationId: example.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -409,7 +409,7 @@ class ApplicationApiAccess extends pulumi.CustomResource {
           'azuread:index/applicationApiAccess:ApplicationApiAccess',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     apiClientId = registerOutput<String>('apiClientId');
     applicationId = registerOutput<String>('applicationId');

@@ -147,8 +147,8 @@ import 'access_package_resource_package_association_state.dart';
 /// 			return err
 /// 		}
 /// 		_, err = azuread.NewAccessPackageResourcePackageAssociation(ctx, "example", &azuread.AccessPackageResourcePackageAssociationArgs{
-/// 			AccessPackageId:              exampleAccessPackage.ID().ToIDOutput().ToStringOutput(),
-/// 			CatalogResourceAssociationId: exampleAccessPackageResourceCatalogAssociation.ID().ToIDOutput().ToStringOutput(),
+/// 			AccessPackageId:              exampleAccessPackage.ID(),
+/// 			CatalogResourceAssociationId: exampleAccessPackageResourceCatalogAssociation.ID(),
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -328,7 +328,7 @@ class AccessPackageResourcePackageAssociation extends pulumi.CustomResource {
           'azuread:index/accessPackageResourcePackageAssociation:AccessPackageResourcePackageAssociation',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.1').merge(options),
+          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
         ) {
     accessPackageId = registerOutput<String>('accessPackageId');
     accessType = registerOutput<String?>('accessType');
