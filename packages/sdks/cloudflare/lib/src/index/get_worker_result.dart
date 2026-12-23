@@ -3,6 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'get_worker_filter.dart';
 import 'get_worker_observability.dart';
+import 'get_worker_previews_base_config.dart';
 import 'get_worker_references.dart';
 import 'get_worker_subdomain.dart';
 import 'get_worker_tail_consumer.dart';
@@ -16,14 +17,18 @@ class GetWorkerResult {
   /// When the Worker's most recent deployment was created. `null` if the Worker has never been deployed.
   final String? deployedOn;
   final GetWorkerFilter? filter;
-  /// Identifier for the Worker, which can be ID or name.
+  /// Lookup identifier for the Worker, which can be ID or name. Use immutableId for the immutable Worker ID returned by the API.
   final String? id;
+  /// Immutable ID of the Worker returned by the API, independent of whether workerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
+  final String? immutableId;
   /// Whether logpush is enabled for the Worker.
   final bool? logpush;
   /// Name of the Worker.
   final String? name;
   /// Observability settings for the Worker.
   final GetWorkerObservability? observability;
+  /// Template configuration used when creating new Previews for this Worker.
+  final GetWorkerPreviewsBaseConfig? previewsBaseConfig;
   /// Other resources that reference the Worker and depend on it existing.
   final GetWorkerReferences? references;
   /// Subdomain settings for the Worker.
@@ -42,10 +47,12 @@ class GetWorkerResult {
   /// [createdOn] When the Worker was created.
   /// [deployedOn] When the Worker's most recent deployment was created. `null` if the Worker has never been deployed.
   /// [filter] Optional.
-  /// [id] Identifier for the Worker, which can be ID or name.
+  /// [id] Lookup identifier for the Worker, which can be ID or name. Use immutableId for the immutable Worker ID returned by the API.
+  /// [immutableId] Immutable ID of the Worker returned by the API, independent of whether workerId is an ID or name. Use this ID when scoping account API tokens to the Worker.
   /// [logpush] Whether logpush is enabled for the Worker.
   /// [name] Name of the Worker.
   /// [observability] Observability settings for the Worker.
+  /// [previewsBaseConfig] Template configuration used when creating new Previews for this Worker.
   /// [references] Other resources that reference the Worker and depend on it existing.
   /// [subdomain] Subdomain settings for the Worker.
   /// [tags] Tags associated with the Worker.
@@ -58,9 +65,11 @@ class GetWorkerResult {
     this.deployedOn,
     this.filter,
     this.id,
+    this.immutableId,
     this.logpush,
     this.name,
     this.observability,
+    this.previewsBaseConfig,
     this.references,
     this.subdomain,
     this.tags,
@@ -76,9 +85,11 @@ class GetWorkerResult {
       'deployedOn': ?deployedOn,
       'filter': ?filter?.toMap(),
       'id': ?id,
+      'immutableId': ?immutableId,
       'logpush': ?logpush,
       'name': ?name,
       'observability': ?observability?.toMap(),
+      'previewsBaseConfig': ?previewsBaseConfig?.toMap(),
       'references': ?references?.toMap(),
       'subdomain': ?subdomain?.toMap(),
       'tags': ?tags,
@@ -95,9 +106,11 @@ class GetWorkerResult {
       deployedOn: (() { final guardedValue = map['deployedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
       filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetWorkerFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      immutableId: (() { final guardedValue = map['immutableId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       logpush: (() { final guardedValue = map['logpush']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
       observability: (() { final guardedValue = map['observability']; if (guardedValue == null) return null; return GetWorkerObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+      previewsBaseConfig: (() { final guardedValue = map['previewsBaseConfig']; if (guardedValue == null) return null; return GetWorkerPreviewsBaseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       references: (() { final guardedValue = map['references']; if (guardedValue == null) return null; return GetWorkerReferences.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       subdomain: (() { final guardedValue = map['subdomain']; if (guardedValue == null) return null; return GetWorkerSubdomain.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),

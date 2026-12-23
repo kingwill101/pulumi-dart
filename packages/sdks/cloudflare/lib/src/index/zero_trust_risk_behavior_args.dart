@@ -9,11 +9,12 @@ import 'zero_trust_risk_behavior_behaviors.dart';
 /// {@macro pulumi_index_zero_trust_risk_behavior_zero_trust_risk_behavior_args_doc}
 class ZeroTrustRiskBehaviorArgs {
   final pulumi.Input<String> accountId;
+  /// Settings for each behavior to update, keyed by behavior ID.
   final pulumi.Input<Map<String, ZeroTrustRiskBehaviorBehaviors>> behaviors;
 
   /// Creates a new [ZeroTrustRiskBehaviorArgs].
   /// [accountId] Required.
-  /// [behaviors] Required.
+  /// [behaviors] Settings for each behavior to update, keyed by behavior ID.
   const ZeroTrustRiskBehaviorArgs({
     required this.accountId,
     required this.behaviors,

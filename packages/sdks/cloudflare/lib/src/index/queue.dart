@@ -7,8 +7,13 @@ import 'queue_state.dart';
 
 /// Accepted Permissions
 ///
+/// - `Queues Metadata Read`
 /// - `Queues Read`
 /// - `Queues Write`
+/// - `Workers Admin`
+/// - `Workers Content Read-Only`
+/// - `Workers Editor`
+/// - `Workers Metadata Read-Only`
 /// - `Workers Scripts Read`
 /// - `Workers Scripts Write`
 ///
@@ -22,6 +27,11 @@ import 'queue_state.dart';
 /// const exampleQueue = new cloudflare.Queue("example_queue", {
 ///     accountId: "023e105f4ecef8ad9ca31a8372d0c353",
 ///     queueName: "example-queue",
+///     jurisdiction: "eu",
+///     settings: {
+///         deliveryDelay: 5,
+///         messageRetentionPeriod: 3600,
+///     },
 /// });
 /// ```
 /// ```python
@@ -30,7 +40,12 @@ import 'queue_state.dart';
 ///
 /// example_queue = cloudflare.Queue("example_queue",
 ///     account_id="023e105f4ecef8ad9ca31a8372d0c353",
-///     queue_name="example-queue")
+///     queue_name="example-queue",
+///     jurisdiction="eu",
+///     settings={
+///         "delivery_delay": float(5),
+///         "message_retention_period": float(3600),
+///     })
 /// ```
 /// ```csharp
 /// using System.Collections.Generic;
@@ -44,6 +59,12 @@ import 'queue_state.dart';
 ///     {
 ///         AccountId = "023e105f4ecef8ad9ca31a8372d0c353",
 ///         QueueName = "example-queue",
+///         Jurisdiction = "eu",
+///         Settings = new Cloudflare.Inputs.QueueSettingsArgs
+///         {
+///             DeliveryDelay = 5.0,
+///             MessageRetentionPeriod = 3600.0,
+///         },
 ///     });
 ///
 /// });
@@ -59,8 +80,13 @@ import 'queue_state.dart';
 /// func main() {
 /// 	pulumi.Run(func(ctx *pulumi.Context) error {
 /// 		_, err := cloudflare.NewQueue(ctx, "example_queue", &cloudflare.QueueArgs{
-/// 			AccountId: pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
-/// 			QueueName: pulumi.String("example-queue"),
+/// 			AccountId:    pulumi.String("023e105f4ecef8ad9ca31a8372d0c353"),
+/// 			QueueName:    pulumi.String("example-queue"),
+/// 			Jurisdiction: pulumi.String("eu"),
+/// 			Settings: &cloudflare.QueueSettingsArgs{
+/// 				DeliveryDelay:          pulumi.Float64(5),
+/// 				MessageRetentionPeriod: pulumi.Float64(3600),
+/// 			},
 /// 		})
 /// 		if err != nil {
 /// 			return err
@@ -70,7 +96,7 @@ import 'queue_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -79,8 +105,16 @@ import 'queue_state.dart';
 /// }
 ///
 /// resource "cloudflare_queue" "example_queue" {
-///   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
-///   queue_name = "example-queue"
+///   lifecycle {
+///     create_before_destroy = true
+///   }
+///   account_id   = "023e105f4ecef8ad9ca31a8372d0c353"
+///   queue_name   = "example-queue"
+///   jurisdiction = "eu"
+///   settings = {
+///     delivery_delay           = 5
+///     message_retention_period = 3600
+///   }
 /// }
 /// ```
 /// ```java
@@ -91,6 +125,7 @@ import 'queue_state.dart';
 /// import com.pulumi.core.Output;
 /// import com.pulumi.cloudflare.Queue;
 /// import com.pulumi.cloudflare.QueueArgs;
+/// import com.pulumi.cloudflare.inputs.QueueSettingsArgs;
 /// import java.util.ArrayList;
 /// import java.util.Arrays;
 /// import java.util.Map;
@@ -107,6 +142,11 @@ import 'queue_state.dart';
 ///         var exampleQueue = new Queue("exampleQueue", QueueArgs.builder()
 ///             .accountId("023e105f4ecef8ad9ca31a8372d0c353")
 ///             .queueName("example-queue")
+///             .jurisdiction("eu")
+///             .settings(QueueSettingsArgs.builder()
+///                 .deliveryDelay(5.0)
+///                 .messageRetentionPeriod(3600.0)
+///                 .build())
 ///             .build());
 ///
 ///     }
@@ -120,6 +160,10 @@ import 'queue_state.dart';
 ///     properties:
 ///       accountId: 023e105f4ecef8ad9ca31a8372d0c353
 ///       queueName: example-queue
+///       jurisdiction: eu
+///       settings:
+///         deliveryDelay: 5
+///         messageRetentionPeriod: 3600
 /// ```
 ///
 ///
@@ -134,11 +178,14 @@ class Queue extends pulumi.CustomResource {
   late final pulumi.Output<List<QueueConsumer>> consumers;
   late final pulumi.Output<double> consumersTotalCount;
   late final pulumi.Output<String> createdOn;
+  /// Available values: "eu", "us", "fedramp".
+  late final pulumi.Output<String?> jurisdiction;
   late final pulumi.Output<String> modifiedOn;
   late final pulumi.Output<List<QueueProducer>> producers;
   late final pulumi.Output<double> producersTotalCount;
   late final pulumi.Output<String> queueId;
   late final pulumi.Output<String> queueName;
+  /// Optional delivery and message retention settings for the new queue.
   late final pulumi.Output<QueueSettings> settings;
 
   /// Creates a new [Queue].
@@ -153,12 +200,13 @@ class Queue extends pulumi.CustomResource {
           'cloudflare:index/queue:Queue',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     consumers = registerOutput<List<QueueConsumer>>('consumers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QueueConsumer>(guardedValue, (value) => QueueConsumer.fromMap((value as Map).cast<String, dynamic>())); });
     consumersTotalCount = registerOutput<double>('consumersTotalCount');
     createdOn = registerOutput<String>('createdOn');
+    jurisdiction = registerOutput<String?>('jurisdiction');
     modifiedOn = registerOutput<String>('modifiedOn');
     producers = registerOutput<List<QueueProducer>>('producers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QueueProducer>(guardedValue, (value) => QueueProducer.fromMap((value as Map).cast<String, dynamic>())); });
     producersTotalCount = registerOutput<double>('producersTotalCount');
@@ -195,6 +243,7 @@ class Queue extends pulumi.CustomResource {
     consumers = registerOutput<List<QueueConsumer>>('consumers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QueueConsumer>(guardedValue, (value) => QueueConsumer.fromMap((value as Map).cast<String, dynamic>())); });
     consumersTotalCount = registerOutput<double>('consumersTotalCount');
     createdOn = registerOutput<String>('createdOn');
+    jurisdiction = registerOutput<String?>('jurisdiction');
     modifiedOn = registerOutput<String>('modifiedOn');
     producers = registerOutput<List<QueueProducer>>('producers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QueueProducer>(guardedValue, (value) => QueueProducer.fromMap((value as Map).cast<String, dynamic>())); });
     producersTotalCount = registerOutput<double>('producersTotalCount');
@@ -216,6 +265,7 @@ class Queue extends pulumi.CustomResource {
     consumers = registerOutput<List<QueueConsumer>>('consumers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QueueConsumer>(guardedValue, (value) => QueueConsumer.fromMap((value as Map).cast<String, dynamic>())); });
     consumersTotalCount = registerOutput<double>('consumersTotalCount');
     createdOn = registerOutput<String>('createdOn');
+    jurisdiction = registerOutput<String?>('jurisdiction');
     modifiedOn = registerOutput<String>('modifiedOn');
     producers = registerOutput<List<QueueProducer>>('producers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<QueueProducer>(guardedValue, (value) => QueueProducer.fromMap((value as Map).cast<String, dynamic>())); });
     producersTotalCount = registerOutput<double>('producersTotalCount');

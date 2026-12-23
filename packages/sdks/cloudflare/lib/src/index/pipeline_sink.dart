@@ -4,6 +4,7 @@ import 'pipeline_sink_config.dart';
 import 'pipeline_sink_format.dart';
 import 'pipeline_sink_schema.dart';
 import 'pipeline_sink_state.dart';
+import 'pipeline_sink_used_by.dart';
 
 /// Accepted Permissions
 ///
@@ -46,6 +47,7 @@ import 'pipeline_sink_state.dart';
 ///     },
 ///     format: {
 ///         type: "json",
+///         compression: "uncompressed",
 ///         decimalEncoding: "number",
 ///         timestampFormat: "rfc3339",
 ///         unstructured: true,
@@ -58,12 +60,6 @@ import 'pipeline_sink_state.dart';
 ///             required: true,
 ///             sqlName: "sql_name",
 ///         }],
-///         format: {
-///             type: "json",
-///             decimalEncoding: "number",
-///             timestampFormat: "rfc3339",
-///             unstructured: true,
-///         },
 ///         inferred: true,
 ///     },
 /// });
@@ -101,6 +97,7 @@ import 'pipeline_sink_state.dart';
 ///     },
 ///     format={
 ///         "type": "json",
+///         "compression": "uncompressed",
 ///         "decimal_encoding": "number",
 ///         "timestamp_format": "rfc3339",
 ///         "unstructured": True,
@@ -113,12 +110,6 @@ import 'pipeline_sink_state.dart';
 ///             "required": True,
 ///             "sql_name": "sql_name",
 ///         }],
-///         "format": {
-///             "type": "json",
-///             "decimal_encoding": "number",
-///             "timestamp_format": "rfc3339",
-///             "unstructured": True,
-///         },
 ///         "inferred": True,
 ///     })
 /// ```
@@ -166,6 +157,7 @@ import 'pipeline_sink_state.dart';
 ///         Format = new Cloudflare.Inputs.PipelineSinkFormatArgs
 ///         {
 ///             Type = "json",
+///             Compression = "uncompressed",
 ///             DecimalEncoding = "number",
 ///             TimestampFormat = "rfc3339",
 ///             Unstructured = true,
@@ -182,13 +174,6 @@ import 'pipeline_sink_state.dart';
 ///                     Required = true,
 ///                     SqlName = "sql_name",
 ///                 },
-///             },
-///             Format = new Cloudflare.Inputs.PipelineSinkSchemaFormatArgs
-///             {
-///                 Type = "json",
-///                 DecimalEncoding = "number",
-///                 TimestampFormat = "rfc3339",
-///                 Unstructured = true,
 ///             },
 ///             Inferred = true,
 ///         },
@@ -235,6 +220,7 @@ import 'pipeline_sink_state.dart';
 /// 			},
 /// 			Format: &cloudflare.PipelineSinkFormatArgs{
 /// 				Type:            pulumi.String("json"),
+/// 				Compression:     pulumi.String("uncompressed"),
 /// 				DecimalEncoding: pulumi.String("number"),
 /// 				TimestampFormat: pulumi.String("rfc3339"),
 /// 				Unstructured:    pulumi.Bool(true),
@@ -249,12 +235,6 @@ import 'pipeline_sink_state.dart';
 /// 						SqlName:     pulumi.String("sql_name"),
 /// 					},
 /// 				},
-/// 				Format: &cloudflare.PipelineSinkSchemaFormatArgs{
-/// 					Type:            pulumi.String("json"),
-/// 					DecimalEncoding: pulumi.String("number"),
-/// 					TimestampFormat: pulumi.String("rfc3339"),
-/// 					Unstructured:    pulumi.Bool(true),
-/// 				},
 /// 				Inferred: pulumi.Bool(true),
 /// 			},
 /// 		})
@@ -266,7 +246,7 @@ import 'pipeline_sink_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -274,7 +254,10 @@ import 'pipeline_sink_state.dart';
 ///   }
 /// }
 ///
-/// resource "cloudflare_pipelinesink" "example_pipeline_sink" {
+/// resource "cloudflare_pipeline_sink" "example_pipeline_sink" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id = "0123105f4ecef8ad9ca31a8372d0c353"
 ///   name       = "my_sink"
 ///   type       = "r2"
@@ -303,24 +286,19 @@ import 'pipeline_sink_state.dart';
 ///   }
 ///   format = {
 ///     type             = "json"
+///     compression      = "uncompressed"
 ///     decimal_encoding = "number"
 ///     timestamp_format = "rfc3339"
 ///     unstructured     = true
 ///   }
 ///   schema = {
 ///     fields = [{
-///       "type"        = "int32"
-///       "metadataKey" = "metadata_key"
-///       "name"        = "name"
-///       "required"    = true
-///       "sqlName"     = "sql_name"
+///       type         = "int32"
+///       metadata_key = "metadata_key"
+///       name         = "name"
+///       required     = true
+///       sql_name     = "sql_name"
 ///     }]
-///     format = {
-///       type             = "json"
-///       decimal_encoding = "number"
-///       timestamp_format = "rfc3339"
-///       unstructured     = true
-///     }
 ///     inferred = true
 ///   }
 /// }
@@ -341,7 +319,6 @@ import 'pipeline_sink_state.dart';
 /// import com.pulumi.cloudflare.inputs.PipelineSinkFormatArgs;
 /// import com.pulumi.cloudflare.inputs.PipelineSinkSchemaArgs;
 /// import com.pulumi.cloudflare.inputs.PipelineSinkSchemaFieldArgs;
-/// import com.pulumi.cloudflare.inputs.PipelineSinkSchemaFormatArgs;
 /// import java.util.ArrayList;
 /// import java.util.Arrays;
 /// import java.util.Map;
@@ -384,6 +361,7 @@ import 'pipeline_sink_state.dart';
 ///                 .build())
 ///             .format(PipelineSinkFormatArgs.builder()
 ///                 .type("json")
+///                 .compression("uncompressed")
 ///                 .decimalEncoding("number")
 ///                 .timestampFormat("rfc3339")
 ///                 .unstructured(true)
@@ -395,12 +373,6 @@ import 'pipeline_sink_state.dart';
 ///                     .name("name")
 ///                     .required(true)
 ///                     .sqlName("sql_name")
-///                     .build())
-///                 .format(PipelineSinkSchemaFormatArgs.builder()
-///                     .type("json")
-///                     .decimalEncoding("number")
-///                     .timestampFormat("rfc3339")
-///                     .unstructured(true)
 ///                     .build())
 ///                 .inferred(true)
 ///                 .build())
@@ -438,6 +410,7 @@ import 'pipeline_sink_state.dart';
 ///           intervalSeconds: 1
 ///       format:
 ///         type: json
+///         compression: uncompressed
 ///         decimalEncoding: number
 ///         timestampFormat: rfc3339
 ///         unstructured: true
@@ -448,11 +421,6 @@ import 'pipeline_sink_state.dart';
 ///             name: name
 ///             required: true
 ///             sqlName: sql_name
-///         format:
-///           type: json
-///           decimalEncoding: number
-///           timestampFormat: rfc3339
-///           unstructured: true
 ///         inferred: true
 /// ```
 ///
@@ -468,14 +436,22 @@ class PipelineSink extends pulumi.CustomResource {
   /// Defines the configuration of the R2 Sink.
   late final pulumi.Output<PipelineSinkConfig?> config;
   late final pulumi.Output<String> createdAt;
+  /// Defines the output data format of a sink.
   late final pulumi.Output<PipelineSinkFormat?> format;
+  /// Indicates the latest version of this sink.
+  late final pulumi.Output<int> latest;
   late final pulumi.Output<String> modifiedAt;
   /// Defines the name of the Sink.
   late final pulumi.Output<String> name;
+  /// Defines the schema of the events in the data stream.
   late final pulumi.Output<PipelineSinkSchema?> schema;
   /// Specifies the type of sink.
-  /// Available values: "r2", "r2*data*catalog".
+  /// Available values: "r2", "r2*data*catalog", "basinCatalog".
   late final pulumi.Output<String> type;
+  /// Lists the pipelines that use this sink. Omitted when no pipeline uses it.
+  late final pulumi.Output<List<PipelineSinkUsedBy>> usedBies;
+  /// Indicates the version of this sink.
+  late final pulumi.Output<int> version;
 
   /// Creates a new [PipelineSink].
   /// [name] The Pulumi resource name.
@@ -489,16 +465,19 @@ class PipelineSink extends pulumi.CustomResource {
           'cloudflare:index/pipelineSink:PipelineSink',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     config = registerOutput<PipelineSinkConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdAt = registerOutput<String>('createdAt');
     format = registerOutput<PipelineSinkFormat?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkFormat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    latest = registerOutput<int>('latest');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
     schema = registerOutput<PipelineSinkSchema?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     type = registerOutput<String>('type');
+    usedBies = registerOutput<List<PipelineSinkUsedBy>>('usedBies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineSinkUsedBy>(guardedValue, (value) => PipelineSinkUsedBy.fromMap((value as Map).cast<String, dynamic>())); });
+    version = registerOutput<int>('version');
   }
 
   /// Gets an existing [PipelineSink] resource's state with the given [name] and [id].
@@ -529,10 +508,13 @@ class PipelineSink extends pulumi.CustomResource {
     config = registerOutput<PipelineSinkConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdAt = registerOutput<String>('createdAt');
     format = registerOutput<PipelineSinkFormat?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkFormat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    latest = registerOutput<int>('latest');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
     schema = registerOutput<PipelineSinkSchema?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     type = registerOutput<String>('type');
+    usedBies = registerOutput<List<PipelineSinkUsedBy>>('usedBies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineSinkUsedBy>(guardedValue, (value) => PipelineSinkUsedBy.fromMap((value as Map).cast<String, dynamic>())); });
+    version = registerOutput<int>('version');
   }
 
   /// Creates a typed reference to an existing [PipelineSink] resource.
@@ -548,9 +530,12 @@ class PipelineSink extends pulumi.CustomResource {
     config = registerOutput<PipelineSinkConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdAt = registerOutput<String>('createdAt');
     format = registerOutput<PipelineSinkFormat?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkFormat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    latest = registerOutput<int>('latest');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
     schema = registerOutput<PipelineSinkSchema?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineSinkSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     type = registerOutput<String>('type');
+    usedBies = registerOutput<List<PipelineSinkUsedBy>>('usedBies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineSinkUsedBy>(guardedValue, (value) => PipelineSinkUsedBy.fromMap((value as Map).cast<String, dynamic>())); });
+    version = registerOutput<int>('version');
   }
 }

@@ -1,13 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'workflow_args.dart';
+import 'workflow_concurrency.dart';
 import 'workflow_default_retention.dart';
-import 'workflow_instances.dart';
 import 'workflow_limits.dart';
 import 'workflow_schedule.dart';
 import 'workflow_state.dart';
 
 /// Accepted Permissions
 ///
+/// - `Granular Workers Scripts Read`
+/// - `Individual Workers Admin`
+/// - `Individual Workers Content Read-Only`
+/// - `Individual Workers Editor`
+/// - `Individual Workers Metadata Read-Only`
+/// - `Workers Admin`
+/// - `Workers Content Read-Only`
+/// - `Workers Editor`
+/// - `Workers Metadata Read-Only`
 /// - `Workers Scripts Read`
 /// - `Workers Scripts Write`
 /// - `Workers Tail Read`
@@ -24,10 +33,14 @@ import 'workflow_state.dart';
 ///     workflowName: "x",
 ///     className: "x",
 ///     scriptName: "x",
+///     concurrency: {
+///         limit: 1,
+///     },
 ///     defaultRetention: {
 ///         errorRetention: "5 minutes",
 ///         successRetention: "5 minutes",
 ///     },
+///     jurisdiction: "eu",
 ///     limits: {
 ///         steps: 1,
 ///     },
@@ -45,10 +58,14 @@ import 'workflow_state.dart';
 ///     workflow_name="x",
 ///     class_name="x",
 ///     script_name="x",
+///     concurrency={
+///         "limit": 1,
+///     },
 ///     default_retention={
 ///         "error_retention": "5 minutes",
 ///         "success_retention": "5 minutes",
 ///     },
+///     jurisdiction="eu",
 ///     limits={
 ///         "steps": 1,
 ///     },
@@ -70,11 +87,16 @@ import 'workflow_state.dart';
 ///         WorkflowName = "x",
 ///         ClassName = "x",
 ///         ScriptName = "x",
+///         Concurrency = new Cloudflare.Inputs.WorkflowConcurrencyArgs
+///         {
+///             Limit = 1,
+///         },
 ///         DefaultRetention = new Cloudflare.Inputs.WorkflowDefaultRetentionArgs
 ///         {
 ///             ErrorRetention = "5 minutes",
 ///             SuccessRetention = "5 minutes",
 ///         },
+///         Jurisdiction = "eu",
 ///         Limits = new Cloudflare.Inputs.WorkflowLimitsArgs
 ///         {
 ///             Steps = 1,
@@ -105,10 +127,14 @@ import 'workflow_state.dart';
 /// 			WorkflowName: pulumi.String("x"),
 /// 			ClassName:    pulumi.String("x"),
 /// 			ScriptName:   pulumi.String("x"),
+/// 			Concurrency: &cloudflare.WorkflowConcurrencyArgs{
+/// 				Limit: pulumi.Int(1),
+/// 			},
 /// 			DefaultRetention: &cloudflare.WorkflowDefaultRetentionArgs{
 /// 				ErrorRetention:   pulumi.Any("5 minutes"),
 /// 				SuccessRetention: pulumi.Any("5 minutes"),
 /// 			},
+/// 			Jurisdiction: pulumi.String("eu"),
 /// 			Limits: &cloudflare.WorkflowLimitsArgs{
 /// 				Steps: pulumi.Int(1),
 /// 			},
@@ -126,7 +152,7 @@ import 'workflow_state.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -135,20 +161,27 @@ import 'workflow_state.dart';
 /// }
 ///
 /// resource "cloudflare_workflow" "example_workflow" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id    = "account_id"
 ///   workflow_name = "x"
 ///   class_name    = "x"
 ///   script_name   = "x"
+///   concurrency = {
+///     limit = 1
+///   }
 ///   default_retention = {
 ///     error_retention   = "5 minutes"
 ///     success_retention = "5 minutes"
 ///   }
+///   jurisdiction = "eu"
 ///   limits = {
 ///     steps = 1
 ///   }
-///   schedules {
+///   schedules = [{
 ///     cron = "x"
-///   }
+///   }]
 /// }
 /// ```
 /// ```java
@@ -159,6 +192,7 @@ import 'workflow_state.dart';
 /// import com.pulumi.core.Output;
 /// import com.pulumi.cloudflare.Workflow;
 /// import com.pulumi.cloudflare.WorkflowArgs;
+/// import com.pulumi.cloudflare.inputs.WorkflowConcurrencyArgs;
 /// import com.pulumi.cloudflare.inputs.WorkflowDefaultRetentionArgs;
 /// import com.pulumi.cloudflare.inputs.WorkflowLimitsArgs;
 /// import com.pulumi.cloudflare.inputs.WorkflowScheduleArgs;
@@ -180,10 +214,14 @@ import 'workflow_state.dart';
 ///             .workflowName("x")
 ///             .className("x")
 ///             .scriptName("x")
+///             .concurrency(WorkflowConcurrencyArgs.builder()
+///                 .limit(1)
+///                 .build())
 ///             .defaultRetention(WorkflowDefaultRetentionArgs.builder()
 ///                 .errorRetention("5 minutes")
 ///                 .successRetention("5 minutes")
 ///                 .build())
+///             .jurisdiction("eu")
 ///             .limits(WorkflowLimitsArgs.builder()
 ///                 .steps(1)
 ///                 .build())
@@ -205,9 +243,12 @@ import 'workflow_state.dart';
 ///       workflowName: x
 ///       className: x
 ///       scriptName: x
+///       concurrency:
+///         limit: 1
 ///       defaultRetention:
 ///         errorRetention: 5 minutes
 ///         successRetention: 5 minutes
+///       jurisdiction: eu
 ///       limits:
 ///         steps: 1
 ///       schedules:
@@ -223,15 +264,21 @@ import 'workflow_state.dart';
 class Workflow extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> className;
+  late final pulumi.Output<WorkflowConcurrency?> concurrency;
   late final pulumi.Output<String> createdOn;
   /// Default retention applied to instances of this version when they do not set their own retention.
   late final pulumi.Output<WorkflowDefaultRetention?> defaultRetention;
-  late final pulumi.Output<WorkflowInstances> instances;
+  late final pulumi.Output<Map<String, double>> instances;
   late final pulumi.Output<double> isDeleted;
+  /// Jurisdiction where instances of this workflow run and store data. Can only be set when the workflow is created and cannot be changed afterwards; omit it to keep the existing jurisdiction.
+  /// Available values: "eu", "fedramp", "us".
+  late final pulumi.Output<String?> jurisdiction;
   late final pulumi.Output<WorkflowLimits?> limits;
   late final pulumi.Output<String> modifiedOn;
   late final pulumi.Output<String> name;
   late final pulumi.Output<List<WorkflowSchedule>?> schedules;
+  /// Whether the bound Worker was deleted, leaving this Workflow inactive.
+  late final pulumi.Output<bool> scriptDeleted;
   late final pulumi.Output<String> scriptName;
   late final pulumi.Output<double> terminatorRunning;
   late final pulumi.Output<String> triggeredOn;
@@ -250,18 +297,21 @@ class Workflow extends pulumi.CustomResource {
           'cloudflare:index/workflow:Workflow',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     className = registerOutput<String>('className');
+    concurrency = registerOutput<WorkflowConcurrency?>('concurrency', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowConcurrency.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdOn = registerOutput<String>('createdOn');
     defaultRetention = registerOutput<WorkflowDefaultRetention?>('defaultRetention', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowDefaultRetention.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    instances = registerOutput<WorkflowInstances>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowInstances.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instances = registerOutput<Map<String, double>>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, double>(); });
     isDeleted = registerOutput<double>('isDeleted');
+    jurisdiction = registerOutput<String?>('jurisdiction');
     limits = registerOutput<WorkflowLimits?>('limits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     schedules = registerOutput<List<WorkflowSchedule>?>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkflowSchedule>(guardedValue, (value) => WorkflowSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    scriptDeleted = registerOutput<bool>('scriptDeleted');
     scriptName = registerOutput<String>('scriptName');
     terminatorRunning = registerOutput<double>('terminatorRunning');
     triggeredOn = registerOutput<String>('triggeredOn');
@@ -295,14 +345,17 @@ class Workflow extends pulumi.CustomResource {
         ) {
     accountId = registerOutput<String>('accountId');
     className = registerOutput<String>('className');
+    concurrency = registerOutput<WorkflowConcurrency?>('concurrency', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowConcurrency.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdOn = registerOutput<String>('createdOn');
     defaultRetention = registerOutput<WorkflowDefaultRetention?>('defaultRetention', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowDefaultRetention.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    instances = registerOutput<WorkflowInstances>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowInstances.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instances = registerOutput<Map<String, double>>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, double>(); });
     isDeleted = registerOutput<double>('isDeleted');
+    jurisdiction = registerOutput<String?>('jurisdiction');
     limits = registerOutput<WorkflowLimits?>('limits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     schedules = registerOutput<List<WorkflowSchedule>?>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkflowSchedule>(guardedValue, (value) => WorkflowSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    scriptDeleted = registerOutput<bool>('scriptDeleted');
     scriptName = registerOutput<String>('scriptName');
     terminatorRunning = registerOutput<double>('terminatorRunning');
     triggeredOn = registerOutput<String>('triggeredOn');
@@ -321,14 +374,17 @@ class Workflow extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     className = registerOutput<String>('className');
+    concurrency = registerOutput<WorkflowConcurrency?>('concurrency', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowConcurrency.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     createdOn = registerOutput<String>('createdOn');
     defaultRetention = registerOutput<WorkflowDefaultRetention?>('defaultRetention', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowDefaultRetention.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    instances = registerOutput<WorkflowInstances>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowInstances.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    instances = registerOutput<Map<String, double>>('instances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, double>(); });
     isDeleted = registerOutput<double>('isDeleted');
+    jurisdiction = registerOutput<String?>('jurisdiction');
     limits = registerOutput<WorkflowLimits?>('limits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkflowLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     schedules = registerOutput<List<WorkflowSchedule>?>('schedules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkflowSchedule>(guardedValue, (value) => WorkflowSchedule.fromMap((value as Map).cast<String, dynamic>())); });
+    scriptDeleted = registerOutput<bool>('scriptDeleted');
     scriptName = registerOutput<String>('scriptName');
     terminatorRunning = registerOutput<double>('terminatorRunning');
     triggeredOn = registerOutput<String>('triggeredOn');

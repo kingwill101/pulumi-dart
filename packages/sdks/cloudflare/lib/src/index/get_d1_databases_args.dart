@@ -9,6 +9,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class GetD1DatabasesArgs {
   /// Account identifier tag.
   final pulumi.Input<String?>? accountId;
+  /// Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
+  final pulumi.Input<List<String>?>? fields;
   /// Max items to fetch, default: 1000
   final pulumi.Input<int?>? maxItems;
   /// a database name to search for.
@@ -16,10 +18,12 @@ class GetD1DatabasesArgs {
 
   /// Creates a new [GetD1DatabasesArgs].
   /// [accountId] Account identifier tag.
+  /// [fields] Comma-separated list of fields to include for each database. When omitted, every field except `recommendationCount` is returned.
   /// [maxItems] Max items to fetch, default: 1000
   /// [name] a database name to search for.
   const GetD1DatabasesArgs({
     this.accountId,
+    this.fields,
     this.maxItems,
     this.name,
   });
@@ -27,6 +31,7 @@ class GetD1DatabasesArgs {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
+      'fields': ?fields,
       'maxItems': ?maxItems,
       'name': ?name,
     };
@@ -35,7 +40,8 @@ class GetD1DatabasesArgs {
   factory GetD1DatabasesArgs.fromMap(Map<String, dynamic> map) {
     return GetD1DatabasesArgs(
       accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toInt()); })(),
+      fields: (() { final guardedValue = map['fields']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
     );
   }

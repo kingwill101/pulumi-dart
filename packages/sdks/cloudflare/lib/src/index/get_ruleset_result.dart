@@ -11,6 +11,8 @@ class GetRulesetResult {
   final String? description;
   /// The unique ID of the ruleset.
   final String? id;
+  /// Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
+  final bool? includeRules;
   /// The kind of the ruleset.
   /// Available values: "managed", "custom", "root", "zone".
   final String? kind;
@@ -34,6 +36,7 @@ class GetRulesetResult {
   /// [accountId] The unique ID of the account.
   /// [description] An informative description of the ruleset.
   /// [id] The unique ID of the ruleset.
+  /// [includeRules] Whether to store the ruleset's rules in `rules`. Defaults to `true`. Set to `false` when you only need the ruleset's other attributes, such as its ID. A managed ruleset can have thousands of rules, which makes the state large and plans slow.
   /// [kind] The kind of the ruleset.
   /// [lastUpdated] The timestamp of when the ruleset was last modified.
   /// [name] The human-readable name of the ruleset.
@@ -46,6 +49,7 @@ class GetRulesetResult {
     this.accountId,
     this.description,
     this.id,
+    this.includeRules,
     this.kind,
     this.lastUpdated,
     this.name,
@@ -61,6 +65,7 @@ class GetRulesetResult {
       'accountId': ?accountId,
       'description': ?description,
       'id': ?id,
+      'includeRules': ?includeRules,
       'kind': ?kind,
       'lastUpdated': ?lastUpdated,
       'name': ?name,
@@ -77,6 +82,7 @@ class GetRulesetResult {
       accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
       description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
       id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      includeRules: (() { final guardedValue = map['includeRules']; if (guardedValue == null) return null; return guardedValue as bool; })(),
       kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
       lastUpdated: (() { final guardedValue = map['lastUpdated']; if (guardedValue == null) return null; return guardedValue as String; })(),
       name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),

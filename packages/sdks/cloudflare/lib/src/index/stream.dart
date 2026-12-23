@@ -9,6 +9,8 @@ import 'stream_watermark.dart';
 
 /// Accepted Permissions
 ///
+/// - `AI Search Index Engine`
+/// - `Stream Metadata Read`
 /// - `Stream Read`
 /// - `Stream Write`
 ///
@@ -63,7 +65,7 @@ import 'stream_watermark.dart';
 /// }
 /// ```
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     cloudflare = {
 ///       source = "pulumi/cloudflare"
@@ -72,6 +74,9 @@ import 'stream_watermark.dart';
 /// }
 ///
 /// resource "cloudflare_stream" "example_stream" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   account_id = "023e105f4ecef8ad9ca31a8372d0c353"
 /// }
 /// ```
@@ -127,8 +132,15 @@ class Stream extends pulumi.CustomResource {
   late final pulumi.Output<String> created;
   /// A user-defined identifier for the media creator.
   late final pulumi.Output<String?> creator;
+  /// The account's unique customer code.
+  late final pulumi.Output<String> customerCode;
+  /// Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
+  late final pulumi.Output<bool> directUser;
   /// The duration of the video in seconds. A value of `-1` means the duration is unknown. The duration becomes available after the upload and before the video is ready.
   late final pulumi.Output<double> duration;
+  /// Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
+  /// Available values: "default", "previewFirst".
+  late final pulumi.Output<String> encodingMode;
   /// A Cloudflare-generated unique identifier for a media item.
   late final pulumi.Output<String?> identifier;
   late final pulumi.Output<StreamInput> input;
@@ -145,6 +157,9 @@ class Stream extends pulumi.CustomResource {
   late final pulumi.Output<StreamPlayback> playback;
   /// The video's preview page URI. This field is omitted until encoding is complete.
   late final pulumi.Output<String> preview;
+  /// Reports the current status of preview generation. This value is `null` when `encodingMode` is `default`.
+  /// Available values: "pending", "ready", "error", "not-eligible-container", "not-eligible-video-codec", "not-eligible-audio-codec", "not-eligible-resolution", "not-eligible-bitrate", "not-eligible-gop", "not-eligible-pixel-format", "not-eligible-edit-list".
+  late final pulumi.Output<String> previewStatus;
   /// Public details for the video including title, share link, channel link, and logo.
   late final pulumi.Output<StreamPublicDetails?> publicDetails;
   /// Indicates whether the video is playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
@@ -183,14 +198,17 @@ class Stream extends pulumi.CustomResource {
           'cloudflare:index/stream:Stream',
           name,
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.20.0').merge(options),
+          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
         ) {
     accountId = registerOutput<String>('accountId');
     allowedOrigins = registerOutput<List<String>?>('allowedOrigins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
     clippedFrom = registerOutput<String>('clippedFrom');
     created = registerOutput<String>('created');
     creator = registerOutput<String?>('creator');
+    customerCode = registerOutput<String>('customerCode');
+    directUser = registerOutput<bool>('directUser');
     duration = registerOutput<double>('duration');
+    encodingMode = registerOutput<String>('encodingMode');
     identifier = registerOutput<String?>('identifier');
     input = registerOutput<StreamInput>('input', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     liveInput = registerOutput<String>('liveInput');
@@ -200,6 +218,7 @@ class Stream extends pulumi.CustomResource {
     modified = registerOutput<String>('modified');
     playback = registerOutput<StreamPlayback>('playback', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamPlayback.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     preview = registerOutput<String>('preview');
+    previewStatus = registerOutput<String>('previewStatus');
     publicDetails = registerOutput<StreamPublicDetails?>('publicDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamPublicDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     readyToStream = registerOutput<bool>('readyToStream');
     readyToStreamAt = registerOutput<String>('readyToStreamAt');
@@ -244,7 +263,10 @@ class Stream extends pulumi.CustomResource {
     clippedFrom = registerOutput<String>('clippedFrom');
     created = registerOutput<String>('created');
     creator = registerOutput<String?>('creator');
+    customerCode = registerOutput<String>('customerCode');
+    directUser = registerOutput<bool>('directUser');
     duration = registerOutput<double>('duration');
+    encodingMode = registerOutput<String>('encodingMode');
     identifier = registerOutput<String?>('identifier');
     input = registerOutput<StreamInput>('input', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     liveInput = registerOutput<String>('liveInput');
@@ -254,6 +276,7 @@ class Stream extends pulumi.CustomResource {
     modified = registerOutput<String>('modified');
     playback = registerOutput<StreamPlayback>('playback', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamPlayback.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     preview = registerOutput<String>('preview');
+    previewStatus = registerOutput<String>('previewStatus');
     publicDetails = registerOutput<StreamPublicDetails?>('publicDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamPublicDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     readyToStream = registerOutput<bool>('readyToStream');
     readyToStreamAt = registerOutput<String>('readyToStreamAt');
@@ -283,7 +306,10 @@ class Stream extends pulumi.CustomResource {
     clippedFrom = registerOutput<String>('clippedFrom');
     created = registerOutput<String>('created');
     creator = registerOutput<String?>('creator');
+    customerCode = registerOutput<String>('customerCode');
+    directUser = registerOutput<bool>('directUser');
     duration = registerOutput<double>('duration');
+    encodingMode = registerOutput<String>('encodingMode');
     identifier = registerOutput<String?>('identifier');
     input = registerOutput<StreamInput>('input', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     liveInput = registerOutput<String>('liveInput');
@@ -293,6 +319,7 @@ class Stream extends pulumi.CustomResource {
     modified = registerOutput<String>('modified');
     playback = registerOutput<StreamPlayback>('playback', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamPlayback.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     preview = registerOutput<String>('preview');
+    previewStatus = registerOutput<String>('previewStatus');
     publicDetails = registerOutput<StreamPublicDetails?>('publicDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamPublicDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
     readyToStream = registerOutput<bool>('readyToStream');
     readyToStreamAt = registerOutput<String>('readyToStreamAt');

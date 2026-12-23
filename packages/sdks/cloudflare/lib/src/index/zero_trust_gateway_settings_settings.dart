@@ -13,6 +13,7 @@ import 'zero_trust_gateway_settings_settings_fips.dart';
 import 'zero_trust_gateway_settings_settings_host_selector.dart';
 import 'zero_trust_gateway_settings_settings_inspection.dart';
 import 'zero_trust_gateway_settings_settings_protocol_detection.dart';
+import 'zero_trust_gateway_settings_settings_regions.dart';
 import 'zero_trust_gateway_settings_settings_sandbox.dart';
 import 'zero_trust_gateway_settings_settings_tls_decrypt.dart';
 
@@ -43,6 +44,8 @@ class ZeroTrustGatewaySettingsSettings {
   final pulumi.Input<int?>? maxTtlSecs;
   /// Specify whether to detect protocols from the initial bytes of client traffic.
   final pulumi.Input<ZeroTrustGatewaySettingsSettingsProtocolDetection?>? protocolDetection;
+  /// Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
+  final pulumi.Input<Map<String, ZeroTrustGatewaySettingsSettingsRegions>?>? regions;
   /// Specify whether to enable the sandbox.
   final pulumi.Input<ZeroTrustGatewaySettingsSettingsSandbox?>? sandbox;
   /// Specify whether to inspect encrypted HTTP traffic.
@@ -62,6 +65,7 @@ class ZeroTrustGatewaySettingsSettings {
   /// [inspection] Define the proxy inspection mode.
   /// [maxTtlSecs] Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `maxTtl` setting.
   /// [protocolDetection] Specify whether to detect protocols from the initial bytes of client traffic.
+  /// [regions] Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it.
   /// [sandbox] Specify whether to enable the sandbox.
   /// [tlsDecrypt] Specify whether to inspect encrypted HTTP traffic.
   const ZeroTrustGatewaySettingsSettings({
@@ -78,6 +82,7 @@ class ZeroTrustGatewaySettingsSettings {
     this.inspection,
     this.maxTtlSecs,
     this.protocolDetection,
+    this.regions,
     this.sandbox,
     this.tlsDecrypt,
   });
@@ -97,6 +102,7 @@ class ZeroTrustGatewaySettingsSettings {
       'inspection': ?pulumi.Input.mapOptionalInputValue<ZeroTrustGatewaySettingsSettingsInspection, Map<String, dynamic>>(inspection, (value) => value.toMap()),
       'maxTtlSecs': ?maxTtlSecs,
       'protocolDetection': ?pulumi.Input.mapOptionalInputValue<ZeroTrustGatewaySettingsSettingsProtocolDetection, Map<String, dynamic>>(protocolDetection, (value) => value.toMap()),
+      'regions': ?pulumi.Input.mapOptionalInputValue<Map<String, ZeroTrustGatewaySettingsSettingsRegions>, Map<String, Map<String, dynamic>>>(regions, (value) => pulumi.Input.encodeMapValues<ZeroTrustGatewaySettingsSettingsRegions, Map<String, dynamic>>(value, (value) => value.toMap())),
       'sandbox': ?pulumi.Input.mapOptionalInputValue<ZeroTrustGatewaySettingsSettingsSandbox, Map<String, dynamic>>(sandbox, (value) => value.toMap()),
       'tlsDecrypt': ?pulumi.Input.mapOptionalInputValue<ZeroTrustGatewaySettingsSettingsTlsDecrypt, Map<String, dynamic>>(tlsDecrypt, (value) => value.toMap()),
     };
@@ -115,8 +121,9 @@ class ZeroTrustGatewaySettingsSettings {
       fips: (() { final guardedValue = map['fips']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ZeroTrustGatewaySettingsSettingsFips.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       hostSelector: (() { final guardedValue = map['hostSelector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ZeroTrustGatewaySettingsSettingsHostSelector.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       inspection: (() { final guardedValue = map['inspection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ZeroTrustGatewaySettingsSettingsInspection.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      maxTtlSecs: (() { final guardedValue = map['maxTtlSecs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toInt()); })(),
+      maxTtlSecs: (() { final guardedValue = map['maxTtlSecs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
       protocolDetection: (() { final guardedValue = map['protocolDetection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ZeroTrustGatewaySettingsSettingsProtocolDetection.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+      regions: (() { final guardedValue = map['regions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ZeroTrustGatewaySettingsSettingsRegions>(guardedValue, (value) => ZeroTrustGatewaySettingsSettingsRegions.fromMap((value as Map).cast<String, dynamic>()))); })(),
       sandbox: (() { final guardedValue = map['sandbox']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ZeroTrustGatewaySettingsSettingsSandbox.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
       tlsDecrypt: (() { final guardedValue = map['tlsDecrypt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ZeroTrustGatewaySettingsSettingsTlsDecrypt.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
     );
