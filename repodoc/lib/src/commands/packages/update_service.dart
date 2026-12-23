@@ -8,6 +8,7 @@ import '../../infrastructure/dart_cli.dart';
 import '../../infrastructure/task_tooling.dart';
 import '../schema/check_service.dart' as schemas;
 import 'generate_service.dart' as generator;
+import 'pubspec_dependencies.dart';
 
 final class PackageUpdatePlan {
   const PackageUpdatePlan({
@@ -51,23 +52,29 @@ final class PackageUpdater {
     final report = result.reports.single;
     final schemaPath = _string(report, 'local_schema_path');
     final packagePubspec = _string(report, 'package_pubspec_path');
+    final localPackageVersion = _string(report, 'package_version');
+    final upstreamVersion = _string(report, 'upstream_version');
+    final targetPackageVersion = providerPackageVersion(
+      upstreamVersion,
+      currentPackageVersion: localPackageVersion,
+    );
     return PackageUpdatePlan(
       provider: provider,
       localVersion: _string(report, 'local_version'),
-      localPackageVersion: _string(report, 'package_version'),
-      upstreamVersion: _string(report, 'upstream_version'),
-      targetPackageVersion: providerPackageVersion(
-        _string(report, 'upstream_version'),
-      ),
+      localPackageVersion: localPackageVersion,
+      upstreamVersion: upstreamVersion,
+      targetPackageVersion: targetPackageVersion,
       schemaUrl: _string(report, 'schema_url'),
       schemaSource: _string(report, 'schema_source'),
       schemaPath: p.join(repositoryRoot.path, schemaPath),
       packagePath: p.dirname(p.join(repositoryRoot.path, packagePubspec)),
       contentChanged: report['upstream_checksum_changed'] == true,
       versionChanged: report['upstream_version_changed'] == true,
-      dependencyPubspecPaths: _exactDependencyPubspecs(
+      dependencyPubspecPaths: _dependencyPubspecs(
         provider,
-        _string(report, 'package_version'),
+        localPackageVersion: localPackageVersion,
+        targetPackageVersion: targetPackageVersion,
+        upstreamVersion: upstreamVersion,
       ),
     );
   }
@@ -133,7 +140,7 @@ final class PackageUpdater {
     temporary.renameSync(schema.path);
 
     try {
-      _updateExactDependencies(plan);
+      _updateDependencies(plan);
       exitCode = 0;
       await generator.main([
         '--provider',
@@ -250,11 +257,13 @@ final class PackageUpdater {
 
   String _gitPath(String path) => p.relative(path, from: repositoryRoot.path);
 
-  List<String> _exactDependencyPubspecs(String provider, String version) {
+  List<String> _dependencyPubspecs(
+    String provider, {
+    required String localPackageVersion,
+    required String targetPackageVersion,
+    required String upstreamVersion,
+  }) {
     final packageName = 'pulumi_${provider.replaceAll('-', '_')}';
-    final dependency = RegExp(
-      '''^\\s*${RegExp.escape(packageName)}:\\s*['"]?${RegExp.escape(version)}['"]?\\s*(?:#.*)?\$''',
-    );
     final paths = <String>[];
     for (final rootName in ['packages', 'examples']) {
       final root = Directory(p.join(repositoryRoot.path, rootName));
@@ -263,7 +272,13 @@ final class PackageUpdater {
         if (entity is! File || p.basename(entity.path) != 'pubspec.yaml') {
           continue;
         }
-        if (entity.readAsLinesSync().any(dependency.hasMatch)) {
+        if (pubspecDependsOnProviderUpdate(
+          entity,
+          packageName: packageName,
+          localPackageVersion: localPackageVersion,
+          targetPackageVersion: targetPackageVersion,
+          upstreamVersion: upstreamVersion,
+        )) {
           paths.add(entity.path);
         }
       }
@@ -272,37 +287,58 @@ final class PackageUpdater {
     return paths;
   }
 
-  void _updateExactDependencies(PackageUpdatePlan plan) {
+  void _updateDependencies(PackageUpdatePlan plan) {
     final packageName = 'pulumi_${plan.provider.replaceAll('-', '_')}';
-    final pattern = RegExp(
-      '''^(\\s*${RegExp.escape(packageName)}:\\s*)(['"]?)${RegExp.escape(plan.localPackageVersion)}(['"]?)(\\s*(?:#.*)?)\$''',
-    );
     for (final path in plan.dependencyPubspecPaths) {
       final file = File(path);
-      final updated = file
-          .readAsLinesSync()
-          .map((line) {
-            final match = pattern.firstMatch(line);
-            if (match == null) return line;
-            final openingQuote = match.group(2) ?? '';
-            final closingQuote = match.group(3) ?? '';
-            return '${match.group(1)}$openingQuote${plan.targetPackageVersion}'
-                '$closingQuote${match.group(4)}';
-          })
+      final lines = file.readAsLinesSync();
+      final updated = lines
+          .map(
+            (line) => rewritePulumiProviderDependencyLine(
+              line,
+              packageName: packageName,
+              localPackageVersion: plan.localPackageVersion,
+              targetPackageVersion: plan.targetPackageVersion,
+              upstreamVersion: plan.upstreamVersion,
+            ),
+          )
           .join('\n');
-      file.writeAsStringSync('$updated\n');
+      if (updated != lines.join('\n')) {
+        file.writeAsStringSync('$updated\n');
+      }
     }
   }
 }
 
-String providerPackageVersion(String upstreamVersion) {
+String providerPackageVersion(
+  String upstreamVersion, {
+  String? currentPackageVersion,
+}) {
   final version = Version.parse(upstreamVersion);
+  final preRelease = version.preRelease.join('.');
+  var build = '1';
+  if (currentPackageVersion != null) {
+    try {
+      final current = Version.parse(currentPackageVersion);
+      if (current.major == version.major &&
+          current.minor == version.minor &&
+          current.patch == version.patch &&
+          current.preRelease.join('.') == preRelease) {
+        final currentBuild = int.tryParse(current.build.join('.'));
+        if (currentBuild != null) {
+          build = '${currentBuild + 1}';
+        }
+      }
+    } on FormatException {
+      // Fall back to the first build suffix for malformed current versions.
+    }
+  }
   return Version(
     version.major,
     version.minor,
     version.patch,
-    pre: version.preRelease.isEmpty ? null : version.preRelease.join('.'),
-    build: '1',
+    pre: preRelease.isEmpty ? null : preRelease,
+    build: build,
   ).toString();
 }
 
