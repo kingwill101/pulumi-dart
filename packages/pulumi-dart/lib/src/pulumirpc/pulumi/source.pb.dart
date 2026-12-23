@@ -99,9 +99,13 @@ class SourcePosition extends $pb.GeneratedMessage {
 class StackFrame extends $pb.GeneratedMessage {
   factory StackFrame({
     SourcePosition? pc,
+    $core.String? module,
+    $core.String? origin,
   }) {
     final result = create();
     if (pc != null) result.pc = pc;
+    if (module != null) result.module = module;
+    if (origin != null) result.origin = origin;
     return result;
   }
 
@@ -120,6 +124,8 @@ class StackFrame extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOM<SourcePosition>(1, _omitFieldNames ? '' : 'pc',
         subBuilder: SourcePosition.create)
+    ..aOS(2, _omitFieldNames ? '' : 'module')
+    ..aOS(3, _omitFieldNames ? '' : 'origin')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -150,6 +156,26 @@ class StackFrame extends $pb.GeneratedMessage {
   void clearPc() => $_clearField(1);
   @$pb.TagNumber(1)
   SourcePosition ensurePc() => $_ensure(0);
+
+  /// The language-level namespace, such as a Python or Go module or a Node.js package.
+  @$pb.TagNumber(2)
+  $core.String get module => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set module($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasModule() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearModule() => $_clearField(2);
+
+  /// Origin identifies a frame from Pulumi or the language runtime. An empty value means it is unclassified.
+  @$pb.TagNumber(3)
+  $core.String get origin => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set origin($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasOrigin() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearOrigin() => $_clearField(3);
 }
 
 /// A StackTrace represents the frames on the stack at the point of an RPC call.

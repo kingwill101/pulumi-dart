@@ -552,11 +552,17 @@ class ReadResourceResponse extends $pb.GeneratedMessage {
   factory ReadResourceResponse({
     $core.String? urn,
     $4.Struct? properties,
+    Result? result,
+    $core.bool? unknown,
+    $core.String? id,
   }) {
-    final result = create();
-    if (urn != null) result.urn = urn;
-    if (properties != null) result.properties = properties;
-    return result;
+    final result$ = create();
+    if (urn != null) result$.urn = urn;
+    if (properties != null) result$.properties = properties;
+    if (result != null) result$.result = result;
+    if (unknown != null) result$.unknown = unknown;
+    if (id != null) result$.id = id;
+    return result$;
   }
 
   ReadResourceResponse._();
@@ -575,6 +581,9 @@ class ReadResourceResponse extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'urn')
     ..aOM<$4.Struct>(2, _omitFieldNames ? '' : 'properties',
         subBuilder: $4.Struct.create)
+    ..aE<Result>(3, _omitFieldNames ? '' : 'result', enumValues: Result.values)
+    ..aOB(4, _omitFieldNames ? '' : 'unknown')
+    ..aOS(5, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -615,6 +624,260 @@ class ReadResourceResponse extends $pb.GeneratedMessage {
   void clearProperties() => $_clearField(2);
   @$pb.TagNumber(2)
   $4.Struct ensureProperties() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  Result get result => $_getN(2);
+  @$pb.TagNumber(3)
+  set result(Result value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasResult() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearResult() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get unknown => $_getBF(3);
+  @$pb.TagNumber(4)
+  set unknown($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasUnknown() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearUnknown() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get id => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set id($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearId() => $_clearField(5);
+}
+
+/// ExistsResourceRequest contains enough information to check whether a resource with a given ID exists.
+class ExistsResourceRequest extends $pb.GeneratedMessage {
+  factory ExistsResourceRequest({
+    $core.String? type,
+    $core.String? id,
+    $core.String? parent,
+    $4.Struct? properties,
+    $core.String? provider,
+    $core.String? version,
+    $core.String? pluginDownloadURL,
+    $core.Iterable<$core.MapEntry<$core.String, $core.List<$core.int>>>?
+        pluginChecksums,
+    $core.String? packageRef,
+  }) {
+    final result = create();
+    if (type != null) result.type = type;
+    if (id != null) result.id = id;
+    if (parent != null) result.parent = parent;
+    if (properties != null) result.properties = properties;
+    if (provider != null) result.provider = provider;
+    if (version != null) result.version = version;
+    if (pluginDownloadURL != null) result.pluginDownloadURL = pluginDownloadURL;
+    if (pluginChecksums != null)
+      result.pluginChecksums.addEntries(pluginChecksums);
+    if (packageRef != null) result.packageRef = packageRef;
+    return result;
+  }
+
+  ExistsResourceRequest._();
+
+  factory ExistsResourceRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ExistsResourceRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ExistsResourceRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'type')
+    ..aOS(2, _omitFieldNames ? '' : 'id')
+    ..aOS(3, _omitFieldNames ? '' : 'parent')
+    ..aOM<$4.Struct>(4, _omitFieldNames ? '' : 'properties',
+        subBuilder: $4.Struct.create)
+    ..aOS(5, _omitFieldNames ? '' : 'provider')
+    ..aOS(6, _omitFieldNames ? '' : 'version')
+    ..aOS(7, _omitFieldNames ? '' : 'pluginDownloadURL',
+        protoName: 'pluginDownloadURL')
+    ..m<$core.String, $core.List<$core.int>>(
+        8, _omitFieldNames ? '' : 'pluginChecksums',
+        protoName: 'pluginChecksums',
+        entryClassName: 'ExistsResourceRequest.PluginChecksumsEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OY,
+        packageName: const $pb.PackageName('pulumirpc'))
+    ..aOS(9, _omitFieldNames ? '' : 'packageRef', protoName: 'packageRef')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ExistsResourceRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ExistsResourceRequest copyWith(
+          void Function(ExistsResourceRequest) updates) =>
+      super.copyWith((message) => updates(message as ExistsResourceRequest))
+          as ExistsResourceRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ExistsResourceRequest create() => ExistsResourceRequest._();
+  @$core.override
+  ExistsResourceRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ExistsResourceRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ExistsResourceRequest>(create);
+  static ExistsResourceRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get type => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set type($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasType() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearType() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get id => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set id($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get parent => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set parent($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasParent() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearParent() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $4.Struct get properties => $_getN(3);
+  @$pb.TagNumber(4)
+  set properties($4.Struct value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasProperties() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearProperties() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $4.Struct ensureProperties() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  $core.String get provider => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set provider($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasProvider() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearProvider() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get version => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set version($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasVersion() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearVersion() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get pluginDownloadURL => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set pluginDownloadURL($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasPluginDownloadURL() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearPluginDownloadURL() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbMap<$core.String, $core.List<$core.int>> get pluginChecksums =>
+      $_getMap(7);
+
+  @$pb.TagNumber(9)
+  $core.String get packageRef => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set packageRef($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasPackageRef() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearPackageRef() => $_clearField(9);
+}
+
+/// ExistsResourceResponse contains the result of checking whether a resource exists.
+class ExistsResourceResponse extends $pb.GeneratedMessage {
+  factory ExistsResourceResponse({
+    $core.bool? exists,
+    $core.bool? unknown,
+  }) {
+    final result = create();
+    if (exists != null) result.exists = exists;
+    if (unknown != null) result.unknown = unknown;
+    return result;
+  }
+
+  ExistsResourceResponse._();
+
+  factory ExistsResourceResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ExistsResourceResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ExistsResourceResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..aOB(1, _omitFieldNames ? '' : 'exists')
+    ..aOB(2, _omitFieldNames ? '' : 'unknown')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ExistsResourceResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ExistsResourceResponse copyWith(
+          void Function(ExistsResourceResponse) updates) =>
+      super.copyWith((message) => updates(message as ExistsResourceResponse))
+          as ExistsResourceResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ExistsResourceResponse create() => ExistsResourceResponse._();
+  @$core.override
+  ExistsResourceResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ExistsResourceResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ExistsResourceResponse>(create);
+  static ExistsResourceResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get exists => $_getBF(0);
+  @$pb.TagNumber(1)
+  set exists($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasExists() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearExists() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get unknown => $_getBF(1);
+  @$pb.TagNumber(2)
+  set unknown($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUnknown() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUnknown() => $_clearField(2);
 }
 
 /// PropertyDependencies describes the resources that a particular property depends on.
@@ -913,6 +1176,8 @@ class RegisterResourceRequest extends $pb.GeneratedMessage {
     $core.String? snippetId,
     $core.Iterable<$core.MapEntry<$core.String, $core.String>>? envVarMappings,
     $core.bool? acceptsByteString,
+    $core.Iterable<$3.Callback>? stateMigrations,
+    $core.bool? usesOutputValues,
   }) {
     final result = create();
     if (type != null) result.type = type;
@@ -968,6 +1233,8 @@ class RegisterResourceRequest extends $pb.GeneratedMessage {
     if (envVarMappings != null)
       result.envVarMappings.addEntries(envVarMappings);
     if (acceptsByteString != null) result.acceptsByteString = acceptsByteString;
+    if (stateMigrations != null) result.stateMigrations.addAll(stateMigrations);
+    if (usesOutputValues != null) result.usesOutputValues = usesOutputValues;
     return result;
   }
 
@@ -1073,6 +1340,9 @@ class RegisterResourceRequest extends $pb.GeneratedMessage {
         valueFieldType: $pb.PbFieldType.OS,
         packageName: const $pb.PackageName('pulumirpc'))
     ..aOB(42, _omitFieldNames ? '' : 'acceptsByteString')
+    ..pPM<$3.Callback>(43, _omitFieldNames ? '' : 'stateMigrations',
+        subBuilder: $3.Callback.create)
+    ..aOB(44, _omitFieldNames ? '' : 'usesOutputValues')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1420,6 +1690,25 @@ class RegisterResourceRequest extends $pb.GeneratedMessage {
   $core.bool hasAcceptsByteString() => $_has(41);
   @$pb.TagNumber(42)
   void clearAcceptsByteString() => $_clearField(42);
+
+  /// A list of state migrations to apply to the prior state of this resource and its descendants before diffing.
+  @$pb.TagNumber(43)
+  $pb.PbList<$3.Callback> get stateMigrations => $_getList(42);
+
+  /// When true the `object` field uses OutputValues to carry per-leaf dependency information. The engine
+  /// harvests dependencies from the OutputValue tree. `propertyDependencies` must be empty in this case —
+  /// the engine rejects requests that set this flag together with a non-empty propertyDependencies map.
+  /// Leaves of `object` that are plain values (not OutputValues) are treated as having no dependencies;
+  /// they do not inherit the top-level `dependencies` list. Clients should only set this when the monitor
+  /// advertises `RESOURCE_MONITOR_FEATURE_REGISTER_RESOURCE_OUTPUT_VALUES`.
+  @$pb.TagNumber(44)
+  $core.bool get usesOutputValues => $_getBF(43);
+  @$pb.TagNumber(44)
+  set usesOutputValues($core.bool value) => $_setBool(43, value);
+  @$pb.TagNumber(44)
+  $core.bool hasUsesOutputValues() => $_has(43);
+  @$pb.TagNumber(44)
+  void clearUsesOutputValues() => $_clearField(44);
 }
 
 /// PropertyDependencies describes the resources that a particular property depends on.
@@ -1716,6 +2005,7 @@ class ResourceInvokeRequest extends $pb.GeneratedMessage {
     $core.bool? acceptsByteString,
     $core.Iterable<$core.String>? dependsOn,
     $core.String? parent,
+    $core.bool? acceptOutputValues,
   }) {
     final result = create();
     if (tok != null) result.tok = tok;
@@ -1734,6 +2024,8 @@ class ResourceInvokeRequest extends $pb.GeneratedMessage {
     if (acceptsByteString != null) result.acceptsByteString = acceptsByteString;
     if (dependsOn != null) result.dependsOn.addAll(dependsOn);
     if (parent != null) result.parent = parent;
+    if (acceptOutputValues != null)
+      result.acceptOutputValues = acceptOutputValues;
     return result;
   }
 
@@ -1776,6 +2068,7 @@ class ResourceInvokeRequest extends $pb.GeneratedMessage {
     ..aOB(12, _omitFieldNames ? '' : 'acceptsByteString')
     ..pPS(13, _omitFieldNames ? '' : 'dependsOn', protoName: 'dependsOn')
     ..aOS(15, _omitFieldNames ? '' : 'parent')
+    ..aOB(16, _omitFieldNames ? '' : 'acceptOutputValues')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1926,6 +2219,17 @@ class ResourceInvokeRequest extends $pb.GeneratedMessage {
   $core.bool hasParent() => $_has(13);
   @$pb.TagNumber(15)
   void clearParent() => $_clearField(15);
+
+  /// When true the SDK accepts OutputValues in `ResourceInvokeResponse.return`. Only meaningful when the monitor
+  /// advertises `INVOKE_OUTPUT_VALUES`; older monitors will ignore this field.
+  @$pb.TagNumber(16)
+  $core.bool get acceptOutputValues => $_getBF(14);
+  @$pb.TagNumber(16)
+  set acceptOutputValues($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(16)
+  $core.bool hasAcceptOutputValues() => $_has(14);
+  @$pb.TagNumber(16)
+  void clearAcceptOutputValues() => $_clearField(16);
 }
 
 class ResourceInvokeResponse extends $pb.GeneratedMessage {
@@ -2079,6 +2383,7 @@ class ResourceCallRequest extends $pb.GeneratedMessage {
     $5.StackTrace? stackTrace,
     $core.String? parentStackTraceHandle,
     $core.bool? acceptsByteString,
+    $core.bool? acceptOutputValues,
   }) {
     final result = create();
     if (tok != null) result.tok = tok;
@@ -2096,6 +2401,8 @@ class ResourceCallRequest extends $pb.GeneratedMessage {
     if (parentStackTraceHandle != null)
       result.parentStackTraceHandle = parentStackTraceHandle;
     if (acceptsByteString != null) result.acceptsByteString = acceptsByteString;
+    if (acceptOutputValues != null)
+      result.acceptOutputValues = acceptOutputValues;
     return result;
   }
 
@@ -2144,6 +2451,7 @@ class ResourceCallRequest extends $pb.GeneratedMessage {
     ..aOS(19, _omitFieldNames ? '' : 'parentStackTraceHandle',
         protoName: 'parentStackTraceHandle')
     ..aOB(20, _omitFieldNames ? '' : 'acceptsByteString')
+    ..aOB(21, _omitFieldNames ? '' : 'acceptOutputValues')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2270,6 +2578,17 @@ class ResourceCallRequest extends $pb.GeneratedMessage {
   $core.bool hasAcceptsByteString() => $_has(11);
   @$pb.TagNumber(20)
   void clearAcceptsByteString() => $_clearField(20);
+
+  /// When true the SDK accepts OutputValues in `CallResponse.return`. Only meaningful when the monitor
+  /// advertises `CALL_OUTPUT_VALUES`; older monitors will ignore this field.
+  @$pb.TagNumber(21)
+  $core.bool get acceptOutputValues => $_getBF(12);
+  @$pb.TagNumber(21)
+  set acceptOutputValues($core.bool value) => $_setBool(12, value);
+  @$pb.TagNumber(21)
+  $core.bool hasAcceptOutputValues() => $_has(12);
+  @$pb.TagNumber(21)
+  void clearAcceptOutputValues() => $_clearField(21);
 }
 
 /// TransformResourceOptions is a subset of all resource options that are relevant to transforms.
@@ -3248,6 +3567,152 @@ class TransformInvokeOptions extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   $pb.PbMap<$core.String, $core.List<$core.int>> get pluginChecksums =>
       $_getMap(3);
+}
+
+/// StateMigrationRequest is the request object for state migration callbacks registered via
+/// RegisterResourceRequest.state_migrations.
+class StateMigrationRequest extends $pb.GeneratedMessage {
+  factory StateMigrationRequest({
+    $core.String? urn,
+    $core.List<$core.int>? oldState,
+  }) {
+    final result = create();
+    if (urn != null) result.urn = urn;
+    if (oldState != null) result.oldState = oldState;
+    return result;
+  }
+
+  StateMigrationRequest._();
+
+  factory StateMigrationRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory StateMigrationRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'StateMigrationRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'urn')
+    ..a<$core.List<$core.int>>(
+        2, _omitFieldNames ? '' : 'oldState', $pb.PbFieldType.OY)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StateMigrationRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StateMigrationRequest copyWith(
+          void Function(StateMigrationRequest) updates) =>
+      super.copyWith((message) => updates(message as StateMigrationRequest))
+          as StateMigrationRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static StateMigrationRequest create() => StateMigrationRequest._();
+  @$core.override
+  StateMigrationRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static StateMigrationRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<StateMigrationRequest>(create);
+  static StateMigrationRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get urn => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set urn($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasUrn() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearUrn() => $_clearField(1);
+
+  /// A JSON-encoded array of resources in the checkpoint format (apitype.ResourceV3): the prior state of the
+  /// registering resource followed by the prior state of all resources transitively parented to it. Secret property
+  /// values are supplied to the callback in plaintext inside their secret envelopes and must be treated as sensitive.
+  @$pb.TagNumber(2)
+  $core.List<$core.int> get oldState => $_getN(1);
+  @$pb.TagNumber(2)
+  set oldState($core.List<$core.int> value) => $_setBytes(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasOldState() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearOldState() => $_clearField(2);
+}
+
+/// StateMigrationResponse is the response object for state migration callbacks.
+class StateMigrationResponse extends $pb.GeneratedMessage {
+  factory StateMigrationResponse({
+    $core.List<$core.int>? newState,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? successors,
+  }) {
+    final result = create();
+    if (newState != null) result.newState = newState;
+    if (successors != null) result.successors.addEntries(successors);
+    return result;
+  }
+
+  StateMigrationResponse._();
+
+  factory StateMigrationResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory StateMigrationResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'StateMigrationResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..a<$core.List<$core.int>>(
+        1, _omitFieldNames ? '' : 'newState', $pb.PbFieldType.OY)
+    ..m<$core.String, $core.String>(2, _omitFieldNames ? '' : 'successors',
+        entryClassName: 'StateMigrationResponse.SuccessorsEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('pulumirpc'))
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StateMigrationResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StateMigrationResponse copyWith(
+          void Function(StateMigrationResponse) updates) =>
+      super.copyWith((message) => updates(message as StateMigrationResponse))
+          as StateMigrationResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static StateMigrationResponse create() => StateMigrationResponse._();
+  @$core.override
+  StateMigrationResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static StateMigrationResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<StateMigrationResponse>(create);
+  static StateMigrationResponse? _defaultInstance;
+
+  /// A JSON-encoded array of resources in the checkpoint format (apitype.ResourceV3) that replaces old_state.
+  /// If unset, the prior state is left unchanged. Every resource URN present in old_state must either be present
+  /// in new_state or have an entry in successors.
+  @$pb.TagNumber(1)
+  $core.List<$core.int> get newState => $_getN(0);
+  @$pb.TagNumber(1)
+  set newState($core.List<$core.int> value) => $_setBytes(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasNewState() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearNewState() => $_clearField(1);
+
+  /// Maps the URN of each resource removed from old_state to the URN of the resource in new_state that succeeds it.
+  /// Multiple old URNs may have the same successor, allowing N-to-M migrations while giving the engine enough
+  /// information to rewrite references to the old resources. An old resource may not be removed without a successor.
+  @$pb.TagNumber(2)
+  $pb.PbMap<$core.String, $core.String> get successors => $_getMap(1);
 }
 
 /// ResourceHookRequest is the request object for resource hook callbacks in CallbackInvokeRequest.

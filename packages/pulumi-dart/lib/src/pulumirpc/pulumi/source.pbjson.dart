@@ -42,13 +42,15 @@ const StackFrame$json = {
       '6': '.pulumirpc.SourcePosition',
       '10': 'pc'
     },
+    {'1': 'module', '3': 2, '4': 1, '5': 9, '10': 'module'},
+    {'1': 'origin', '3': 3, '4': 1, '5': 9, '10': 'origin'},
   ],
 };
 
 /// Descriptor for `StackFrame`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List stackFrameDescriptor = $convert.base64Decode(
-    'CgpTdGFja0ZyYW1lEikKAnBjGAEgASgLMhkucHVsdW1pcnBjLlNvdXJjZVBvc2l0aW9uUgJwYw'
-    '==');
+    'CgpTdGFja0ZyYW1lEikKAnBjGAEgASgLMhkucHVsdW1pcnBjLlNvdXJjZVBvc2l0aW9uUgJwYx'
+    'IWCgZtb2R1bGUYAiABKAlSBm1vZHVsZRIWCgZvcmlnaW4YAyABKAlSBm9yaWdpbg==');
 
 @$core.Deprecated('Use stackTraceDescriptor instead')
 const StackTrace$json = {

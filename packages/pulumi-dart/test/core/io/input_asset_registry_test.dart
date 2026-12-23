@@ -59,6 +59,14 @@ class _RegistryMonitorService extends ResourceMonitorServiceBase {
   }
 
   @override
+  Future<pulumirpc.ExistsResourceResponse> existsResource(
+    ServiceCall call,
+    pulumirpc.ExistsResourceRequest request,
+  ) async {
+    throw GrpcError.unimplemented('existsResource not used');
+  }
+
+  @override
   Future<pulumirpc.RegisterResourceResponse> registerResource(
     ServiceCall call,
     pulumirpc.RegisterResourceRequest request,

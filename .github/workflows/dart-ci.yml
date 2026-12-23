@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PULUMI_VERSION: 3.225.1
+  PULUMI_VERSION: 3.283.0
 
 jobs:
   dart-unit-tests:
@@ -31,7 +31,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
-          go-version: 1.25.x
+          go-version: 1.26.x
 
       - name: Set up Dart
         uses: dart-lang/setup-dart@v1
@@ -130,7 +130,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
-          go-version: 1.25.x
+          go-version: 1.26.x
 
       - name: Set up Dart
         uses: dart-lang/setup-dart@v1
@@ -192,7 +192,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
-          go-version: 1.25.x
+          go-version: 1.26.x
 
       - name: Set up Dart
         uses: dart-lang/setup-dart@v1

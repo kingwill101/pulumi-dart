@@ -1586,6 +1586,7 @@ class PolicyInfo extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? tags,
     $core.String? remediationSteps,
     $core.String? url,
+    $core.String? id,
   }) {
     final result = create();
     if (name != null) result.name = name;
@@ -1600,6 +1601,7 @@ class PolicyInfo extends $pb.GeneratedMessage {
     if (tags != null) result.tags.addAll(tags);
     if (remediationSteps != null) result.remediationSteps = remediationSteps;
     if (url != null) result.url = url;
+    if (id != null) result.id = id;
     return result;
   }
 
@@ -1633,6 +1635,7 @@ class PolicyInfo extends $pb.GeneratedMessage {
     ..pPS(10, _omitFieldNames ? '' : 'tags')
     ..aOS(11, _omitFieldNames ? '' : 'remediationSteps')
     ..aOS(12, _omitFieldNames ? '' : 'url')
+    ..aOS(13, _omitFieldNames ? '' : 'id')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1758,6 +1761,15 @@ class PolicyInfo extends $pb.GeneratedMessage {
   $core.bool hasUrl() => $_has(11);
   @$pb.TagNumber(12)
   void clearUrl() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get id => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set id($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasId() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearId() => $_clearField(13);
 }
 
 /// PolicyConfigSchema provides the schema for a policy's configuration.

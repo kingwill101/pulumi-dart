@@ -35,6 +35,10 @@ const ResourceMonitorFeature$json = {
     {'1': 'RESOURCE_MONITOR_FEATURE_BYTE_STRING', '2': 13},
     {'1': 'RESOURCE_MONITOR_FEATURE_INVOKE_DEPENDS_ON', '2': 14},
     {'1': 'RESOURCE_MONITOR_FEATURE_INVOKE_PARENT', '2': 15},
+    {'1': 'RESOURCE_MONITOR_FEATURE_STATE_MIGRATIONS', '2': 16},
+    {'1': 'RESOURCE_MONITOR_FEATURE_INVOKE_OUTPUT_VALUES', '2': 17},
+    {'1': 'RESOURCE_MONITOR_FEATURE_CALL_OUTPUT_VALUES', '2': 18},
+    {'1': 'RESOURCE_MONITOR_FEATURE_REGISTER_RESOURCE_OUTPUT_VALUES', '2': 19},
   ],
 };
 
@@ -53,7 +57,11 @@ final $typed_data.Uint8List resourceMonitorFeatureDescriptor = $convert.base64De
     'EAsSMwovUkVTT1VSQ0VfTU9OSVRPUl9GRUFUVVJFX1NFTkRTX09QVElPTlNfVE9fSE9PS1MQDB'
     'IoCiRSRVNPVVJDRV9NT05JVE9SX0ZFQVRVUkVfQllURV9TVFJJTkcQDRIuCipSRVNPVVJDRV9N'
     'T05JVE9SX0ZFQVRVUkVfSU5WT0tFX0RFUEVORFNfT04QDhIqCiZSRVNPVVJDRV9NT05JVE9SX0'
-    'ZFQVRVUkVfSU5WT0tFX1BBUkVOVBAP');
+    'ZFQVRVUkVfSU5WT0tFX1BBUkVOVBAPEi0KKVJFU09VUkNFX01PTklUT1JfRkVBVFVSRV9TVEFU'
+    'RV9NSUdSQVRJT05TEBASMQotUkVTT1VSQ0VfTU9OSVRPUl9GRUFUVVJFX0lOVk9LRV9PVVRQVV'
+    'RfVkFMVUVTEBESLworUkVTT1VSQ0VfTU9OSVRPUl9GRUFUVVJFX0NBTExfT1VUUFVUX1ZBTFVF'
+    'UxASEjwKOFJFU09VUkNFX01PTklUT1JfRkVBVFVSRV9SRUdJU1RFUl9SRVNPVVJDRV9PVVRQVV'
+    'RfVkFMVUVTEBM=');
 
 @$core.Deprecated('Use resultDescriptor instead')
 const Result$json = {
@@ -61,13 +69,16 @@ const Result$json = {
   '2': [
     {'1': 'SUCCESS', '2': 0},
     {'1': 'FAIL', '2': 1},
-    {'1': 'SKIP', '2': 2},
   ],
+  '4': [
+    {'1': 2, '2': 2},
+  ],
+  '5': ['SKIP'],
 };
 
 /// Descriptor for `Result`. Decode as a `google.protobuf.EnumDescriptorProto`.
-final $typed_data.Uint8List resultDescriptor = $convert
-    .base64Decode('CgZSZXN1bHQSCwoHU1VDQ0VTUxAAEggKBEZBSUwQARIICgRTS0lQEAI=');
+final $typed_data.Uint8List resultDescriptor = $convert.base64Decode(
+    'CgZSZXN1bHQSCwoHU1VDQ0VTUxAAEggKBEZBSUwQASIECAIQAioEU0tJUA==');
 
 @$core.Deprecated('Use deploymentInfoDescriptor instead')
 const DeploymentInfo$json = {
@@ -270,13 +281,98 @@ const ReadResourceResponse$json = {
       '6': '.google.protobuf.Struct',
       '10': 'properties'
     },
+    {
+      '1': 'result',
+      '3': 3,
+      '4': 1,
+      '5': 14,
+      '6': '.pulumirpc.Result',
+      '10': 'result'
+    },
+    {'1': 'unknown', '3': 4, '4': 1, '5': 8, '10': 'unknown'},
+    {'1': 'id', '3': 5, '4': 1, '5': 9, '10': 'id'},
   ],
 };
 
 /// Descriptor for `ReadResourceResponse`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List readResourceResponseDescriptor = $convert.base64Decode(
     'ChRSZWFkUmVzb3VyY2VSZXNwb25zZRIQCgN1cm4YASABKAlSA3VybhI3Cgpwcm9wZXJ0aWVzGA'
-    'IgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdFIKcHJvcGVydGllcw==');
+    'IgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdFIKcHJvcGVydGllcxIpCgZyZXN1bHQYAyAB'
+    'KA4yES5wdWx1bWlycGMuUmVzdWx0UgZyZXN1bHQSGAoHdW5rbm93bhgEIAEoCFIHdW5rbm93bh'
+    'IOCgJpZBgFIAEoCVICaWQ=');
+
+@$core.Deprecated('Use existsResourceRequestDescriptor instead')
+const ExistsResourceRequest$json = {
+  '1': 'ExistsResourceRequest',
+  '2': [
+    {'1': 'type', '3': 1, '4': 1, '5': 9, '10': 'type'},
+    {'1': 'id', '3': 2, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'parent', '3': 3, '4': 1, '5': 9, '10': 'parent'},
+    {
+      '1': 'properties',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Struct',
+      '10': 'properties'
+    },
+    {'1': 'provider', '3': 5, '4': 1, '5': 9, '10': 'provider'},
+    {'1': 'version', '3': 6, '4': 1, '5': 9, '10': 'version'},
+    {
+      '1': 'pluginDownloadURL',
+      '3': 7,
+      '4': 1,
+      '5': 9,
+      '10': 'pluginDownloadURL'
+    },
+    {
+      '1': 'pluginChecksums',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.pulumirpc.ExistsResourceRequest.PluginChecksumsEntry',
+      '10': 'pluginChecksums'
+    },
+    {'1': 'packageRef', '3': 9, '4': 1, '5': 9, '10': 'packageRef'},
+  ],
+  '3': [ExistsResourceRequest_PluginChecksumsEntry$json],
+};
+
+@$core.Deprecated('Use existsResourceRequestDescriptor instead')
+const ExistsResourceRequest_PluginChecksumsEntry$json = {
+  '1': 'PluginChecksumsEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 12, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+/// Descriptor for `ExistsResourceRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List existsResourceRequestDescriptor = $convert.base64Decode(
+    'ChVFeGlzdHNSZXNvdXJjZVJlcXVlc3QSEgoEdHlwZRgBIAEoCVIEdHlwZRIOCgJpZBgCIAEoCV'
+    'ICaWQSFgoGcGFyZW50GAMgASgJUgZwYXJlbnQSNwoKcHJvcGVydGllcxgEIAEoCzIXLmdvb2ds'
+    'ZS5wcm90b2J1Zi5TdHJ1Y3RSCnByb3BlcnRpZXMSGgoIcHJvdmlkZXIYBSABKAlSCHByb3ZpZG'
+    'VyEhgKB3ZlcnNpb24YBiABKAlSB3ZlcnNpb24SLAoRcGx1Z2luRG93bmxvYWRVUkwYByABKAlS'
+    'EXBsdWdpbkRvd25sb2FkVVJMEl8KD3BsdWdpbkNoZWNrc3VtcxgIIAMoCzI1LnB1bHVtaXJwYy'
+    '5FeGlzdHNSZXNvdXJjZVJlcXVlc3QuUGx1Z2luQ2hlY2tzdW1zRW50cnlSD3BsdWdpbkNoZWNr'
+    'c3VtcxIeCgpwYWNrYWdlUmVmGAkgASgJUgpwYWNrYWdlUmVmGkIKFFBsdWdpbkNoZWNrc3Vtc0'
+    'VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGAIgASgMUgV2YWx1ZToCOAE=');
+
+@$core.Deprecated('Use existsResourceResponseDescriptor instead')
+const ExistsResourceResponse$json = {
+  '1': 'ExistsResourceResponse',
+  '2': [
+    {'1': 'exists', '3': 1, '4': 1, '5': 8, '10': 'exists'},
+    {'1': 'unknown', '3': 2, '4': 1, '5': 8, '10': 'unknown'},
+  ],
+};
+
+/// Descriptor for `ExistsResourceResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List existsResourceResponseDescriptor =
+    $convert.base64Decode(
+        'ChZFeGlzdHNSZXNvdXJjZVJlc3BvbnNlEhYKBmV4aXN0cxgBIAEoCFIGZXhpc3RzEhgKB3Vua2'
+        '5vd24YAiABKAhSB3Vua25vd24=');
 
 @$core.Deprecated('Use registerResourceRequestDescriptor instead')
 const RegisterResourceRequest$json = {
@@ -480,6 +576,21 @@ const RegisterResourceRequest$json = {
       '5': 8,
       '10': 'acceptsByteString'
     },
+    {
+      '1': 'state_migrations',
+      '3': 43,
+      '4': 3,
+      '5': 11,
+      '6': '.pulumirpc.Callback',
+      '10': 'stateMigrations'
+    },
+    {
+      '1': 'uses_output_values',
+      '3': 44,
+      '4': 1,
+      '5': 8,
+      '10': 'usesOutputValues'
+    },
   ],
   '3': [
     RegisterResourceRequest_PropertyDependencies$json,
@@ -616,21 +727,23 @@ final $typed_data.Uint8List registerResourceRequestDescriptor = $convert.base64D
     'bnZWYXJNYXBwaW5ncxgpIAMoCzI2LnB1bHVtaXJwYy5SZWdpc3RlclJlc291cmNlUmVxdWVzdC'
     '5FbnZWYXJNYXBwaW5nc0VudHJ5Ug5lbnZWYXJNYXBwaW5ncxIcCglzbmlwcGV0SWQYKCABKAlS'
     'CXNuaXBwZXRJZBIuChNhY2NlcHRzX2J5dGVfc3RyaW5nGCogASgIUhFhY2NlcHRzQnl0ZVN0cm'
-    'luZxoqChRQcm9wZXJ0eURlcGVuZGVuY2llcxISCgR1cm5zGAEgAygJUgR1cm5zGmwKDkN1c3Rv'
-    'bVRpbWVvdXRzEhYKBmNyZWF0ZRgBIAEoCVIGY3JlYXRlEhYKBnVwZGF0ZRgCIAEoCVIGdXBkYX'
-    'RlEhYKBmRlbGV0ZRgDIAEoCVIGZGVsZXRlEhIKBHJlYWQYBCABKAlSBHJlYWQagAEKGVByb3Bl'
-    'cnR5RGVwZW5kZW5jaWVzRW50cnkSEAoDa2V5GAEgASgJUgNrZXkSTQoFdmFsdWUYAiABKAsyNy'
-    '5wdWx1bWlycGMuUmVnaXN0ZXJSZXNvdXJjZVJlcXVlc3QuUHJvcGVydHlEZXBlbmRlbmNpZXNS'
-    'BXZhbHVlOgI4ARo8Cg5Qcm92aWRlcnNFbnRyeRIQCgNrZXkYASABKAlSA2tleRIUCgV2YWx1ZR'
-    'gCIAEoCVIFdmFsdWU6AjgBGkIKFFBsdWdpbkNoZWNrc3Vtc0VudHJ5EhAKA2tleRgBIAEoCVID'
-    'a2V5EhQKBXZhbHVlGAIgASgMUgV2YWx1ZToCOAEaiQIKFFJlc291cmNlSG9va3NCaW5kaW5nEi'
-    'MKDWJlZm9yZV9jcmVhdGUYASADKAlSDGJlZm9yZUNyZWF0ZRIhCgxhZnRlcl9jcmVhdGUYAiAD'
-    'KAlSC2FmdGVyQ3JlYXRlEiMKDWJlZm9yZV91cGRhdGUYAyADKAlSDGJlZm9yZVVwZGF0ZRIhCg'
-    'xhZnRlcl91cGRhdGUYBCADKAlSC2FmdGVyVXBkYXRlEiMKDWJlZm9yZV9kZWxldGUYBSADKAlS'
-    'DGJlZm9yZURlbGV0ZRIhCgxhZnRlcl9kZWxldGUYBiADKAlSC2FmdGVyRGVsZXRlEhkKCG9uX2'
-    'Vycm9yGAcgAygJUgdvbkVycm9yGkEKE0VudlZhck1hcHBpbmdzRW50cnkSEAoDa2V5GAEgASgJ'
-    'UgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbHVlOgI4AUIKCghfcHJvdGVjdEIRCg9fcmV0YWluT2'
-    '5EZWxldGVCCAoGX2hvb2tz');
+    'luZxI+ChBzdGF0ZV9taWdyYXRpb25zGCsgAygLMhMucHVsdW1pcnBjLkNhbGxiYWNrUg9zdGF0'
+    'ZU1pZ3JhdGlvbnMSLAoSdXNlc19vdXRwdXRfdmFsdWVzGCwgASgIUhB1c2VzT3V0cHV0VmFsdW'
+    'VzGioKFFByb3BlcnR5RGVwZW5kZW5jaWVzEhIKBHVybnMYASADKAlSBHVybnMabAoOQ3VzdG9t'
+    'VGltZW91dHMSFgoGY3JlYXRlGAEgASgJUgZjcmVhdGUSFgoGdXBkYXRlGAIgASgJUgZ1cGRhdG'
+    'USFgoGZGVsZXRlGAMgASgJUgZkZWxldGUSEgoEcmVhZBgEIAEoCVIEcmVhZBqAAQoZUHJvcGVy'
+    'dHlEZXBlbmRlbmNpZXNFbnRyeRIQCgNrZXkYASABKAlSA2tleRJNCgV2YWx1ZRgCIAEoCzI3Ln'
+    'B1bHVtaXJwYy5SZWdpc3RlclJlc291cmNlUmVxdWVzdC5Qcm9wZXJ0eURlcGVuZGVuY2llc1IF'
+    'dmFsdWU6AjgBGjwKDlByb3ZpZGVyc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGA'
+    'IgASgJUgV2YWx1ZToCOAEaQgoUUGx1Z2luQ2hlY2tzdW1zRW50cnkSEAoDa2V5GAEgASgJUgNr'
+    'ZXkSFAoFdmFsdWUYAiABKAxSBXZhbHVlOgI4ARqJAgoUUmVzb3VyY2VIb29rc0JpbmRpbmcSIw'
+    'oNYmVmb3JlX2NyZWF0ZRgBIAMoCVIMYmVmb3JlQ3JlYXRlEiEKDGFmdGVyX2NyZWF0ZRgCIAMo'
+    'CVILYWZ0ZXJDcmVhdGUSIwoNYmVmb3JlX3VwZGF0ZRgDIAMoCVIMYmVmb3JlVXBkYXRlEiEKDG'
+    'FmdGVyX3VwZGF0ZRgEIAMoCVILYWZ0ZXJVcGRhdGUSIwoNYmVmb3JlX2RlbGV0ZRgFIAMoCVIM'
+    'YmVmb3JlRGVsZXRlEiEKDGFmdGVyX2RlbGV0ZRgGIAMoCVILYWZ0ZXJEZWxldGUSGQoIb25fZX'
+    'Jyb3IYByADKAlSB29uRXJyb3IaQQoTRW52VmFyTWFwcGluZ3NFbnRyeRIQCgNrZXkYASABKAlS'
+    'A2tleRIUCgV2YWx1ZRgCIAEoCVIFdmFsdWU6AjgBQgoKCF9wcm90ZWN0QhEKD19yZXRhaW5Pbk'
+    'RlbGV0ZUIICgZfaG9va3M=');
 
 @$core.Deprecated('Use registerResourceResponseDescriptor instead')
 const RegisterResourceResponse$json = {
@@ -796,6 +909,13 @@ const ResourceInvokeRequest$json = {
     },
     {'1': 'dependsOn', '3': 13, '4': 3, '5': 9, '10': 'dependsOn'},
     {'1': 'parent', '3': 15, '4': 1, '5': 9, '10': 'parent'},
+    {
+      '1': 'accept_output_values',
+      '3': 16,
+      '4': 1,
+      '5': 8,
+      '10': 'acceptOutputValues'
+    },
   ],
   '3': [ResourceInvokeRequest_PluginChecksumsEntry$json],
 };
@@ -823,8 +943,9 @@ final $typed_data.Uint8List resourceInvokeRequestDescriptor = $convert.base64Dec
     'YWNlEjYKFnBhcmVudFN0YWNrVHJhY2VIYW5kbGUYCyABKAlSFnBhcmVudFN0YWNrVHJhY2VIYW'
     '5kbGUSHgoKcGFja2FnZVJlZhgJIAEoCVIKcGFja2FnZVJlZhIuChNhY2NlcHRzX2J5dGVfc3Ry'
     'aW5nGAwgASgIUhFhY2NlcHRzQnl0ZVN0cmluZxIcCglkZXBlbmRzT24YDSADKAlSCWRlcGVuZH'
-    'NPbhIWCgZwYXJlbnQYDyABKAlSBnBhcmVudBpCChRQbHVnaW5DaGVja3N1bXNFbnRyeRIQCgNr'
-    'ZXkYASABKAlSA2tleRIUCgV2YWx1ZRgCIAEoDFIFdmFsdWU6AjgB');
+    'NPbhIWCgZwYXJlbnQYDyABKAlSBnBhcmVudBIwChRhY2NlcHRfb3V0cHV0X3ZhbHVlcxgQIAEo'
+    'CFISYWNjZXB0T3V0cHV0VmFsdWVzGkIKFFBsdWdpbkNoZWNrc3Vtc0VudHJ5EhAKA2tleRgBIA'
+    'EoCVIDa2V5EhQKBXZhbHVlGAIgASgMUgV2YWx1ZToCOAE=');
 
 @$core.Deprecated('Use resourceInvokeResponseDescriptor instead')
 const ResourceInvokeResponse$json = {
@@ -925,6 +1046,13 @@ const ResourceCallRequest$json = {
       '5': 8,
       '10': 'acceptsByteString'
     },
+    {
+      '1': 'accept_output_values',
+      '3': 21,
+      '4': 1,
+      '5': 8,
+      '10': 'acceptOutputValues'
+    },
   ],
   '3': [
     ResourceCallRequest_ArgumentDependencies$json,
@@ -1001,14 +1129,15 @@ final $typed_data.Uint8List resourceCallRequestDescriptor = $convert.base64Decod
     'CnN0YWNrVHJhY2UYEiABKAsyFS5wdWx1bWlycGMuU3RhY2tUcmFjZVIKc3RhY2tUcmFjZRI2Ch'
     'ZwYXJlbnRTdGFja1RyYWNlSGFuZGxlGBMgASgJUhZwYXJlbnRTdGFja1RyYWNlSGFuZGxlEh4K'
     'CnBhY2thZ2VSZWYYESABKAlSCnBhY2thZ2VSZWYSLgoTYWNjZXB0c19ieXRlX3N0cmluZxgUIA'
-    'EoCFIRYWNjZXB0c0J5dGVTdHJpbmcaKgoUQXJndW1lbnREZXBlbmRlbmNpZXMSEgoEdXJucxgB'
-    'IAMoCVIEdXJucxp3ChRBcmdEZXBlbmRlbmNpZXNFbnRyeRIQCgNrZXkYASABKAlSA2tleRJJCg'
-    'V2YWx1ZRgCIAEoCzIzLnB1bHVtaXJwYy5SZXNvdXJjZUNhbGxSZXF1ZXN0LkFyZ3VtZW50RGVw'
-    'ZW5kZW5jaWVzUgV2YWx1ZToCOAEaQgoUUGx1Z2luQ2hlY2tzdW1zRW50cnkSEAoDa2V5GAEgAS'
-    'gJUgNrZXkSFAoFdmFsdWUYAiABKAxSBXZhbHVlOgI4AUoECAYQB0oECAcQCEoECAgQCUoECAkQ'
-    'CkoECAoQC0oECAsQDEoECAwQDUoECA4QD1IHcHJvamVjdFIFc3RhY2tSBmNvbmZpZ1IQY29uZm'
-    'lnU2VjcmV0S2V5c1IGZHJ5UnVuUghwYXJhbGxlbFIPbW9uaXRvckVuZHBvaW50Ugxvcmdhbml6'
-    'YXRpb24=');
+    'EoCFIRYWNjZXB0c0J5dGVTdHJpbmcSMAoUYWNjZXB0X291dHB1dF92YWx1ZXMYFSABKAhSEmFj'
+    'Y2VwdE91dHB1dFZhbHVlcxoqChRBcmd1bWVudERlcGVuZGVuY2llcxISCgR1cm5zGAEgAygJUg'
+    'R1cm5zGncKFEFyZ0RlcGVuZGVuY2llc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EkkKBXZhbHVl'
+    'GAIgASgLMjMucHVsdW1pcnBjLlJlc291cmNlQ2FsbFJlcXVlc3QuQXJndW1lbnREZXBlbmRlbm'
+    'NpZXNSBXZhbHVlOgI4ARpCChRQbHVnaW5DaGVja3N1bXNFbnRyeRIQCgNrZXkYASABKAlSA2tl'
+    'eRIUCgV2YWx1ZRgCIAEoDFIFdmFsdWU6AjgBSgQIBhAHSgQIBxAISgQICBAJSgQICRAKSgQICh'
+    'ALSgQICxAMSgQIDBANSgQIDhAPUgdwcm9qZWN0UgVzdGFja1IGY29uZmlnUhBjb25maWdTZWNy'
+    'ZXRLZXlzUgZkcnlSdW5SCHBhcmFsbGVsUg9tb25pdG9yRW5kcG9pbnRSDG9yZ2FuaXphdGlvbg'
+    '==');
 
 @$core.Deprecated('Use transformResourceOptionsDescriptor instead')
 const TransformResourceOptions$json = {
@@ -1508,6 +1637,54 @@ final $typed_data.Uint8List transformInvokeOptionsDescriptor = $convert.base64De
     'JhbnNmb3JtSW52b2tlT3B0aW9ucy5QbHVnaW5DaGVja3N1bXNFbnRyeVIPcGx1Z2luQ2hlY2tz'
     'dW1zGkIKFFBsdWdpbkNoZWNrc3Vtc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGA'
     'IgASgMUgV2YWx1ZToCOAE=');
+
+@$core.Deprecated('Use stateMigrationRequestDescriptor instead')
+const StateMigrationRequest$json = {
+  '1': 'StateMigrationRequest',
+  '2': [
+    {'1': 'urn', '3': 1, '4': 1, '5': 9, '10': 'urn'},
+    {'1': 'old_state', '3': 2, '4': 1, '5': 12, '10': 'oldState'},
+  ],
+};
+
+/// Descriptor for `StateMigrationRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List stateMigrationRequestDescriptor = $convert.base64Decode(
+    'ChVTdGF0ZU1pZ3JhdGlvblJlcXVlc3QSEAoDdXJuGAEgASgJUgN1cm4SGwoJb2xkX3N0YXRlGA'
+    'IgASgMUghvbGRTdGF0ZQ==');
+
+@$core.Deprecated('Use stateMigrationResponseDescriptor instead')
+const StateMigrationResponse$json = {
+  '1': 'StateMigrationResponse',
+  '2': [
+    {'1': 'new_state', '3': 1, '4': 1, '5': 12, '10': 'newState'},
+    {
+      '1': 'successors',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.pulumirpc.StateMigrationResponse.SuccessorsEntry',
+      '10': 'successors'
+    },
+  ],
+  '3': [StateMigrationResponse_SuccessorsEntry$json],
+};
+
+@$core.Deprecated('Use stateMigrationResponseDescriptor instead')
+const StateMigrationResponse_SuccessorsEntry$json = {
+  '1': 'SuccessorsEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+/// Descriptor for `StateMigrationResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List stateMigrationResponseDescriptor = $convert.base64Decode(
+    'ChZTdGF0ZU1pZ3JhdGlvblJlc3BvbnNlEhsKCW5ld19zdGF0ZRgBIAEoDFIIbmV3U3RhdGUSUQ'
+    'oKc3VjY2Vzc29ycxgCIAMoCzIxLnB1bHVtaXJwYy5TdGF0ZU1pZ3JhdGlvblJlc3BvbnNlLlN1'
+    'Y2Nlc3NvcnNFbnRyeVIKc3VjY2Vzc29ycxo9Cg9TdWNjZXNzb3JzRW50cnkSEAoDa2V5GAEgAS'
+    'gJUgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbHVlOgI4AQ==');
 
 @$core.Deprecated('Use resourceHookRequestDescriptor instead')
 const ResourceHookRequest$json = {

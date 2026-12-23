@@ -117,6 +117,19 @@ class ResourceProviderClient extends $grpc.Client {
     return $createUnaryCall(_$checkConfig, request, options: options);
   }
 
+  /// `CheckConfig2` is the successor to [](pulumirpc.ResourceProvider.CheckConfig). It has the same semantics, but
+  /// uses request and response types of its own rather than sharing them with [](pulumirpc.ResourceProvider.Check).
+  ///
+  /// Callers (typically the Pulumi engine) should call `CheckConfig2` first, and fall back to `CheckConfig` if the
+  /// provider reports that `CheckConfig2` is unimplemented. Providers that implement `CheckConfig2` should continue
+  /// to implement `CheckConfig` for as long as they support callers that only know about the latter.
+  $grpc.ResponseFuture<$0.CheckConfigResponse> checkConfig2(
+    $0.CheckConfigRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$checkConfig2, request, options: options);
+  }
+
   /// `DiffConfig` compares an existing ("old") provider configuration with a new configuration and computes the
   /// difference (if any) between them. `DiffConfig` is to provider resources what [](pulumirpc.ResourceProvider.Diff)
   /// is to individual resources. `DiffConfig` should only be called with values that have at some point been validated
@@ -379,6 +392,11 @@ class ResourceProviderClient extends $grpc.Client {
           '/pulumirpc.ResourceProvider/CheckConfig',
           ($0.CheckRequest value) => value.writeToBuffer(),
           $0.CheckResponse.fromBuffer);
+  static final _$checkConfig2 =
+      $grpc.ClientMethod<$0.CheckConfigRequest, $0.CheckConfigResponse>(
+          '/pulumirpc.ResourceProvider/CheckConfig2',
+          ($0.CheckConfigRequest value) => value.writeToBuffer(),
+          $0.CheckConfigResponse.fromBuffer);
   static final _$diffConfig =
       $grpc.ClientMethod<$0.DiffRequest, $0.DiffResponse>(
           '/pulumirpc.ResourceProvider/DiffConfig',
@@ -494,6 +512,15 @@ abstract class ResourceProviderServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.CheckRequest.fromBuffer(value),
         ($0.CheckResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.CheckConfigRequest, $0.CheckConfigResponse>(
+            'CheckConfig2',
+            checkConfig2_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.CheckConfigRequest.fromBuffer(value),
+            ($0.CheckConfigResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.DiffRequest, $0.DiffResponse>(
         'DiffConfig',
         diffConfig_Pre,
@@ -650,6 +677,15 @@ abstract class ResourceProviderServiceBase extends $grpc.Service {
 
   $async.Future<$0.CheckResponse> checkConfig(
       $grpc.ServiceCall call, $0.CheckRequest request);
+
+  $async.Future<$0.CheckConfigResponse> checkConfig2_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CheckConfigRequest> $request) async {
+    return checkConfig2($call, await $request);
+  }
+
+  $async.Future<$0.CheckConfigResponse> checkConfig2(
+      $grpc.ServiceCall call, $0.CheckConfigRequest request);
 
   $async.Future<$0.DiffResponse> diffConfig_Pre(
       $grpc.ServiceCall $call, $async.Future<$0.DiffRequest> $request) async {

@@ -135,6 +135,14 @@ class _CapturingMonitorService extends ResourceMonitorServiceBase {
   }
 
   @override
+  Future<pulumirpc.ExistsResourceResponse> existsResource(
+    ServiceCall call,
+    pulumirpc.ExistsResourceRequest request,
+  ) async {
+    return pulumirpc.ExistsResourceResponse(unknown: true);
+  }
+
+  @override
   Future<pulumirpc.RegisterResourceResponse> registerResource(
     ServiceCall call,
     pulumirpc.RegisterResourceRequest request,

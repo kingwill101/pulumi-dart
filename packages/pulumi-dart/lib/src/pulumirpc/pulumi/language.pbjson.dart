@@ -685,6 +685,7 @@ const GenerateProgramRequest$json = {
     },
     {'1': 'loader_target', '3': 2, '4': 1, '5': 9, '10': 'loaderTarget'},
     {'1': 'strict', '3': 3, '4': 1, '5': 8, '10': 'strict'},
+    {'1': 'mapper_target', '3': 4, '4': 1, '5': 9, '10': 'mapperTarget'},
   ],
   '3': [GenerateProgramRequest_SourceEntry$json],
 };
@@ -703,8 +704,9 @@ const GenerateProgramRequest_SourceEntry$json = {
 final $typed_data.Uint8List generateProgramRequestDescriptor = $convert.base64Decode(
     'ChZHZW5lcmF0ZVByb2dyYW1SZXF1ZXN0EkUKBnNvdXJjZRgBIAMoCzItLnB1bHVtaXJwYy5HZW'
     '5lcmF0ZVByb2dyYW1SZXF1ZXN0LlNvdXJjZUVudHJ5UgZzb3VyY2USIwoNbG9hZGVyX3Rhcmdl'
-    'dBgCIAEoCVIMbG9hZGVyVGFyZ2V0EhYKBnN0cmljdBgDIAEoCFIGc3RyaWN0GjkKC1NvdXJjZU'
-    'VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGAIgASgJUgV2YWx1ZToCOAE=');
+    'dBgCIAEoCVIMbG9hZGVyVGFyZ2V0EhYKBnN0cmljdBgDIAEoCFIGc3RyaWN0EiMKDW1hcHBlcl'
+    '90YXJnZXQYBCABKAlSDG1hcHBlclRhcmdldBo5CgtTb3VyY2VFbnRyeRIQCgNrZXkYASABKAlS'
+    'A2tleRIUCgV2YWx1ZRgCIAEoCVIFdmFsdWU6AjgB');
 
 @$core.Deprecated('Use generateProgramResponseDescriptor instead')
 const GenerateProgramResponse$json = {
@@ -764,6 +766,7 @@ const GenerateProjectRequest$json = {
       '6': '.pulumirpc.GenerateProjectRequest.LocalDependenciesEntry',
       '10': 'localDependencies'
     },
+    {'1': 'mapper_target', '3': 7, '4': 1, '5': 9, '10': 'mapperTarget'},
   ],
   '3': [GenerateProjectRequest_LocalDependenciesEntry$json],
 };
@@ -785,8 +788,9 @@ final $typed_data.Uint8List generateProjectRequestDescriptor = $convert.base64De
     'GAoHcHJvamVjdBgDIAEoCVIHcHJvamVjdBIWCgZzdHJpY3QYBCABKAhSBnN0cmljdBIjCg1sb2'
     'FkZXJfdGFyZ2V0GAUgASgJUgxsb2FkZXJUYXJnZXQSZwoSbG9jYWxfZGVwZW5kZW5jaWVzGAYg'
     'AygLMjgucHVsdW1pcnBjLkdlbmVyYXRlUHJvamVjdFJlcXVlc3QuTG9jYWxEZXBlbmRlbmNpZX'
-    'NFbnRyeVIRbG9jYWxEZXBlbmRlbmNpZXMaRAoWTG9jYWxEZXBlbmRlbmNpZXNFbnRyeRIQCgNr'
-    'ZXkYASABKAlSA2tleRIUCgV2YWx1ZRgCIAEoCVIFdmFsdWU6AjgB');
+    'NFbnRyeVIRbG9jYWxEZXBlbmRlbmNpZXMSIwoNbWFwcGVyX3RhcmdldBgHIAEoCVIMbWFwcGVy'
+    'VGFyZ2V0GkQKFkxvY2FsRGVwZW5kZW5jaWVzRW50cnkSEAoDa2V5GAEgASgJUgNrZXkSFAoFdm'
+    'FsdWUYAiABKAlSBXZhbHVlOgI4AQ==');
 
 @$core.Deprecated('Use generateProjectResponseDescriptor instead')
 const GenerateProjectResponse$json = {
@@ -833,10 +837,19 @@ const GeneratePackageRequest$json = {
       '10': 'localDependencies'
     },
     {'1': 'local', '3': 6, '4': 1, '5': 8, '10': 'local'},
+    {
+      '1': 'plugin_checksums',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.pulumirpc.GeneratePackageRequest.PluginChecksumsEntry',
+      '10': 'pluginChecksums'
+    },
   ],
   '3': [
     GeneratePackageRequest_ExtraFilesEntry$json,
-    GeneratePackageRequest_LocalDependenciesEntry$json
+    GeneratePackageRequest_LocalDependenciesEntry$json,
+    GeneratePackageRequest_PluginChecksumsEntry$json
   ],
 };
 
@@ -860,6 +873,16 @@ const GeneratePackageRequest_LocalDependenciesEntry$json = {
   '7': {'7': true},
 };
 
+@$core.Deprecated('Use generatePackageRequestDescriptor instead')
+const GeneratePackageRequest_PluginChecksumsEntry$json = {
+  '1': 'PluginChecksumsEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 12, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
 /// Descriptor for `GeneratePackageRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List generatePackageRequestDescriptor = $convert.base64Decode(
     'ChZHZW5lcmF0ZVBhY2thZ2VSZXF1ZXN0EhwKCWRpcmVjdG9yeRgBIAEoCVIJZGlyZWN0b3J5Eh'
@@ -867,10 +890,13 @@ final $typed_data.Uint8List generatePackageRequestDescriptor = $convert.base64De
     'LkdlbmVyYXRlUGFja2FnZVJlcXVlc3QuRXh0cmFGaWxlc0VudHJ5UgpleHRyYUZpbGVzEiMKDW'
     'xvYWRlcl90YXJnZXQYBCABKAlSDGxvYWRlclRhcmdldBJnChJsb2NhbF9kZXBlbmRlbmNpZXMY'
     'BSADKAsyOC5wdWx1bWlycGMuR2VuZXJhdGVQYWNrYWdlUmVxdWVzdC5Mb2NhbERlcGVuZGVuY2'
-    'llc0VudHJ5UhFsb2NhbERlcGVuZGVuY2llcxIUCgVsb2NhbBgGIAEoCFIFbG9jYWwaPQoPRXh0'
-    'cmFGaWxlc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGAIgASgMUgV2YWx1ZToCOA'
-    'EaRAoWTG9jYWxEZXBlbmRlbmNpZXNFbnRyeRIQCgNrZXkYASABKAlSA2tleRIUCgV2YWx1ZRgC'
-    'IAEoCVIFdmFsdWU6AjgB');
+    'llc0VudHJ5UhFsb2NhbERlcGVuZGVuY2llcxIUCgVsb2NhbBgGIAEoCFIFbG9jYWwSYQoQcGx1'
+    'Z2luX2NoZWNrc3VtcxgHIAMoCzI2LnB1bHVtaXJwYy5HZW5lcmF0ZVBhY2thZ2VSZXF1ZXN0Ll'
+    'BsdWdpbkNoZWNrc3Vtc0VudHJ5Ug9wbHVnaW5DaGVja3N1bXMaPQoPRXh0cmFGaWxlc0VudHJ5'
+    'EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGAIgASgMUgV2YWx1ZToCOAEaRAoWTG9jYWxEZX'
+    'BlbmRlbmNpZXNFbnRyeRIQCgNrZXkYASABKAlSA2tleRIUCgV2YWx1ZRgCIAEoCVIFdmFsdWU6'
+    'AjgBGkIKFFBsdWdpbkNoZWNrc3Vtc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGA'
+    'IgASgMUgV2YWx1ZToCOAE=');
 
 @$core.Deprecated('Use generatePackageResponseDescriptor instead')
 const GeneratePackageResponse$json = {

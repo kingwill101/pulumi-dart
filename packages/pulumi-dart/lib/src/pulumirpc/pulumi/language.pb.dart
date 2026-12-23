@@ -2116,11 +2116,13 @@ class GenerateProgramRequest extends $pb.GeneratedMessage {
     $core.Iterable<$core.MapEntry<$core.String, $core.String>>? source,
     $core.String? loaderTarget,
     $core.bool? strict,
+    $core.String? mapperTarget,
   }) {
     final result = create();
     if (source != null) result.source.addEntries(source);
     if (loaderTarget != null) result.loaderTarget = loaderTarget;
     if (strict != null) result.strict = strict;
+    if (mapperTarget != null) result.mapperTarget = mapperTarget;
     return result;
   }
 
@@ -2144,6 +2146,7 @@ class GenerateProgramRequest extends $pb.GeneratedMessage {
         packageName: const $pb.PackageName('pulumirpc'))
     ..aOS(2, _omitFieldNames ? '' : 'loaderTarget')
     ..aOB(3, _omitFieldNames ? '' : 'strict')
+    ..aOS(4, _omitFieldNames ? '' : 'mapperTarget')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2189,6 +2192,16 @@ class GenerateProgramRequest extends $pb.GeneratedMessage {
   $core.bool hasStrict() => $_has(2);
   @$pb.TagNumber(3)
   void clearStrict() => $_clearField(3);
+
+  /// The target of a codegen.MapperServer to use for getting mappings from other ecosystems to Pulumi.
+  @$pb.TagNumber(4)
+  $core.String get mapperTarget => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set mapperTarget($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMapperTarget() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMapperTarget() => $_clearField(4);
 }
 
 /// `GenerateProgramResponse` is the type of responses sent by a [](pulumirpc.LanguageRuntime.GenerateProgram) call.
@@ -2264,6 +2277,7 @@ class GenerateProjectRequest extends $pb.GeneratedMessage {
     $core.String? loaderTarget,
     $core.Iterable<$core.MapEntry<$core.String, $core.String>>?
         localDependencies,
+    $core.String? mapperTarget,
   }) {
     final result = create();
     if (sourceDirectory != null) result.sourceDirectory = sourceDirectory;
@@ -2273,6 +2287,7 @@ class GenerateProjectRequest extends $pb.GeneratedMessage {
     if (loaderTarget != null) result.loaderTarget = loaderTarget;
     if (localDependencies != null)
       result.localDependencies.addEntries(localDependencies);
+    if (mapperTarget != null) result.mapperTarget = mapperTarget;
     return result;
   }
 
@@ -2300,6 +2315,7 @@ class GenerateProjectRequest extends $pb.GeneratedMessage {
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OS,
         packageName: const $pb.PackageName('pulumirpc'))
+    ..aOS(7, _omitFieldNames ? '' : 'mapperTarget')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2380,6 +2396,16 @@ class GenerateProjectRequest extends $pb.GeneratedMessage {
   /// published `@pulumi/aws` package.
   @$pb.TagNumber(6)
   $pb.PbMap<$core.String, $core.String> get localDependencies => $_getMap(5);
+
+  /// The target of a codegen.MapperServer to use for getting mappings from other ecosystems to Pulumi.
+  @$pb.TagNumber(7)
+  $core.String get mapperTarget => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set mapperTarget($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMapperTarget() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMapperTarget() => $_clearField(7);
 }
 
 /// `GenerateProjectResponse` is the type of responses sent by a [](pulumirpc.LanguageRuntime.GenerateProject) call.
@@ -2445,6 +2471,8 @@ class GeneratePackageRequest extends $pb.GeneratedMessage {
     $core.Iterable<$core.MapEntry<$core.String, $core.String>>?
         localDependencies,
     $core.bool? local,
+    $core.Iterable<$core.MapEntry<$core.String, $core.List<$core.int>>>?
+        pluginChecksums,
   }) {
     final result = create();
     if (directory != null) result.directory = directory;
@@ -2454,6 +2482,8 @@ class GeneratePackageRequest extends $pb.GeneratedMessage {
     if (localDependencies != null)
       result.localDependencies.addEntries(localDependencies);
     if (local != null) result.local = local;
+    if (pluginChecksums != null)
+      result.pluginChecksums.addEntries(pluginChecksums);
     return result;
   }
 
@@ -2486,6 +2516,12 @@ class GeneratePackageRequest extends $pb.GeneratedMessage {
         valueFieldType: $pb.PbFieldType.OS,
         packageName: const $pb.PackageName('pulumirpc'))
     ..aOB(6, _omitFieldNames ? '' : 'local')
+    ..m<$core.String, $core.List<$core.int>>(
+        7, _omitFieldNames ? '' : 'pluginChecksums',
+        entryClassName: 'GeneratePackageRequest.PluginChecksumsEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OY,
+        packageName: const $pb.PackageName('pulumirpc'))
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2562,6 +2598,13 @@ class GeneratePackageRequest extends $pb.GeneratedMessage {
   $core.bool hasLocal() => $_has(5);
   @$pb.TagNumber(6)
   void clearLocal() => $_clearField(6);
+
+  /// SHA-256 digests as 32-byte values, keyed by platform and architecture, e.g. "linux-amd64".
+  /// These optional checksums are embedded in the SDK's plugin metadata. For parameterized packages,
+  /// the checksums are for the base provider plugin.
+  @$pb.TagNumber(7)
+  $pb.PbMap<$core.String, $core.List<$core.int>> get pluginChecksums =>
+      $_getMap(6);
 }
 
 /// `GeneratePackageResponse` is the type of responses sent by a [](pulumirpc.LanguageRuntime.GeneratePackage) call.

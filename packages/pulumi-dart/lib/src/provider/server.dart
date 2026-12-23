@@ -289,6 +289,32 @@ class ProviderServer extends providergrpc.ResourceProviderServiceBase {
   }
 
   @override
+  Future<providerpb.CheckConfigResponse> checkConfig2(
+    ServiceCall call,
+    providerpb.CheckConfigRequest request,
+  ) async {
+    final olds = request.hasOldInputs()
+        ? StructConverter.fromStruct(request.oldInputs)
+        : <String, dynamic>{};
+    final news = request.hasNewInputs()
+        ? StructConverter.fromStruct(request.newInputs)
+        : <String, dynamic>{};
+    final result = await provider.checkConfig(request.urn, olds, news);
+
+    final response = providerpb.CheckConfigResponse();
+    response.inputs = await StructConverter.toStruct(result.inputs ?? news);
+    response.failures.addAll(
+      result.failures.map(
+        (failure) => providerpb.CheckConfigFailure(
+          property: failure.property,
+          reason: failure.reason,
+        ),
+      ),
+    );
+    return response;
+  }
+
+  @override
   Future<providerpb.DiffResponse> diffConfig(
     ServiceCall call,
     providerpb.DiffRequest request,

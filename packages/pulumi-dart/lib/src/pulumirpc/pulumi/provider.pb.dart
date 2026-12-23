@@ -37,6 +37,10 @@ class ProviderHandshakeRequest extends $pb.GeneratedMessage {
     $core.String? loaderTarget,
     $core.String? resolverTarget,
     $core.bool? acceptsByteString,
+    $core.bool? sendsOldOutputsToCheck,
+    $core.bool? acceptsOutputsInInvoke,
+    $core.bool? acceptsOutputsInCall,
+    $core.bool? acceptsOutputsInCheck,
   }) {
     final result = create();
     if (engineAddress != null) result.engineAddress = engineAddress;
@@ -51,6 +55,14 @@ class ProviderHandshakeRequest extends $pb.GeneratedMessage {
     if (loaderTarget != null) result.loaderTarget = loaderTarget;
     if (resolverTarget != null) result.resolverTarget = resolverTarget;
     if (acceptsByteString != null) result.acceptsByteString = acceptsByteString;
+    if (sendsOldOutputsToCheck != null)
+      result.sendsOldOutputsToCheck = sendsOldOutputsToCheck;
+    if (acceptsOutputsInInvoke != null)
+      result.acceptsOutputsInInvoke = acceptsOutputsInInvoke;
+    if (acceptsOutputsInCall != null)
+      result.acceptsOutputsInCall = acceptsOutputsInCall;
+    if (acceptsOutputsInCheck != null)
+      result.acceptsOutputsInCheck = acceptsOutputsInCheck;
     return result;
   }
 
@@ -78,6 +90,10 @@ class ProviderHandshakeRequest extends $pb.GeneratedMessage {
     ..aOS(9, _omitFieldNames ? '' : 'loaderTarget')
     ..aOS(10, _omitFieldNames ? '' : 'resolverTarget')
     ..aOB(11, _omitFieldNames ? '' : 'acceptsByteString')
+    ..aOB(12, _omitFieldNames ? '' : 'sendsOldOutputsToCheck')
+    ..aOB(13, _omitFieldNames ? '' : 'acceptsOutputsInInvoke')
+    ..aOB(14, _omitFieldNames ? '' : 'acceptsOutputsInCall')
+    ..aOB(15, _omitFieldNames ? '' : 'acceptsOutputsInCheck')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -221,6 +237,55 @@ class ProviderHandshakeRequest extends $pb.GeneratedMessage {
   $core.bool hasAcceptsByteString() => $_has(10);
   @$pb.TagNumber(11)
   void clearAcceptsByteString() => $_clearField(11);
+
+  /// If true the engine populates `old_outputs` on `CheckRequest` for update-path Check calls. Older engines never
+  /// set this field, so providers should treat an absent value as false and fall back to legacy behavior that does
+  /// not rely on previously persisted outputs during Check.
+  @$pb.TagNumber(12)
+  $core.bool get sendsOldOutputsToCheck => $_getBF(11);
+  @$pb.TagNumber(12)
+  set sendsOldOutputsToCheck($core.bool value) => $_setBool(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasSendsOldOutputsToCheck() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearSendsOldOutputsToCheck() => $_clearField(12);
+
+  /// If true the engine can send OutputValues nested in `InvokeRequest.args` and will accept OutputValues in
+  /// `InvokeResponse.return`. Providers that opt in should set `accepts_outputs_in_invoke` on
+  /// `ProviderHandshakeResponse`. Older engines never set this field.
+  @$pb.TagNumber(13)
+  $core.bool get acceptsOutputsInInvoke => $_getBF(12);
+  @$pb.TagNumber(13)
+  set acceptsOutputsInInvoke($core.bool value) => $_setBool(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasAcceptsOutputsInInvoke() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearAcceptsOutputsInInvoke() => $_clearField(13);
+
+  /// If true the engine can send OutputValues nested in `ResourceCallRequest.args` and will accept OutputValues in
+  /// `CallResponse.return`. Providers that opt in should set `accepts_outputs_in_call` on
+  /// `ProviderHandshakeResponse`. Older engines never set this field.
+  @$pb.TagNumber(14)
+  $core.bool get acceptsOutputsInCall => $_getBF(13);
+  @$pb.TagNumber(14)
+  set acceptsOutputsInCall($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasAcceptsOutputsInCall() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearAcceptsOutputsInCall() => $_clearField(14);
+
+  /// If true the engine can send OutputValues nested in `CheckRequest.olds`, `CheckRequest.news`, and
+  /// `CheckRequest.old_outputs`, and will accept OutputValues in `CheckResponse.inputs`. Providers that opt
+  /// in should set `accepts_outputs_in_check` on `ProviderHandshakeResponse`. Older engines never set this
+  /// field.
+  @$pb.TagNumber(15)
+  $core.bool get acceptsOutputsInCheck => $_getBF(14);
+  @$pb.TagNumber(15)
+  set acceptsOutputsInCheck($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasAcceptsOutputsInCheck() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearAcceptsOutputsInCheck() => $_clearField(15);
 }
 
 /// `ProviderHandshakeResponse` is the type of responses sent by a [](pulumirpc.ResourceProvider.Handshake) call.
@@ -231,6 +296,9 @@ class ProviderHandshakeResponse extends $pb.GeneratedMessage {
     $core.bool? acceptOutputs,
     $core.bool? supportsAutonamingConfiguration,
     $core.bool? acceptsByteString,
+    $core.bool? acceptsOutputsInInvoke,
+    $core.bool? acceptsOutputsInCall,
+    $core.bool? acceptsOutputsInCheck,
   }) {
     final result = create();
     if (acceptSecrets != null) result.acceptSecrets = acceptSecrets;
@@ -239,6 +307,12 @@ class ProviderHandshakeResponse extends $pb.GeneratedMessage {
     if (supportsAutonamingConfiguration != null)
       result.supportsAutonamingConfiguration = supportsAutonamingConfiguration;
     if (acceptsByteString != null) result.acceptsByteString = acceptsByteString;
+    if (acceptsOutputsInInvoke != null)
+      result.acceptsOutputsInInvoke = acceptsOutputsInInvoke;
+    if (acceptsOutputsInCall != null)
+      result.acceptsOutputsInCall = acceptsOutputsInCall;
+    if (acceptsOutputsInCheck != null)
+      result.acceptsOutputsInCheck = acceptsOutputsInCheck;
     return result;
   }
 
@@ -260,6 +334,9 @@ class ProviderHandshakeResponse extends $pb.GeneratedMessage {
     ..aOB(3, _omitFieldNames ? '' : 'acceptOutputs')
     ..aOB(4, _omitFieldNames ? '' : 'supportsAutonamingConfiguration')
     ..aOB(6, _omitFieldNames ? '' : 'acceptsByteString')
+    ..aOB(7, _omitFieldNames ? '' : 'acceptsOutputsInInvoke')
+    ..aOB(8, _omitFieldNames ? '' : 'acceptsOutputsInCall')
+    ..aOB(9, _omitFieldNames ? '' : 'acceptsOutputsInCheck')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -339,6 +416,42 @@ class ProviderHandshakeResponse extends $pb.GeneratedMessage {
   $core.bool hasAcceptsByteString() => $_has(4);
   @$pb.TagNumber(6)
   void clearAcceptsByteString() => $_clearField(6);
+
+  /// True if and only if the provider accepts OutputValues nested in `InvokeRequest.args` and may return
+  /// OutputValues in `InvokeResponse.return`. Only meaningful when the engine advertised
+  /// `accepts_outputs_in_invoke` on the handshake request.
+  @$pb.TagNumber(7)
+  $core.bool get acceptsOutputsInInvoke => $_getBF(5);
+  @$pb.TagNumber(7)
+  set acceptsOutputsInInvoke($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(7)
+  $core.bool hasAcceptsOutputsInInvoke() => $_has(5);
+  @$pb.TagNumber(7)
+  void clearAcceptsOutputsInInvoke() => $_clearField(7);
+
+  /// True if and only if the provider accepts OutputValues nested in `ResourceCallRequest.args` and may return
+  /// OutputValues in `CallResponse.return`. Only meaningful when the engine advertised
+  /// `accepts_outputs_in_call` on the handshake request.
+  @$pb.TagNumber(8)
+  $core.bool get acceptsOutputsInCall => $_getBF(6);
+  @$pb.TagNumber(8)
+  set acceptsOutputsInCall($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAcceptsOutputsInCall() => $_has(6);
+  @$pb.TagNumber(8)
+  void clearAcceptsOutputsInCall() => $_clearField(8);
+
+  /// True if and only if the provider accepts OutputValues nested in `CheckRequest.olds`, `CheckRequest.news`,
+  /// and `CheckRequest.old_outputs`, and may return OutputValues in `CheckResponse.inputs`. Only meaningful
+  /// when the engine advertised `accepts_outputs_in_check` on the handshake request.
+  @$pb.TagNumber(9)
+  $core.bool get acceptsOutputsInCheck => $_getBF(7);
+  @$pb.TagNumber(9)
+  set acceptsOutputsInCheck($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAcceptsOutputsInCheck() => $_has(7);
+  @$pb.TagNumber(9)
+  void clearAcceptsOutputsInCheck() => $_clearField(9);
 }
 
 /// A parameter value, represented as an array of strings, as might be provided by a command-line invocation, such as
@@ -1908,6 +2021,7 @@ class CheckRequest extends $pb.GeneratedMessage {
     $core.String? name,
     $core.String? type,
     CheckRequest_AutonamingOptions? autonaming,
+    $3.Struct? oldOutputs,
   }) {
     final result = create();
     if (urn != null) result.urn = urn;
@@ -1917,6 +2031,7 @@ class CheckRequest extends $pb.GeneratedMessage {
     if (name != null) result.name = name;
     if (type != null) result.type = type;
     if (autonaming != null) result.autonaming = autonaming;
+    if (oldOutputs != null) result.oldOutputs = oldOutputs;
     return result;
   }
 
@@ -1946,6 +2061,8 @@ class CheckRequest extends $pb.GeneratedMessage {
     ..aOM<CheckRequest_AutonamingOptions>(
         8, _omitFieldNames ? '' : 'autonaming',
         subBuilder: CheckRequest_AutonamingOptions.create)
+    ..aOM<$3.Struct>(9, _omitFieldNames ? '' : 'oldOutputs',
+        subBuilder: $3.Struct.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2053,6 +2170,20 @@ class CheckRequest extends $pb.GeneratedMessage {
   void clearAutonaming() => $_clearField(8);
   @$pb.TagNumber(8)
   CheckRequest_AutonamingOptions ensureAutonaming() => $_ensure(6);
+
+  /// The previously persisted output properties of the resource, if any. Only populated by engines that advertise
+  /// `sends_old_outputs_to_check` on the provider handshake, and only for Check calls that follow an existing
+  /// resource state (i.e. not create or replace). Providers must not assume this is populated.
+  @$pb.TagNumber(9)
+  $3.Struct get oldOutputs => $_getN(7);
+  @$pb.TagNumber(9)
+  set oldOutputs($3.Struct value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasOldOutputs() => $_has(7);
+  @$pb.TagNumber(9)
+  void clearOldOutputs() => $_clearField(9);
+  @$pb.TagNumber(9)
+  $3.Struct ensureOldOutputs() => $_ensure(7);
 }
 
 /// `CheckResponse` is the type of responses sent by a [](pulumirpc.ResourceProvider.CheckConfig) or
@@ -2200,6 +2331,468 @@ class CheckFailure extends $pb.GeneratedMessage {
   $core.bool hasReason() => $_has(1);
   @$pb.TagNumber(2)
   void clearReason() => $_clearField(2);
+}
+
+/// `CheckConfigRequest` is the type of requests sent as part of [](pulumirpc.ResourceProvider.CheckConfig2) calls.
+class CheckConfigRequest extends $pb.GeneratedMessage {
+  factory CheckConfigRequest({
+    $core.String? urn,
+    $core.String? name,
+    $core.String? type,
+    $3.Struct? oldInputs,
+    $3.Struct? newInputs,
+    $3.Struct? oldOutputs,
+    $core.List<$core.int>? randomSeed,
+  }) {
+    final result = create();
+    if (urn != null) result.urn = urn;
+    if (name != null) result.name = name;
+    if (type != null) result.type = type;
+    if (oldInputs != null) result.oldInputs = oldInputs;
+    if (newInputs != null) result.newInputs = newInputs;
+    if (oldOutputs != null) result.oldOutputs = oldOutputs;
+    if (randomSeed != null) result.randomSeed = randomSeed;
+    return result;
+  }
+
+  CheckConfigRequest._();
+
+  factory CheckConfigRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory CheckConfigRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CheckConfigRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'urn')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..aOS(3, _omitFieldNames ? '' : 'type')
+    ..aOM<$3.Struct>(4, _omitFieldNames ? '' : 'oldInputs',
+        subBuilder: $3.Struct.create)
+    ..aOM<$3.Struct>(5, _omitFieldNames ? '' : 'newInputs',
+        subBuilder: $3.Struct.create)
+    ..aOM<$3.Struct>(6, _omitFieldNames ? '' : 'oldOutputs',
+        subBuilder: $3.Struct.create)
+    ..a<$core.List<$core.int>>(
+        7, _omitFieldNames ? '' : 'randomSeed', $pb.PbFieldType.OY)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckConfigRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckConfigRequest copyWith(void Function(CheckConfigRequest) updates) =>
+      super.copyWith((message) => updates(message as CheckConfigRequest))
+          as CheckConfigRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static CheckConfigRequest create() => CheckConfigRequest._();
+  @$core.override
+  CheckConfigRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static CheckConfigRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CheckConfigRequest>(create);
+  static CheckConfigRequest? _defaultInstance;
+
+  /// The URN of the provider resource whose configuration is being checked, which may or may not be a [default
+  /// provider](default-providers).
+  @$pb.TagNumber(1)
+  $core.String get urn => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set urn($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasUrn() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearUrn() => $_clearField(1);
+
+  /// The name of the provider resource being checked. This must match the name specified by the `urn` field, and is
+  /// passed so that providers do not have to implement URN parsing in order to extract the name of the resource.
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+
+  /// The type of the provider resource being checked. This must match the type specified by the `urn` field, and is
+  /// passed so that providers do not have to implement URN parsing in order to extract the type of the resource.
+  @$pb.TagNumber(3)
+  $core.String get type => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set type($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasType() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearType() => $_clearField(3);
+
+  /// The old input configuration for the provider, if any.
+  @$pb.TagNumber(4)
+  $3.Struct get oldInputs => $_getN(3);
+  @$pb.TagNumber(4)
+  set oldInputs($3.Struct value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOldInputs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOldInputs() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $3.Struct ensureOldInputs() => $_ensure(3);
+
+  /// The new input configuration for the provider.
+  @$pb.TagNumber(5)
+  $3.Struct get newInputs => $_getN(4);
+  @$pb.TagNumber(5)
+  set newInputs($3.Struct value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasNewInputs() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearNewInputs() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $3.Struct ensureNewInputs() => $_ensure(4);
+
+  /// The previously persisted output properties of the provider resource, if any. Providers must not assume this is
+  /// populated.
+  @$pb.TagNumber(6)
+  $3.Struct get oldOutputs => $_getN(5);
+  @$pb.TagNumber(6)
+  set oldOutputs($3.Struct value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasOldOutputs() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearOldOutputs() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $3.Struct ensureOldOutputs() => $_ensure(5);
+
+  /// A random but deterministically computed hash, intended to be used for generating globally unique names.
+  @$pb.TagNumber(7)
+  $core.List<$core.int> get randomSeed => $_getN(6);
+  @$pb.TagNumber(7)
+  set randomSeed($core.List<$core.int> value) => $_setBytes(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRandomSeed() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRandomSeed() => $_clearField(7);
+}
+
+/// `CheckConfigResponse` is the type of responses sent by a [](pulumirpc.ResourceProvider.CheckConfig2) call. It
+/// contains either checked `inputs`, which may subsequently be passed to [](pulumirpc.ResourceProvider.DiffConfig)
+/// and [](pulumirpc.ResourceProvider.Configure), or a set of `failures` detailing invalid inputs.
+class CheckConfigResponse extends $pb.GeneratedMessage {
+  factory CheckConfigResponse({
+    $3.Struct? inputs,
+    $core.Iterable<CheckConfigFailure>? failures,
+  }) {
+    final result = create();
+    if (inputs != null) result.inputs = inputs;
+    if (failures != null) result.failures.addAll(failures);
+    return result;
+  }
+
+  CheckConfigResponse._();
+
+  factory CheckConfigResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory CheckConfigResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CheckConfigResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..aOM<$3.Struct>(1, _omitFieldNames ? '' : 'inputs',
+        subBuilder: $3.Struct.create)
+    ..pPM<CheckConfigFailure>(2, _omitFieldNames ? '' : 'failures',
+        subBuilder: CheckConfigFailure.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckConfigResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckConfigResponse copyWith(void Function(CheckConfigResponse) updates) =>
+      super.copyWith((message) => updates(message as CheckConfigResponse))
+          as CheckConfigResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static CheckConfigResponse create() => CheckConfigResponse._();
+  @$core.override
+  CheckConfigResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static CheckConfigResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CheckConfigResponse>(create);
+  static CheckConfigResponse? _defaultInstance;
+
+  /// A valid, checked set of inputs. May contain defaults.
+  @$pb.TagNumber(1)
+  $3.Struct get inputs => $_getN(0);
+  @$pb.TagNumber(1)
+  set inputs($3.Struct value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasInputs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearInputs() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $3.Struct ensureInputs() => $_ensure(0);
+
+  /// Any validation failures that occurred.
+  @$pb.TagNumber(2)
+  $pb.PbList<CheckConfigFailure> get failures => $_getList(1);
+}
+
+/// A `CheckConfigFailure` describes a single validation error that arose as part of a
+/// [](pulumirpc.ResourceProvider.CheckConfig2) call.
+class CheckConfigFailure extends $pb.GeneratedMessage {
+  factory CheckConfigFailure({
+    $core.String? property,
+    $core.String? reason,
+    $core.Iterable<CommandRemediation>? remediations,
+    Hint? hint,
+  }) {
+    final result = create();
+    if (property != null) result.property = property;
+    if (reason != null) result.reason = reason;
+    if (remediations != null) result.remediations.addAll(remediations);
+    if (hint != null) result.hint = hint;
+    return result;
+  }
+
+  CheckConfigFailure._();
+
+  factory CheckConfigFailure.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory CheckConfigFailure.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CheckConfigFailure',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'property')
+    ..aOS(2, _omitFieldNames ? '' : 'reason')
+    ..pPM<CommandRemediation>(3, _omitFieldNames ? '' : 'remediations',
+        subBuilder: CommandRemediation.create)
+    ..aOM<Hint>(4, _omitFieldNames ? '' : 'hint', subBuilder: Hint.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckConfigFailure clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckConfigFailure copyWith(void Function(CheckConfigFailure) updates) =>
+      super.copyWith((message) => updates(message as CheckConfigFailure))
+          as CheckConfigFailure;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static CheckConfigFailure create() => CheckConfigFailure._();
+  @$core.override
+  CheckConfigFailure createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static CheckConfigFailure getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CheckConfigFailure>(create);
+  static CheckConfigFailure? _defaultInstance;
+
+  /// The provider configuration property that failed validation.
+  @$pb.TagNumber(1)
+  $core.String get property => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set property($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProperty() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProperty() => $_clearField(1);
+
+  /// The reason that the named property failed validation.
+  @$pb.TagNumber(2)
+  $core.String get reason => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set reason($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasReason() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearReason() => $_clearField(2);
+
+  /// Commands the user can run to resolve the failure.
+  @$pb.TagNumber(3)
+  $pb.PbList<CommandRemediation> get remediations => $_getList(2);
+
+  /// A product hint relevant to this failure, if any.
+  @$pb.TagNumber(4)
+  Hint get hint => $_getN(3);
+  @$pb.TagNumber(4)
+  set hint(Hint value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasHint() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearHint() => $_clearField(4);
+  @$pb.TagNumber(4)
+  Hint ensureHint() => $_ensure(3);
+}
+
+/// A `CommandRemediation` describes a command that the user can run to resolve a problem a provider reported, such as
+/// missing or expired credentials. Providers return it in a [](pulumirpc.CheckConfigFailure) from
+/// [](pulumirpc.ResourceProvider.CheckConfig2).
+///
+/// The engine must not run a remediation without showing its command to the user and getting their consent. Providers
+/// should only offer a remediation that can run on the current machine, and should keep describing the fix in the
+/// failure or error message itself for engines that do not support remediations.
+class CommandRemediation extends $pb.GeneratedMessage {
+  factory CommandRemediation({
+    $core.String? description,
+    $core.Iterable<$core.String>? command,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? env,
+  }) {
+    final result = create();
+    if (description != null) result.description = description;
+    if (command != null) result.command.addAll(command);
+    if (env != null) result.env.addEntries(env);
+    return result;
+  }
+
+  CommandRemediation._();
+
+  factory CommandRemediation.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory CommandRemediation.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CommandRemediation',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'description')
+    ..pPS(2, _omitFieldNames ? '' : 'command')
+    ..m<$core.String, $core.String>(3, _omitFieldNames ? '' : 'env',
+        entryClassName: 'CommandRemediation.EnvEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('pulumirpc'))
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CommandRemediation clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CommandRemediation copyWith(void Function(CommandRemediation) updates) =>
+      super.copyWith((message) => updates(message as CommandRemediation))
+          as CommandRemediation;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static CommandRemediation create() => CommandRemediation._();
+  @$core.override
+  CommandRemediation createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static CommandRemediation getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CommandRemediation>(create);
+  static CommandRemediation? _defaultInstance;
+
+  /// A short, imperative summary of what the command does, such as "Sign in to AWS".
+  @$pb.TagNumber(1)
+  $core.String get description => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set description($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDescription() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDescription() => $_clearField(1);
+
+  /// The command to run, as an argument vector. The first element is the program, which is looked up on `PATH`. The
+  /// command is run directly, without a shell, attached to the user's terminal so that it can prompt.
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.String> get command => $_getList(1);
+
+  /// Environment variables to set for the command, in addition to the engine's own environment.
+  @$pb.TagNumber(3)
+  $pb.PbMap<$core.String, $core.String> get env => $_getMap(2);
+}
+
+/// A `Hint` points the user to a Pulumi feature that helps with a failure. A provider sets it on a
+/// [](pulumirpc.CheckConfigFailure), and the engine decides whether to show it.
+class Hint extends $pb.GeneratedMessage {
+  factory Hint({
+    Hint_Kind? kind,
+    $core.String? message,
+  }) {
+    final result = create();
+    if (kind != null) result.kind = kind;
+    if (message != null) result.message = message;
+    return result;
+  }
+
+  Hint._();
+
+  factory Hint.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory Hint.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'Hint',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..aE<Hint_Kind>(1, _omitFieldNames ? '' : 'kind',
+        enumValues: Hint_Kind.values)
+    ..aOS(2, _omitFieldNames ? '' : 'message')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Hint clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  Hint copyWith(void Function(Hint) updates) =>
+      super.copyWith((message) => updates(message as Hint)) as Hint;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static Hint create() => Hint._();
+  @$core.override
+  Hint createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static Hint getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Hint>(create);
+  static Hint? _defaultInstance;
+
+  /// Which product hint this is.
+  @$pb.TagNumber(1)
+  Hint_Kind get kind => $_getN(0);
+  @$pb.TagNumber(1)
+  set kind(Hint_Kind value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKind() => $_clearField(1);
+
+  /// The text that the engine shows if it decides to show the hint. It may span several lines, for example to put a
+  /// "Learn more" link on a line of its own.
+  @$pb.TagNumber(2)
+  $core.String get message => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set message($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMessage() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMessage() => $_clearField(2);
 }
 
 /// `DiffRequest` is the type of requests sent as part of [](pulumirpc.ResourceProvider.DiffConfig) and
@@ -4917,6 +5510,49 @@ class ErrorResourceInitFailed extends $pb.GeneratedMessage {
   $core.bool hasRefreshBeforeUpdate() => $_has(4);
   @$pb.TagNumber(5)
   void clearRefreshBeforeUpdate() => $_clearField(5);
+}
+
+/// ErrorResourceAwaitFailed is sent as a Detail when `ResourceProvider.{Create, Update}` fail because the provider had
+/// to await the operation. Unlike [](pulumirpc.ErrorResourceInitFailed), no resource state was written (Create) or the
+/// prior state is preserved unchanged (Update). The engine reports the resource as failed to the SDK and continues the
+/// deployment, but the CLI exits with a dedicated non-zero code.
+class ErrorResourceAwaitFailed extends $pb.GeneratedMessage {
+  factory ErrorResourceAwaitFailed() => create();
+
+  ErrorResourceAwaitFailed._();
+
+  factory ErrorResourceAwaitFailed.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory ErrorResourceAwaitFailed.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ErrorResourceAwaitFailed',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'pulumirpc'),
+      createEmptyInstance: create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ErrorResourceAwaitFailed clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ErrorResourceAwaitFailed copyWith(
+          void Function(ErrorResourceAwaitFailed) updates) =>
+      super.copyWith((message) => updates(message as ErrorResourceAwaitFailed))
+          as ErrorResourceAwaitFailed;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ErrorResourceAwaitFailed create() => ErrorResourceAwaitFailed._();
+  @$core.override
+  ErrorResourceAwaitFailed createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static ErrorResourceAwaitFailed getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ErrorResourceAwaitFailed>(create);
+  static ErrorResourceAwaitFailed? _defaultInstance;
 }
 
 /// `GetMappingRequest` is the type of requests sent as part of a [](pulumirpc.ResourceProvider.GetMapping) call.

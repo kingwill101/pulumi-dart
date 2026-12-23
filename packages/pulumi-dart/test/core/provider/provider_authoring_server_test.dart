@@ -397,6 +397,14 @@ class _TestMonitor extends resourcegrpc.ResourceMonitorServiceBase {
   }
 
   @override
+  Future<resourcepb.ExistsResourceResponse> existsResource(
+    ServiceCall call,
+    resourcepb.ExistsResourceRequest request,
+  ) {
+    throw GrpcError.unimplemented('not needed in this test');
+  }
+
+  @override
   Future<resourcepb.RegisterResourceResponse> registerResource(
     ServiceCall call,
     resourcepb.RegisterResourceRequest request,
@@ -877,6 +885,31 @@ void main() {
       );
       expect(checkConfig.failures, hasLength(1));
       expect(checkConfig.failures.single.property, equals('region'));
+
+      provider.checkConfigUrn = null;
+      provider.checkConfigOlds = null;
+      provider.checkConfigNews = null;
+      final checkConfig2 = await server.checkConfig2(
+        call,
+        providerpb.CheckConfigRequest(
+          urn: 'urn:pulumi:dev::proj::pulumi:providers:pkg::default',
+          oldInputs: await StructConverter.toStruct(<String, dynamic>{
+            'region': 'us-west-1',
+          }),
+          newInputs: await StructConverter.toStruct(<String, dynamic>{
+            'region': 'moon-1',
+          }),
+        ),
+      );
+      expect(provider.checkConfigUrn, contains('pulumi:providers:pkg'));
+      expect(provider.checkConfigOlds!['region'], equals('us-west-1'));
+      expect(provider.checkConfigNews!['region'], equals('moon-1'));
+      expect(
+        StructConverter.fromStruct(checkConfig2.inputs),
+        equals(<String, dynamic>{'normalized': true, 'region': 'moon-1'}),
+      );
+      expect(checkConfig2.failures, hasLength(1));
+      expect(checkConfig2.failures.single.property, equals('region'));
 
       final diffConfig = await server.diffConfig(
         call,

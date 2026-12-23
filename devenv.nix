@@ -3,27 +3,27 @@
 let
   platformArchives = {
     "aarch64-darwin" = {
-      go = "go1.26.5.darwin-arm64.tar.gz";
-      goHash = "sha256-77h/8or5oYjQU2711C5j3VK6gmPNc0Spk8xI3RHe22o=";
+      go = "go1.26.6.darwin-arm64.tar.gz";
+      goHash = "sha256-Lclc5GdYKfLfDoayi87zKDY1kCBipfBYDKZZv1cPMgQ=";
       dart = "dartsdk-macos-arm64-release.zip";
       dartHash = "sha256-IjJFpC6rG4EeUC4VYluGcHX/4BLenrU3Skzd4u4IdTQ=";
-      pulumi = "pulumi-v3.225.1-darwin-arm64.tar.gz";
-      pulumiHash = "sha256-2scwrh9uJZd7S9nKIv+2YI3e0V+21fEr15L/HaXtJlE=";
+      pulumi = "pulumi-v3.283.0-darwin-arm64.tar.gz";
+      pulumiHash = "sha256-/mXLtGQbFWKILjh4zIB9OOuPZtM4nYBF/1fisHR1w1Q=";
     };
     "x86_64-linux" = {
-      go = "go1.26.5.linux-amd64.tar.gz";
-      goHash = "sha256-XCw7FsrvodloqUwdrKBKfKMBpJbZsIbhetd7uBOT8FM=";
+      go = "go1.26.6.linux-amd64.tar.gz";
+      goHash = "sha256-cI7/t3S+gjdXDQrdFjIlq7369PyiiyYR3xZ766T+74k=";
       dart = "dartsdk-linux-x64-release.zip";
       dartHash = "sha256-8xcptWe+MYx8wjva/muamX+n3b+CnfUBbwZiJ7aqDJk=";
-      pulumi = "pulumi-v3.225.1-linux-x64.tar.gz";
-      pulumiHash = "sha256-Y3zaZLkUYERVvtSzN07kOZfiu/pux6w8xJ5oM1mSq3k=";
+      pulumi = "pulumi-v3.283.0-linux-x64.tar.gz";
+      pulumiHash = "sha256-S36zXs+Uke87uPYaLITyjr3vB7igTFMUD0VQ42QDkSU=";
     };
   };
   platform = platformArchives.${pkgs.stdenv.hostPlatform.system}
     or (throw "pulumi-dart devenv does not support ${pkgs.stdenv.hostPlatform.system}");
   goPackage = pkgs.stdenvNoCC.mkDerivation {
     pname = "go";
-    version = "1.26.5";
+    version = "1.26.6";
     src = pkgs.fetchurl {
       url = "https://go.dev/dl/${platform.go}";
       hash = platform.goHash;
@@ -56,11 +56,11 @@ let
   # version used by this branch instead of pulling pulumi-bin's current CLI and
   # full provider-plugin bundle.
   pulumiPackage = pkgs.pulumi-bin.overrideAttrs (_: {
-    version = "3.225.1";
+    version = "3.283.0";
     postUnpack = "";
     srcs = [
       (pkgs.fetchurl {
-        url = "https://github.com/pulumi/pulumi/releases/download/v3.225.1/${platform.pulumi}";
+        url = "https://github.com/pulumi/pulumi/releases/download/v3.283.0/${platform.pulumi}";
         hash = platform.pulumiHash;
       })
     ];

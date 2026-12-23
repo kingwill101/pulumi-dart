@@ -80,6 +80,40 @@ class ResourceMonitorFeature extends $pb.ProtobufEnum {
       ResourceMonitorFeature._(
           15, _omitEnumNames ? '' : 'RESOURCE_MONITOR_FEATURE_INVOKE_PARENT');
 
+  /// The monitor accepts state migration callbacks on resource registrations.
+  static const ResourceMonitorFeature
+      RESOURCE_MONITOR_FEATURE_STATE_MIGRATIONS = ResourceMonitorFeature._(16,
+          _omitEnumNames ? '' : 'RESOURCE_MONITOR_FEATURE_STATE_MIGRATIONS');
+
+  /// The monitor accepts OutputValues nested in `ResourceInvokeRequest.args` (and will harvest their
+  /// dependencies into the invoke's wait-set), and will honour `accept_output_values` on the request to return
+  /// OutputValues in `ResourceInvokeResponse.return`.
+  static const ResourceMonitorFeature
+      RESOURCE_MONITOR_FEATURE_INVOKE_OUTPUT_VALUES = ResourceMonitorFeature._(
+          17,
+          _omitEnumNames
+              ? ''
+              : 'RESOURCE_MONITOR_FEATURE_INVOKE_OUTPUT_VALUES');
+
+  /// The monitor accepts OutputValues nested in `ResourceCallRequest.args` (and will harvest their
+  /// dependencies into the call's wait-set), and will honour `accept_output_values` on the request to return
+  /// OutputValues in `CallResponse.return`.
+  static const ResourceMonitorFeature
+      RESOURCE_MONITOR_FEATURE_CALL_OUTPUT_VALUES = ResourceMonitorFeature._(18,
+          _omitEnumNames ? '' : 'RESOURCE_MONITOR_FEATURE_CALL_OUTPUT_VALUES');
+
+  /// The monitor accepts OutputValues nested in `RegisterResourceRequest.object` and will harvest their
+  /// dependencies into the resource's `propertyDependencies`. Clients that set `uses_output_values` on
+  /// `RegisterResourceRequest` can omit `propertyDependencies` and let the engine derive it from the
+  /// OutputValue tree.
+  static const ResourceMonitorFeature
+      RESOURCE_MONITOR_FEATURE_REGISTER_RESOURCE_OUTPUT_VALUES =
+      ResourceMonitorFeature._(
+          19,
+          _omitEnumNames
+              ? ''
+              : 'RESOURCE_MONITOR_FEATURE_REGISTER_RESOURCE_OUTPUT_VALUES');
+
   static const $core.List<ResourceMonitorFeature> values =
       <ResourceMonitorFeature>[
     RESOURCE_MONITOR_FEATURE_SECRETS,
@@ -98,10 +132,14 @@ class ResourceMonitorFeature extends $pb.ProtobufEnum {
     RESOURCE_MONITOR_FEATURE_BYTE_STRING,
     RESOURCE_MONITOR_FEATURE_INVOKE_DEPENDS_ON,
     RESOURCE_MONITOR_FEATURE_INVOKE_PARENT,
+    RESOURCE_MONITOR_FEATURE_STATE_MIGRATIONS,
+    RESOURCE_MONITOR_FEATURE_INVOKE_OUTPUT_VALUES,
+    RESOURCE_MONITOR_FEATURE_CALL_OUTPUT_VALUES,
+    RESOURCE_MONITOR_FEATURE_REGISTER_RESOURCE_OUTPUT_VALUES,
   ];
 
   static final $core.List<ResourceMonitorFeature?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 15);
+      $pb.ProtobufEnum.$_initByValueList(values, 19);
   static ResourceMonitorFeature? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
@@ -111,16 +149,14 @@ class ResourceMonitorFeature extends $pb.ProtobufEnum {
 class Result extends $pb.ProtobufEnum {
   static const Result SUCCESS = Result._(0, _omitEnumNames ? '' : 'SUCCESS');
   static const Result FAIL = Result._(1, _omitEnumNames ? '' : 'FAIL');
-  static const Result SKIP = Result._(2, _omitEnumNames ? '' : 'SKIP');
 
   static const $core.List<Result> values = <Result>[
     SUCCESS,
     FAIL,
-    SKIP,
   ];
 
   static final $core.List<Result?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 2);
+      $pb.ProtobufEnum.$_initByValueList(values, 1);
   static Result? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

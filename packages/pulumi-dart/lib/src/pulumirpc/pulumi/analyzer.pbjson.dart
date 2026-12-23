@@ -691,6 +691,7 @@ const PolicyInfo$json = {
       '10': 'remediationSteps'
     },
     {'1': 'url', '3': 12, '4': 1, '5': 9, '10': 'url'},
+    {'1': 'id', '3': 13, '4': 1, '5': 9, '10': 'id'},
   ],
 };
 
@@ -705,7 +706,7 @@ final $typed_data.Uint8List policyInfoDescriptor = $convert.base64Decode(
     'eRgIIAEoDjIZLnB1bHVtaXJwYy5Qb2xpY3lTZXZlcml0eVIIc2V2ZXJpdHkSQgoJZnJhbWV3b3'
     'JrGAkgASgLMiQucHVsdW1pcnBjLlBvbGljeUNvbXBsaWFuY2VGcmFtZXdvcmtSCWZyYW1ld29y'
     'axISCgR0YWdzGAogAygJUgR0YWdzEisKEXJlbWVkaWF0aW9uX3N0ZXBzGAsgASgJUhByZW1lZG'
-    'lhdGlvblN0ZXBzEhAKA3VybBgMIAEoCVIDdXJs');
+    'lhdGlvblN0ZXBzEhAKA3VybBgMIAEoCVIDdXJsEg4KAmlkGA0gASgJUgJpZA==');
 
 @$core.Deprecated('Use policyConfigSchemaDescriptor instead')
 const PolicyConfigSchema$json = {

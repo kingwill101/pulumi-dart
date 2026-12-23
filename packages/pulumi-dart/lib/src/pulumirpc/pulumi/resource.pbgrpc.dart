@@ -80,6 +80,13 @@ class ResourceMonitorClient extends $grpc.Client {
     return $createUnaryCall(_$readResource, request, options: options);
   }
 
+  $grpc.ResponseFuture<$1.ExistsResourceResponse> existsResource(
+    $1.ExistsResourceRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$existsResource, request, options: options);
+  }
+
   $grpc.ResponseFuture<$1.RegisterResourceResponse> registerResource(
     $1.RegisterResourceRequest request, {
     $grpc.CallOptions? options,
@@ -182,6 +189,11 @@ class ResourceMonitorClient extends $grpc.Client {
           '/pulumirpc.ResourceMonitor/ReadResource',
           ($1.ReadResourceRequest value) => value.writeToBuffer(),
           $1.ReadResourceResponse.fromBuffer);
+  static final _$existsResource =
+      $grpc.ClientMethod<$1.ExistsResourceRequest, $1.ExistsResourceResponse>(
+          '/pulumirpc.ResourceMonitor/ExistsResource',
+          ($1.ExistsResourceRequest value) => value.writeToBuffer(),
+          $1.ExistsResourceResponse.fromBuffer);
   static final _$registerResource = $grpc.ClientMethod<
           $1.RegisterResourceRequest, $1.RegisterResourceResponse>(
       '/pulumirpc.ResourceMonitor/RegisterResource',
@@ -271,6 +283,15 @@ abstract class ResourceMonitorServiceBase extends $grpc.Service {
             ($core.List<$core.int> value) =>
                 $1.ReadResourceRequest.fromBuffer(value),
             ($1.ReadResourceResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$1.ExistsResourceRequest,
+            $1.ExistsResourceResponse>(
+        'ExistsResource',
+        existsResource_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $1.ExistsResourceRequest.fromBuffer(value),
+        ($1.ExistsResourceResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$1.RegisterResourceRequest,
             $1.RegisterResourceResponse>(
         'RegisterResource',
@@ -377,6 +398,15 @@ abstract class ResourceMonitorServiceBase extends $grpc.Service {
 
   $async.Future<$1.ReadResourceResponse> readResource(
       $grpc.ServiceCall call, $1.ReadResourceRequest request);
+
+  $async.Future<$1.ExistsResourceResponse> existsResource_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$1.ExistsResourceRequest> $request) async {
+    return existsResource($call, await $request);
+  }
+
+  $async.Future<$1.ExistsResourceResponse> existsResource(
+      $grpc.ServiceCall call, $1.ExistsResourceRequest request);
 
   $async.Future<$1.RegisterResourceResponse> registerResource_Pre(
       $grpc.ServiceCall $call,

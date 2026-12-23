@@ -42,6 +42,31 @@ class CheckRequest_AutonamingOptions_Mode extends $pb.ProtobufEnum {
   const CheckRequest_AutonamingOptions_Mode._(super.value, super.name);
 }
 
+/// The kinds of product hint.
+class Hint_Kind extends $pb.ProtobufEnum {
+  /// No product hint is relevant.
+  static const Hint_Kind UNSPECIFIED =
+      Hint_Kind._(0, _omitEnumNames ? '' : 'UNSPECIFIED');
+
+  /// The failure comes from missing, rejected or expired credentials, so short-lived credentials from an identity
+  /// provider, for example through OIDC, may help. Don't use it for configuration mistakes such as an unknown
+  /// profile.
+  static const Hint_Kind DYNAMIC_CREDENTIALS =
+      Hint_Kind._(1, _omitEnumNames ? '' : 'DYNAMIC_CREDENTIALS');
+
+  static const $core.List<Hint_Kind> values = <Hint_Kind>[
+    UNSPECIFIED,
+    DYNAMIC_CREDENTIALS,
+  ];
+
+  static final $core.List<Hint_Kind?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 1);
+  static Hint_Kind? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const Hint_Kind._(super.value, super.name);
+}
+
 /// The type of property diff kinds.
 class PropertyDiff_Kind extends $pb.ProtobufEnum {
   /// This property was added.
