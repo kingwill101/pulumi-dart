@@ -2,8 +2,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU Family of the managed HSM Pool
 enum ManagedHsmSkuFamily implements pulumi.PulumiEnum<String> {
-  valueB("B"),
-  valueC("C");
+  b("B"),
+  c("C");
 
   const ManagedHsmSkuFamily(this.wireValue);
   @override

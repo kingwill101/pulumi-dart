@@ -7,9 +7,9 @@ import 'system_data_response.dart';
 
 /// Resource information with extended details.
 ///
-/// Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+/// Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 ///
-/// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+/// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 ///
 /// {{% examples %}}
 /// ## Example Usage
@@ -98,7 +98,7 @@ import 'system_data_response.dart';
 /// ```
 ///
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     azure-native = {
 ///       source = "pulumi/azure-native"
@@ -106,7 +106,10 @@ import 'system_data_response.dart';
 ///   }
 /// }
 ///
-/// resource "azure-native_keyvault_managedhsm" "managedHsm" {
+/// resource "azure-native_keyvault_managed_hsm" "managedHsm" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   location = "westus"
 ///   name     = "hsm1"
 ///   properties = {
@@ -268,21 +271,21 @@ import 'system_data_response.dart';
 class ManagedHsm extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
-  /// Managed service identity (system assigned and/or user assigned identities)
+  /// Managed service identity
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
-  /// The supported Azure location where the managed HSM Pool should be created.
+  /// The geo-location where the resource lives
   late final pulumi.Output<String?> location;
-  /// The name of the managed HSM Pool.
+  /// The name of the resource
   late final pulumi.Output<String> name;
   /// Properties of the managed HSM
   late final pulumi.Output<ManagedHsmPropertiesResponse> properties;
   /// SKU details
   late final pulumi.Output<ManagedHsmSkuResponse?> sku;
-  /// Metadata pertaining to creation and last modification of the key vault resource.
+  /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
-  /// Resource tags
+  /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// The resource type of the managed HSM Pool.
+  /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
   /// Creates a new [ManagedHsm].

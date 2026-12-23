@@ -7,13 +7,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_get_vault_args_doc}
 class GetVaultArgs {
-  /// The name of the Resource Group to which the vault belongs.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
   /// The name of the vault.
   final pulumi.Input<String> vaultName;
 
   /// Creates a new [GetVaultArgs].
-  /// [resourceGroupName] The name of the Resource Group to which the vault belongs.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [vaultName] The name of the vault.
   const GetVaultArgs({
     required this.resourceGroupName,

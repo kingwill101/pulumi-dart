@@ -2,6 +2,7 @@
 
 import 'private_endpoint_response.dart';
 import 'private_link_service_connection_state_response.dart';
+import 'system_data_response.dart';
 
 /// Result data returned by getPrivateEndpointConnection.
 class GetPrivateEndpointConnectionResult {
@@ -9,11 +10,11 @@ class GetPrivateEndpointConnectionResult {
   final String? azureApiVersion;
   /// Modified whenever there is a change in the state of private endpoint connection.
   final String? etag;
-  /// Fully qualified identifier of the key vault resource.
+  /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
   /// Azure location of the key vault resource.
   final String? location;
-  /// Name of the key vault resource.
+  /// The name of the resource
   final String? name;
   /// Properties of the private endpoint object.
   final PrivateEndpointResponse? privateEndpoint;
@@ -21,22 +22,25 @@ class GetPrivateEndpointConnectionResult {
   final PrivateLinkServiceConnectionStateResponse? privateLinkServiceConnectionState;
   /// Provisioning state of the private endpoint connection.
   final String? provisioningState;
+  /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+  final SystemDataResponse? systemData;
   /// Tags assigned to the key vault resource.
   final Map<String, String>? tags;
-  /// Resource type of the key vault resource.
+  /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
   /// Creates a new [GetPrivateEndpointConnectionResult].
   /// [azureApiVersion] The Azure API version of the resource.
   /// [etag] Modified whenever there is a change in the state of private endpoint connection.
-  /// [id] Fully qualified identifier of the key vault resource.
+  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   /// [location] Azure location of the key vault resource.
-  /// [name] Name of the key vault resource.
+  /// [name] The name of the resource
   /// [privateEndpoint] Properties of the private endpoint object.
   /// [privateLinkServiceConnectionState] Approval state of the private link connection.
   /// [provisioningState] Provisioning state of the private endpoint connection.
+  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
   /// [tags] Tags assigned to the key vault resource.
-  /// [type] Resource type of the key vault resource.
+  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   const GetPrivateEndpointConnectionResult({
     this.azureApiVersion,
     this.etag,
@@ -46,6 +50,7 @@ class GetPrivateEndpointConnectionResult {
     this.privateEndpoint,
     this.privateLinkServiceConnectionState,
     this.provisioningState,
+    this.systemData,
     this.tags,
     this.type,
   });
@@ -60,6 +65,7 @@ class GetPrivateEndpointConnectionResult {
       'privateEndpoint': ?privateEndpoint?.toMap(),
       'privateLinkServiceConnectionState': ?privateLinkServiceConnectionState?.toMap(),
       'provisioningState': ?provisioningState,
+      'systemData': ?systemData?.toMap(),
       'tags': ?tags,
       'type': ?type,
     };
@@ -75,6 +81,7 @@ class GetPrivateEndpointConnectionResult {
       privateEndpoint: (() { final guardedValue = map['privateEndpoint']; if (guardedValue == null) return null; return PrivateEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       privateLinkServiceConnectionState: (() { final guardedValue = map['privateLinkServiceConnectionState']; if (guardedValue == null) return null; return PrivateLinkServiceConnectionStateResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
+      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
       type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
     );

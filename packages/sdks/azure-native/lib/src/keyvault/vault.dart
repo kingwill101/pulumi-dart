@@ -5,9 +5,9 @@ import 'vault_properties_response.dart';
 
 /// Resource information with extended details.
 ///
-/// Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+/// Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 ///
-/// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+/// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 ///
 /// {{% examples %}}
 /// ## Example Usage
@@ -33,7 +33,7 @@ import 'vault_properties_response.dart';
 ///                     ObjectId = "00000000-0000-0000-0000-000000000000",
 ///                     Permissions = new AzureNative.KeyVault.Inputs.PermissionsArgs
 ///                     {
-///                         Certificates = new[]
+///                         Certificates =
 ///                         {
 ///                             AzureNative.KeyVault.CertificatePermissions.@Get,
 ///                             AzureNative.KeyVault.CertificatePermissions.List,
@@ -50,7 +50,7 @@ import 'vault_properties_response.dart';
 ///                             AzureNative.KeyVault.CertificatePermissions.Recover,
 ///                             AzureNative.KeyVault.CertificatePermissions.Purge,
 ///                         },
-///                         Keys = new[]
+///                         Keys =
 ///                         {
 ///                             AzureNative.KeyVault.KeyPermissions.Encrypt,
 ///                             AzureNative.KeyVault.KeyPermissions.Decrypt,
@@ -69,7 +69,7 @@ import 'vault_properties_response.dart';
 ///                             AzureNative.KeyVault.KeyPermissions.Recover,
 ///                             AzureNative.KeyVault.KeyPermissions.Purge,
 ///                         },
-///                         Secrets = new[]
+///                         Secrets =
 ///                         {
 ///                             AzureNative.KeyVault.SecretPermissions.@Get,
 ///                             AzureNative.KeyVault.SecretPermissions.List,
@@ -192,7 +192,7 @@ import 'vault_properties_response.dart';
 /// ```
 ///
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     azure-native = {
 ///       source = "pulumi/azure-native"
@@ -201,16 +201,19 @@ import 'vault_properties_response.dart';
 /// }
 ///
 /// resource "azure-native_keyvault_vault" "vault" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   location = "westus"
 ///   properties = {
 ///     access_policies = [{
-///       "objectId" = "00000000-0000-0000-0000-000000000000"
-///       "permissions" = {
-///         "certificates" = ["get", "list", "delete", "create", "import", "update", "managecontacts", "getissuers", "listissuers", "setissuers", "deleteissuers", "manageissuers", "recover", "purge"]
-///         "keys"         = ["encrypt", "decrypt", "wrapKey", "unwrapKey", "sign", "verify", "get", "list", "create", "update", "import", "delete", "backup", "restore", "recover", "purge"]
-///         "secrets"      = ["get", "list", "set", "delete", "backup", "restore", "recover", "purge"]
+///       object_id = "00000000-0000-0000-0000-000000000000"
+///       permissions = {
+///         certificates = ["get", "list", "delete", "create", "import", "update", "managecontacts", "getissuers", "listissuers", "setissuers", "deleteissuers", "manageissuers", "recover", "purge"]
+///         keys         = ["encrypt", "decrypt", "wrapKey", "unwrapKey", "sign", "verify", "get", "list", "create", "update", "import", "delete", "backup", "restore", "recover", "purge"]
+///         secrets      = ["get", "list", "set", "delete", "backup", "restore", "recover", "purge"]
 ///       }
-///       "tenantId" = "00000000-0000-0000-0000-000000000000"
+///       tenant_id = "00000000-0000-0000-0000-000000000000"
 ///     }]
 ///     enabled_for_deployment          = true
 ///     enabled_for_disk_encryption     = true
@@ -237,6 +240,8 @@ import 'vault_properties_response.dart';
 /// import com.pulumi.azurenative.keyvault.Vault;
 /// import com.pulumi.azurenative.keyvault.VaultArgs;
 /// import com.pulumi.azurenative.keyvault.inputs.VaultPropertiesArgs;
+/// import com.pulumi.azurenative.keyvault.inputs.AccessPolicyEntryArgs;
+/// import com.pulumi.azurenative.keyvault.inputs.PermissionsArgs;
 /// import com.pulumi.azurenative.keyvault.inputs.SkuArgs;
 /// import java.util.ArrayList;
 /// import java.util.Arrays;
@@ -640,7 +645,7 @@ import 'vault_properties_response.dart';
 /// ```
 ///
 /// ```hcl
-/// pulumi {
+/// terraform {
 ///   required_providers {
 ///     azure-native = {
 ///       source = "pulumi/azure-native"
@@ -649,6 +654,9 @@ import 'vault_properties_response.dart';
 /// }
 ///
 /// resource "azure-native_keyvault_vault" "vault" {
+///   lifecycle {
+///     create_before_destroy = true
+///   }
 ///   location = "westus"
 ///   properties = {
 ///     enabled_for_deployment          = true
@@ -658,12 +666,12 @@ import 'vault_properties_response.dart';
 ///       bypass         = "AzureServices"
 ///       default_action = "Deny"
 ///       ip_rules = [{
-///         "value" = "124.56.78.91"
+///         value = "124.56.78.91"
 ///         }, {
-///         "value" = "'10.91.4.0/24'"
+///         value = "'10.91.4.0/24'"
 ///       }]
 ///       virtual_network_rules = [{
-///         "id" = "/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1"
+///         id = "/subscriptions/subid/resourceGroups/rg1/providers/Microsoft.Network/virtualNetworks/test-vnet/subnets/subnet1"
 ///       }]
 ///     }
 ///     sku = {
@@ -688,6 +696,8 @@ import 'vault_properties_response.dart';
 /// import com.pulumi.azurenative.keyvault.VaultArgs;
 /// import com.pulumi.azurenative.keyvault.inputs.VaultPropertiesArgs;
 /// import com.pulumi.azurenative.keyvault.inputs.NetworkRuleSetArgs;
+/// import com.pulumi.azurenative.keyvault.inputs.IPRuleArgs;
+/// import com.pulumi.azurenative.keyvault.inputs.VirtualNetworkRuleArgs;
 /// import com.pulumi.azurenative.keyvault.inputs.SkuArgs;
 /// import java.util.ArrayList;
 /// import java.util.Arrays;
@@ -852,15 +862,15 @@ class Vault extends pulumi.CustomResource {
   late final pulumi.Output<String> azureApiVersion;
   /// Azure location of the key vault resource.
   late final pulumi.Output<String?> location;
-  /// Name of the key vault resource.
+  /// The name of the resource
   late final pulumi.Output<String> name;
   /// Properties of the vault
   late final pulumi.Output<VaultPropertiesResponse> properties;
-  /// System metadata for the key vault.
+  /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
   /// Tags assigned to the key vault resource.
   late final pulumi.Output<Map<String, String>?> tags;
-  /// Resource type of the key vault resource.
+  /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
   /// Creates a new [Vault].

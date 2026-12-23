@@ -3,6 +3,7 @@
 import 'key_attributes_response.dart';
 import 'key_release_policy_response.dart';
 import 'rotation_policy_response.dart';
+import 'system_data_response.dart';
 
 /// Result data returned by getKey.
 class GetKeyResult {
@@ -12,7 +13,7 @@ class GetKeyResult {
   final String? azureApiVersion;
   /// The elliptic curve name. For valid values, see JsonWebKeyCurveName. Default for EC and EC-HSM keys is P-256
   final String? curveName;
-  /// Fully qualified identifier of the key vault resource.
+  /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
   final List<String>? keyOps;
   /// The key size in bits. For example: 2048, 3072, or 4096 for RSA. Default for RSA and RSA-HSM keys is 2048. Exception made for bring your own key (BYOK), key exchange keys default to 4096.
@@ -23,35 +24,38 @@ class GetKeyResult {
   final String? keyUriWithVersion;
   /// The type of the key. For valid values, see JsonWebKeyType.
   final String? kty;
-  /// Azure location of the key vault resource.
+  /// The supported Azure location where the managed HSM Pool should be created.
   final String? location;
-  /// Name of the key vault resource.
+  /// The name of the resource
   final String? name;
   /// Key release policy in response. It will be used for both output and input. Omitted if empty
   final KeyReleasePolicyResponse? releasePolicy;
   /// Key rotation policy in response. It will be used for both output and input. Omitted if empty
   final RotationPolicyResponse? rotationPolicy;
-  /// Tags assigned to the key vault resource.
+  /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+  final SystemDataResponse? systemData;
+  /// Resource tags
   final Map<String, String>? tags;
-  /// Resource type of the key vault resource.
+  /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
   /// Creates a new [GetKeyResult].
   /// [attributes] The attributes of the key.
   /// [azureApiVersion] The Azure API version of the resource.
   /// [curveName] The elliptic curve name. For valid values, see JsonWebKeyCurveName. Default for EC and EC-HSM keys is P-256
-  /// [id] Fully qualified identifier of the key vault resource.
+  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   /// [keyOps] Optional.
   /// [keySize] The key size in bits. For example: 2048, 3072, or 4096 for RSA. Default for RSA and RSA-HSM keys is 2048. Exception made for bring your own key (BYOK), key exchange keys default to 4096.
   /// [keyUri] The URI to retrieve the current version of the key.
   /// [keyUriWithVersion] The URI to retrieve the specific version of the key.
   /// [kty] The type of the key. For valid values, see JsonWebKeyType.
-  /// [location] Azure location of the key vault resource.
-  /// [name] Name of the key vault resource.
+  /// [location] The supported Azure location where the managed HSM Pool should be created.
+  /// [name] The name of the resource
   /// [releasePolicy] Key release policy in response. It will be used for both output and input. Omitted if empty
   /// [rotationPolicy] Key rotation policy in response. It will be used for both output and input. Omitted if empty
-  /// [tags] Tags assigned to the key vault resource.
-  /// [type] Resource type of the key vault resource.
+  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
+  /// [tags] Resource tags
+  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   const GetKeyResult({
     this.attributes,
     this.azureApiVersion,
@@ -66,6 +70,7 @@ class GetKeyResult {
     this.name,
     this.releasePolicy,
     this.rotationPolicy,
+    this.systemData,
     this.tags,
     this.type,
   });
@@ -85,6 +90,7 @@ class GetKeyResult {
       'name': ?name,
       'releasePolicy': ?releasePolicy?.toMap(),
       'rotationPolicy': ?rotationPolicy?.toMap(),
+      'systemData': ?systemData?.toMap(),
       'tags': ?tags,
       'type': ?type,
     };
@@ -105,6 +111,7 @@ class GetKeyResult {
       name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
       releasePolicy: (() { final guardedValue = map['releasePolicy']; if (guardedValue == null) return null; return KeyReleasePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       rotationPolicy: (() { final guardedValue = map['rotationPolicy']; if (guardedValue == null) return null; return RotationPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
       tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
       type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
     );

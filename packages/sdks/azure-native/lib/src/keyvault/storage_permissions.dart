@@ -1,21 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 enum StoragePermissions implements pulumi.PulumiEnum<String> {
-  valueAll("all"),
-  valueGet("get"),
-  valueList("list"),
-  valueDelete("delete"),
-  valueSet("set"),
-  valueUpdate("update"),
-  valueRegeneratekey("regeneratekey"),
-  valueRecover("recover"),
-  valuePurge("purge"),
-  valueBackup("backup"),
-  valueRestore("restore"),
-  valueSetsas("setsas"),
-  valueListsas("listsas"),
-  valueGetsas("getsas"),
-  valueDeletesas("deletesas");
+  all("all"),
+  get("get"),
+  list("list"),
+  delete("delete"),
+  set("set"),
+  update("update"),
+  regeneratekey("regeneratekey"),
+  recover("recover"),
+  purge("purge"),
+  backup("backup"),
+  restore("restore"),
+  setsas("setsas"),
+  listsas("listsas"),
+  getsas("getsas"),
+  deletesas("deletesas");
 
   const StoragePermissions(this.wireValue);
   @override

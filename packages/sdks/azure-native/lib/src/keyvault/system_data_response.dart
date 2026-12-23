@@ -2,28 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-/// Metadata pertaining to creation and last modification of the key vault resource.
+/// Metadata pertaining to creation and last modification of the resource.
 class SystemDataResponse {
-  /// The timestamp of the key vault resource creation (UTC).
+  /// The timestamp of resource creation (UTC).
   final pulumi.Input<String?>? createdAt;
-  /// The identity that created the key vault resource.
+  /// The identity that created the resource.
   final pulumi.Input<String?>? createdBy;
-  /// The type of identity that created the key vault resource.
+  /// The type of identity that created the resource.
   final pulumi.Input<String?>? createdByType;
-  /// The timestamp of the key vault resource last modification (UTC).
+  /// The timestamp of resource last modification (UTC)
   final pulumi.Input<String?>? lastModifiedAt;
-  /// The identity that last modified the key vault resource.
+  /// The identity that last modified the resource.
   final pulumi.Input<String?>? lastModifiedBy;
-  /// The type of identity that last modified the key vault resource.
+  /// The type of identity that last modified the resource.
   final pulumi.Input<String?>? lastModifiedByType;
 
   /// Creates a new [SystemDataResponse].
-  /// [createdAt] The timestamp of the key vault resource creation (UTC).
-  /// [createdBy] The identity that created the key vault resource.
-  /// [createdByType] The type of identity that created the key vault resource.
-  /// [lastModifiedAt] The timestamp of the key vault resource last modification (UTC).
-  /// [lastModifiedBy] The identity that last modified the key vault resource.
-  /// [lastModifiedByType] The type of identity that last modified the key vault resource.
+  /// [createdAt] The timestamp of resource creation (UTC).
+  /// [createdBy] The identity that created the resource.
+  /// [createdByType] The type of identity that created the resource.
+  /// [lastModifiedAt] The timestamp of resource last modification (UTC)
+  /// [lastModifiedBy] The identity that last modified the resource.
+  /// [lastModifiedByType] The type of identity that last modified the resource.
   const SystemDataResponse({
     this.createdAt,
     this.createdBy,

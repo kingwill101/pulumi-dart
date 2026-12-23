@@ -10,32 +10,32 @@ import 'mhsmprivate_link_service_connection_state.dart';
 /// {@endtemplate}
 /// {@macro pulumi_keyvault_mhsmprivate_endpoint_connection_args_doc}
 class MHSMPrivateEndpointConnectionArgs {
-  /// Managed service identity (system assigned and/or user assigned identities)
+  /// Managed service identity
   final pulumi.Input<ManagedServiceIdentity?>? identity;
-  /// The supported Azure location where the managed HSM Pool should be created.
+  /// The geo-location where the resource lives
   final pulumi.Input<String?>? location;
-  /// Name of the managed HSM Pool
+  /// The name of the managed HSM Pool.
   final pulumi.Input<String> name;
   /// Name of the private endpoint connection associated with the managed hsm pool.
   final pulumi.Input<String?>? privateEndpointConnectionName;
   /// Approval state of the private link connection.
   final pulumi.Input<MHSMPrivateLinkServiceConnectionState?>? privateLinkServiceConnectionState;
-  /// Name of the resource group that contains the managed HSM pool.
+  /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
   /// SKU details
   final pulumi.Input<ManagedHsmSku?>? sku;
-  /// Resource tags
+  /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags;
 
   /// Creates a new [MHSMPrivateEndpointConnectionArgs].
-  /// [identity] Managed service identity (system assigned and/or user assigned identities)
-  /// [location] The supported Azure location where the managed HSM Pool should be created.
-  /// [name] Name of the managed HSM Pool
+  /// [identity] Managed service identity
+  /// [location] The geo-location where the resource lives
+  /// [name] The name of the managed HSM Pool.
   /// [privateEndpointConnectionName] Name of the private endpoint connection associated with the managed hsm pool.
   /// [privateLinkServiceConnectionState] Approval state of the private link connection.
-  /// [resourceGroupName] Name of the resource group that contains the managed HSM pool.
+  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [sku] SKU details
-  /// [tags] Resource tags
+  /// [tags] Resource tags.
   const MHSMPrivateEndpointConnectionArgs({
     this.identity,
     this.location,
