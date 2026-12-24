@@ -51,6 +51,32 @@ submodule under `thirdparty/pulumi`. The Dart language test runs those
 definitions and checks the generated Dart SDKs and programs against snapshots
 in `pulumi-language-dart/testdata/published`.
 
+Fetch the upstream version you want to test against first. To get the pin
+already committed in this repo:
+
+```bash
+git submodule update --init --depth 1 thirdparty/pulumi
+```
+
+To move the pin to a newer upstream tag:
+
+```bash
+make pin-pulumi-submodule PULUMI_VERSION=vX.Y.Z
+```
+
+Commit the updated `thirdparty/pulumi` gitlink (and any other version pins —
+see `docs/upstream-maintenance.md`). No `repodoc` command fetches or classifies
+conformance tests.
+
+Conformance drift is enforced by `TestLanguageConformance` itself
+(`pulumi-language-dart/language_test.go`), not by `repodoc`: every upstream
+test name must appear in exactly one of `passingConformanceTests` (must pass)
+or `unsupportedConformanceTests` (explicit skip with a reason). The test fails
+when upstream adds an unclassified test, removes a classified one, or a name
+lands in both lists. After updating the submodule, classify new/removed tests
+there before regenerating snapshots — the classification check runs before any
+test executes, including under `PULUMI_ACCEPT=true`.
+
 Regenerate the snapshot for one conformance case first:
 
 ```bash
@@ -82,6 +108,24 @@ Do not edit generated files under `testdata/published` by hand. Provider and
 policy fixtures under `pulumi-language-dart/testdata/providers` and
 `pulumi-language-dart/testdata/policies` are maintained inputs, not generated
 snapshots.
+
+### Check Protobuf Drift
+
+Dart protobuf stubs in `packages/pulumi-dart/lib/src/pulumirpc` are generated
+from `thirdparty/pulumi/proto` (requires `protoc` and the Dart `protoc_plugin`;
+`make install` activates the plugin). There is no `repodoc` command for this —
+regenerate and diff, which is exactly what the Dart CI `proto-regeneration`
+job does:
+
+```bash
+make generate
+git diff --exit-code -- packages/pulumi-dart/lib/src/pulumirpc
+```
+
+A non-empty diff means the committed stubs are stale for the pinned submodule:
+review and commit the regenerated stubs, then fix any resulting compile errors.
+See `docs/upstream-maintenance.md` for the full upstream-version update
+workflow, including the other version pins that must move with the submodule.
 
 ### Generate A Provider SDK
 

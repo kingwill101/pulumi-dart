@@ -232,7 +232,7 @@ separately:
   ```
 
 - **Runtime and SDK drift** covers Pulumi language runtime, protocol, codegen,
-  Automation API, and hand-written provider overlays. Audit it with:
+  Automation API, and hand-written provider overlays. Audit release notes with:
 
   ```bash
   repodoc upstream:check --core-only
@@ -240,9 +240,28 @@ separately:
   repodoc upstream:check --details
   ```
 
+  Note that `repodoc upstream:check` only audits release notes. It does not
+  fetch upstream code, classify conformance tests, or regenerate protobuf
+  stubs.
+
+- **Protobuf drift** covers the generated Dart stubs in
+  `packages/pulumi-dart/lib/src/pulumirpc`. Regenerate them from the pinned
+  `thirdparty/pulumi/proto` sources and fail on any diff (the same check as
+  the Dart CI `proto-regeneration` job; no `repodoc` command exists):
+
+  ```bash
+  make generate
+  git diff --exit-code -- packages/pulumi-dart/lib/src/pulumirpc
+  ```
+
 Language conformance fixtures are generated from the Pulumi version pinned in
-`thirdparty/pulumi`. Update that submodule first, then regenerate one affected
-case before accepting the complete fixture set:
+`thirdparty/pulumi`. Fetch that version (`git submodule update --init --depth 1
+thirdparty/pulumi` for the committed pin, or `make pin-pulumi-submodule
+PULUMI_VERSION=vX.Y.Z` to move it), classify any new/removed upstream tests in
+`pulumi-language-dart/language_test.go` (`passingConformanceTests` vs.
+`unsupportedConformanceTests` — enforced by `TestLanguageConformance`, not by
+`repodoc`), then regenerate one affected case before accepting the complete
+fixture set:
 
 ```bash
 devenv shell -- bash -c '

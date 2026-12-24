@@ -105,9 +105,21 @@ dart run repodoc upstream:check --provider aws
 dart run repodoc upstream:check --details
 ```
 
-Language conformance fixtures are generated from the Pulumi version pinned in
-`thirdparty/pulumi`. After updating that submodule, regenerate one affected
-upstream case first:
+`repodoc upstream:check` only audits upstream release notes. It does not fetch
+upstream code, classify conformance tests, or regenerate protobuf stubs.
+
+Language conformance fixtures and protobuf definitions are generated from the
+Pulumi version pinned in `thirdparty/pulumi`. Fetch that version
+(`git submodule update --init --depth 1 thirdparty/pulumi` for the committed
+pin, or `make pin-pulumi-submodule PULUMI_VERSION=vX.Y.Z` to move it), and
+commit the updated gitlink together with the other version pins (`Makefile`,
+Go modules, `devenv.nix`, workflows, `docs/ci-devenv.md`).
+
+Conformance drift is enforced by `TestLanguageConformance` in
+`pulumi-language-dart/language_test.go`, not by `repodoc`: every upstream test
+must be classified in exactly one of `passingConformanceTests` or
+`unsupportedConformanceTests`. Classify new/removed tests first, then
+regenerate one affected upstream case:
 
 ```bash
 devenv shell -- bash -c '
@@ -124,6 +136,18 @@ accept mode:
 PULUMI_ACCEPT=true devenv shell -- language-conformance-test
 devenv shell -- language-conformance-test
 ```
+
+Protobuf drift in `packages/pulumi-dart/lib/src/pulumirpc` is checked the same
+way Dart CI checks it — regenerate and fail on any diff (no `repodoc` command
+exists for this):
+
+```bash
+make generate
+git diff --exit-code -- packages/pulumi-dart/lib/src/pulumirpc
+```
+
+See [Upstream maintenance](https://github.com/kingwill101/pulumi-dart/blob/master/docs/upstream-maintenance.md)
+for the full pinned-version update workflow.
 
 Review changes under `pulumi-language-dart/testdata/published`; never edit those
 generated snapshots by hand. Files in
