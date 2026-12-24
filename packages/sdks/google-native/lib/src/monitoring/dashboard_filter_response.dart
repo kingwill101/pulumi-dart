@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A filter to reduce the amount of data charted in relevant widgets.

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_compute_get_network_attachment_get_network_attachment_args_doc}

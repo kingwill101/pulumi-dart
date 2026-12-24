@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'zero_trust_gateway_policy_rule_settings_dns_resolvers_ipv4.dart';

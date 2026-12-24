@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_logging_folder_exclusion_folder_exclusion_args_doc}

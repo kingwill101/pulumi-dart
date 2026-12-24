@@ -8,10 +8,7 @@ class GcpStack extends pulumi.Stack {
   GcpStack() {
     final bucket = pulumi_gcp_storage.Bucket(
       'bucket',
-      args: pulumi_gcp_storage.BucketArgs(
-        location: pulumi.Input.asInput('US'),
-        forceDestroy: pulumi.Input.asInput(true),
-      ),
+      args: .new(location: .input('US'), forceDestroy: .input(true)),
     );
 
     _outputProperties = [

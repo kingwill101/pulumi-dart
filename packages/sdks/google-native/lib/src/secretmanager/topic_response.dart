@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A Pub/Sub topic which Secret Manager will publish to when control plane events occur on this secret.

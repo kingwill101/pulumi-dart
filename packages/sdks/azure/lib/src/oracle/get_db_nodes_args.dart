@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_oracle_get_db_nodes_get_db_nodes_args_doc}

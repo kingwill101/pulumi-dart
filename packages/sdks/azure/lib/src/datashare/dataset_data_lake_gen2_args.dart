@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_datashare_dataset_data_lake_gen2_dataset_data_lake_gen2_args_doc}

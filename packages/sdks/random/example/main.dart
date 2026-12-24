@@ -8,7 +8,7 @@ class RandomStack extends pulumi.Stack {
   RandomStack() {
     final pet = pulumi_random_index.RandomPet(
       'pet',
-      args: pulumi_random_index.RandomPetArgs(length: pulumi.Input.asInput(2)),
+      args: .new(length: .input(2)),
     );
 
     _outputProperties = [

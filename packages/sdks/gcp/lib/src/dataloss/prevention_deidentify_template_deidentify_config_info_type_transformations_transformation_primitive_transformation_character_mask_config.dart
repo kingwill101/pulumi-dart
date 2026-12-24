@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'prevention_deidentify_template_deidentify_config_info_type_transformations_transformation_primitive_transformation_character_mask_config_characters_to_ignore.dart';

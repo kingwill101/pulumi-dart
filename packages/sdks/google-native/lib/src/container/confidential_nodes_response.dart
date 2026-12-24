@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ConfidentialNodes is configuration for the confidential nodes feature, which makes nodes run on confidential VMs.

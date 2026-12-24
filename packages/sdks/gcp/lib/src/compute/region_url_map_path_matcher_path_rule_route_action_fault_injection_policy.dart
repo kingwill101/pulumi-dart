@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'region_url_map_path_matcher_path_rule_route_action_fault_injection_policy_abort.dart';

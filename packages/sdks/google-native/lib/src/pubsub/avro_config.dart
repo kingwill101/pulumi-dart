@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for writing message data in Avro format. Message payloads and metadata will be written to files as an Avro binary.

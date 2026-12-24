@@ -10,6 +10,12 @@ class const ExampleArgs({
   final pulumi.Input<dynamic>? stringOrIntegerProperty,
   final pulumi.Input<dynamic>? typedEnumProperty,
 }) {
+  /// Typed view of [stringOrIntegerProperty].
+  pulumi.Output<pulumi.StringOrInt?>? get stringOrIntegerPropertyValue =>
+      stringOrIntegerProperty?.toOutput().apply<pulumi.StringOrInt?>(
+        (value) => value == null ? null : pulumi.StringOrInt.fromValue(value),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mapMapUnionProperty': ?mapMapUnionProperty,

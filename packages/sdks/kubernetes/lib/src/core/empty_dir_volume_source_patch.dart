@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents an empty directory for a pod. Empty directory volumes support ownership management and SELinux relabeling.

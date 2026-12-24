@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SecretReference represents a Secret Reference. It has enough information to retrieve secret in any namespace

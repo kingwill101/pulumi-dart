@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'google_cloud_retail_v2alpha_search_request_personalization_spec_mode.dart';

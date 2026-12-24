@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_synapse_integration_runtime_self_hosted_integration_runtime_self_hosted_args_doc}

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AutomationRolloutMetadata contains Automation-related actions that were performed on a rollout.

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_cloudbuild_v1alpha2_get_worker_pool_cloudbuild_v1alpha2_args_doc}

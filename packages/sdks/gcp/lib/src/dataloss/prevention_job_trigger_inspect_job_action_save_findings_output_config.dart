@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'prevention_job_trigger_inspect_job_action_save_findings_output_config_storage_path.dart';

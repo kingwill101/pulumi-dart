@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_datafactory_linked_service_cosmos_db_mongo_api_linked_service_cosmos_db_mongo_api_args_doc}

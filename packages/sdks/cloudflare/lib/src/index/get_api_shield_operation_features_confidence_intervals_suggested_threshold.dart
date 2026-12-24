@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_api_shield_operation_features_confidence_intervals_suggested_threshold_confidence_intervals.dart';

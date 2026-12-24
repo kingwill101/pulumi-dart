@@ -8,9 +8,7 @@ class PulumiserviceStack extends pulumi.Stack {
   PulumiserviceStack() {
     final accessToken = pulumi_pulumiservice_index.AccessToken(
       'access-token',
-      args: pulumi_pulumiservice_index.AccessTokenArgs(
-        description: pulumi.Input.asInput('example token'),
-      ),
+      args: .new(description: .input('example token')),
     );
 
     _outputProperties = [

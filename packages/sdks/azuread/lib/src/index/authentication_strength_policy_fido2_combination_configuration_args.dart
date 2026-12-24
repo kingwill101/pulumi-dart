@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_index_authentication_strength_policy_fido2_combination_configuration_authentication_strength_policy_fido2_combination_configuration_args_doc}

@@ -12,10 +12,10 @@ class GoogleNativeStack extends pulumi.Stack {
     final bucketName = config.require('bucketName');
     final bucket = pulumi_google_native_storage.Bucket(
       'bucket',
-      args: pulumi_google_native_storage.BucketArgs(
-        name: pulumi.Input.asInput(bucketName),
-        project: pulumi.Input.asInput(project0),
-        location: pulumi.Input.asInput('US'),
+      args: .new(
+        name: .input(bucketName),
+        project: .input(project0),
+        location: .input('US'),
       ),
     );
 

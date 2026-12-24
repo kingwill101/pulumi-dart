@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_desktopvirtualization_scaling_plan_host_pool_association_scaling_plan_host_pool_association_args_doc}

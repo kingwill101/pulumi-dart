@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'dashboard_chart_dashboard_chart_drill_down_config_left_drill_down_custom_settings_filter_dashboard_filter_filter_operator_and_value.dart';

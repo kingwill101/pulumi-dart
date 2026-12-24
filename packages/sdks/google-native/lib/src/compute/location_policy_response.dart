@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for location policy among multiple possible locations (e.g. preferences for zone selection among zones in a single region).

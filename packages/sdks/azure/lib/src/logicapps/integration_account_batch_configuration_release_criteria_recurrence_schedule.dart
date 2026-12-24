@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'integration_account_batch_configuration_release_criteria_recurrence_schedule_monthly.dart';

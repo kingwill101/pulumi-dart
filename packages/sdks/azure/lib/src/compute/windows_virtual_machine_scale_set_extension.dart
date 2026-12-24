@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'windows_virtual_machine_scale_set_extension_protected_settings_from_key_vault.dart';

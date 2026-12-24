@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// TCPSocketAction describes an action based on opening a socket
@@ -10,6 +8,10 @@ class const TCPSocketAction({
   /// Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
   required final pulumi.Input<dynamic> port,
 }) {
+  /// Typed view of [port].
+  pulumi.Output<pulumi.StringOrInt> get portValue =>
+      port.toOutput().apply<pulumi.StringOrInt>(pulumi.StringOrInt.fromValue);
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'host': ?host, 'port': port};
   }

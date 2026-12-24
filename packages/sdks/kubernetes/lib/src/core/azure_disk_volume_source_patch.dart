@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AzureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.

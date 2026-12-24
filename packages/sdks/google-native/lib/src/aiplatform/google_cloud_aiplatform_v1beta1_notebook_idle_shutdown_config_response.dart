@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The idle shutdown configuration of NotebookRuntimeTemplate, which contains the idle_timeout as required field.

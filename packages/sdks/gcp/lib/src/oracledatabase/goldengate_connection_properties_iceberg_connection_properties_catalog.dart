@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'goldengate_connection_properties_iceberg_connection_properties_catalog_glue_iceberg_catalog.dart';

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A test of an Android application that can control an Android component independently of its normal lifecycle. See for more information on types of Android tests.

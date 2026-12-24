@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration options for writing logs to [Stackdriver Logging](https://cloud.google.com/logging/docs/).

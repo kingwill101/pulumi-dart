@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'non_resource_policy_rule_flowcontrol_apiserver_k8s_io_v1beta1.dart';

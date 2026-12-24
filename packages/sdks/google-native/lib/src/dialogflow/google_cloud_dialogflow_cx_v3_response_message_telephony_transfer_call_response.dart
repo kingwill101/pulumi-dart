@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the signal that telles the client to transfer the phone call connected to the agent to a third-party endpoint.

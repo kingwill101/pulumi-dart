@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_cluster_node_pool_node_config_linux_node_config_custom_node_init_init_script.dart';

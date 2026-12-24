@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_bigquery_data_transfer_data_source_enrollment_data_transfer_data_source_enrollment_args_doc}

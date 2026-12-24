@@ -8,7 +8,7 @@ class LibvirtStack extends pulumi.Stack {
   LibvirtStack() {
     final pool = pulumi_libvirt_index.Pool(
       'pool',
-      args: pulumi_libvirt_index.PoolArgs(type: pulumi.Input.asInput('dir')),
+      args: .new(type: .input('dir')),
     );
 
     _outputProperties = [

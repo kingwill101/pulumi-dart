@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_workflowexecutions_v1beta_get_execution_workflowexecutions_v1beta_args_doc}

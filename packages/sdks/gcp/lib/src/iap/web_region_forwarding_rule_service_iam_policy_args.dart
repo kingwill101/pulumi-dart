@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_iap_web_region_forwarding_rule_service_iam_policy_web_region_forwarding_rule_service_iam_policy_args_doc}

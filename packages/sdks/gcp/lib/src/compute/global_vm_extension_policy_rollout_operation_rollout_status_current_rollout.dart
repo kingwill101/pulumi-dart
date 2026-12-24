@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'global_vm_extension_policy_rollout_operation_rollout_status_current_rollout_location_rollout_status.dart';

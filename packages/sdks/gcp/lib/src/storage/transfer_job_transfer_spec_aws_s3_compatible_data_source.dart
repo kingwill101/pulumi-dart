@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'transfer_job_transfer_spec_aws_s3_compatible_data_source_s3_metadata.dart';

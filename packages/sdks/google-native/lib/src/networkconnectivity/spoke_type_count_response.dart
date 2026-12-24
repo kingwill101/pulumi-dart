@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The number of spokes of a given type that are associated with a specific hub. The type indicates what kind of resource is associated with the spoke.

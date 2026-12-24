@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// S3CompatibleMetadata contains the metadata fields that apply to the basic types of S3-compatible data providers.

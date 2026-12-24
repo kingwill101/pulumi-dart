@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'db_system_properties_db_home_database_properties_db_backup_config_backup_destination_detail.dart';

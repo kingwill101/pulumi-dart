@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'prevention_job_trigger_inspect_job_inspect_config_info_type_sensitivity_score.dart';

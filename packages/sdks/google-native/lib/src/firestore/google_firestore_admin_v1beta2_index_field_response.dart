@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A field in an index. The field_path describes which field is indexed, the value_mode describes how the field value is indexed.

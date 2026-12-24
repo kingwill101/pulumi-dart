@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identifies the entity that executed the recipe, which is trusted to have correctly performed the operation and populated this provenance.

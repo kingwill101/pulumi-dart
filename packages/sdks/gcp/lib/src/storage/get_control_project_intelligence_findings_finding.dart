@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_control_project_intelligence_findings_finding_coldline_and_archival_storage_operations_spike.dart';

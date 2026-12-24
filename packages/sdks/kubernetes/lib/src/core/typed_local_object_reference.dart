@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// TypedLocalObjectReference contains enough information to let you locate the typed referenced object inside the same namespace.

@@ -8,9 +8,7 @@ class CommandStack extends pulumi.Stack {
   CommandStack() {
     final greeting = pulumi_command_local.Command(
       'greeting',
-      args: pulumi_command_local.CommandArgs(
-        create: pulumi.Input.asInput('echo \'hello from Pulumi Dart\''),
-      ),
+      args: .new(create: .input('echo \'hello from Pulumi Dart\'')),
     );
 
     _outputProperties = [

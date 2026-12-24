@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A SavedQuery is a view of the dataset. It references a subset of annotations by problem type and filters.

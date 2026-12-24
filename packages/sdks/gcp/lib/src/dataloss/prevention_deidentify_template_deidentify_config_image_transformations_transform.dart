@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'prevention_deidentify_template_deidentify_config_image_transformations_transform_redaction_color.dart';

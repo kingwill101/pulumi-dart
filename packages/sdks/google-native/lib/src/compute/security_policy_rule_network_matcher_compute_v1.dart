@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'security_policy_rule_network_matcher_user_defined_field_match_compute_v1.dart';

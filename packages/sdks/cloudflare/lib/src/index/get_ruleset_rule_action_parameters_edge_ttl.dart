@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_ruleset_rule_action_parameters_edge_ttl_status_code_ttl.dart';

@@ -8,9 +8,7 @@ class TlsStack extends pulumi.Stack {
   TlsStack() {
     final privateKey = pulumi_tls_index.PrivateKey(
       'private-key',
-      args: pulumi_tls_index.PrivateKeyArgs(
-        algorithm: pulumi.Input.asInput('ED25519'),
-      ),
+      args: .new(algorithm: .input('ED25519')),
     );
 
     _outputProperties = [

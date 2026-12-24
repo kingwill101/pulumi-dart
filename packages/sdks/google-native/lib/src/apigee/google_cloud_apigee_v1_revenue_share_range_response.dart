@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// API call volume range and the percentage of revenue to share with the developer when the total number of API calls is within the range.

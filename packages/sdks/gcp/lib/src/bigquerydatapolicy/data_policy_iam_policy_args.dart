@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_bigquerydatapolicy_data_policy_iam_policy_data_policy_iam_policy_args_doc}

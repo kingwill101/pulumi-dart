@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'region_autoscaler_autoscaling_policy_scale_down_control_max_scaled_down_replicas.dart';

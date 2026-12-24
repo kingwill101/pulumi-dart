@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'authorizer.dart';
@@ -62,6 +60,12 @@ class const Route({
   /// The target for an integration route (see https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-integration-types.html).
   final pulumi.Input<Target?>? target,
 }) {
+  /// Typed view of [index].
+  pulumi.Output<pulumi.StringOrBool?>? get indexValue =>
+      index?.toOutput().apply<pulumi.StringOrBool?>(
+        (value) => value == null ? null : pulumi.StringOrBool.fromValue(value),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiKeyRequired': ?apiKeyRequired,

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ContainerRestartRuleOnExitCodes describes the condition for handling an exited container based on its exit codes.

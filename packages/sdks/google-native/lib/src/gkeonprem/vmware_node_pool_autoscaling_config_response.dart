@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NodePoolAutoscaling config for the NodePool to allow for the kubernetes to scale NodePool.

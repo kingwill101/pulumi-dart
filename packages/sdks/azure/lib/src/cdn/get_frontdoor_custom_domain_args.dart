@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_cdn_get_frontdoor_custom_domain_get_frontdoor_custom_domain_args_doc}

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Volume describes a Docker container volume which is mounted into build steps in order to persist files across build step execution.

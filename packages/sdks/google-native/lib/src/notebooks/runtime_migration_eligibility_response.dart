@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RuntimeMigrationEligibility represents the feasibility information of a migration from GmN to WbI.

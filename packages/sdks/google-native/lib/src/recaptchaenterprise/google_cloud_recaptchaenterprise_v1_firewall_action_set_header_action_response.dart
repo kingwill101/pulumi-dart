@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A set header action sets a header and forwards the request to the backend. This can be used to trigger custom protection implemented on the backend.

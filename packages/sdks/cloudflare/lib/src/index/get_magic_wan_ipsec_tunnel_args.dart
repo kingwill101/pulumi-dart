@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_index_get_magic_wan_ipsec_tunnel_get_magic_wan_ipsec_tunnel_args_doc}

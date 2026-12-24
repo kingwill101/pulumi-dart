@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'prevention_inspect_template_inspect_config_custom_info_type_dictionary_cloud_storage_path.dart';

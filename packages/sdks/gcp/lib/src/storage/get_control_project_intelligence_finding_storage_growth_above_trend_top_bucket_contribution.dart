@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_control_project_intelligence_finding_storage_growth_above_trend_top_bucket_contribution_top_prefix.dart';

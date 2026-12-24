@@ -26,10 +26,8 @@ class AwsApigatewayStack extends pulumi.Stack {
     );
     final api = pulumi_aws_apigateway_index.RestAPI(
       'api',
-      args: pulumi_aws_apigateway_index.RestAPIArgs(
-        description: pulumi.Input.asInput(
-          'API generated from a Pulumi Dart program',
-        ),
+      args: .new(
+        description: .input('API generated from a Pulumi Dart program'),
       ),
     );
 

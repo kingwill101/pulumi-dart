@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Spec to control the desired behavior of rolling update.
@@ -10,6 +8,18 @@ class const RollingUpdateDeploymentPatch({
   /// The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. By default, a fixed value of 1 is used. Example: when this is set to 30%, the old RC can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old RC can be scaled down further, followed by scaling up the new RC, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
   final pulumi.Input<dynamic>? maxUnavailable,
 }) {
+  /// Typed view of [maxSurge].
+  pulumi.Output<pulumi.StringOrInt?>? get maxSurgeValue =>
+      maxSurge?.toOutput().apply<pulumi.StringOrInt?>(
+        (value) => value == null ? null : pulumi.StringOrInt.fromValue(value),
+      );
+
+  /// Typed view of [maxUnavailable].
+  pulumi.Output<pulumi.StringOrInt?>? get maxUnavailableValue =>
+      maxUnavailable?.toOutput().apply<pulumi.StringOrInt?>(
+        (value) => value == null ? null : pulumi.StringOrInt.fromValue(value),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxSurge': ?maxSurge,

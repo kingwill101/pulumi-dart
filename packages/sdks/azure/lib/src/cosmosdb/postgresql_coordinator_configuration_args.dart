@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_cosmosdb_postgresql_coordinator_configuration_postgresql_coordinator_configuration_args_doc}

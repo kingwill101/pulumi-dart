@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RouterAppliance represents a Router appliance which is specified by a VM URI and a NIC address.

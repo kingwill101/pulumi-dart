@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_containerservice_registry_task_schedule_run_now_registry_task_schedule_run_now_args_doc}

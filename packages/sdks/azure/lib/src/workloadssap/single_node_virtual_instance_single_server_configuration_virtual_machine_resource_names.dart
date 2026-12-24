@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'single_node_virtual_instance_single_server_configuration_virtual_machine_resource_names_data_disk.dart';

@@ -166,6 +166,29 @@ final bucket = s3.Bucket(
 `.input(...)` accepts a plain value, an existing input, or an output. When
 passing a plain value, `.fromValue(...)` also checks its type at compile time.
 
+Kubernetes accepts a named or numbered target port. With
+`package:pulumi/pulumi.dart` imported as `pulumi` and
+`package:pulumi_kubernetes/core.dart` as `core`, use either
+`StringOrInt.string` or `StringOrInt.integer`.
+
+```dart
+final port = core.ServicePort(
+  port: .fromValue(80),
+  targetPort: const pulumi.StringOrInt.string('http').input(),
+);
+
+final description = port.targetPortValue?.apply<String>((target) => switch (target) {
+  pulumi.StringOrIntString(:final value) => 'Named port $value',
+  pulumi.StringOrIntInteger(:final value) => 'Port $value',
+  null => 'No target port',
+});
+```
+
+The typed getter preserves Pulumi output dependencies, secrets and unknown
+values. AWS API Gateway's `Route.indexValue` uses `StringOrBool` for a file
+name or a boolean flag. Existing calls such as `targetPort: .input(8080)`
+continue to work.
+
 For a direct property with a complete discriminator mapping to local object
 types, the SDK also generates a sealed union alongside its argument class.
 For example, Azure Native's `DataConnectorPropertiesCredentialsUnion.fromMap`

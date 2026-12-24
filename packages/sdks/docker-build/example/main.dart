@@ -8,14 +8,14 @@ class DockerBuildStack extends pulumi.Stack {
   DockerBuildStack() {
     final image = pulumi_docker_build_index.Image(
       'image',
-      args: pulumi_docker_build_index.ImageArgs(
-        tags: pulumi.Input.asInput(<String>['alpine-local']),
-        load: pulumi.Input.asInput(true),
-        push: pulumi.Input.asInput(false),
-        context: pulumi.Input.asInput(
+      args: .new(
+        tags: .input(<String>['alpine-local']),
+        load: .input(true),
+        push: .input(false),
+        context: .input(
           pulumi_docker_build_index.BuildContext(location: ('.').input()),
         ),
-        dockerfile: pulumi.Input.asInput(
+        dockerfile: .input(
           pulumi_docker_build_index.Dockerfile(inline: ('FROM alpine').input()),
         ),
       ),

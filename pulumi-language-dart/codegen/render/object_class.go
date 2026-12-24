@@ -38,6 +38,7 @@ func ObjectClass(declaration dartir.ObjectClass) []byte {
 		}
 		writeObjectConstructor(&b, declaration)
 	}
+	writeScalarGetters(&b, declaration.Properties)
 	writeObjectToMap(&b, declaration.Properties)
 	writeObjectFromMap(&b, declaration)
 	b.WriteString("}\n")
@@ -87,7 +88,6 @@ func writeObjectConstructor(b *strings.Builder, declaration dartir.ObjectClass) 
 		}
 	}
 	b.WriteString("  })")
-
 	separator := " :"
 	for _, property := range declaration.Properties {
 		if property.DefaultExpression == "" {

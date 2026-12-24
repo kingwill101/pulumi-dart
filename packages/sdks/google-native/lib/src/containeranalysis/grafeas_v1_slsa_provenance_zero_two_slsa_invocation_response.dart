@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'grafeas_v1_slsa_provenance_zero_two_slsa_config_source_response.dart';

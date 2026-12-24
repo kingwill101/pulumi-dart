@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'feed_details_amazon_sqs_v2_settings_authentication_aws_iam_role_auth.dart';

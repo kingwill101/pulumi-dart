@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.

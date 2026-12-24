@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the Event-driven transfer options. Event-driven transfers listen to an event stream to transfer updated files.

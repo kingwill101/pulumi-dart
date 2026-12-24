@@ -8,9 +8,7 @@ class AzureadStack extends pulumi.Stack {
   AzureadStack() {
     final application = pulumi_azuread_index.Application(
       'application',
-      args: pulumi_azuread_index.ApplicationArgs(
-        displayName: pulumi.Input.asInput('pulumi-dart-example'),
-      ),
+      args: .new(displayName: .input('pulumi-dart-example')),
     );
 
     _outputProperties = [

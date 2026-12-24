@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_data_collection_rule_data_source_prometheus_forwarder_label_include_filter.dart';

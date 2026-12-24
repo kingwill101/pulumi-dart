@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'prevention_content_policy_inspect_config_rule_set_rule_adjustment_rule_adjust_by_image_findings_image_containment_type.dart';

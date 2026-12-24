@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_cognitive_account_connection_account_managed_identity_account_connection_account_managed_identity_args_doc}

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PodCertificateProjection provides a private key and X.509 certificate in the pod filesystem.

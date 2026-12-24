@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_mysql_flexible_server_active_directory_administratory_flexible_server_active_directory_administratory_args_doc}

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_contactcenterinsights_qa_scorecard_revision_qa_scorecard_revision_args_doc}

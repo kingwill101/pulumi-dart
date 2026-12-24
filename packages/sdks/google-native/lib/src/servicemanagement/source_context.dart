@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// `SourceContext` represents information about the source of a protobuf element, like the file in which it is defined.

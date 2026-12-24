@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a single physical circuit between the Customer and Google. CircuitInfo objects are created by Google, so all fields are output only.

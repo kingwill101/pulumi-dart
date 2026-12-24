@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A package managed by Zypper. - install: `zypper -y install package` - remove: `zypper -y rm package`

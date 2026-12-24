@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'dashboard_chart_dashboard_chart_visualization_table_config_column_render_type_setting.dart';

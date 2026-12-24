@@ -29,6 +29,7 @@ func ObjectClass(spec schemair.ObjectClass, imports []dartir.Import, docsMacro s
 			unions = append(unions, union)
 		}
 		properties[index] = dartir.ObjectProperty{
+			ScalarGetter:      scalarUnionGetter(spec, property),
 			NameLiteral:       darttext.StringLiteral(property.Name),
 			FieldName:         property.FieldName,
 			Docs:              property.Comment,
@@ -61,7 +62,7 @@ func ensurePulumiImport(imports []dartir.Import, properties []dartir.ObjectPrope
 		}
 	}
 	for _, property := range properties {
-		for _, expr := range []string{property.FieldType, property.FromMapExpression, property.ToMapExpression, property.DefaultExpression} {
+		for _, expr := range []string{property.ScalarGetter, property.FieldType, property.FromMapExpression, property.ToMapExpression, property.DefaultExpression} {
 			if strings.Contains(expr, "pulumi.") {
 				return append([]dartir.Import{{URI: "package:pulumi/pulumi.dart", Prefix: "pulumi"}}, imports...)
 			}

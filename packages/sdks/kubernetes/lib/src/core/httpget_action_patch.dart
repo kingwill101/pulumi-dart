@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'httpheader_patch.dart';
@@ -24,6 +22,12 @@ class const HTTPGetActionPatch({
   /// Scheme to use for connecting to the host. Defaults to HTTP.
   final pulumi.Input<String?>? scheme,
 }) {
+  /// Typed view of [port].
+  pulumi.Output<pulumi.StringOrInt?>? get portValue =>
+      port?.toOutput().apply<pulumi.StringOrInt?>(
+        (value) => value == null ? null : pulumi.StringOrInt.fromValue(value),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': ?host,

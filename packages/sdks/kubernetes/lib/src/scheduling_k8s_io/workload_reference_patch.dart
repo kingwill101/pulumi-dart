@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// WorkloadReference references the Workload object together with the template that was used to create a particular PodGroup.

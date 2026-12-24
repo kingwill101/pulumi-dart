@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'region_backend_service_network_pass_through_lb_traffic_policy_zonal_affinity.dart';

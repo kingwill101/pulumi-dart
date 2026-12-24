@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'google_devtools_containeranalysis_v1alpha1_slsa_provenance_zero_two_slsa_completeness.dart';

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A configuration for running Apache Spark SQL (https://spark.apache.org/sql/) queries as a batch workload.

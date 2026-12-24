@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_agentidentity_get_auth_provider_iam_policy_get_auth_provider_iam_policy_args_doc}

@@ -8,9 +8,7 @@ class DigitaloceanStack extends pulumi.Stack {
   DigitaloceanStack() {
     final tag = pulumi_digitalocean_index.Tag(
       'tag',
-      args: pulumi_digitalocean_index.TagArgs(
-        name: pulumi.Input.asInput('pulumi-dart-example'),
-      ),
+      args: .new(name: .input('pulumi-dart-example')),
     );
 
     _outputProperties = [

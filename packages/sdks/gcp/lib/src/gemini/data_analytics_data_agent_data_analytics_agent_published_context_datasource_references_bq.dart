@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'data_analytics_data_agent_data_analytics_agent_published_context_datasource_references_bq_property_graph_reference.dart';

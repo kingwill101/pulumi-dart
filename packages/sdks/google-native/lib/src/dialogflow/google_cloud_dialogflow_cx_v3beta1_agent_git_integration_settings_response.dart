@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'google_cloud_dialogflow_cx_v3beta1_agent_git_integration_settings_github_settings_response.dart';

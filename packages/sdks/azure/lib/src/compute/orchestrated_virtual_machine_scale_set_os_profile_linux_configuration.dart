@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'orchestrated_virtual_machine_scale_set_os_profile_linux_configuration_admin_ssh_key.dart';

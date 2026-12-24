@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'transfer_job_transfer_spec_azure_blob_storage_data_source_azure_credentials.dart';

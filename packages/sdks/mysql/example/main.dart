@@ -8,9 +8,7 @@ class MysqlStack extends pulumi.Stack {
   MysqlStack() {
     final database = pulumi_mysql_index.Database(
       'database',
-      args: pulumi_mysql_index.DatabaseArgs(
-        name: pulumi.Input.asInput('pulumi_dart_example'),
-      ),
+      args: .new(name: .input('pulumi_dart_example')),
     );
 
     _outputProperties = [

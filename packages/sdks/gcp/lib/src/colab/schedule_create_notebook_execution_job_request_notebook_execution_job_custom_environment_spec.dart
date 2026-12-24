@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'schedule_create_notebook_execution_job_request_notebook_execution_job_custom_environment_spec_machine_spec.dart';

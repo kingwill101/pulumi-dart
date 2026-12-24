@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'datascan_data_quality_spec_post_scan_actions_notification_report_recipients.dart';

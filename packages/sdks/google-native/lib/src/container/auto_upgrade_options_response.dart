@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AutoUpgradeOptions defines the set of options for the user to control how the Auto Upgrades will proceed.

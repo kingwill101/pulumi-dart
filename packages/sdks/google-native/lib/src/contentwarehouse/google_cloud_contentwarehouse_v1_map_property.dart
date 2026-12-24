@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Map property value. Represents a structured entries of key value pairs, consisting of field names which map to dynamically typed values.

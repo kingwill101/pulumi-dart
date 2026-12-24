@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'google_cloud_ml_v1_automated_stopping_config_decay_curve_automated_stopping_config_response.dart';

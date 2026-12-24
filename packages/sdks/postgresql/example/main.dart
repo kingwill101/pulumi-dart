@@ -8,9 +8,7 @@ class PostgresqlStack extends pulumi.Stack {
   PostgresqlStack() {
     final database = pulumi_postgresql_index.Database(
       'database',
-      args: pulumi_postgresql_index.DatabaseArgs(
-        name: pulumi.Input.asInput('pulumi_dart_example'),
-      ),
+      args: .new(name: .input('pulumi_dart_example')),
     );
 
     _outputProperties = [

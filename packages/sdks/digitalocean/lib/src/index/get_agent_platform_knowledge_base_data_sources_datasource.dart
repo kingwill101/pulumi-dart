@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_agent_platform_knowledge_base_data_sources_datasource_file_upload_data_source.dart';

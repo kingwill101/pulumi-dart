@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Maintenance window. This specifies when a Cloud SQL instance is restarted for system maintenance purposes.

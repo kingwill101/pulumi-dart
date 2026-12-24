@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'deploy_policy_rule_rollout_restriction_time_windows_weekly_window_end_time.dart';

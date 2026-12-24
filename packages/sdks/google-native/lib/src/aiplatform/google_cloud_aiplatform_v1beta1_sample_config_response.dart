@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Active learning data sampling config. For every active learning labeling iteration, it will select a batch of data based on the sampling strategy.

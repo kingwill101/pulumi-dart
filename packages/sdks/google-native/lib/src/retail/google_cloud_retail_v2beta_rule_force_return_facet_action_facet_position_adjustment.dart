@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Each facet position adjustment consists of a single attribute name (i.e. facet key) along with a specified position.

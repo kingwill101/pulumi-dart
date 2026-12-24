@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'ai_index_endpoint_deployed_index_private_endpoint_psc_automated_endpoint.dart';

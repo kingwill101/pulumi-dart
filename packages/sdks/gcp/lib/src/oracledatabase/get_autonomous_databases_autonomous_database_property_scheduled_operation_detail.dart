@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_autonomous_databases_autonomous_database_property_scheduled_operation_detail_start_time.dart';

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'google_cloud_retail_v2alpha_rule_force_return_facet_action_facet_position_adjustment_response.dart';

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_sentinel_alert_rule_machine_learning_behavior_analytics_alert_rule_machine_learning_behavior_analytics_args_doc}

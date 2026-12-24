@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'pipeline_job_reconciliation_pipeline_job_merge_config_whistle_config_source.dart';

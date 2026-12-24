@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VersionToPath maps a specific version of a secret to a relative file to mount to, relative to VolumeMount's mount_path.

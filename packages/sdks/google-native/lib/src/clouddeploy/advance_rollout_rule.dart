@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The `AdvanceRollout` automation rule will automatically advance a successful Rollout to the next phase.

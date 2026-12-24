@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'document_ai_warehouse_document_schema_property_definition_property_type_options_property_definition.dart';

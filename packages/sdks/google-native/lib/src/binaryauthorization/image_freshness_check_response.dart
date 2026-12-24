@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An image freshness check, which rejects images that were uploaded before the set number of days ago to the supported repositories.

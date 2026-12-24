@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_cosmosdb_sql_dedicated_gateway_sql_dedicated_gateway_args_doc}

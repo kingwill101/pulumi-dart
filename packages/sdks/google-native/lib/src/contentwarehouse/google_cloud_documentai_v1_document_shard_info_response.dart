@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For a large document, sharding may be performed to produce several document shards. Each document shard contains this field to detail which shard it is.

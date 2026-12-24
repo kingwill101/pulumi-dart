@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_securitycenter_event_threat_detection_custom_module_event_threat_detection_custom_module_args_doc}

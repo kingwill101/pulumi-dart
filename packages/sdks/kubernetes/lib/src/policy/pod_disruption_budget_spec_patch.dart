@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import '../meta/label_selector_patch.dart';
@@ -26,6 +24,18 @@ class const PodDisruptionBudgetSpecPatch({
   /// Additional policies may be added in the future. Clients making eviction decisions should disallow eviction of unhealthy pods if they encounter an unrecognized policy in this field.
   final pulumi.Input<String?>? unhealthyPodEvictionPolicy,
 }) {
+  /// Typed view of [maxUnavailable].
+  pulumi.Output<pulumi.StringOrInt?>? get maxUnavailableValue =>
+      maxUnavailable?.toOutput().apply<pulumi.StringOrInt?>(
+        (value) => value == null ? null : pulumi.StringOrInt.fromValue(value),
+      );
+
+  /// Typed view of [minAvailable].
+  pulumi.Output<pulumi.StringOrInt?>? get minAvailableValue =>
+      minAvailable?.toOutput().apply<pulumi.StringOrInt?>(
+        (value) => value == null ? null : pulumi.StringOrInt.fromValue(value),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxUnavailable': ?maxUnavailable,

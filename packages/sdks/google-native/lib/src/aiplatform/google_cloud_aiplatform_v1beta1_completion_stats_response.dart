@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Success and error statistics of processing multiple entities (for example, DataItems or structured data rows) in batch.

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A GitSourceContext denotes a particular revision in a third party Git repository (e.g., GitHub).

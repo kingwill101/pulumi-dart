@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// FeatureMap represents extra features that customers want to include in the recommendation model for catalogs/user events as categorical/numerical features.

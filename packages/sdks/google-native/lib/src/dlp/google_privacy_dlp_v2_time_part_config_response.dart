@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For use with `Date`, `Timestamp`, and `TimeOfDay`, extract or preserve a portion of the value.

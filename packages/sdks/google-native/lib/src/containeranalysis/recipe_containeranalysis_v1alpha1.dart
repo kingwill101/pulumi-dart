@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Steps taken to build the artifact. For a TaskRun, typically each container corresponds to one step in the recipe.

@@ -8,9 +8,7 @@ class HcloudStack extends pulumi.Stack {
   HcloudStack() {
     final firewall = pulumi_hcloud_index.Firewall(
       'firewall',
-      args: pulumi_hcloud_index.FirewallArgs(
-        name: pulumi.Input.asInput('pulumi-dart-example'),
-      ),
+      args: .new(name: .input('pulumi-dart-example')),
     );
 
     _outputProperties = [

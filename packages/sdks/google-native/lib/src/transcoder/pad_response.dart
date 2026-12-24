@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Pad filter configuration for the input video. The padded input video is scaled after padding with black to match the output resolution.

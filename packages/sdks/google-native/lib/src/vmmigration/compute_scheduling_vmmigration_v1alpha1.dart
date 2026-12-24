@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'compute_scheduling_on_host_maintenance_vmmigration_v1alpha1.dart';

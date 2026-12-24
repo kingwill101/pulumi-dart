@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'stream_rule_set_customization_rule_bigquery_partitioning_ingestion_time_partition.dart';

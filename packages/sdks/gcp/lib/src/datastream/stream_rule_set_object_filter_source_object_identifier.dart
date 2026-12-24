@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'stream_rule_set_object_filter_source_object_identifier_mongodb_identifier.dart';

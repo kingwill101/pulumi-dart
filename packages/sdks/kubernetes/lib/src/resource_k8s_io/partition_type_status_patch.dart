@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PartitionTypeStatus reports allocatability for a single partition type, identified by the value of a grouping attribute.

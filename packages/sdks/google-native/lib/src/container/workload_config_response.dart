@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// WorkloadConfig defines the flags to enable or disable the workload configurations for the cluster.

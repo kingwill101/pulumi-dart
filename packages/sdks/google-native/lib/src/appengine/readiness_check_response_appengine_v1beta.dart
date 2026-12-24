@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Readiness checking configuration for VM instances. Unhealthy instances are removed from traffic rotation.

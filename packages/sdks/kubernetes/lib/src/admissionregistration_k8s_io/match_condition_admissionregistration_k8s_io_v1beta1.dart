@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MatchCondition represents a condition which must be fulfilled for a request to be sent to a webhook.

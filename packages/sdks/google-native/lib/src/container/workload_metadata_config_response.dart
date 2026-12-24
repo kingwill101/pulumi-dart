@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// WorkloadMetadataConfig defines the metadata configuration to expose to workloads on the node pool.

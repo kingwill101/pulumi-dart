@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// There is an OR relationship between these attributes. They are used to determine if a table should be scanned or not in Discovery.

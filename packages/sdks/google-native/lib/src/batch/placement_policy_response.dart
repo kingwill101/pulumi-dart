@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PlacementPolicy describes a group placement policy for the VMs controlled by this AllocationPolicy.

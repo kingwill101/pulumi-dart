@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Option to specify if an unhealthy IG/NEG should be considered for global load balancing and traffic routing.

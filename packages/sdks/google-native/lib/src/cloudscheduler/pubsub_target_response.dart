@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Pub/Sub target. The job will be delivered by publishing a message to the given Pub/Sub topic.

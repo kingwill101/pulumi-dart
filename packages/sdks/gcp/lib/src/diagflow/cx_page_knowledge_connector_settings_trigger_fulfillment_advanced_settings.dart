@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'cx_page_knowledge_connector_settings_trigger_fulfillment_advanced_settings_dtmf_settings.dart';

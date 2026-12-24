@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'stream_source_config_postgresql_source_config_exclude_objects_postgresql_schema_postgresql_table_postgresql_column.dart';

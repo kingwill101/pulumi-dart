@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'feed_details_amazon_sqs_settings_authentication_additional_s3_access_key_secret_auth.dart';

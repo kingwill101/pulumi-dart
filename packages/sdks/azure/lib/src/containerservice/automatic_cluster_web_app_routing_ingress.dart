@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'automatic_cluster_web_app_routing_ingress_web_app_routing_identity.dart';

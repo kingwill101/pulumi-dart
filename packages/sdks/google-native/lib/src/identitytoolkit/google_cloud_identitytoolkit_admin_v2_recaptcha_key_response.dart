@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The reCAPTCHA key config. reCAPTCHA Enterprise offers different keys for different client platforms.

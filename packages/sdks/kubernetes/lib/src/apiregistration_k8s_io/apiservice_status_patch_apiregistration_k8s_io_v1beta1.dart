@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'apiservice_condition_patch_apiregistration_k8s_io_v1beta1.dart';

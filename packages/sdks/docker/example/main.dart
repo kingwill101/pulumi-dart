@@ -8,10 +8,10 @@ class DockerStack extends pulumi.Stack {
   DockerStack() {
     final demoImage = pulumi_docker_index.Image(
       'demo-image',
-      args: pulumi_docker_index.ImageArgs(
-        imageName: pulumi.Input.asInput('username/image:local'),
-        skipPush: pulumi.Input.asInput(true),
-        build: pulumi.Input.asInput(
+      args: .new(
+        imageName: .input('username/image:local'),
+        skipPush: .input(true),
+        build: .input(
           pulumi_docker_index.DockerBuild(
             dockerfile: ('Dockerfile').input(),
             context: ('.').input(),

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// KubernetesMetadata provides informational metadata for Memberships representing Kubernetes clusters.

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Preview: A query that produces an aggregated response and supporting data. This is a preview feature and may be subject to change before final release.

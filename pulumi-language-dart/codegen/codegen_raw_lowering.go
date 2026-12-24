@@ -41,6 +41,14 @@ func dartTypeSpecFromRawPropertyType(
 			return packageTypeSpec{Kind: "dynamic", DartType: "dynamic", TaggedUnion: tagged}
 		}
 	}
+	if useReferenceTypes && len(typ.OneOf) == 2 && typ.Discriminator == nil &&
+		primitiveUnionMember(typ.OneOf[0]) && primitiveUnionMember(typ.OneOf[1]) {
+		left := dartTypeSpecFromRawPropertyType(typ.OneOf[0], namedTypeRefs, true, externalRefs)
+		right := dartTypeSpecFromRawPropertyType(typ.OneOf[1], namedTypeRefs, true, externalRefs)
+		if result := scalarUnionType(left, right); result.ScalarUnion != "" {
+			return result
+		}
+	}
 	switch typ.Type {
 	case "boolean":
 		return makePackageTypeSpec("scalar", "bool")

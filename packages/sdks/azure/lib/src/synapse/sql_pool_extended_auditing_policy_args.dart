@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_synapse_sql_pool_extended_auditing_policy_sql_pool_extended_auditing_policy_args_doc}

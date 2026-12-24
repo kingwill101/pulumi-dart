@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'service_perimeters_service_perimeter_status_ingress_policy_ingress_from_source.dart';

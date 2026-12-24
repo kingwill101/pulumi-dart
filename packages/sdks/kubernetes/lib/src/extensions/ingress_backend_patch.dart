@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import '../core/typed_local_object_reference_patch.dart';
@@ -15,6 +13,12 @@ class const IngressBackendPatch({
   /// Specifies the port of the referenced service.
   final pulumi.Input<dynamic>? servicePort,
 }) {
+  /// Typed view of [servicePort].
+  pulumi.Output<pulumi.StringOrInt?>? get servicePortValue =>
+      servicePort?.toOutput().apply<pulumi.StringOrInt?>(
+        (value) => value == null ? null : pulumi.StringOrInt.fromValue(value),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resource':

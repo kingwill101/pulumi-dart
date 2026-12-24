@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'urlmap_path_matcher_route_rule_route_action_url_rewrite_regex_rewrite.dart';

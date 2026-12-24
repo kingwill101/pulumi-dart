@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_cluster_cluster_autoscaling_auto_provisioning_default_upgrade_setting_blue_green_setting_standard_rollout_policy.dart';

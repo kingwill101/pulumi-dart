@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'preference_set_virtual_machine_preferences_sole_tenancy_preferences_node_type.dart';

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional information about how a Cloud Dataflow job will be executed that isn't contained in the submitted job.

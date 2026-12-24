@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// TargetsTypeCondition contains information on whether the Targets defined in the Delivery Pipeline are of the same type.

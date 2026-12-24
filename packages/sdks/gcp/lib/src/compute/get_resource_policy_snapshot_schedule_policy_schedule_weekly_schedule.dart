@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_resource_policy_snapshot_schedule_policy_schedule_weekly_schedule_day_of_week.dart';

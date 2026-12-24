@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_sentinel_alert_rule_anomaly_built_in_alert_rule_anomaly_built_in_args_doc}

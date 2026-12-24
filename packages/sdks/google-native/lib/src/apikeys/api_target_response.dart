@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A restriction for a specific service and optionally one or multiple specific methods. Both fields are case insensitive.

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Fulfillment information, such as the store IDs for in-store pickup or region IDs for different shipping methods.

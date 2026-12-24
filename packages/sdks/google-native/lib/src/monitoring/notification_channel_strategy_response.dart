@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Control over how the notification channels in notification_channels are notified when this alert fires, on a per-channel basis.

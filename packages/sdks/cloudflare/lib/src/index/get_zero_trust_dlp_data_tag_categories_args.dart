@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_index_get_zero_trust_dlp_data_tag_categories_get_zero_trust_dlp_data_tag_categories_args_doc}

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_iam_get_workload_identity_pool_jwks_get_workload_identity_pool_jwks_args_doc}

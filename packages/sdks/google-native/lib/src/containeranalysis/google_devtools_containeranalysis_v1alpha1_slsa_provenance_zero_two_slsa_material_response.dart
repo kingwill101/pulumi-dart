@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The collection of artifacts that influenced the build including sources, dependencies, build tools, base images, and so on.

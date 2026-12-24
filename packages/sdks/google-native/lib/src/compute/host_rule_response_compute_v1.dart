@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// UrlMaps A host-matching rule for a URL. If matched, will use the named PathMatcher to select the BackendService.

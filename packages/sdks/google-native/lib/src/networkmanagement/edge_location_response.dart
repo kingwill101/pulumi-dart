@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Representation of a network edge location as per https://cloud.google.com/vpc/docs/edge-locations.

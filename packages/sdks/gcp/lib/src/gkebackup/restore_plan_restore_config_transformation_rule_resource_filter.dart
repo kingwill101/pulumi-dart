@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'restore_plan_restore_config_transformation_rule_resource_filter_group_kind.dart';

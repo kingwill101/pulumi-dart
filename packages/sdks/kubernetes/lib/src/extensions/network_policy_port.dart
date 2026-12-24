@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DEPRECATED 1.9 - This group version of NetworkPolicyPort is deprecated by networking/v1/NetworkPolicyPort.
@@ -10,6 +8,12 @@ class const NetworkPolicyPort({
   /// Optional.  The protocol (TCP, UDP, or SCTP) which traffic must match. If not specified, this field defaults to TCP.
   final pulumi.Input<String?>? protocol,
 }) {
+  /// Typed view of [port].
+  pulumi.Output<pulumi.StringOrInt?>? get portValue =>
+      port?.toOutput().apply<pulumi.StringOrInt?>(
+        (value) => value == null ? null : pulumi.StringOrInt.fromValue(value),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'port': ?port, 'protocol': ?protocol};
   }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reference to an Execution. Use /Executions.GetExecution with the given name to get full execution including the latest status.

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MetricSpec contains the specifications to use to calculate the desired nodes count when autoscaling is enabled.

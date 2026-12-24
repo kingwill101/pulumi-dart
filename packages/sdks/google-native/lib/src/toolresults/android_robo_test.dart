@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A test of an android application that explores the application on a virtual or physical Android device, finding culprits and crashes as it goes.

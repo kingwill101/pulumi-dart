@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'instance_group_manager_auto_healing_policy_auto_healing_triggers_on_health_check.dart';

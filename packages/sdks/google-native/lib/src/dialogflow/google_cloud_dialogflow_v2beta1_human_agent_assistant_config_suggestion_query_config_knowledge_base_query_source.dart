@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Knowledge base source settings. Supported features: ARTICLE_SUGGESTION, FAQ.

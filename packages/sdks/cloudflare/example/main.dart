@@ -8,9 +8,7 @@ class CloudflareStack extends pulumi.Stack {
   CloudflareStack() {
     final account = pulumi_cloudflare_index.Account(
       'account',
-      args: pulumi_cloudflare_index.AccountArgs(
-        name: pulumi.Input.asInput('pulumi-dart-example'),
-      ),
+      args: .new(name: .input('pulumi-dart-example')),
     );
 
     _outputProperties = [

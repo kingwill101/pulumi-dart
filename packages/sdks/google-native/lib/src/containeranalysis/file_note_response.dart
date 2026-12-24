@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// FileNote represents an SPDX File Information section: https://spdx.github.io/spdx-spec/4-file-information/

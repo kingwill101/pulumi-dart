@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// StatefulSetOrdinals describes the policy used for replica ordinal assignment in this StatefulSet.

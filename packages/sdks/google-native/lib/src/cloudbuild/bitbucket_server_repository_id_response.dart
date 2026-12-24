@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// BitbucketServerRepositoryId identifies a specific repository hosted on a Bitbucket Server.

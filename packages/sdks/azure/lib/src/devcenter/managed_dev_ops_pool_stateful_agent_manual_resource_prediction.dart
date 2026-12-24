@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'managed_dev_ops_pool_stateful_agent_manual_resource_prediction_friday_schedule.dart';
