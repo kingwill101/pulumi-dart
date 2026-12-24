@@ -30,7 +30,7 @@ func containsComponentConfigExpression(expression model.Expression) bool {
 }
 
 func componentInputConversion(source, target model.Type, value string) string {
-	source, target = model.ResolveOutputs(source), model.ResolveOutputs(target)
+	source, target = resolveDartModelType(source), resolveDartModelType(target)
 	if target == nil {
 		return value
 	}
@@ -50,6 +50,7 @@ func componentInputConversion(source, target model.Type, value string) string {
 }
 
 func componentPrimitiveValueConversion(source, target model.Type, value string) string {
+	source, target = resolveDartModelType(source), resolveDartModelType(target)
 	if target == model.BoolType && source == model.StringType {
 		return "bool.parse(" + value + ")"
 	}

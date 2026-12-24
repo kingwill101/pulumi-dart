@@ -15,7 +15,7 @@ func providerPrimitiveConversion(
 	if !ok {
 		return "", false
 	}
-	source := model.ResolveOutputs(expression.Type())
+	source := resolveDartModelType(expression.Type())
 	conversion := providerPrimitiveValueConversion(source, target, "value")
 	if model.ContainsOutputs(expression.Type()) {
 		conversion = providerOutputPrimitiveValueConversion(target, "value")
@@ -31,6 +31,7 @@ func providerPrimitiveConversion(
 }
 
 func providerPrimitiveValueConversion(source model.Type, target schema.Type, value string) string {
+	source = resolveDartModelType(source)
 	switch target {
 	case schema.BoolType:
 		if source == model.StringType {

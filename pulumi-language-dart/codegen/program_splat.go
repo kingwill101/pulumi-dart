@@ -14,7 +14,7 @@ func (lowerer programLowerer) splatExpression(expression *model.SplatExpression)
 	old, existed := lowerer.names[""]
 	lowerer.names[""] = "item"
 	oldTyped, hadTyped := lowerer.typedObjectNames["item"]
-	if collectionElementIsTypedObject(expression.Source.Type()) {
+	if dartModelTypeIsTypedObject(expression.Item.VariableType) || collectionElementIsTypedObject(expression.Source.Type()) {
 		lowerer.typedObjectNames["item"] = true
 	}
 	defer func() {
@@ -29,8 +29,31 @@ func (lowerer programLowerer) splatExpression(expression *model.SplatExpression)
 	if err != nil {
 		return "", fmt.Errorf("each: %w", err)
 	}
-	if model.ContainsOutputs(expression.Source.Type()) {
-		return "pulumi.output(" + source + ").apply((items) => [for (final item in items) " + each + "])", nil
+	sourceType := expression.Source.Type()
+	sourceIsValue := expression.SourceIsValue()
+	sourceIsOptional := model.IsOptionalType(resolveDartModelType(sourceType))
+	if model.ContainsOutputs(sourceType) {
+		if sourceIsValue {
+			if sourceIsOptional {
+				return "pulumi.output(" + source + ").apply((item) => item == null ? <dynamic>[] : [" + each + "])", nil
+			}
+			return "pulumi.output(" + source + ").apply((item) => [" + each + "])", nil
+		}
+		items := "items"
+		if sourceIsOptional {
+			items = "(items ?? const [])"
+		}
+		return "pulumi.output(" + source + ").apply((items) => [for (final item in " + items + ") " + each + "])", nil
 	}
-	return "[for (final item in " + source + ") " + each + "]", nil
+	if sourceIsValue {
+		if sourceIsOptional {
+			return "(() { final item = " + source + "; return item == null ? <dynamic>[] : [" + each + "]; })()", nil
+		}
+		return "(() { final item = " + source + "; return [" + each + "]; })()", nil
+	}
+	items := source
+	if sourceIsOptional {
+		items = "(" + source + " ?? const [])"
+	}
+	return "[for (final item in " + items + ") " + each + "]", nil
 }

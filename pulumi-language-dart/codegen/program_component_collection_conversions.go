@@ -14,7 +14,7 @@ func componentMapValueConversion(target model.Type, dartType string) string {
 }
 
 func componentDynamicValueConversion(target model.Type, value string) string {
-	target = model.ResolveOutputs(target)
+	target = resolveDartModelType(target)
 	switch target {
 	case model.BoolType:
 		return value + " is String ? bool.parse(" + value + ") : " + value + " as bool"

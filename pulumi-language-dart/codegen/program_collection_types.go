@@ -21,19 +21,19 @@ func collectionContainsComponents(expression model.Expression) bool {
 }
 
 func collectionElementSchemaType(typ model.Type) (schema.Type, bool) {
-	typ = model.ResolveOutputs(typ)
+	typ = unwrapDartOptionalType(typ)
 	switch collection := typ.(type) {
 	case *model.ListType:
-		typ = model.ResolveOutputs(collection.ElementType)
+		typ = resolveDartModelType(collection.ElementType)
 	case *model.SetType:
-		typ = model.ResolveOutputs(collection.ElementType)
+		typ = resolveDartModelType(collection.ElementType)
 	case *model.MapType:
-		typ = model.ResolveOutputs(collection.ElementType)
+		typ = resolveDartModelType(collection.ElementType)
 	case *model.TupleType:
 		if len(collection.ElementTypes) == 0 {
 			return nil, false
 		}
-		typ = model.ResolveOutputs(collection.ElementTypes[0])
+		typ = resolveDartModelType(collection.ElementTypes[0])
 	default:
 		return nil, false
 	}

@@ -27,7 +27,7 @@ func lowerMapBuiltin(
 }
 
 func mapBuiltinValue(value string, typ model.Type) string {
-	typ = model.ResolveOutputs(typ)
+	typ = unwrapDartOptionalType(typ)
 	schemaType, ok := pcl.GetSchemaForType(typ)
 	if !ok {
 		return value

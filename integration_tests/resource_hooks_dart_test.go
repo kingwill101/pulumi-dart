@@ -69,12 +69,12 @@ func TestDartCustomResourceHooks(t *testing.T) {
 				},
 			},
 			{
-				Dir:      filepath.Join(testDir, "step5-fail-after"),
-				Additive: true,
+				Dir:           filepath.Join(testDir, "step5-fail-after"),
+				Additive:      true,
+				ExpectFailure: true,
 				ExtraRuntimeValidation: func(t *testing.T, stack integration.RuntimeValidationStackInfo) {
-					requirePrintedDart(t, stack, "info", "BeforeCreate: value is step5")
+					requirePrintedDart(t, stack, "error", "AfterCreate hook failed")
 					requireResourceWithNameDart(t, stack, "updatable")
-					requirePrintedDart(t, stack, "warning", "AfterCreate hook failed")
 				},
 			},
 			{

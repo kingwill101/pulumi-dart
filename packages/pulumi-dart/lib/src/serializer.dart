@@ -5,6 +5,7 @@ import 'package:pulumi/src/resource/resource.dart';
 import 'constants.dart';
 import 'input.dart';
 import 'input_collections.dart';
+import 'object_serialization.dart';
 import 'output.dart';
 import 'pulumi_enum.dart';
 import 'resource/custom_resource.dart';
@@ -329,6 +330,17 @@ class Serializer {
         return Constants.unknownArrayValue;
       }
       return serialized;
+    }
+
+    final objectMap = tryPulumiObjectToMap(prop);
+    if (objectMap != null) {
+      return _serializeAsync(
+        '$ctx.map',
+        objectMap,
+        keepResources,
+        keepOutputValues,
+        seenSet,
+      );
     }
 
     throw Exception(

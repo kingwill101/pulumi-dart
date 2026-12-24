@@ -18,6 +18,9 @@ func lowerComponents(program *pcl.Program) ([]dartProgramComponent, error) {
 	result := make([]dartProgramComponent, 0, len(directories))
 	for _, directory := range directories {
 		component := components[directory]
+		if component.Program == nil {
+			continue
+		}
 		lowerer := newProgramLowerer(component.Program)
 		lowerer.componentMode = true
 		body, err := lowerer.lowerProgram(component.Program)
@@ -47,8 +50,10 @@ func (lowerer programLowerer) componentInstance(
 	}
 	defer restoreRange()
 	configTypes := map[string]model.Type{}
-	for _, variable := range component.Program.ConfigVariables() {
-		configTypes[variable.Name()] = variable.Type()
+	if component.Program != nil {
+		for _, variable := range component.Program.ConfigVariables() {
+			configTypes[variable.Name()] = variable.Type()
+		}
 	}
 	inputs := make([]dartProgramResourceInput, len(component.Inputs))
 	declarations := []dartProgramDeferredOutput{}

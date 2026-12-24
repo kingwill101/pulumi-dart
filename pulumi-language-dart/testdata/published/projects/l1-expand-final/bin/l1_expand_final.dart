@@ -6,6 +6,7 @@ class GeneratedStack extends pulumi.Stack {
   GeneratedStack() {
     _outputProperties = [
       pulumi.OutputProperty('expandedMax', pulumi.output(([1, 2, 3]).reduce((left, right) => left > right ? left : right)).apply<Object?>((value) => value)),
+      pulumi.OutputProperty('expandedMaxWithPrefix', pulumi.output([0, ...[1, 2, 3]].reduce((left, right) => left > right ? left : right)).apply<Object?>((value) => value)),
     ];
   }
 

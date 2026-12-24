@@ -7,10 +7,7 @@ import (
 
 func providerSchemaAcceptsExpression(typ schema.Type, expression model.Expression) bool {
 	typ = unwrapProviderInputType(typ)
-	source := model.ResolveOutputs(expression.Type())
-	if constant, ok := source.(*model.ConstType); ok {
-		source = constant.Type
-	}
+	source := resolveDartModelType(expression.Type())
 	switch typ := typ.(type) {
 	case *schema.EnumType:
 		return providerSchemaAcceptsExpression(typ.ElementType, expression)

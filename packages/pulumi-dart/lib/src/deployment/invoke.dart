@@ -21,6 +21,9 @@ mixin InvokeMixin {
   /// Active monitor RPC wrapper.
   Monitor get monitor;
 
+  /// Parent stack trace handle for stitched provider stack traces.
+  String get parentStackTraceHandle => '';
+
   /// Resolves a monitor package reference for this deployment.
   Future<String?> resolvePackageRef(models.RegisterPackageRequest request);
 
@@ -48,6 +51,10 @@ mixin InvokeMixin {
     models.InvokeOptions? options,
     models.RegisterPackageRequest? registerPackageRequest,
   }) async {
+    final sourceMetadata = captureRequestSourceMetadata(
+      StackTrace.current,
+      skipFrames: 1,
+    );
     final providerRef = options?.provider != null
         ? await ProviderResource.register(options!.provider) ?? ''
         : '';
@@ -72,7 +79,12 @@ mixin InvokeMixin {
     if (options?.parent != null) {
       request.parent = await options!.parent!.urn.getValue();
     }
-    applyRequestSourceMetadata(request, StackTrace.current);
+    applyRequestSourceMetadata(
+      request,
+      StackTrace.current,
+      parentStackTraceHandle: parentStackTraceHandle,
+      metadata: sourceMetadata,
+    );
 
     if (registerPackageRequest != null) {
       final packageRef = await resolvePackageRef(registerPackageRequest);

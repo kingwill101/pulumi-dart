@@ -54,10 +54,10 @@ class GeneratedStack extends pulumi.Stack {
     final first = First('first', args: FirstArgs(input: pulumi.Input.asInput(pulumi.output(firstSecondUntainted).apply<bool>((value) => value as bool)), ), registerInputs: false);
     final second = Second('second', args: SecondArgs(input: pulumi.Input.asInput(pulumi.output(first.untainted).apply<bool>((value) => value as bool)), ));
     firstSecondUntaintedResolve(pulumi.Input.asInput<bool>(second.untainted).toOutput());
-    final (anotherLoopingOverMany, anotherLoopingOverManyResolve) = pulumi.deferredOutput<List<String>>();
+    final (anotherLoopingOverMany, anotherLoopingOverManyResolve) = pulumi.deferredOutput<List<dynamic>>();
     final another = First('another', args: FirstArgs(input: pulumi.Input.asInput(pulumi.output(pulumi.output([pulumi.output(['', anotherLoopingOverMany]).apply<String>((values) => (values[1] as Iterable).join(values[0].toString())), 'xyz']).apply<dynamic>((values) => (values[0] == values[1]))).apply<bool>((value) => value as bool)), ), registerInputs: false);
     final many = [for (final range in pulumi.rangeEntries(2)) Second('many' + '-' + range.key.toString(), args: SecondArgs(input: pulumi.Input.asInput(pulumi.output(another.untainted).apply<bool>((value) => value as bool)), ))];
-    anotherLoopingOverManyResolve(pulumi.Input.asInput<List<String>>(pulumi.output([for (final (resource, v) in (many as Iterable).indexed) pulumi.output(v.untainted).apply<dynamic>((value) => value ? 'a' : 'b')]).apply<List<dynamic>>((value) => (value as List).cast<String>())).toOutput());
+    anotherLoopingOverManyResolve(pulumi.Input.asInput<List<dynamic>>(pulumi.output([for (final (resource, v) in (many as Iterable).indexed) pulumi.output(v.untainted).apply<dynamic>((value) => value ? 'a' : 'b')]).apply<List<dynamic>>((value) => (value as List).cast<dynamic>())).toOutput());
 
     _outputProperties = [
     ];

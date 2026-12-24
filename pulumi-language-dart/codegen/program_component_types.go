@@ -3,7 +3,7 @@ package codegen
 import "github.com/pulumi/pulumi/pkg/v3/codegen/hcl2/model"
 
 func dartComponentInputType(typ model.Type) string {
-	typ = model.ResolveOutputs(typ)
+	typ = resolveDartModelType(typ)
 	switch typ {
 	case model.BoolType:
 		return "bool"

@@ -15,6 +15,8 @@ class GeneratedStack extends pulumi.Stack {
       pulumi.OutputProperty('entriesObjectOutput', pulumi.output(pulumi.output(res.outputObject).apply<dynamic>((value) => pulumi.mapEntries(value.toMap()))).apply<Object?>((value) => value)),
       pulumi.OutputProperty('lookupObjectOutput', pulumi.output(pulumi.output(res.outputObject).apply<dynamic>((value) => pulumi.mapLookup(value.toMap(), 'output', 'default'))).apply<Object?>((value) => value)),
       pulumi.OutputProperty('lookupObjectOutputDefault', pulumi.output(pulumi.output(res.outputObject).apply<dynamic>((value) => pulumi.mapLookup(value.toMap(), 'missing', 'default'))).apply<Object?>((value) => value)),
+      pulumi.OutputProperty('lengthOutput', pulumi.output(pulumi.output(res.outputMap).apply<int>((value) => (value as dynamic).length as int)).apply<Object?>((value) => value)),
+      pulumi.OutputProperty('lengthObjectOutput', pulumi.output(pulumi.output(res.outputObject).apply<int>((value) => value.toMap().length)).apply<Object?>((value) => value)),
     ];
   }
 

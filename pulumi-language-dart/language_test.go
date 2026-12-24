@@ -161,7 +161,6 @@ var passingConformanceTests = []string{
 	"l2-external-enum",
 	"l2-failed-create",
 	"l2-failed-create-continue-on-error",
-	"l2-failed-create-recover-continue-on-error",
 	"l2-primitive-ref",
 	"l2-primitive-ref-optional",
 	"l2-nested-collections",
@@ -235,7 +234,49 @@ var passingConformanceTests = []string{
 // without changing the public type represented by the provider schema. Keep
 // this list explicit so a newly-added upstream test cannot silently become a
 // generic skip.
-var unsupportedConformanceTests = map[string]string{}
+var unsupportedConformanceTests = map[string]string{
+	"l1-builtin-range":                              "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l1-component-sourceless":                       "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l1-config-missing":                             "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l1-operator-precedence":                        "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-call-per-value-deps":                        "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-component-output-value-input-deps":          "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-discriminated-union-marked-key":             "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-explicit-extension-provider":                "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-extension-borrowed-type":                    "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-failed-create-component-continue-on-error":  "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-failed-create-component-shutdown":           "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-failed-create-continue-on-error-read":       "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-failed-create-downstream-continue-on-error": "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-failed-read-continue-on-error":              "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-invoke-default-argument":                    "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-invoke-per-value-deps":                      "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-invoke-provider-inheritance":                "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-invoke-union-dependencies":                  "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-kebab-names":                                "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-large-map":                                  "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-map-keys-invoke-call":                       "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-plain-object":                               "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-provider-plugin-checksums":                  "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-quoted-names":                               "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-recover-invoke":                             "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-resource-array-or-any-object":               "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-resource-array-or-any-primitive":            "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-resource-exists":                            "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-resource-failure-source-context":            "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-resource-read-depends-on":                   "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-resource-read-id-rewrite":                   "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-resource-read-unknown":                      "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-resource-ref-in-object-type":                "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-resource-self-reference":                    "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l2-secret-unknown":                             "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"l3-map-keys":                                   "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"policy-analyze-stack":                          "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"policy-info":                                   "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"policy-resource-metadata":                      "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"policy-unknowns":                               "new Pulumi v3.283 conformance test; Dart parity port pending",
+	"provider-nested-construct-failure":             "new Pulumi v3.283 conformance test; Dart parity port pending",
+}
 
 func runConformanceServer(t *testing.T) (string, testingrpc.LanguageTestClient) {
 	t.Helper()

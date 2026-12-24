@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'component_callable_args.dart';
+import 'component_callable_echo_map_args.dart';
+import 'component_callable_echo_map_result.dart';
 import 'component_callable_identity_result.dart';
 import 'component_callable_prefixed_args.dart';
 import 'component_callable_prefixed_result.dart';
@@ -24,6 +26,19 @@ class ComponentCallable extends pulumi.ComponentResource {
           remote: true,
         ) {
     value = registerOutput<String?>('value');
+  }
+
+  /// [args] Arguments passed to this method call. {@macro pulumi_index_component_callable_echo_map_args_doc}
+  Future<ComponentCallableEchoMapResult> echoMap({
+    ComponentCallableEchoMapArgs? args,
+  }) async {
+    final deployment = pulumi.DeploymentImpl.instance as pulumi.DeploymentImpl;
+    final result = await deployment.callWithResult<Map<String, dynamic>>(
+      'component:index:ComponentCallable/echoMap',
+      args?.toMap() ?? const <String, dynamic>{},
+      self: this,
+    );
+    return ComponentCallableEchoMapResult.fromMap(result);
   }
 
   /// The `identity` method of the `ComponentCallable` component resource. Returns the component's `value` unaltered.

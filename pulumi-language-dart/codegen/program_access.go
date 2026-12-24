@@ -67,8 +67,11 @@ func (lowerer programLowerer) relativeTraversalExpression(
 	if err != nil {
 		return "", err
 	}
-	if callExpression(expression.Source) != nil && !model.ContainsOutputs(expression.Source.Type()) {
-		return lowerDartTraversal(source, expression.Traversal, true)
+	if call := callExpression(expression.Source); call != nil {
+		_, resultIsOutput := expression.Source.Type().(*model.OutputType)
+		if !resultIsOutput {
+			return lowerDartTraversal(source, expression.Traversal, true)
+		}
 	}
 	if model.ContainsOutputs(expression.Source.Type()) {
 		typed := typedResultExpression(expression.Source) || expressionResultIsTypedObject(expression.Source) || expressionIndexesResource(expression.Source)

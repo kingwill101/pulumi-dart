@@ -8,5 +8,7 @@ dependencies:
         path: ROOT/artifacts/pulumi
     pulumi_nestedobject:
         path: ROOT/artifacts/pulumi_nestedobject
+    pulumi_optional_primitive_ref:
+        path: ROOT/artifacts/pulumi_optional_primitive_ref
 dev_dependencies:
     lints: ^6.1.0

@@ -89,6 +89,12 @@ func (*flakyCreateProvider) Diff(
 	return &pulumirpc.DiffResponse{Changes: pulumirpc.DiffResponse_DIFF_NONE}, nil
 }
 
+func (*flakyCreateProvider) Update(
+	_ context.Context, req *pulumirpc.UpdateRequest,
+) (*pulumirpc.UpdateResponse, error) {
+	return &pulumirpc.UpdateResponse{Properties: req.GetNews()}, nil
+}
+
 func (*flakyCreateProvider) Delete(
 	context.Context, *pulumirpc.DeleteRequest,
 ) (*emptypb.Empty, error) {

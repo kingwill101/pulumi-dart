@@ -1,5 +1,7 @@
 export 'index/component_callable.dart';
 export 'index/component_callable_args.dart';
+export 'index/component_callable_echo_map_args.dart';
+export 'index/component_callable_echo_map_result.dart';
 export 'index/component_callable_identity_result.dart';
 export 'index/component_callable_prefixed_args.dart';
 export 'index/component_callable_prefixed_result.dart';
@@ -11,6 +13,8 @@ export 'index/component_foreign_child.dart';
 export 'index/component_foreign_child_args.dart';
 export 'index/custom.dart';
 export 'index/custom_args.dart';
+export 'index/echo_map_args.dart';
+export 'index/echo_map_result.dart';
 export 'index/functions.dart';
 export 'index/identity_args.dart';
 export 'index/identity_invoke_args.dart';

@@ -47,6 +47,17 @@ class DebugProvider extends ResourceProviderServiceBase {
   }
 
   @override
+  Future<providerpb.CheckConfigResponse> checkConfig2(
+    ServiceCall call,
+    providerpb.CheckConfigRequest request,
+  ) async {
+    return providerpb.CheckConfigResponse()
+      ..inputs = request.hasNewInputs()
+          ? request.newInputs
+          : structpb.Struct();
+  }
+
+  @override
   Future<providerpb.DiffResponse> diffConfig(
     ServiceCall call,
     providerpb.DiffRequest request,

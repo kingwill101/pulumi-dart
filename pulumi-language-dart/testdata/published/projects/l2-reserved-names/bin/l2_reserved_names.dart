@@ -9,7 +9,8 @@ class GeneratedStack extends pulumi.Stack {
     final elem = pulumi_reservednames_index.ElementTypeResource('elem', args: pulumi_reservednames_index.ElementTypeArgs(elementType: pulumi.Input.asInput(pulumi_reservednames_index.ElementType(elementType: ('nested').input())), ));
 
     _outputProperties = [
-      pulumi.OutputProperty('elementType', pulumi.output(elem.elementType.apply<dynamic>((value) => value?.elementType)).apply<Object?>((value) => value)),
+      pulumi.OutputProperty('elementType', pulumi.output(elem.elementType).apply<Object?>((value) => value)),
+      pulumi.OutputProperty('nested', pulumi.output(elem.elementType.apply<dynamic>((value) => value?.elementType)).apply<Object?>((value) => value)),
     ];
   }
 

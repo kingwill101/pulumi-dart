@@ -1,6 +1,7 @@
 import 'constants.dart';
 import 'asset_archive.dart';
 import 'input.dart';
+import 'object_serialization.dart';
 import 'output.dart';
 import 'package:protobuf/well_known_types/google/protobuf/struct.pb.dart';
 import 'resource/resource.dart';
@@ -184,6 +185,14 @@ class StructConverter {
       }
       result.structValue = struct;
       return result;
+    }
+
+    final objectMap = tryPulumiObjectToMap(value);
+    if (objectMap != null) {
+      return toValue(
+        objectMap,
+        collapseUnknownCollections: collapseUnknownCollections,
+      );
     }
 
     // Fallback: provider protobuf structs can always carry strings.

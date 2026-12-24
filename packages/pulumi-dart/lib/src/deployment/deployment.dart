@@ -109,6 +109,9 @@ abstract class Deployment {
   /// Stack associated with the current deployment.
   String get stackName;
 
+  /// Parent stack trace handle for provider RPCs that stitch stack traces.
+  String get parentStackTraceHandle => '';
+
   /// Whether the deployment is running in dry-run (preview) mode.
   bool get isDryRun;
 
@@ -212,6 +215,7 @@ class DeploymentImpl extends Deployment
   bool? _supportsTransforms;
   bool? _supportsInvokeTransforms;
   final String _stackName;
+  String _parentStackTraceHandle = '';
 
   Stack? _stack;
 
@@ -291,8 +295,9 @@ class DeploymentImpl extends Deployment
     required bool isDryRun,
     required monitorpkg.Monitor monitor,
     required Engine engine,
+    String parentStackTraceHandle = '',
   }) {
-    _instance = DeploymentImpl._(
+    final deployment = DeploymentImpl._(
       organizationName: organizationName,
       projectName: projectName,
       stackName: stackName,
@@ -300,6 +305,8 @@ class DeploymentImpl extends Deployment
       monitor: monitor,
       engine: engine,
     );
+    deployment._parentStackTraceHandle = parentStackTraceHandle;
+    _instance = deployment;
   }
 
   @visibleForTesting
@@ -350,6 +357,9 @@ class DeploymentImpl extends Deployment
 
   @override
   String get stackName => _stackName;
+
+  @override
+  String get parentStackTraceHandle => _parentStackTraceHandle;
 
   @override
   bool get isDryRun => _isDryRun;
@@ -468,6 +478,10 @@ class DeploymentImpl extends Deployment
     required ResourceOptions opts,
     models.RegisterPackageRequest? registerPackageRequest,
   }) async {
+    final sourceMetadata = captureRequestSourceMetadata(
+      StackTrace.current,
+      skipFrames: 1,
+    );
     try {
       if (resource.getResourceType() != Stack.rootPulumiStackTypeName &&
           _stack != null) {
@@ -479,6 +493,7 @@ class DeploymentImpl extends Deployment
           args: args,
           opts: opts,
           registerPackageRequest: registerPackageRequest,
+          sourceMetadata: sourceMetadata,
         );
         return;
       }
@@ -540,7 +555,12 @@ class DeploymentImpl extends Deployment
         ..acceptResources = true
         ..acceptsByteString = true
         ..supportsPartialValues = true;
-      applyRequestSourceMetadata(request, StackTrace.current);
+      applyRequestSourceMetadata(
+        request,
+        StackTrace.current,
+        parentStackTraceHandle: _parentStackTraceHandle,
+        metadata: sourceMetadata,
+      );
 
       request.propertyDependencies.addAll(propertyDependencies);
 
@@ -730,6 +750,7 @@ class DeploymentImpl extends Deployment
     required Inputs args,
     required ResourceOptions opts,
     models.RegisterPackageRequest? registerPackageRequest,
+    required RequestSourceMetadata sourceMetadata,
   }) async {
     final serializedProps = <String, dynamic>{};
     final dependencyUrns = <String>{};
@@ -806,7 +827,12 @@ class DeploymentImpl extends Deployment
       ..acceptSecrets = true
       ..acceptResources = true
       ..acceptsByteString = true;
-    applyRequestSourceMetadata(request, StackTrace.current);
+    applyRequestSourceMetadata(
+      request,
+      StackTrace.current,
+      parentStackTraceHandle: _parentStackTraceHandle,
+      metadata: sourceMetadata,
+    );
 
     if (registerPackageRequest != null) {
       final packageRef = await resolvePackageRef(registerPackageRequest);

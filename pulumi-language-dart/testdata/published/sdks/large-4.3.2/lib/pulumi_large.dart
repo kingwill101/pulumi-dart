@@ -8,6 +8,8 @@ final providers = _ProvidersModuleNamespace();
 
 class _IndexModuleNamespace {
   _IndexModuleNamespace();
+  final MapArgs = module_index.MapArgs.new;
+  final MapType = module_index.MapType.new;
   final StringArgs = module_index.StringArgs.new;
   final StringType = module_index.StringType.new;
 }

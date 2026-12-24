@@ -10,11 +10,23 @@ func lowerLengthBuiltin(expression *model.FunctionCallExpression, arguments []st
 	if len(arguments) != 1 {
 		return "", fmt.Errorf("length expects one argument")
 	}
-	if model.ResolveOutputs(expression.Args[0].Type()) == model.StringType {
+	argType := resolveDartModelType(expression.Args[0].Type())
+	containsOutputs := model.ContainsOutputs(expression.Args[0].Type())
+	if unwrapDartOptionalType(argType) == model.StringType {
+		if containsOutputs {
+			return "pulumi.output(" + arguments[0] + ").apply<int>((value) => pulumi.stringLength(value.toString()))", nil
+		}
 		return "pulumi.stringLength(" + arguments[0] + ")", nil
 	}
-	if model.ContainsOutputs(expression.Args[0].Type()) {
+	typedObject := dartModelTypeIsTypedObject(argType)
+	if containsOutputs {
+		if typedObject {
+			return "pulumi.output(" + arguments[0] + ").apply<int>((value) => value.toMap().length)", nil
+		}
 		return "pulumi.output(" + arguments[0] + ").apply<int>((value) => (value as dynamic).length as int)", nil
+	}
+	if typedObject {
+		return "(" + arguments[0] + ").toMap().length", nil
 	}
 	return "(" + arguments[0] + ").length", nil
 }

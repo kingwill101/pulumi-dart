@@ -3,7 +3,7 @@ import 'resource_args.dart';
 import 'resource_data.dart';
 import 'package:pulumi_enum/index.dart' as pulumi_enum_index;
 
-/// ResourceType is a basic resource. Use fun to set in_ using out.
+/// ResourceType is a basic resource configured by Docs using someConfig. See also the external Enum. Use fun to set in_ using out. Pass in_ to multiWord to read out.
 class ResourceType extends pulumi.CustomResource {
   /// state will have internal data about this resource.
   late final pulumi.Output<ResourceData> data;

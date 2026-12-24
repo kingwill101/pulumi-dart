@@ -49,6 +49,9 @@ func lowerMinMaxBuiltin(name string, arguments []string, expandFinal bool) (stri
 	values := "[" + strings.Join(arguments, ", ") + "]"
 	if expandFinal && len(arguments) == 1 {
 		values = "(" + arguments[0] + ")"
+	} else if expandFinal {
+		prefix := strings.Join(arguments[:len(arguments)-1], ", ")
+		values = "[" + prefix + ", ..." + arguments[len(arguments)-1] + "]"
 	}
 	return values + ".reduce(" +
 		"(left, right) => left " + comparison + " right ? left : right)", nil

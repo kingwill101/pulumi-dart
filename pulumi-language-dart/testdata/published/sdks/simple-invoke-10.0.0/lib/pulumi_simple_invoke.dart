@@ -8,9 +8,15 @@ final providers = _ProvidersModuleNamespace();
 
 class _IndexModuleNamespace {
   _IndexModuleNamespace();
+  final EchoMapArgs = module_index.EchoMapArgs.new;
+  final EchoMapResult = module_index.EchoMapResult.new;
+  final EchoMapResultArgs = module_index.EchoMapResult.new;
   final GetTextArgs = module_index.GetTextArgs.new;
   final GetTextResult = module_index.GetTextResult.new;
   final GetTextResultArgs = module_index.GetTextResult.new;
+  final InvokeWithDefaultArgs = module_index.InvokeWithDefaultArgs.new;
+  final InvokeWithDefaultResult = module_index.InvokeWithDefaultResult.new;
+  final InvokeWithDefaultResultArgs = module_index.InvokeWithDefaultResult.new;
   final MyInvokeArgs = module_index.MyInvokeArgs.new;
   final MyInvokeResult = module_index.MyInvokeResult.new;
   final MyInvokeResultArgs = module_index.MyInvokeResult.new;
@@ -21,8 +27,12 @@ class _IndexModuleNamespace {
   final StringResourceArgs = module_index.StringResourceArgs.new;
   final UnitResult = module_index.UnitResult.new;
   final UnitResultArgs = module_index.UnitResult.new;
+  final echoMap = module_index.echoMap;
+  final echoMapOutput = module_index.echoMapOutput;
   final getText = module_index.getText;
   final getTextOutput = module_index.getTextOutput;
+  final invokeWithDefault = module_index.invokeWithDefault;
+  final invokeWithDefaultOutput = module_index.invokeWithDefaultOutput;
   final myInvoke = module_index.myInvoke;
   final myInvokeOutput = module_index.myInvokeOutput;
   final secretInvoke = module_index.secretInvoke;

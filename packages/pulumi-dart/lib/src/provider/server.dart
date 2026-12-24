@@ -388,6 +388,7 @@ class ProviderServer extends providergrpc.ResourceProviderServiceBase {
           organization: request.organization,
           config: request.config,
           configSecretKeys: request.configSecretKeys,
+          stackTraceHandle: request.stackTraceHandle,
         );
 
         final args = await deserializeInputs(
@@ -599,6 +600,7 @@ class ProviderServer extends providergrpc.ResourceProviderServiceBase {
         organization: request.organization,
         config: request.config,
         configSecretKeys: request.configSecretKeys,
+        stackTraceHandle: request.stackTraceHandle,
       );
 
       final inputs = await deserializeInputs(
@@ -779,6 +781,7 @@ class ProviderServer extends providergrpc.ResourceProviderServiceBase {
     required String organization,
     required Map<String, String> config,
     required List<String> configSecretKeys,
+    String stackTraceHandle = '',
   }) async {
     if (engineAddress == null || engineAddress!.isEmpty) {
       throw Exception('fatal: Missing <engine> address');
@@ -808,6 +811,7 @@ class ProviderServer extends providergrpc.ResourceProviderServiceBase {
       isDryRun: dryRun,
       monitor: Monitor.fromClient(monitorClient),
       engine: Engine.fromClient(engineClient),
+      parentStackTraceHandle: stackTraceHandle,
     );
     setAllConfig(config, configSecretKeys);
   }

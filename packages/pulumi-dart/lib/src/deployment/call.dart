@@ -20,6 +20,9 @@ mixin CallMixin {
   /// Active monitor RPC wrapper.
   Monitor get monitor;
 
+  /// Parent stack trace handle for stitched provider stack traces.
+  String get parentStackTraceHandle => '';
+
   /// Resolves a monitor package reference for this deployment.
   Future<String?> resolvePackageRef(models.RegisterPackageRequest request);
 
@@ -49,6 +52,10 @@ mixin CallMixin {
     models.RegisterPackageRequest? registerPackageRequest,
     bool unwrapSingleReturn = false,
   }) async {
+    final sourceMetadata = captureRequestSourceMetadata(
+      StackTrace.current,
+      skipFrames: 1,
+    );
     final requestArgs = Map<String, dynamic>.from(args);
     if (self != null) {
       requestArgs['__self__'] = self;
@@ -66,7 +73,12 @@ mixin CallMixin {
       ..version = options?.version ?? ''
       ..pluginDownloadURL = options?.pluginDownloadURL ?? ''
       ..acceptsByteString = true;
-    applyRequestSourceMetadata(request, StackTrace.current);
+    applyRequestSourceMetadata(
+      request,
+      StackTrace.current,
+      parentStackTraceHandle: parentStackTraceHandle,
+      metadata: sourceMetadata,
+    );
 
     if (registerPackageRequest != null) {
       final packageRef = await resolvePackageRef(registerPackageRequest);

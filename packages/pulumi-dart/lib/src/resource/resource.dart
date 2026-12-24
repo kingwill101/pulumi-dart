@@ -8,6 +8,7 @@ import 'package:pulumi/src/deployment/deployment.dart';
 import 'package:pulumi/src/deployment/models.dart' as models;
 import 'package:pulumi/src/deserializer.dart';
 import 'package:pulumi/src/input.dart';
+import 'package:pulumi/src/object_serialization.dart';
 import 'package:pulumi/src/output.dart';
 import 'package:pulumi/src/output_completion_source.dart';
 import 'package:pulumi/src/resource/dependency_resource.dart';
@@ -459,6 +460,10 @@ abstract class Resource {
       }
       v.listValue = listValue;
     } else {
+      final objectMap = tryPulumiObjectToMap(value);
+      if (objectMap != null) {
+        return _serializeValue(objectMap);
+      }
       v.stringValue = value.toString();
     }
     return v;
