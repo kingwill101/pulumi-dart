@@ -1,6 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'migrate_misync_complete_command_properties_response.dart';
 import 'migrate_postgre_sql_azure_db_for_postgre_sql_sync_task_input_response.dart';
+import 'migrate_postgre_sql_azure_db_for_postgre_sql_sync_task_output_database_error_response.dart';
+import 'migrate_postgre_sql_azure_db_for_postgre_sql_sync_task_output_database_level_response.dart';
+import 'migrate_postgre_sql_azure_db_for_postgre_sql_sync_task_output_error_response.dart';
+import 'migrate_postgre_sql_azure_db_for_postgre_sql_sync_task_output_migration_level_response.dart';
+import 'migrate_postgre_sql_azure_db_for_postgre_sql_sync_task_output_table_level_response.dart';
+import 'migrate_sync_complete_command_properties_response.dart';
 import 'odata_error_response.dart';
 
 /// Properties for the task that migrates PostgreSQL databases to Azure Database for PostgreSQL for online migrations
@@ -39,6 +46,50 @@ class const MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponse({
   /// Expected value is 'Migrate.PostgreSql.AzureDbForPostgreSql.SyncV2'.
   required final pulumi.Input<String> taskType,
 }) {
+  /// Typed view of [commands].
+  pulumi.Output<
+    List<
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+    >
+  >
+  get commandsValue =>
+      commands.toOutput().apply<
+        List<
+          MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+        >
+      >(
+        (items) =>
+            pulumi.decodeList<
+              MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+            >(
+              items,
+              MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+                  .fromValue,
+            ),
+      );
+
+  /// Typed view of [output].
+  pulumi.Output<
+    List<
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion
+    >
+  >
+  get outputValue =>
+      output.toOutput().apply<
+        List<
+          MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion
+        >
+      >(
+        (items) =>
+            pulumi.decodeList<
+              MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion
+            >(
+              items,
+              MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion
+                  .fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
@@ -104,4 +155,219 @@ class const MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponse({
       taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'commandType' wire property.
+sealed class MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+    item =>
+      item,
+    MigrateMISyncCompleteCommandPropertiesResponse item =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    MigrateSyncCompleteCommandPropertiesResponse item =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['commandType']) {
+    'Migrate.SqlServer.AzureDbSqlMi.Complete' =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        MigrateMISyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    'Migrate.Sync.Complete.Database' =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        MigrateSyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion discriminator',
+    ),
+  };
+}
+
+final class const MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+  final MigrateMISyncCompleteCommandPropertiesResponse value,
+) extends
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.SqlServer.AzureDbSqlMi.Complete',
+    ...value.toMap(),
+  };
+}
+
+final class const MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+  final MigrateSyncCompleteCommandPropertiesResponse value,
+) extends
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.Sync.Complete.Database',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'resultType' wire property.
+sealed class MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion
+    item =>
+      item,
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseErrorResponse
+    item =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseErrorResponse(
+        item,
+      ),
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseLevelResponse
+    item =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseLevelResponse(
+        item,
+      ),
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputErrorResponse item =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputErrorResponse(
+        item,
+      ),
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputMigrationLevelResponse
+    item =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputMigrationLevelResponse(
+        item,
+      ),
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputTableLevelResponse
+    item =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputTableLevelResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['resultType']) {
+    'DatabaseLevelErrorOutput' =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseErrorResponse(
+        MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseErrorResponse.fromMap(
+          map,
+        ),
+      ),
+    'DatabaseLevelOutput' =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseLevelResponse(
+        MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseLevelResponse.fromMap(
+          map,
+        ),
+      ),
+    'ErrorOutput' =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputErrorResponse(
+        MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputErrorResponse.fromMap(
+          map,
+        ),
+      ),
+    'MigrationLevelOutput' =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputMigrationLevelResponse(
+        MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputMigrationLevelResponse.fromMap(
+          map,
+        ),
+      ),
+    'TableLevelOutput' =>
+      MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputTableLevelResponse(
+        MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputTableLevelResponse.fromMap(
+          map,
+        ),
+      ),
+    _ => throw FormatException(
+      'Unknown MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion discriminator',
+    ),
+  };
+}
+
+final class const MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseErrorResponse(
+  final MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseErrorResponse
+  value,
+) extends
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resultType': 'DatabaseLevelErrorOutput',
+    ...value.toMap(),
+  };
+}
+
+final class const MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseLevelResponse(
+  final MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputDatabaseLevelResponse
+  value,
+) extends
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resultType': 'DatabaseLevelOutput',
+    ...value.toMap(),
+  };
+}
+
+final class const MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputErrorResponse(
+  final MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputErrorResponse value,
+) extends
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resultType': 'ErrorOutput',
+    ...value.toMap(),
+  };
+}
+
+final class const MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputMigrationLevelResponse(
+  final MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputMigrationLevelResponse
+  value,
+) extends
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resultType': 'MigrationLevelOutput',
+    ...value.toMap(),
+  };
+}
+
+final class const MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputTableLevelResponse(
+  final MigratePostgreSqlAzureDbForPostgreSqlSyncTaskOutputTableLevelResponse
+  value,
+) extends
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskPropertiesResponseOutputUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resultType': 'TableLevelOutput',
+    ...value.toMap(),
+  };
 }

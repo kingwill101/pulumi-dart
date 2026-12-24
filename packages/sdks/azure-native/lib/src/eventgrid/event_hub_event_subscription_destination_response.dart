@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'dynamic_delivery_attribute_mapping_response.dart';
+import 'static_delivery_attribute_mapping_response.dart';
+
 /// Information about the event hub destination for an event subscription.
 class const EventHubEventSubscriptionDestinationResponse({
   /// Delivery attribute details.
@@ -12,6 +15,36 @@ class const EventHubEventSubscriptionDestinationResponse({
   /// The Azure Resource Id that represents the endpoint of an Event Hub destination of an event subscription.
   final pulumi.Input<String?>? resourceId,
 }) {
+  /// Typed view of [deliveryAttributeMappings].
+  pulumi.Output<
+    List<
+      EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+    >?
+  >?
+  get deliveryAttributeMappingsValue =>
+      deliveryAttributeMappings?.toOutput().apply<
+        List<
+          EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+        >?
+      >(
+        (value) =>
+            pulumi.decodeOptional<
+              List<
+                EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+              >
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeList<
+                    EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+                  >(
+                    items,
+                    EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+                        .fromValue,
+                  ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryAttributeMappings': ?deliveryAttributeMappings,
@@ -36,4 +69,68 @@ class const EventHubEventSubscriptionDestinationResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+    item =>
+      item,
+    DynamicDeliveryAttributeMappingResponse item =>
+      EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMappingResponse(
+        item,
+      ),
+    StaticDeliveryAttributeMappingResponse item =>
+      EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMappingResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Dynamic' =>
+      EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMappingResponse(
+        DynamicDeliveryAttributeMappingResponse.fromMap(map),
+      ),
+    'Static' =>
+      EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMappingResponse(
+        StaticDeliveryAttributeMappingResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion discriminator',
+    ),
+  };
+}
+
+final class const EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMappingResponse(
+  final DynamicDeliveryAttributeMappingResponse value,
+) extends
+    EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Dynamic', ...value.toMap()};
+}
+
+final class const EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMappingResponse(
+  final StaticDeliveryAttributeMappingResponse value,
+) extends
+    EventHubEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Static', ...value.toMap()};
 }

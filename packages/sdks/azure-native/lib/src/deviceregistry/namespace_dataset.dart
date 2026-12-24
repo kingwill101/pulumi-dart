@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'dataset_broker_state_store_destination.dart';
+import 'dataset_mqtt_destination.dart';
+import 'dataset_storage_destination.dart';
 import 'namespace_dataset_data_point.dart';
 
 /// Defines the dataset properties.
@@ -22,6 +25,20 @@ class const NamespaceDataset({
   /// URI or type definition ID.
   final pulumi.Input<String?>? typeRef,
 }) {
+  /// Typed view of [destinations].
+  pulumi.Output<List<NamespaceDatasetDestinationsUnion>?>?
+  get destinationsValue =>
+      destinations?.toOutput().apply<List<NamespaceDatasetDestinationsUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<List<NamespaceDatasetDestinationsUnion>>(
+              value,
+              (items) => pulumi.decodeList<NamespaceDatasetDestinationsUnion>(
+                items,
+                NamespaceDatasetDestinationsUnion.fromValue,
+              ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataPoints':
@@ -67,4 +84,75 @@ class const NamespaceDataset({
       typeRef: pulumi.decodeOptionalInput(map['typeRef'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'target' wire property.
+sealed class NamespaceDatasetDestinationsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    NamespaceDatasetDestinationsUnion item => item,
+    DatasetBrokerStateStoreDestination item =>
+      NamespaceDatasetDestinationsUnionAsDatasetBrokerStateStoreDestination(
+        item,
+      ),
+    DatasetMqttDestination item =>
+      NamespaceDatasetDestinationsUnionAsDatasetMqttDestination(item),
+    DatasetStorageDestination item =>
+      NamespaceDatasetDestinationsUnionAsDatasetStorageDestination(item),
+    Map map => pulumi.decodeObject(
+      map,
+      NamespaceDatasetDestinationsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid NamespaceDatasetDestinationsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['target']) {
+    'BrokerStateStore' =>
+      NamespaceDatasetDestinationsUnionAsDatasetBrokerStateStoreDestination(
+        DatasetBrokerStateStoreDestination.fromMap(map),
+      ),
+    'Mqtt' => NamespaceDatasetDestinationsUnionAsDatasetMqttDestination(
+      DatasetMqttDestination.fromMap(map),
+    ),
+    'Storage' => NamespaceDatasetDestinationsUnionAsDatasetStorageDestination(
+      DatasetStorageDestination.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown NamespaceDatasetDestinationsUnion discriminator',
+    ),
+  };
+}
+
+final class const NamespaceDatasetDestinationsUnionAsDatasetBrokerStateStoreDestination(
+  final DatasetBrokerStateStoreDestination value,
+) extends NamespaceDatasetDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'target': 'BrokerStateStore',
+    ...value.toMap(),
+  };
+}
+
+final class const NamespaceDatasetDestinationsUnionAsDatasetMqttDestination(
+  final DatasetMqttDestination value,
+) extends NamespaceDatasetDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Mqtt', ...value.toMap()};
+}
+
+final class const NamespaceDatasetDestinationsUnionAsDatasetStorageDestination(
+  final DatasetStorageDestination value,
+) extends NamespaceDatasetDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Storage', ...value.toMap()};
 }

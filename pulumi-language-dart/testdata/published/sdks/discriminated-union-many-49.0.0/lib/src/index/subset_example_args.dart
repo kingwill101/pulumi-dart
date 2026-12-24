@@ -9,6 +9,18 @@ import 'variant3.dart';
 /// {@endtemplate}
 /// {@macro pulumi_index_subset_example_args_doc}
 class const SubsetExampleArgs({final pulumi.Input<dynamic>? unionOf}) {
+  /// Typed view of [unionOf].
+  pulumi.Output<SubsetExampleArgsUnionOfUnion?>? get unionOfValue =>
+      switch (unionOf) {
+        null => null,
+        final input => pulumi.decodeUnionInput<SubsetExampleArgsUnionOfUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : SubsetExampleArgsUnionOfUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'unionOf': ?unionOf};
   }
@@ -30,6 +42,15 @@ sealed class SubsetExampleArgsUnionOfUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SubsetExampleArgsUnionOfUnion item => item,
+    Variant1 item => SubsetExampleArgsUnionOfUnionAsVariant1(item),
+    Variant2 item => SubsetExampleArgsUnionOfUnionAsVariant2(item),
+    Variant3 item => SubsetExampleArgsUnionOfUnionAsVariant3(item),
+    Map map => pulumi.decodeObject(map, SubsetExampleArgsUnionOfUnion.fromMap),
+    _ => throw FormatException('Invalid SubsetExampleArgsUnionOfUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['discriminantKind']) {

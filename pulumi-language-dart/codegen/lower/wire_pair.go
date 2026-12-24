@@ -18,9 +18,17 @@ func pairGetter(spec schemair.ObjectClass, p schemair.Property, name string, pai
 	if spec.UsesInputTypes {
 		source = "value"
 	}
+	expr := pairExpression(pair, typ, source, p.FieldName, !p.Required)
+	if !spec.UsesInputTypes {
+		return fmt.Sprintf("%s%s get %s => %s;", typ, optional, name, expr)
+	}
+	return fmt.Sprintf("pulumi.Output<%s%s>%s get %s => %s%s.toOutput().apply<%s%s>((value) => %s);", typ, optional, optional, name, p.FieldName, optional, typ, optional, expr)
+}
+
+func pairExpression(pair [2]schemair.Type, typ, source, field string, nullable bool) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "switch (%s) { ", source)
-	if !p.Required {
+	if nullable {
 		b.WriteString("null => null, ")
 	}
 	for i, t := range pair {
@@ -46,9 +54,6 @@ func pairGetter(spec schemair.ObjectClass, p schemair.Property, name string, pai
 		}
 		fmt.Fprintf(&b, "%s item => %s.fromT%d(%s), ", pattern, typ, i, expr)
 	}
-	fmt.Fprintf(&b, "_ => throw FormatException(%s), }", darttext.StringLiteral("Invalid value for "+p.FieldName))
-	if !spec.UsesInputTypes {
-		return fmt.Sprintf("%s%s get %s => %s;", typ, optional, name, b.String())
-	}
-	return fmt.Sprintf("pulumi.Output<%s%s>%s get %s => %s%s.toOutput().apply<%s%s>((value) => %s);", typ, optional, optional, name, p.FieldName, optional, typ, optional, b.String())
+	fmt.Fprintf(&b, "_ => throw FormatException(%s), }", darttext.StringLiteral("Invalid value for "+field))
+	return b.String()
 }

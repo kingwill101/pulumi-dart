@@ -33,6 +33,24 @@ class const FeatureAttributionDriftMonitoringSignalResponse({
   /// Expected value is 'FeatureAttributionDrift'.
   required final pulumi.Input<String> signalType,
 }) {
+  /// Typed view of [productionData].
+  pulumi.Output<
+    List<FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion>
+  >
+  get productionDataValue =>
+      productionData.toOutput().apply<
+        List<FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion>
+      >(
+        (items) =>
+            pulumi.decodeList<
+              FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion
+            >(
+              items,
+              FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion
+                  .fromValue,
+            ),
+      );
+
   /// Typed view of [referenceData].
   pulumi.Output<
     FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion
@@ -97,6 +115,85 @@ class const FeatureAttributionDriftMonitoringSignalResponse({
       signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion item =>
+      item,
+    FixedInputDataResponse item =>
+      FeatureAttributionDriftMonitoringSignalResponseProductionDataUnionAsFixedInputDataResponse(
+        item,
+      ),
+    RollingInputDataResponse item =>
+      FeatureAttributionDriftMonitoringSignalResponseProductionDataUnionAsRollingInputDataResponse(
+        item,
+      ),
+    StaticInputDataResponse item =>
+      FeatureAttributionDriftMonitoringSignalResponseProductionDataUnionAsStaticInputDataResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      FeatureAttributionDriftMonitoringSignalResponseProductionDataUnionAsFixedInputDataResponse(
+        FixedInputDataResponse.fromMap(map),
+      ),
+    'Rolling' =>
+      FeatureAttributionDriftMonitoringSignalResponseProductionDataUnionAsRollingInputDataResponse(
+        RollingInputDataResponse.fromMap(map),
+      ),
+    'Static' =>
+      FeatureAttributionDriftMonitoringSignalResponseProductionDataUnionAsStaticInputDataResponse(
+        StaticInputDataResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion discriminator',
+    ),
+  };
+}
+
+final class const FeatureAttributionDriftMonitoringSignalResponseProductionDataUnionAsFixedInputDataResponse(
+  final FixedInputDataResponse value,
+) extends FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const FeatureAttributionDriftMonitoringSignalResponseProductionDataUnionAsRollingInputDataResponse(
+  final RollingInputDataResponse value,
+) extends FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const FeatureAttributionDriftMonitoringSignalResponseProductionDataUnionAsStaticInputDataResponse(
+  final StaticInputDataResponse value,
+) extends FeatureAttributionDriftMonitoringSignalResponseProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
 }
 
 /// Typed variants selected by the 'inputDataType' wire property.

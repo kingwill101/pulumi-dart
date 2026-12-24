@@ -1,6 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'custom_metric_threshold_response.dart';
+import 'custom_model_job_input_response.dart';
+import 'fixed_input_data_response.dart';
+import 'literal_job_input_response.dart';
+import 'mlflow_model_job_input_response.dart';
+import 'mltable_job_input_response.dart';
+import 'rolling_input_data_response.dart';
+import 'static_input_data_response.dart';
+import 'triton_model_job_input_response.dart';
+import 'uri_file_job_input_response.dart';
+import 'uri_folder_job_input_response.dart';
 
 class const CustomMonitoringSignalResponse({
   /// [Required] Reference to the component asset used to calculate the custom metrics.
@@ -25,6 +35,42 @@ class const CustomMonitoringSignalResponse({
   /// Expected value is 'Custom'.
   required final pulumi.Input<String> signalType,
 }) {
+  /// Typed view of [inputAssets].
+  pulumi.Output<Map<String, CustomMonitoringSignalResponseInputAssetsUnion>?>?
+  get inputAssetsValue => inputAssets
+      ?.toOutput()
+      .apply<Map<String, CustomMonitoringSignalResponseInputAssetsUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<
+              Map<String, CustomMonitoringSignalResponseInputAssetsUnion>
+            >(
+              value,
+              (items) => pulumi
+                  .decodeMap<CustomMonitoringSignalResponseInputAssetsUnion>(
+                    items,
+                    CustomMonitoringSignalResponseInputAssetsUnion.fromValue,
+                  ),
+            ),
+      );
+
+  /// Typed view of [inputs].
+  pulumi.Output<Map<String, CustomMonitoringSignalResponseInputsUnion>?>?
+  get inputsValue => inputs
+      ?.toOutput()
+      .apply<Map<String, CustomMonitoringSignalResponseInputsUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<
+              Map<String, CustomMonitoringSignalResponseInputsUnion>
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeMap<CustomMonitoringSignalResponseInputsUnion>(
+                    items,
+                    CustomMonitoringSignalResponseInputsUnion.fromValue,
+                  ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': componentId,
@@ -77,4 +123,224 @@ class const CustomMonitoringSignalResponse({
       signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class CustomMonitoringSignalResponseInputAssetsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CustomMonitoringSignalResponseInputAssetsUnion item => item,
+    FixedInputDataResponse item =>
+      CustomMonitoringSignalResponseInputAssetsUnionAsFixedInputDataResponse(
+        item,
+      ),
+    RollingInputDataResponse item =>
+      CustomMonitoringSignalResponseInputAssetsUnionAsRollingInputDataResponse(
+        item,
+      ),
+    StaticInputDataResponse item =>
+      CustomMonitoringSignalResponseInputAssetsUnionAsStaticInputDataResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      CustomMonitoringSignalResponseInputAssetsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CustomMonitoringSignalResponseInputAssetsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      CustomMonitoringSignalResponseInputAssetsUnionAsFixedInputDataResponse(
+        FixedInputDataResponse.fromMap(map),
+      ),
+    'Rolling' =>
+      CustomMonitoringSignalResponseInputAssetsUnionAsRollingInputDataResponse(
+        RollingInputDataResponse.fromMap(map),
+      ),
+    'Static' =>
+      CustomMonitoringSignalResponseInputAssetsUnionAsStaticInputDataResponse(
+        StaticInputDataResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown CustomMonitoringSignalResponseInputAssetsUnion discriminator',
+    ),
+  };
+}
+
+final class const CustomMonitoringSignalResponseInputAssetsUnionAsFixedInputDataResponse(
+  final FixedInputDataResponse value,
+) extends CustomMonitoringSignalResponseInputAssetsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const CustomMonitoringSignalResponseInputAssetsUnionAsRollingInputDataResponse(
+  final RollingInputDataResponse value,
+) extends CustomMonitoringSignalResponseInputAssetsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const CustomMonitoringSignalResponseInputAssetsUnionAsStaticInputDataResponse(
+  final StaticInputDataResponse value,
+) extends CustomMonitoringSignalResponseInputAssetsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'jobInputType' wire property.
+sealed class CustomMonitoringSignalResponseInputsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CustomMonitoringSignalResponseInputsUnion item => item,
+    CustomModelJobInputResponse item =>
+      CustomMonitoringSignalResponseInputsUnionAsCustomModelJobInputResponse(
+        item,
+      ),
+    LiteralJobInputResponse item =>
+      CustomMonitoringSignalResponseInputsUnionAsLiteralJobInputResponse(item),
+    MLFlowModelJobInputResponse item =>
+      CustomMonitoringSignalResponseInputsUnionAsMLFlowModelJobInputResponse(
+        item,
+      ),
+    MLTableJobInputResponse item =>
+      CustomMonitoringSignalResponseInputsUnionAsMLTableJobInputResponse(item),
+    TritonModelJobInputResponse item =>
+      CustomMonitoringSignalResponseInputsUnionAsTritonModelJobInputResponse(
+        item,
+      ),
+    UriFileJobInputResponse item =>
+      CustomMonitoringSignalResponseInputsUnionAsUriFileJobInputResponse(item),
+    UriFolderJobInputResponse item =>
+      CustomMonitoringSignalResponseInputsUnionAsUriFolderJobInputResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      CustomMonitoringSignalResponseInputsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CustomMonitoringSignalResponseInputsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobInputType']) {
+    'custom_model' =>
+      CustomMonitoringSignalResponseInputsUnionAsCustomModelJobInputResponse(
+        CustomModelJobInputResponse.fromMap(map),
+      ),
+    'literal' =>
+      CustomMonitoringSignalResponseInputsUnionAsLiteralJobInputResponse(
+        LiteralJobInputResponse.fromMap(map),
+      ),
+    'mlflow_model' =>
+      CustomMonitoringSignalResponseInputsUnionAsMLFlowModelJobInputResponse(
+        MLFlowModelJobInputResponse.fromMap(map),
+      ),
+    'mltable' =>
+      CustomMonitoringSignalResponseInputsUnionAsMLTableJobInputResponse(
+        MLTableJobInputResponse.fromMap(map),
+      ),
+    'triton_model' =>
+      CustomMonitoringSignalResponseInputsUnionAsTritonModelJobInputResponse(
+        TritonModelJobInputResponse.fromMap(map),
+      ),
+    'uri_file' =>
+      CustomMonitoringSignalResponseInputsUnionAsUriFileJobInputResponse(
+        UriFileJobInputResponse.fromMap(map),
+      ),
+    'uri_folder' =>
+      CustomMonitoringSignalResponseInputsUnionAsUriFolderJobInputResponse(
+        UriFolderJobInputResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown CustomMonitoringSignalResponseInputsUnion discriminator',
+    ),
+  };
+}
+
+final class const CustomMonitoringSignalResponseInputsUnionAsCustomModelJobInputResponse(
+  final CustomModelJobInputResponse value,
+) extends CustomMonitoringSignalResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'custom_model',
+    ...value.toMap(),
+  };
+}
+
+final class const CustomMonitoringSignalResponseInputsUnionAsLiteralJobInputResponse(
+  final LiteralJobInputResponse value,
+) extends CustomMonitoringSignalResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobInputType': 'literal', ...value.toMap()};
+}
+
+final class const CustomMonitoringSignalResponseInputsUnionAsMLFlowModelJobInputResponse(
+  final MLFlowModelJobInputResponse value,
+) extends CustomMonitoringSignalResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'mlflow_model',
+    ...value.toMap(),
+  };
+}
+
+final class const CustomMonitoringSignalResponseInputsUnionAsMLTableJobInputResponse(
+  final MLTableJobInputResponse value,
+) extends CustomMonitoringSignalResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobInputType': 'mltable', ...value.toMap()};
+}
+
+final class const CustomMonitoringSignalResponseInputsUnionAsTritonModelJobInputResponse(
+  final TritonModelJobInputResponse value,
+) extends CustomMonitoringSignalResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'triton_model',
+    ...value.toMap(),
+  };
+}
+
+final class const CustomMonitoringSignalResponseInputsUnionAsUriFileJobInputResponse(
+  final UriFileJobInputResponse value,
+) extends CustomMonitoringSignalResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'uri_file',
+    ...value.toMap(),
+  };
+}
+
+final class const CustomMonitoringSignalResponseInputsUnionAsUriFolderJobInputResponse(
+  final UriFolderJobInputResponse value,
+) extends CustomMonitoringSignalResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'uri_folder',
+    ...value.toMap(),
+  };
 }

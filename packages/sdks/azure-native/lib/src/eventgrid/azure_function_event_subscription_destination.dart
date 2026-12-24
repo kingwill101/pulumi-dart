@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'dynamic_delivery_attribute_mapping.dart';
+import 'static_delivery_attribute_mapping.dart';
+
 /// Information about the azure function destination for an event subscription.
 class AzureFunctionEventSubscriptionDestination {
   /// Delivery attribute details.
@@ -33,6 +36,36 @@ class AzureFunctionEventSubscriptionDestination {
   }) : maxEventsPerBatch = maxEventsPerBatch ?? pulumi.Input.fromValue(1),
        preferredBatchSizeInKilobytes =
            preferredBatchSizeInKilobytes ?? pulumi.Input.fromValue(64);
+
+  /// Typed view of [deliveryAttributeMappings].
+  pulumi.Output<
+    List<
+      AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+    >?
+  >?
+  get deliveryAttributeMappingsValue =>
+      deliveryAttributeMappings?.toOutput().apply<
+        List<
+          AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+        >?
+      >(
+        (value) =>
+            pulumi.decodeOptional<
+              List<
+                AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+              >
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeList<
+                    AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+                  >(
+                    items,
+                    AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+                        .fromValue,
+                  ),
+            ),
+      );
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -68,4 +101,68 @@ class AzureFunctionEventSubscriptionDestination {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+    item =>
+      item,
+    DynamicDeliveryAttributeMapping item =>
+      AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMapping(
+        item,
+      ),
+    StaticDeliveryAttributeMapping item =>
+      AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMapping(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Dynamic' =>
+      AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMapping(
+        DynamicDeliveryAttributeMapping.fromMap(map),
+      ),
+    'Static' =>
+      AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMapping(
+        StaticDeliveryAttributeMapping.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMapping(
+  final DynamicDeliveryAttributeMapping value,
+) extends
+    AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Dynamic', ...value.toMap()};
+}
+
+final class const AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMapping(
+  final StaticDeliveryAttributeMapping value,
+) extends
+    AzureFunctionEventSubscriptionDestinationDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Static', ...value.toMap()};
 }

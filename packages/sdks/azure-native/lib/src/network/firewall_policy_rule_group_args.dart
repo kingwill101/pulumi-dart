@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'firewall_policy_filter_rule.dart';
+import 'firewall_policy_nat_rule.dart';
+
 /// {@template pulumi_network_firewall_policy_rule_group_args_doc}
 /// The set of arguments for FirewallPolicyRuleGroup.
 /// {@endtemplate}
@@ -26,6 +29,20 @@ class const FirewallPolicyRuleGroupArgs({
   /// Group of Firewall Policy rules.
   final pulumi.Input<List<dynamic>?>? rules,
 }) {
+  /// Typed view of [rules].
+  pulumi.Output<List<FirewallPolicyRuleGroupArgsRulesUnion>?>? get rulesValue =>
+      rules?.toOutput().apply<List<FirewallPolicyRuleGroupArgsRulesUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<List<FirewallPolicyRuleGroupArgsRulesUnion>>(
+              value,
+              (items) =>
+                  pulumi.decodeList<FirewallPolicyRuleGroupArgsRulesUnion>(
+                    items,
+                    FirewallPolicyRuleGroupArgsRulesUnion.fromValue,
+                  ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallPolicyName': firewallPolicyName,
@@ -61,4 +78,65 @@ class const FirewallPolicyRuleGroupArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'ruleType' wire property.
+sealed class FirewallPolicyRuleGroupArgsRulesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FirewallPolicyRuleGroupArgsRulesUnion item => item,
+    FirewallPolicyFilterRule item =>
+      FirewallPolicyRuleGroupArgsRulesUnionAsFirewallPolicyFilterRule(item),
+    FirewallPolicyNatRule item =>
+      FirewallPolicyRuleGroupArgsRulesUnionAsFirewallPolicyNatRule(item),
+    Map map => pulumi.decodeObject(
+      map,
+      FirewallPolicyRuleGroupArgsRulesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FirewallPolicyRuleGroupArgsRulesUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['ruleType']) {
+    'FirewallPolicyFilterRule' =>
+      FirewallPolicyRuleGroupArgsRulesUnionAsFirewallPolicyFilterRule(
+        FirewallPolicyFilterRule.fromMap(map),
+      ),
+    'FirewallPolicyNatRule' =>
+      FirewallPolicyRuleGroupArgsRulesUnionAsFirewallPolicyNatRule(
+        FirewallPolicyNatRule.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown FirewallPolicyRuleGroupArgsRulesUnion discriminator',
+    ),
+  };
+}
+
+final class const FirewallPolicyRuleGroupArgsRulesUnionAsFirewallPolicyFilterRule(
+  final FirewallPolicyFilterRule value,
+) extends FirewallPolicyRuleGroupArgsRulesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'ruleType': 'FirewallPolicyFilterRule',
+    ...value.toMap(),
+  };
+}
+
+final class const FirewallPolicyRuleGroupArgsRulesUnionAsFirewallPolicyNatRule(
+  final FirewallPolicyNatRule value,
+) extends FirewallPolicyRuleGroupArgsRulesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'ruleType': 'FirewallPolicyNatRule',
+    ...value.toMap(),
+  };
 }

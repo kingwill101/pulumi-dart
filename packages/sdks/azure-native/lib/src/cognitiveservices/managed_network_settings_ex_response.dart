@@ -1,6 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'fqdn_outbound_rule_response.dart';
 import 'managed_network_provision_status_response.dart';
+import 'private_endpoint_outbound_rule_response.dart';
+import 'service_tag_outbound_rule_response.dart';
 
 class const ManagedNetworkSettingsExResponse({
   required final pulumi.Input<List<String>> changeableIsolationModes,
@@ -27,6 +30,29 @@ class const ManagedNetworkSettingsExResponse({
   /// Status of the Provisioning for the managed network of a cognitive services account.
   final pulumi.Input<ManagedNetworkProvisionStatusResponse?>? status,
 }) {
+  /// Typed view of [outboundRules].
+  pulumi.Output<
+    Map<String, ManagedNetworkSettingsExResponseOutboundRulesUnion>?
+  >?
+  get outboundRulesValue => outboundRules
+      ?.toOutput()
+      .apply<Map<String, ManagedNetworkSettingsExResponseOutboundRulesUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<
+              Map<String, ManagedNetworkSettingsExResponseOutboundRulesUnion>
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeMap<
+                    ManagedNetworkSettingsExResponseOutboundRulesUnion
+                  >(
+                    items,
+                    ManagedNetworkSettingsExResponseOutboundRulesUnion
+                        .fromValue,
+                  ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'changeableIsolationModes': changeableIsolationModes,
@@ -82,4 +108,78 @@ class const ManagedNetworkSettingsExResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ManagedNetworkSettingsExResponseOutboundRulesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ManagedNetworkSettingsExResponseOutboundRulesUnion item => item,
+    FqdnOutboundRuleResponse item =>
+      ManagedNetworkSettingsExResponseOutboundRulesUnionAsFqdnOutboundRuleResponse(
+        item,
+      ),
+    PrivateEndpointOutboundRuleResponse item =>
+      ManagedNetworkSettingsExResponseOutboundRulesUnionAsPrivateEndpointOutboundRuleResponse(
+        item,
+      ),
+    ServiceTagOutboundRuleResponse item =>
+      ManagedNetworkSettingsExResponseOutboundRulesUnionAsServiceTagOutboundRuleResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ManagedNetworkSettingsExResponseOutboundRulesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ManagedNetworkSettingsExResponseOutboundRulesUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'FQDN' =>
+      ManagedNetworkSettingsExResponseOutboundRulesUnionAsFqdnOutboundRuleResponse(
+        FqdnOutboundRuleResponse.fromMap(map),
+      ),
+    'PrivateEndpoint' =>
+      ManagedNetworkSettingsExResponseOutboundRulesUnionAsPrivateEndpointOutboundRuleResponse(
+        PrivateEndpointOutboundRuleResponse.fromMap(map),
+      ),
+    'ServiceTag' =>
+      ManagedNetworkSettingsExResponseOutboundRulesUnionAsServiceTagOutboundRuleResponse(
+        ServiceTagOutboundRuleResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ManagedNetworkSettingsExResponseOutboundRulesUnion discriminator',
+    ),
+  };
+}
+
+final class const ManagedNetworkSettingsExResponseOutboundRulesUnionAsFqdnOutboundRuleResponse(
+  final FqdnOutboundRuleResponse value,
+) extends ManagedNetworkSettingsExResponseOutboundRulesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FQDN', ...value.toMap()};
+}
+
+final class const ManagedNetworkSettingsExResponseOutboundRulesUnionAsPrivateEndpointOutboundRuleResponse(
+  final PrivateEndpointOutboundRuleResponse value,
+) extends ManagedNetworkSettingsExResponseOutboundRulesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'PrivateEndpoint', ...value.toMap()};
+}
+
+final class const ManagedNetworkSettingsExResponseOutboundRulesUnionAsServiceTagOutboundRuleResponse(
+  final ServiceTagOutboundRuleResponse value,
+) extends ManagedNetworkSettingsExResponseOutboundRulesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ServiceTag', ...value.toMap()};
 }

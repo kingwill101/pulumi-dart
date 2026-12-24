@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'database_project_summary_response.dart';
+import 'servers_project_summary_response.dart';
+
 /// Class for migrate project properties.
 class const MigrateProjectPropertiesResponse({
   /// Gets the last time the project summary was refreshed.
@@ -17,6 +20,18 @@ class const MigrateProjectPropertiesResponse({
   /// Gets the summary of the migrate project.
   required final pulumi.Input<Map<String, dynamic>> summary,
 }) {
+  /// Typed view of [summary].
+  pulumi.Output<Map<String, MigrateProjectPropertiesResponseSummaryUnion>>
+  get summaryValue => summary
+      .toOutput()
+      .apply<Map<String, MigrateProjectPropertiesResponseSummaryUnion>>(
+        (items) =>
+            pulumi.decodeMap<MigrateProjectPropertiesResponseSummaryUnion>(
+              items,
+              MigrateProjectPropertiesResponseSummaryUnion.fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastSummaryRefreshedTime': lastSummaryRefreshedTime,
@@ -51,4 +66,66 @@ class const MigrateProjectPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class MigrateProjectPropertiesResponseSummaryUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MigrateProjectPropertiesResponseSummaryUnion item => item,
+    DatabaseProjectSummaryResponse item =>
+      MigrateProjectPropertiesResponseSummaryUnionAsDatabaseProjectSummaryResponse(
+        item,
+      ),
+    ServersProjectSummaryResponse item =>
+      MigrateProjectPropertiesResponseSummaryUnionAsServersProjectSummaryResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MigrateProjectPropertiesResponseSummaryUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MigrateProjectPropertiesResponseSummaryUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'Databases' =>
+      MigrateProjectPropertiesResponseSummaryUnionAsDatabaseProjectSummaryResponse(
+        DatabaseProjectSummaryResponse.fromMap(map),
+      ),
+    'Servers' =>
+      MigrateProjectPropertiesResponseSummaryUnionAsServersProjectSummaryResponse(
+        ServersProjectSummaryResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MigrateProjectPropertiesResponseSummaryUnion discriminator',
+    ),
+  };
+}
+
+final class const MigrateProjectPropertiesResponseSummaryUnionAsDatabaseProjectSummaryResponse(
+  final DatabaseProjectSummaryResponse value,
+) extends MigrateProjectPropertiesResponseSummaryUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'Databases',
+    ...value.toMap(),
+  };
+}
+
+final class const MigrateProjectPropertiesResponseSummaryUnionAsServersProjectSummaryResponse(
+  final ServersProjectSummaryResponse value,
+) extends MigrateProjectPropertiesResponseSummaryUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'Servers', ...value.toMap()};
 }

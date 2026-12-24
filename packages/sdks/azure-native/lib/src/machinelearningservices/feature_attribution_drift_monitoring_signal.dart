@@ -33,6 +33,23 @@ class const FeatureAttributionDriftMonitoringSignal({
   /// Expected value is 'FeatureAttributionDrift'.
   required final pulumi.Input<String> signalType,
 }) {
+  /// Typed view of [productionData].
+  pulumi.Output<
+    List<FeatureAttributionDriftMonitoringSignalProductionDataUnion>
+  >
+  get productionDataValue => productionData
+      .toOutput()
+      .apply<List<FeatureAttributionDriftMonitoringSignalProductionDataUnion>>(
+        (items) =>
+            pulumi.decodeList<
+              FeatureAttributionDriftMonitoringSignalProductionDataUnion
+            >(
+              items,
+              FeatureAttributionDriftMonitoringSignalProductionDataUnion
+                  .fromValue,
+            ),
+      );
+
   /// Typed view of [referenceData].
   pulumi.Output<FeatureAttributionDriftMonitoringSignalReferenceDataUnion>
   get referenceDataValue =>
@@ -94,6 +111,83 @@ class const FeatureAttributionDriftMonitoringSignal({
       signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class FeatureAttributionDriftMonitoringSignalProductionDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FeatureAttributionDriftMonitoringSignalProductionDataUnion item => item,
+    FixedInputData item =>
+      FeatureAttributionDriftMonitoringSignalProductionDataUnionAsFixedInputData(
+        item,
+      ),
+    RollingInputData item =>
+      FeatureAttributionDriftMonitoringSignalProductionDataUnionAsRollingInputData(
+        item,
+      ),
+    StaticInputData item =>
+      FeatureAttributionDriftMonitoringSignalProductionDataUnionAsStaticInputData(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      FeatureAttributionDriftMonitoringSignalProductionDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FeatureAttributionDriftMonitoringSignalProductionDataUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      FeatureAttributionDriftMonitoringSignalProductionDataUnionAsFixedInputData(
+        FixedInputData.fromMap(map),
+      ),
+    'Rolling' =>
+      FeatureAttributionDriftMonitoringSignalProductionDataUnionAsRollingInputData(
+        RollingInputData.fromMap(map),
+      ),
+    'Static' =>
+      FeatureAttributionDriftMonitoringSignalProductionDataUnionAsStaticInputData(
+        StaticInputData.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown FeatureAttributionDriftMonitoringSignalProductionDataUnion discriminator',
+    ),
+  };
+}
+
+final class const FeatureAttributionDriftMonitoringSignalProductionDataUnionAsFixedInputData(
+  final FixedInputData value,
+) extends FeatureAttributionDriftMonitoringSignalProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const FeatureAttributionDriftMonitoringSignalProductionDataUnionAsRollingInputData(
+  final RollingInputData value,
+) extends FeatureAttributionDriftMonitoringSignalProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const FeatureAttributionDriftMonitoringSignalProductionDataUnionAsStaticInputData(
+  final StaticInputData value,
+) extends FeatureAttributionDriftMonitoringSignalProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
 }
 
 /// Typed variants selected by the 'inputDataType' wire property.

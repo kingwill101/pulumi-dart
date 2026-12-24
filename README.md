@@ -213,7 +213,7 @@ can hold a boolean or a nested object, such as EKS `ClusterArgs.fargate`,
 object alternative. Two objects with no discriminator share the same wire
 shape, so the generator leaves those fields open.
 
-For a direct property with a complete discriminator mapping to local object
+For a property with a complete discriminator mapping to local object
 types, the SDK also generates a sealed union alongside its argument class.
 For example, Azure Native's `DataConnectorPropertiesCredentialsUnion.fromMap`
 selects a credentials variant by the `kind` field. Pass the resulting value
@@ -222,6 +222,12 @@ variant with `await properties.credentialsValue.getValue()` and use an
 exhaustive `switch` to inspect it. The typed factory throws `FormatException` for an
 unknown tag. The original input field still accepts a wire map through
 `.input(...)` for variants introduced by newer providers.
+
+Typed getters preserve nested lists and maps. For example, a map of lists
+whose elements are strings or integers has a typed view of
+`Map<String, List<pulumi.StringOrInt>>`. For an input field, resolve the
+outer output once to read the collection. The original field and its wire
+format stay unchanged.
 
 ## Templates and libraries
 

@@ -10,3 +10,11 @@ type TaggedVariant struct {
 	Tag      string
 	TypeName string
 }
+
+// CollectionLeaf returns the value type beneath any list or map wrappers.
+func (t Type) CollectionLeaf() Type {
+	for (t.Kind == "array" || t.Kind == "map") && t.ElementType != nil {
+		t = *t.ElementType
+	}
+	return t
+}

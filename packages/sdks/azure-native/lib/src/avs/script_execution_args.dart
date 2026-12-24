@@ -1,5 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'pscredential_execution_parameter.dart';
+import 'script_secure_string_execution_parameter.dart';
+import 'script_string_execution_parameter.dart';
+
 /// {@template pulumi_avs_script_execution_args_doc}
 /// The set of arguments for ScriptExecution.
 /// {@endtemplate}
@@ -40,6 +44,36 @@ class const ScriptExecutionArgs({
   /// Time limit for execution
   required final pulumi.Input<String> timeout,
 }) {
+  /// Typed view of [hiddenParameters].
+  pulumi.Output<List<ScriptExecutionArgsHiddenParametersUnion>?>?
+  get hiddenParametersValue => hiddenParameters
+      ?.toOutput()
+      .apply<List<ScriptExecutionArgsHiddenParametersUnion>?>(
+        (value) => pulumi
+            .decodeOptional<List<ScriptExecutionArgsHiddenParametersUnion>>(
+              value,
+              (items) =>
+                  pulumi.decodeList<ScriptExecutionArgsHiddenParametersUnion>(
+                    items,
+                    ScriptExecutionArgsHiddenParametersUnion.fromValue,
+                  ),
+            ),
+      );
+
+  /// Typed view of [parameters].
+  pulumi.Output<List<ScriptExecutionArgsParametersUnion>?>?
+  get parametersValue =>
+      parameters?.toOutput().apply<List<ScriptExecutionArgsParametersUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<List<ScriptExecutionArgsParametersUnion>>(
+              value,
+              (items) => pulumi.decodeList<ScriptExecutionArgsParametersUnion>(
+                items,
+                ScriptExecutionArgsParametersUnion.fromValue,
+              ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failureReason': ?failureReason,
@@ -101,4 +135,148 @@ class const ScriptExecutionArgs({
       timeout: pulumi.decodeInput(map['timeout'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ScriptExecutionArgsHiddenParametersUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ScriptExecutionArgsHiddenParametersUnion item => item,
+    PSCredentialExecutionParameter item =>
+      ScriptExecutionArgsHiddenParametersUnionAsPSCredentialExecutionParameter(
+        item,
+      ),
+    ScriptSecureStringExecutionParameter item =>
+      ScriptExecutionArgsHiddenParametersUnionAsScriptSecureStringExecutionParameter(
+        item,
+      ),
+    ScriptStringExecutionParameter item =>
+      ScriptExecutionArgsHiddenParametersUnionAsScriptStringExecutionParameter(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ScriptExecutionArgsHiddenParametersUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ScriptExecutionArgsHiddenParametersUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Credential' =>
+      ScriptExecutionArgsHiddenParametersUnionAsPSCredentialExecutionParameter(
+        PSCredentialExecutionParameter.fromMap(map),
+      ),
+    'SecureValue' =>
+      ScriptExecutionArgsHiddenParametersUnionAsScriptSecureStringExecutionParameter(
+        ScriptSecureStringExecutionParameter.fromMap(map),
+      ),
+    'Value' =>
+      ScriptExecutionArgsHiddenParametersUnionAsScriptStringExecutionParameter(
+        ScriptStringExecutionParameter.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ScriptExecutionArgsHiddenParametersUnion discriminator',
+    ),
+  };
+}
+
+final class const ScriptExecutionArgsHiddenParametersUnionAsPSCredentialExecutionParameter(
+  final PSCredentialExecutionParameter value,
+) extends ScriptExecutionArgsHiddenParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Credential', ...value.toMap()};
+}
+
+final class const ScriptExecutionArgsHiddenParametersUnionAsScriptSecureStringExecutionParameter(
+  final ScriptSecureStringExecutionParameter value,
+) extends ScriptExecutionArgsHiddenParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureValue', ...value.toMap()};
+}
+
+final class const ScriptExecutionArgsHiddenParametersUnionAsScriptStringExecutionParameter(
+  final ScriptStringExecutionParameter value,
+) extends ScriptExecutionArgsHiddenParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Value', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ScriptExecutionArgsParametersUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ScriptExecutionArgsParametersUnion item => item,
+    PSCredentialExecutionParameter item =>
+      ScriptExecutionArgsParametersUnionAsPSCredentialExecutionParameter(item),
+    ScriptSecureStringExecutionParameter item =>
+      ScriptExecutionArgsParametersUnionAsScriptSecureStringExecutionParameter(
+        item,
+      ),
+    ScriptStringExecutionParameter item =>
+      ScriptExecutionArgsParametersUnionAsScriptStringExecutionParameter(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ScriptExecutionArgsParametersUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ScriptExecutionArgsParametersUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Credential' =>
+      ScriptExecutionArgsParametersUnionAsPSCredentialExecutionParameter(
+        PSCredentialExecutionParameter.fromMap(map),
+      ),
+    'SecureValue' =>
+      ScriptExecutionArgsParametersUnionAsScriptSecureStringExecutionParameter(
+        ScriptSecureStringExecutionParameter.fromMap(map),
+      ),
+    'Value' =>
+      ScriptExecutionArgsParametersUnionAsScriptStringExecutionParameter(
+        ScriptStringExecutionParameter.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ScriptExecutionArgsParametersUnion discriminator',
+    ),
+  };
+}
+
+final class const ScriptExecutionArgsParametersUnionAsPSCredentialExecutionParameter(
+  final PSCredentialExecutionParameter value,
+) extends ScriptExecutionArgsParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Credential', ...value.toMap()};
+}
+
+final class const ScriptExecutionArgsParametersUnionAsScriptSecureStringExecutionParameter(
+  final ScriptSecureStringExecutionParameter value,
+) extends ScriptExecutionArgsParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureValue', ...value.toMap()};
+}
+
+final class const ScriptExecutionArgsParametersUnionAsScriptStringExecutionParameter(
+  final ScriptStringExecutionParameter value,
+) extends ScriptExecutionArgsParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Value', ...value.toMap()};
 }

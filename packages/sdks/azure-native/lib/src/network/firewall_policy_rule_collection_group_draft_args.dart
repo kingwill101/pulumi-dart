@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'firewall_policy_filter_rule_collection.dart';
+import 'firewall_policy_nat_rule_collection.dart';
+
 /// {@template pulumi_network_firewall_policy_rule_collection_group_draft_args_doc}
 /// The set of arguments for FirewallPolicyRuleCollectionGroupDraft.
 /// {@endtemplate}
@@ -26,6 +29,32 @@ class const FirewallPolicyRuleCollectionGroupDraftArgs({
   /// Group of Firewall Policy rule collections.
   final pulumi.Input<List<dynamic>?>? ruleCollections,
 }) {
+  /// Typed view of [ruleCollections].
+  pulumi.Output<
+    List<FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion>?
+  >?
+  get ruleCollectionsValue =>
+      ruleCollections?.toOutput().apply<
+        List<FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion>?
+      >(
+        (value) =>
+            pulumi.decodeOptional<
+              List<
+                FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion
+              >
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeList<
+                    FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion
+                  >(
+                    items,
+                    FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion
+                        .fromValue,
+                  ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallPolicyName': firewallPolicyName,
@@ -61,4 +90,71 @@ class const FirewallPolicyRuleCollectionGroupDraftArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'ruleCollectionType' wire property.
+sealed class FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion item => item,
+    FirewallPolicyFilterRuleCollection item =>
+      FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnionAsFirewallPolicyFilterRuleCollection(
+        item,
+      ),
+    FirewallPolicyNatRuleCollection item =>
+      FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnionAsFirewallPolicyNatRuleCollection(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion value',
+    ),
+  };
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['ruleCollectionType']) {
+    'FirewallPolicyFilterRuleCollection' =>
+      FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnionAsFirewallPolicyFilterRuleCollection(
+        FirewallPolicyFilterRuleCollection.fromMap(map),
+      ),
+    'FirewallPolicyNatRuleCollection' =>
+      FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnionAsFirewallPolicyNatRuleCollection(
+        FirewallPolicyNatRuleCollection.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion discriminator',
+    ),
+  };
+}
+
+final class const FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnionAsFirewallPolicyFilterRuleCollection(
+  final FirewallPolicyFilterRuleCollection value,
+) extends FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'ruleCollectionType': 'FirewallPolicyFilterRuleCollection',
+    ...value.toMap(),
+  };
+}
+
+final class const FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnionAsFirewallPolicyNatRuleCollection(
+  final FirewallPolicyNatRuleCollection value,
+) extends FirewallPolicyRuleCollectionGroupDraftArgsRuleCollectionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'ruleCollectionType': 'FirewallPolicyNatRuleCollection',
+    ...value.toMap(),
+  };
 }

@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'customer_data_storage_properties.dart';
+import 'list_selector.dart';
+import 'query_selector.dart';
 import 'step.dart';
 
 /// Model that represents the Experiment properties model.
@@ -14,6 +16,15 @@ class const ExperimentProperties({
   /// List of steps.
   required final pulumi.Input<List<Step>> steps,
 }) {
+  /// Typed view of [selectors].
+  pulumi.Output<List<ExperimentPropertiesSelectorsUnion>> get selectorsValue =>
+      selectors.toOutput().apply<List<ExperimentPropertiesSelectorsUnion>>(
+        (items) => pulumi.decodeList<ExperimentPropertiesSelectorsUnion>(
+          items,
+          ExperimentPropertiesSelectorsUnion.fromValue,
+        ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerDataStorage':
@@ -49,4 +60,57 @@ class const ExperimentProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ExperimentPropertiesSelectorsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ExperimentPropertiesSelectorsUnion item => item,
+    ListSelector item => ExperimentPropertiesSelectorsUnionAsListSelector(item),
+    QuerySelector item => ExperimentPropertiesSelectorsUnionAsQuerySelector(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      ExperimentPropertiesSelectorsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ExperimentPropertiesSelectorsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'List' => ExperimentPropertiesSelectorsUnionAsListSelector(
+      ListSelector.fromMap(map),
+    ),
+    'Query' => ExperimentPropertiesSelectorsUnionAsQuerySelector(
+      QuerySelector.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ExperimentPropertiesSelectorsUnion discriminator',
+    ),
+  };
+}
+
+final class const ExperimentPropertiesSelectorsUnionAsListSelector(
+  final ListSelector value,
+) extends ExperimentPropertiesSelectorsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'List', ...value.toMap()};
+}
+
+final class const ExperimentPropertiesSelectorsUnionAsQuerySelector(
+  final QuerySelector value,
+) extends ExperimentPropertiesSelectorsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Query', ...value.toMap()};
 }

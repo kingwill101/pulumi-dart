@@ -138,6 +138,40 @@ class const JSONSchemaProps({
         },
       );
 
+  /// Typed view of [dependencies].
+  pulumi.Output<Map<String, pulumi.Union<JSONSchemaProps, List<String>>>?>?
+  get dependenciesValue => dependencies
+      ?.toOutput()
+      .apply<Map<String, pulumi.Union<JSONSchemaProps, List<String>>>?>(
+        (value) =>
+            pulumi.decodeOptional<
+              Map<String, pulumi.Union<JSONSchemaProps, List<String>>>
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeMap<pulumi.Union<JSONSchemaProps, List<String>>>(
+                    items,
+                    (entry) => switch (entry) {
+                      JSONSchemaProps item =>
+                        pulumi.Union<JSONSchemaProps, List<String>>.fromT0(
+                          item,
+                        ),
+                      Map item =>
+                        pulumi.Union<JSONSchemaProps, List<String>>.fromT0(
+                          pulumi.decodeObject(item, JSONSchemaProps.fromMap),
+                        ),
+                      List item =>
+                        pulumi.Union<JSONSchemaProps, List<String>>.fromT1(
+                          pulumi.decodeList(item, pulumi.decodeString),
+                        ),
+                      _ => throw FormatException(
+                        'Invalid value for dependencies',
+                      ),
+                    },
+                  ),
+            ),
+      );
+
   /// Typed view of [items].
   pulumi.Output<pulumi.Union<JSONSchemaProps, List<dynamic>>?>?
   get itemsValue =>

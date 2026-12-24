@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'migrate_misync_complete_command_properties_response.dart';
+import 'migrate_sync_complete_command_properties_response.dart';
 import 'odata_error_response.dart';
 import 'validate_sync_migration_input_sql_server_task_input_response.dart';
 import 'validate_sync_migration_input_sql_server_task_output_response.dart';
@@ -32,6 +34,28 @@ class const ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponse({
   /// Expected value is 'ValidateMigrationInput.SqlServer.SqlDb.Sync'.
   required final pulumi.Input<String> taskType,
 }) {
+  /// Typed view of [commands].
+  pulumi.Output<
+    List<
+      ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion
+    >
+  >
+  get commandsValue =>
+      commands.toOutput().apply<
+        List<
+          ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion
+        >
+      >(
+        (items) =>
+            pulumi.decodeList<
+              ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion
+            >(
+              items,
+              ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion
+                  .fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
@@ -99,4 +123,74 @@ class const ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponse({
       taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'commandType' wire property.
+sealed class ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion
+    item =>
+      item,
+    MigrateMISyncCompleteCommandPropertiesResponse item =>
+      ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    MigrateSyncCompleteCommandPropertiesResponse item =>
+      ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['commandType']) {
+    'Migrate.SqlServer.AzureDbSqlMi.Complete' =>
+      ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        MigrateMISyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    'Migrate.Sync.Complete.Database' =>
+      ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        MigrateSyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion discriminator',
+    ),
+  };
+}
+
+final class const ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+  final MigrateMISyncCompleteCommandPropertiesResponse value,
+) extends
+    ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.SqlServer.AzureDbSqlMi.Complete',
+    ...value.toMap(),
+  };
+}
+
+final class const ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+  final MigrateSyncCompleteCommandPropertiesResponse value,
+) extends
+    ValidateMigrationInputSqlServerSqlDbSyncTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.Sync.Complete.Database',
+    ...value.toMap(),
+  };
 }

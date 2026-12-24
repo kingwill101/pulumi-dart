@@ -7,7 +7,8 @@ import (
 )
 
 func typedGetter(spec schemair.ObjectClass, p schemair.Property, taggedName string) string {
-	if taggedName == "" && p.TypeSpec.ScalarUnion == "" && p.TypeSpec.WirePair == nil {
+	leaf := p.TypeSpec.CollectionLeaf()
+	if taggedName == "" && leaf.ScalarUnion == "" && leaf.WirePair == nil {
 		return ""
 	}
 	name := p.FieldName + "Value"
@@ -15,6 +16,9 @@ func typedGetter(spec schemair.ObjectClass, p schemair.Property, taggedName stri
 		if other.FieldName == name {
 			return ""
 		}
+	}
+	if p.TypeSpec.Kind == "array" || p.TypeSpec.Kind == "map" {
+		return collectionGetter(spec, p, name, taggedName)
 	}
 	typ := "pulumi." + p.TypeSpec.ScalarUnion
 	if pair := p.TypeSpec.WirePair; pair != nil {

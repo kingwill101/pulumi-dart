@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'migrate_misync_complete_command_properties_response.dart';
+import 'migrate_sync_complete_command_properties_response.dart';
 import 'mongo_db_cluster_info_response.dart';
 import 'mongo_db_connection_info_response.dart';
 import 'odata_error_response.dart';
@@ -28,6 +30,18 @@ class const ConnectToMongoDbTaskPropertiesResponse({
   /// Expected value is 'Connect.MongoDb'.
   required final pulumi.Input<String> taskType,
 }) {
+  /// Typed view of [commands].
+  pulumi.Output<List<ConnectToMongoDbTaskPropertiesResponseCommandsUnion>>
+  get commandsValue => commands
+      .toOutput()
+      .apply<List<ConnectToMongoDbTaskPropertiesResponseCommandsUnion>>(
+        (items) => pulumi
+            .decodeList<ConnectToMongoDbTaskPropertiesResponseCommandsUnion>(
+              items,
+              ConnectToMongoDbTaskPropertiesResponseCommandsUnion.fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
@@ -93,4 +107,69 @@ class const ConnectToMongoDbTaskPropertiesResponse({
       taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'commandType' wire property.
+sealed class ConnectToMongoDbTaskPropertiesResponseCommandsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConnectToMongoDbTaskPropertiesResponseCommandsUnion item => item,
+    MigrateMISyncCompleteCommandPropertiesResponse item =>
+      ConnectToMongoDbTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    MigrateSyncCompleteCommandPropertiesResponse item =>
+      ConnectToMongoDbTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ConnectToMongoDbTaskPropertiesResponseCommandsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ConnectToMongoDbTaskPropertiesResponseCommandsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['commandType']) {
+    'Migrate.SqlServer.AzureDbSqlMi.Complete' =>
+      ConnectToMongoDbTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        MigrateMISyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    'Migrate.Sync.Complete.Database' =>
+      ConnectToMongoDbTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        MigrateSyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ConnectToMongoDbTaskPropertiesResponseCommandsUnion discriminator',
+    ),
+  };
+}
+
+final class const ConnectToMongoDbTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+  final MigrateMISyncCompleteCommandPropertiesResponse value,
+) extends ConnectToMongoDbTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.SqlServer.AzureDbSqlMi.Complete',
+    ...value.toMap(),
+  };
+}
+
+final class const ConnectToMongoDbTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+  final MigrateSyncCompleteCommandPropertiesResponse value,
+) extends ConnectToMongoDbTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.Sync.Complete.Database',
+    ...value.toMap(),
+  };
 }

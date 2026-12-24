@@ -2,6 +2,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_user_tables_postgre_sql_task_input_response.dart';
 import 'get_user_tables_postgre_sql_task_output_response.dart';
+import 'migrate_misync_complete_command_properties_response.dart';
+import 'migrate_sync_complete_command_properties_response.dart';
 import 'odata_error_response.dart';
 
 /// Properties for the task that collects user tables for the given list of databases
@@ -29,6 +31,23 @@ class const GetUserTablesPostgreSqlTaskPropertiesResponse({
   /// Expected value is 'GetUserTablesPostgreSql'.
   required final pulumi.Input<String> taskType,
 }) {
+  /// Typed view of [commands].
+  pulumi.Output<
+    List<GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion>
+  >
+  get commandsValue => commands
+      .toOutput()
+      .apply<List<GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion>>(
+        (items) =>
+            pulumi.decodeList<
+              GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion
+            >(
+              items,
+              GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion
+                  .fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
@@ -96,4 +115,69 @@ class const GetUserTablesPostgreSqlTaskPropertiesResponse({
       taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'commandType' wire property.
+sealed class GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion item => item,
+    MigrateMISyncCompleteCommandPropertiesResponse item =>
+      GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    MigrateSyncCompleteCommandPropertiesResponse item =>
+      GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['commandType']) {
+    'Migrate.SqlServer.AzureDbSqlMi.Complete' =>
+      GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        MigrateMISyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    'Migrate.Sync.Complete.Database' =>
+      GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        MigrateSyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+  final MigrateMISyncCompleteCommandPropertiesResponse value,
+) extends GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.SqlServer.AzureDbSqlMi.Complete',
+    ...value.toMap(),
+  };
+}
+
+final class const GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+  final MigrateSyncCompleteCommandPropertiesResponse value,
+) extends GetUserTablesPostgreSqlTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.Sync.Complete.Database',
+    ...value.toMap(),
+  };
 }

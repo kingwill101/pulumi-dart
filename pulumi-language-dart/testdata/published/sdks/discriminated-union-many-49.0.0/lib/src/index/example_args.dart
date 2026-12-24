@@ -16,6 +16,17 @@ import 'variant9.dart';
 /// {@endtemplate}
 /// {@macro pulumi_index_example_args_doc}
 class const ExampleArgs({final pulumi.Input<dynamic>? unionOf}) {
+  /// Typed view of [unionOf].
+  pulumi.Output<ExampleArgsUnionOfUnion?>? get unionOfValue =>
+      switch (unionOf) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ExampleArgsUnionOfUnion?>(
+          input,
+          (value) =>
+              value == null ? null : ExampleArgsUnionOfUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'unionOf': ?unionOf};
   }
@@ -37,6 +48,22 @@ sealed class ExampleArgsUnionOfUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ExampleArgsUnionOfUnion item => item,
+    Variant1 item => ExampleArgsUnionOfUnionAsVariant1(item),
+    Variant10 item => ExampleArgsUnionOfUnionAsVariant10(item),
+    Variant2 item => ExampleArgsUnionOfUnionAsVariant2(item),
+    Variant3 item => ExampleArgsUnionOfUnionAsVariant3(item),
+    Variant4 item => ExampleArgsUnionOfUnionAsVariant4(item),
+    Variant5 item => ExampleArgsUnionOfUnionAsVariant5(item),
+    Variant6 item => ExampleArgsUnionOfUnionAsVariant6(item),
+    Variant7 item => ExampleArgsUnionOfUnionAsVariant7(item),
+    Variant8 item => ExampleArgsUnionOfUnionAsVariant8(item),
+    Variant9 item => ExampleArgsUnionOfUnionAsVariant9(item),
+    Map map => pulumi.decodeObject(map, ExampleArgsUnionOfUnion.fromMap),
+    _ => throw FormatException('Invalid ExampleArgsUnionOfUnion value'),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

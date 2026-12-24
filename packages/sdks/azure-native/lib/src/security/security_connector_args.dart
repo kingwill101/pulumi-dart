@@ -2,6 +2,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'aws_environment_data.dart';
 import 'azure_dev_ops_scope_environment_data.dart';
+import 'cspm_monitor_aws_offering.dart';
+import 'cspm_monitor_azure_dev_ops_offering.dart';
+import 'cspm_monitor_docker_hub_offering.dart';
+import 'cspm_monitor_gcp_offering.dart';
+import 'cspm_monitor_git_lab_offering.dart';
+import 'cspm_monitor_github_offering.dart';
+import 'cspm_monitor_jfrog_offering.dart';
+import 'defender_cspm_aws_offering.dart';
+import 'defender_cspm_docker_hub_offering.dart';
+import 'defender_cspm_gcp_offering.dart';
+import 'defender_cspm_jfrog_offering.dart';
+import 'defender_fo_databases_aws_offering.dart';
+import 'defender_for_containers_aws_offering.dart';
+import 'defender_for_containers_docker_hub_offering.dart';
+import 'defender_for_containers_gcp_offering.dart';
+import 'defender_for_containers_jfrog_offering.dart';
+import 'defender_for_databases_gcp_offering.dart';
+import 'defender_for_servers_aws_offering.dart';
+import 'defender_for_servers_gcp_offering.dart';
 import 'docker_hub_environment_data.dart';
 import 'gcp_project_environment_data.dart';
 import 'github_scope_environment_data.dart';
@@ -52,6 +71,20 @@ class const SecurityConnectorArgs({
             : SecurityConnectorArgsEnvironmentDataUnion.fromValue(value),
       ),
   };
+
+  /// Typed view of [offerings].
+  pulumi.Output<List<SecurityConnectorArgsOfferingsUnion>?>?
+  get offeringsValue =>
+      offerings?.toOutput().apply<List<SecurityConnectorArgsOfferingsUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<List<SecurityConnectorArgsOfferingsUnion>>(
+              value,
+              (items) => pulumi.decodeList<SecurityConnectorArgsOfferingsUnion>(
+                items,
+                SecurityConnectorArgsOfferingsUnion.fromValue,
+              ),
+            ),
+      );
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -251,6 +284,349 @@ final class const SecurityConnectorArgsEnvironmentDataUnionAsJFrogEnvironmentDat
   @override
   Map<String, dynamic> toMap() => {
     'environmentType': 'JFrogArtifactory',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'offeringType' wire property.
+sealed class SecurityConnectorArgsOfferingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SecurityConnectorArgsOfferingsUnion item => item,
+    CspmMonitorAwsOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorAwsOffering(item),
+    CspmMonitorAzureDevOpsOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorAzureDevOpsOffering(item),
+    CspmMonitorDockerHubOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorDockerHubOffering(item),
+    CspmMonitorGcpOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorGcpOffering(item),
+    CspmMonitorGitLabOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorGitLabOffering(item),
+    CspmMonitorGithubOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorGithubOffering(item),
+    CspmMonitorJFrogOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorJFrogOffering(item),
+    DefenderCspmAwsOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderCspmAwsOffering(item),
+    DefenderCspmDockerHubOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderCspmDockerHubOffering(item),
+    DefenderCspmGcpOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderCspmGcpOffering(item),
+    DefenderCspmJFrogOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderCspmJFrogOffering(item),
+    DefenderForContainersAwsOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForContainersAwsOffering(
+        item,
+      ),
+    DefenderForContainersDockerHubOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForContainersDockerHubOffering(
+        item,
+      ),
+    DefenderForContainersGcpOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForContainersGcpOffering(
+        item,
+      ),
+    DefenderForContainersJFrogOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForContainersJFrogOffering(
+        item,
+      ),
+    DefenderFoDatabasesAwsOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderFoDatabasesAwsOffering(item),
+    DefenderForDatabasesGcpOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForDatabasesGcpOffering(
+        item,
+      ),
+    DefenderForServersAwsOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForServersAwsOffering(item),
+    DefenderForServersGcpOffering item =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForServersGcpOffering(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SecurityConnectorArgsOfferingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SecurityConnectorArgsOfferingsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['offeringType']) {
+    'CspmMonitorAws' =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorAwsOffering(
+        CspmMonitorAwsOffering.fromMap(map),
+      ),
+    'CspmMonitorAzureDevOps' =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorAzureDevOpsOffering(
+        CspmMonitorAzureDevOpsOffering.fromMap(map),
+      ),
+    'CspmMonitorDockerHub' =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorDockerHubOffering(
+        CspmMonitorDockerHubOffering.fromMap(map),
+      ),
+    'CspmMonitorGcp' =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorGcpOffering(
+        CspmMonitorGcpOffering.fromMap(map),
+      ),
+    'CspmMonitorGitLab' =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorGitLabOffering(
+        CspmMonitorGitLabOffering.fromMap(map),
+      ),
+    'CspmMonitorGithub' =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorGithubOffering(
+        CspmMonitorGithubOffering.fromMap(map),
+      ),
+    'CspmMonitorJFrog' =>
+      SecurityConnectorArgsOfferingsUnionAsCspmMonitorJFrogOffering(
+        CspmMonitorJFrogOffering.fromMap(map),
+      ),
+    'DefenderCspmAws' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderCspmAwsOffering(
+        DefenderCspmAwsOffering.fromMap(map),
+      ),
+    'DefenderCspmDockerHub' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderCspmDockerHubOffering(
+        DefenderCspmDockerHubOffering.fromMap(map),
+      ),
+    'DefenderCspmGcp' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderCspmGcpOffering(
+        DefenderCspmGcpOffering.fromMap(map),
+      ),
+    'DefenderCspmJFrog' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderCspmJFrogOffering(
+        DefenderCspmJFrogOffering.fromMap(map),
+      ),
+    'DefenderForContainersAws' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForContainersAwsOffering(
+        DefenderForContainersAwsOffering.fromMap(map),
+      ),
+    'DefenderForContainersDockerHub' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForContainersDockerHubOffering(
+        DefenderForContainersDockerHubOffering.fromMap(map),
+      ),
+    'DefenderForContainersGcp' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForContainersGcpOffering(
+        DefenderForContainersGcpOffering.fromMap(map),
+      ),
+    'DefenderForContainersJFrog' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForContainersJFrogOffering(
+        DefenderForContainersJFrogOffering.fromMap(map),
+      ),
+    'DefenderForDatabasesAws' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderFoDatabasesAwsOffering(
+        DefenderFoDatabasesAwsOffering.fromMap(map),
+      ),
+    'DefenderForDatabasesGcp' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForDatabasesGcpOffering(
+        DefenderForDatabasesGcpOffering.fromMap(map),
+      ),
+    'DefenderForServersAws' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForServersAwsOffering(
+        DefenderForServersAwsOffering.fromMap(map),
+      ),
+    'DefenderForServersGcp' =>
+      SecurityConnectorArgsOfferingsUnionAsDefenderForServersGcpOffering(
+        DefenderForServersGcpOffering.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SecurityConnectorArgsOfferingsUnion discriminator',
+    ),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsCspmMonitorAwsOffering(
+  final CspmMonitorAwsOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'CspmMonitorAws',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsCspmMonitorAzureDevOpsOffering(
+  final CspmMonitorAzureDevOpsOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'CspmMonitorAzureDevOps',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsCspmMonitorDockerHubOffering(
+  final CspmMonitorDockerHubOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'CspmMonitorDockerHub',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsCspmMonitorGcpOffering(
+  final CspmMonitorGcpOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'CspmMonitorGcp',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsCspmMonitorGitLabOffering(
+  final CspmMonitorGitLabOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'CspmMonitorGitLab',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsCspmMonitorGithubOffering(
+  final CspmMonitorGithubOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'CspmMonitorGithub',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsCspmMonitorJFrogOffering(
+  final CspmMonitorJFrogOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'CspmMonitorJFrog',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderCspmAwsOffering(
+  final DefenderCspmAwsOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderCspmAws',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderCspmDockerHubOffering(
+  final DefenderCspmDockerHubOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderCspmDockerHub',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderCspmGcpOffering(
+  final DefenderCspmGcpOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderCspmGcp',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderCspmJFrogOffering(
+  final DefenderCspmJFrogOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderCspmJFrog',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderForContainersAwsOffering(
+  final DefenderForContainersAwsOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderForContainersAws',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderForContainersDockerHubOffering(
+  final DefenderForContainersDockerHubOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderForContainersDockerHub',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderForContainersGcpOffering(
+  final DefenderForContainersGcpOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderForContainersGcp',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderForContainersJFrogOffering(
+  final DefenderForContainersJFrogOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderForContainersJFrog',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderFoDatabasesAwsOffering(
+  final DefenderFoDatabasesAwsOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderForDatabasesAws',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderForDatabasesGcpOffering(
+  final DefenderForDatabasesGcpOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderForDatabasesGcp',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderForServersAwsOffering(
+  final DefenderForServersAwsOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderForServersAws',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsOfferingsUnionAsDefenderForServersGcpOffering(
+  final DefenderForServersGcpOffering value,
+) extends SecurityConnectorArgsOfferingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'offeringType': 'DefenderForServersGcp',
     ...value.toMap(),
   };
 }

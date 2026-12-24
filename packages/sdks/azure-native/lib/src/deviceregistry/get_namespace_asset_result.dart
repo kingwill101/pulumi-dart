@@ -1,12 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'dataset_broker_state_store_destination_response.dart';
+import 'dataset_mqtt_destination_response.dart';
+import 'dataset_storage_destination_response.dart';
 import 'device_ref_response.dart';
+import 'event_mqtt_destination_response.dart';
+import 'event_storage_destination_response.dart';
 import 'extended_location_response.dart';
 import 'management_group_response.dart';
 import 'namespace_asset_status_response.dart';
 import 'namespace_dataset_response.dart';
 import 'namespace_event_response.dart';
 import 'namespace_stream_response.dart';
+import 'stream_mqtt_destination_response.dart';
+import 'stream_storage_destination_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getNamespaceAsset.
@@ -131,6 +138,50 @@ class const GetNamespaceAssetResult({
   /// An integer that is incremented each time the resource is modified.
   final double? version,
 }) {
+  /// Typed view of [defaultDatasetsDestinations].
+  List<GetNamespaceAssetResultDefaultDatasetsDestinationsUnion>?
+  get defaultDatasetsDestinationsValue =>
+      pulumi.decodeOptional<
+        List<GetNamespaceAssetResultDefaultDatasetsDestinationsUnion>
+      >(
+        defaultDatasetsDestinations,
+        (items) =>
+            pulumi.decodeList<
+              GetNamespaceAssetResultDefaultDatasetsDestinationsUnion
+            >(
+              items,
+              GetNamespaceAssetResultDefaultDatasetsDestinationsUnion.fromValue,
+            ),
+      );
+
+  /// Typed view of [defaultEventsDestinations].
+  List<GetNamespaceAssetResultDefaultEventsDestinationsUnion>?
+  get defaultEventsDestinationsValue =>
+      pulumi.decodeOptional<
+        List<GetNamespaceAssetResultDefaultEventsDestinationsUnion>
+      >(
+        defaultEventsDestinations,
+        (items) => pulumi
+            .decodeList<GetNamespaceAssetResultDefaultEventsDestinationsUnion>(
+              items,
+              GetNamespaceAssetResultDefaultEventsDestinationsUnion.fromValue,
+            ),
+      );
+
+  /// Typed view of [defaultStreamsDestinations].
+  List<GetNamespaceAssetResultDefaultStreamsDestinationsUnion>?
+  get defaultStreamsDestinationsValue =>
+      pulumi.decodeOptional<
+        List<GetNamespaceAssetResultDefaultStreamsDestinationsUnion>
+      >(
+        defaultStreamsDestinations,
+        (items) => pulumi
+            .decodeList<GetNamespaceAssetResultDefaultStreamsDestinationsUnion>(
+              items,
+              GetNamespaceAssetResultDefaultStreamsDestinationsUnion.fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assetTypeRefs': ?assetTypeRefs,
@@ -346,4 +397,199 @@ class const GetNamespaceAssetResult({
       version: pulumi.decodeOptional(map['version'], pulumi.decodeNumber),
     );
   }
+}
+
+/// Typed variants selected by the 'target' wire property.
+sealed class GetNamespaceAssetResultDefaultDatasetsDestinationsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetNamespaceAssetResultDefaultDatasetsDestinationsUnion item => item,
+    DatasetBrokerStateStoreDestinationResponse item =>
+      GetNamespaceAssetResultDefaultDatasetsDestinationsUnionAsDatasetBrokerStateStoreDestinationResponse(
+        item,
+      ),
+    DatasetMqttDestinationResponse item =>
+      GetNamespaceAssetResultDefaultDatasetsDestinationsUnionAsDatasetMqttDestinationResponse(
+        item,
+      ),
+    DatasetStorageDestinationResponse item =>
+      GetNamespaceAssetResultDefaultDatasetsDestinationsUnionAsDatasetStorageDestinationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetNamespaceAssetResultDefaultDatasetsDestinationsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetNamespaceAssetResultDefaultDatasetsDestinationsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['target']) {
+    'BrokerStateStore' =>
+      GetNamespaceAssetResultDefaultDatasetsDestinationsUnionAsDatasetBrokerStateStoreDestinationResponse(
+        DatasetBrokerStateStoreDestinationResponse.fromMap(map),
+      ),
+    'Mqtt' =>
+      GetNamespaceAssetResultDefaultDatasetsDestinationsUnionAsDatasetMqttDestinationResponse(
+        DatasetMqttDestinationResponse.fromMap(map),
+      ),
+    'Storage' =>
+      GetNamespaceAssetResultDefaultDatasetsDestinationsUnionAsDatasetStorageDestinationResponse(
+        DatasetStorageDestinationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetNamespaceAssetResultDefaultDatasetsDestinationsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetNamespaceAssetResultDefaultDatasetsDestinationsUnionAsDatasetBrokerStateStoreDestinationResponse(
+  final DatasetBrokerStateStoreDestinationResponse value,
+) extends GetNamespaceAssetResultDefaultDatasetsDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'target': 'BrokerStateStore',
+    ...value.toMap(),
+  };
+}
+
+final class const GetNamespaceAssetResultDefaultDatasetsDestinationsUnionAsDatasetMqttDestinationResponse(
+  final DatasetMqttDestinationResponse value,
+) extends GetNamespaceAssetResultDefaultDatasetsDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Mqtt', ...value.toMap()};
+}
+
+final class const GetNamespaceAssetResultDefaultDatasetsDestinationsUnionAsDatasetStorageDestinationResponse(
+  final DatasetStorageDestinationResponse value,
+) extends GetNamespaceAssetResultDefaultDatasetsDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Storage', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'target' wire property.
+sealed class GetNamespaceAssetResultDefaultEventsDestinationsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetNamespaceAssetResultDefaultEventsDestinationsUnion item => item,
+    EventMqttDestinationResponse item =>
+      GetNamespaceAssetResultDefaultEventsDestinationsUnionAsEventMqttDestinationResponse(
+        item,
+      ),
+    EventStorageDestinationResponse item =>
+      GetNamespaceAssetResultDefaultEventsDestinationsUnionAsEventStorageDestinationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetNamespaceAssetResultDefaultEventsDestinationsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetNamespaceAssetResultDefaultEventsDestinationsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['target']) {
+    'Mqtt' =>
+      GetNamespaceAssetResultDefaultEventsDestinationsUnionAsEventMqttDestinationResponse(
+        EventMqttDestinationResponse.fromMap(map),
+      ),
+    'Storage' =>
+      GetNamespaceAssetResultDefaultEventsDestinationsUnionAsEventStorageDestinationResponse(
+        EventStorageDestinationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetNamespaceAssetResultDefaultEventsDestinationsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetNamespaceAssetResultDefaultEventsDestinationsUnionAsEventMqttDestinationResponse(
+  final EventMqttDestinationResponse value,
+) extends GetNamespaceAssetResultDefaultEventsDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Mqtt', ...value.toMap()};
+}
+
+final class const GetNamespaceAssetResultDefaultEventsDestinationsUnionAsEventStorageDestinationResponse(
+  final EventStorageDestinationResponse value,
+) extends GetNamespaceAssetResultDefaultEventsDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Storage', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'target' wire property.
+sealed class GetNamespaceAssetResultDefaultStreamsDestinationsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetNamespaceAssetResultDefaultStreamsDestinationsUnion item => item,
+    StreamMqttDestinationResponse item =>
+      GetNamespaceAssetResultDefaultStreamsDestinationsUnionAsStreamMqttDestinationResponse(
+        item,
+      ),
+    StreamStorageDestinationResponse item =>
+      GetNamespaceAssetResultDefaultStreamsDestinationsUnionAsStreamStorageDestinationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetNamespaceAssetResultDefaultStreamsDestinationsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetNamespaceAssetResultDefaultStreamsDestinationsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['target']) {
+    'Mqtt' =>
+      GetNamespaceAssetResultDefaultStreamsDestinationsUnionAsStreamMqttDestinationResponse(
+        StreamMqttDestinationResponse.fromMap(map),
+      ),
+    'Storage' =>
+      GetNamespaceAssetResultDefaultStreamsDestinationsUnionAsStreamStorageDestinationResponse(
+        StreamStorageDestinationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetNamespaceAssetResultDefaultStreamsDestinationsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetNamespaceAssetResultDefaultStreamsDestinationsUnionAsStreamMqttDestinationResponse(
+  final StreamMqttDestinationResponse value,
+) extends GetNamespaceAssetResultDefaultStreamsDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Mqtt', ...value.toMap()};
+}
+
+final class const GetNamespaceAssetResultDefaultStreamsDestinationsUnionAsStreamStorageDestinationResponse(
+  final StreamStorageDestinationResponse value,
+) extends GetNamespaceAssetResultDefaultStreamsDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Storage', ...value.toMap()};
 }

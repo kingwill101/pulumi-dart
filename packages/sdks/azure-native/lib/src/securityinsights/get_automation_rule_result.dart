@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'automation_rule_add_incident_task_action_response.dart';
+import 'automation_rule_modify_properties_action_response.dart';
+import 'automation_rule_run_playbook_action_response.dart';
 import 'automation_rule_triggering_logic_response.dart';
 import 'client_info_response.dart';
 import 'system_data_response.dart';
@@ -48,6 +51,16 @@ class const GetAutomationRuleResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [actions].
+  List<GetAutomationRuleResultActionsUnion>? get actionsValue =>
+      pulumi.decodeOptional<List<GetAutomationRuleResultActionsUnion>>(
+        actions,
+        (items) => pulumi.decodeList<GetAutomationRuleResultActionsUnion>(
+          items,
+          GetAutomationRuleResultActionsUnion.fromValue,
+        ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': ?actions,
@@ -112,4 +125,87 @@ class const GetAutomationRuleResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'actionType' wire property.
+sealed class GetAutomationRuleResultActionsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetAutomationRuleResultActionsUnion item => item,
+    AutomationRuleAddIncidentTaskActionResponse item =>
+      GetAutomationRuleResultActionsUnionAsAutomationRuleAddIncidentTaskActionResponse(
+        item,
+      ),
+    AutomationRuleModifyPropertiesActionResponse item =>
+      GetAutomationRuleResultActionsUnionAsAutomationRuleModifyPropertiesActionResponse(
+        item,
+      ),
+    AutomationRuleRunPlaybookActionResponse item =>
+      GetAutomationRuleResultActionsUnionAsAutomationRuleRunPlaybookActionResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetAutomationRuleResultActionsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetAutomationRuleResultActionsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['actionType']) {
+    'AddIncidentTask' =>
+      GetAutomationRuleResultActionsUnionAsAutomationRuleAddIncidentTaskActionResponse(
+        AutomationRuleAddIncidentTaskActionResponse.fromMap(map),
+      ),
+    'ModifyProperties' =>
+      GetAutomationRuleResultActionsUnionAsAutomationRuleModifyPropertiesActionResponse(
+        AutomationRuleModifyPropertiesActionResponse.fromMap(map),
+      ),
+    'RunPlaybook' =>
+      GetAutomationRuleResultActionsUnionAsAutomationRuleRunPlaybookActionResponse(
+        AutomationRuleRunPlaybookActionResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetAutomationRuleResultActionsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetAutomationRuleResultActionsUnionAsAutomationRuleAddIncidentTaskActionResponse(
+  final AutomationRuleAddIncidentTaskActionResponse value,
+) extends GetAutomationRuleResultActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'AddIncidentTask',
+    ...value.toMap(),
+  };
+}
+
+final class const GetAutomationRuleResultActionsUnionAsAutomationRuleModifyPropertiesActionResponse(
+  final AutomationRuleModifyPropertiesActionResponse value,
+) extends GetAutomationRuleResultActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'ModifyProperties',
+    ...value.toMap(),
+  };
+}
+
+final class const GetAutomationRuleResultActionsUnionAsAutomationRuleRunPlaybookActionResponse(
+  final AutomationRuleRunPlaybookActionResponse value,
+) extends GetAutomationRuleResultActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'RunPlaybook',
+    ...value.toMap(),
+  };
 }

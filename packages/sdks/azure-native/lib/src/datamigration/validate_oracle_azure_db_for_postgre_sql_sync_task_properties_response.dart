@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'migrate_misync_complete_command_properties_response.dart';
 import 'migrate_oracle_azure_db_postgre_sql_sync_task_input_response.dart';
+import 'migrate_sync_complete_command_properties_response.dart';
 import 'odata_error_response.dart';
 import 'validate_oracle_azure_db_postgre_sql_sync_task_output_response.dart';
 
@@ -32,6 +34,28 @@ class const ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponse({
   /// Expected value is 'Validate.Oracle.AzureDbPostgreSql.Sync'.
   required final pulumi.Input<String> taskType,
 }) {
+  /// Typed view of [commands].
+  pulumi.Output<
+    List<
+      ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+    >
+  >
+  get commandsValue =>
+      commands.toOutput().apply<
+        List<
+          ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+        >
+      >(
+        (items) =>
+            pulumi.decodeList<
+              ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+            >(
+              items,
+              ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+                  .fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
@@ -99,4 +123,74 @@ class const ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponse({
       taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'commandType' wire property.
+sealed class ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+    item =>
+      item,
+    MigrateMISyncCompleteCommandPropertiesResponse item =>
+      ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    MigrateSyncCompleteCommandPropertiesResponse item =>
+      ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['commandType']) {
+    'Migrate.SqlServer.AzureDbSqlMi.Complete' =>
+      ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        MigrateMISyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    'Migrate.Sync.Complete.Database' =>
+      ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        MigrateSyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion discriminator',
+    ),
+  };
+}
+
+final class const ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+  final MigrateMISyncCompleteCommandPropertiesResponse value,
+) extends
+    ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.SqlServer.AzureDbSqlMi.Complete',
+    ...value.toMap(),
+  };
+}
+
+final class const ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+  final MigrateSyncCompleteCommandPropertiesResponse value,
+) extends
+    ValidateOracleAzureDbForPostgreSqlSyncTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.Sync.Complete.Database',
+    ...value.toMap(),
+  };
 }

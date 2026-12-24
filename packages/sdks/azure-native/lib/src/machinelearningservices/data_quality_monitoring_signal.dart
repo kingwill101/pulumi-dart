@@ -1,9 +1,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'all_features.dart';
+import 'categorical_data_quality_metric_threshold.dart';
 import 'feature_importance_settings.dart';
 import 'feature_subset.dart';
 import 'fixed_input_data.dart';
+import 'numerical_data_quality_metric_threshold.dart';
 import 'rolling_input_data.dart';
 import 'static_input_data.dart';
 import 'top_nfeatures_by_attribution.dart';
@@ -48,6 +50,18 @@ class const DataQualityMonitoringSignal({
                 : DataQualityMonitoringSignalFeaturesUnion.fromValue(value),
           ),
       };
+
+  /// Typed view of [metricThresholds].
+  pulumi.Output<List<DataQualityMonitoringSignalMetricThresholdsUnion>>
+  get metricThresholdsValue => metricThresholds
+      .toOutput()
+      .apply<List<DataQualityMonitoringSignalMetricThresholdsUnion>>(
+        (items) =>
+            pulumi.decodeList<DataQualityMonitoringSignalMetricThresholdsUnion>(
+              items,
+              DataQualityMonitoringSignalMetricThresholdsUnion.fromValue,
+            ),
+      );
 
   /// Typed view of [productionData].
   pulumi.Output<DataQualityMonitoringSignalProductionDataUnion>
@@ -190,6 +204,65 @@ final class const DataQualityMonitoringSignalFeaturesUnionAsTopNFeaturesByAttrib
     'filterType': 'TopNByAttribution',
     ...value.toMap(),
   };
+}
+
+/// Typed variants selected by the 'dataType' wire property.
+sealed class DataQualityMonitoringSignalMetricThresholdsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataQualityMonitoringSignalMetricThresholdsUnion item => item,
+    CategoricalDataQualityMetricThreshold item =>
+      DataQualityMonitoringSignalMetricThresholdsUnionAsCategoricalDataQualityMetricThreshold(
+        item,
+      ),
+    NumericalDataQualityMetricThreshold item =>
+      DataQualityMonitoringSignalMetricThresholdsUnionAsNumericalDataQualityMetricThreshold(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DataQualityMonitoringSignalMetricThresholdsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataQualityMonitoringSignalMetricThresholdsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dataType']) {
+    'Categorical' =>
+      DataQualityMonitoringSignalMetricThresholdsUnionAsCategoricalDataQualityMetricThreshold(
+        CategoricalDataQualityMetricThreshold.fromMap(map),
+      ),
+    'Numerical' =>
+      DataQualityMonitoringSignalMetricThresholdsUnionAsNumericalDataQualityMetricThreshold(
+        NumericalDataQualityMetricThreshold.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataQualityMonitoringSignalMetricThresholdsUnion discriminator',
+    ),
+  };
+}
+
+final class const DataQualityMonitoringSignalMetricThresholdsUnionAsCategoricalDataQualityMetricThreshold(
+  final CategoricalDataQualityMetricThreshold value,
+) extends DataQualityMonitoringSignalMetricThresholdsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'Categorical', ...value.toMap()};
+}
+
+final class const DataQualityMonitoringSignalMetricThresholdsUnionAsNumericalDataQualityMetricThreshold(
+  final NumericalDataQualityMetricThreshold value,
+) extends DataQualityMonitoringSignalMetricThresholdsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'Numerical', ...value.toMap()};
 }
 
 /// Typed variants selected by the 'inputDataType' wire property.

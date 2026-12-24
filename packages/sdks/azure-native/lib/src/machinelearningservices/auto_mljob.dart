@@ -2,6 +2,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'aml_token.dart';
 import 'classification.dart';
+import 'custom_model_job_output.dart';
 import 'forecasting.dart';
 import 'image_classification.dart';
 import 'image_classification_multilabel.dart';
@@ -10,12 +11,17 @@ import 'image_object_detection.dart';
 import 'job_resource_configuration.dart';
 import 'job_service.dart';
 import 'managed_identity.dart';
+import 'mlflow_model_job_output.dart';
+import 'mltable_job_output.dart';
 import 'notification_setting.dart';
 import 'queue_settings.dart';
 import 'regression.dart';
 import 'text_classification.dart';
 import 'text_classification_multilabel.dart';
 import 'text_ner.dart';
+import 'triton_model_job_output.dart';
+import 'uri_file_job_output.dart';
+import 'uri_folder_job_output.dart';
 import 'user_identity.dart';
 
 /// AutoMLJob class.
@@ -131,6 +137,18 @@ class AutoMLJob {
               value == null ? null : AutoMLJobIdentityUnion.fromValue(value),
         ),
       };
+
+  /// Typed view of [outputs].
+  pulumi.Output<Map<String, AutoMLJobOutputsUnion>?>? get outputsValue =>
+      outputs?.toOutput().apply<Map<String, AutoMLJobOutputsUnion>?>(
+        (value) => pulumi.decodeOptional<Map<String, AutoMLJobOutputsUnion>>(
+          value,
+          (items) => pulumi.decodeMap<AutoMLJobOutputsUnion>(
+            items,
+            AutoMLJobOutputsUnion.fromValue,
+          ),
+        ),
+      );
 
   /// Typed view of [taskDetails].
   pulumi.Output<AutoMLJobTaskDetailsUnion> get taskDetailsValue =>
@@ -307,6 +325,118 @@ final class const AutoMLJobIdentityUnionAsUserIdentity(final UserIdentity value)
   @override
   Map<String, dynamic> toMap() => {
     'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'jobOutputType' wire property.
+sealed class AutoMLJobOutputsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AutoMLJobOutputsUnion item => item,
+    CustomModelJobOutput item => AutoMLJobOutputsUnionAsCustomModelJobOutput(
+      item,
+    ),
+    MLFlowModelJobOutput item => AutoMLJobOutputsUnionAsMLFlowModelJobOutput(
+      item,
+    ),
+    MLTableJobOutput item => AutoMLJobOutputsUnionAsMLTableJobOutput(item),
+    TritonModelJobOutput item => AutoMLJobOutputsUnionAsTritonModelJobOutput(
+      item,
+    ),
+    UriFileJobOutput item => AutoMLJobOutputsUnionAsUriFileJobOutput(item),
+    UriFolderJobOutput item => AutoMLJobOutputsUnionAsUriFolderJobOutput(item),
+    Map map => pulumi.decodeObject(map, AutoMLJobOutputsUnion.fromMap),
+    _ => throw FormatException('Invalid AutoMLJobOutputsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobOutputType']) {
+    'custom_model' => AutoMLJobOutputsUnionAsCustomModelJobOutput(
+      CustomModelJobOutput.fromMap(map),
+    ),
+    'mlflow_model' => AutoMLJobOutputsUnionAsMLFlowModelJobOutput(
+      MLFlowModelJobOutput.fromMap(map),
+    ),
+    'mltable' => AutoMLJobOutputsUnionAsMLTableJobOutput(
+      MLTableJobOutput.fromMap(map),
+    ),
+    'triton_model' => AutoMLJobOutputsUnionAsTritonModelJobOutput(
+      TritonModelJobOutput.fromMap(map),
+    ),
+    'uri_file' => AutoMLJobOutputsUnionAsUriFileJobOutput(
+      UriFileJobOutput.fromMap(map),
+    ),
+    'uri_folder' => AutoMLJobOutputsUnionAsUriFolderJobOutput(
+      UriFolderJobOutput.fromMap(map),
+    ),
+    _ => throw FormatException('Unknown AutoMLJobOutputsUnion discriminator'),
+  };
+}
+
+final class const AutoMLJobOutputsUnionAsCustomModelJobOutput(
+  final CustomModelJobOutput value,
+) extends AutoMLJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'custom_model',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobOutputsUnionAsMLFlowModelJobOutput(
+  final MLFlowModelJobOutput value,
+) extends AutoMLJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'mlflow_model',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobOutputsUnionAsMLTableJobOutput(
+  final MLTableJobOutput value,
+) extends AutoMLJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'mltable',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobOutputsUnionAsTritonModelJobOutput(
+  final TritonModelJobOutput value,
+) extends AutoMLJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'triton_model',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobOutputsUnionAsUriFileJobOutput(
+  final UriFileJobOutput value,
+) extends AutoMLJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'uri_file',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobOutputsUnionAsUriFolderJobOutput(
+  final UriFolderJobOutput value,
+) extends AutoMLJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'uri_folder',
     ...value.toMap(),
   };
 }

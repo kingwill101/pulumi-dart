@@ -2,6 +2,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'contact_details_response.dart';
 import 'copy_progress_response.dart';
+import 'data_box_account_copy_log_details_response.dart';
+import 'data_box_customer_disk_copy_log_details_response.dart';
+import 'data_box_disk_copy_log_details_response.dart';
+import 'data_box_heavy_account_copy_log_details_response.dart';
 import 'data_export_details_response.dart';
 import 'data_import_details_response.dart';
 import 'datacenter_address_instruction_response_response.dart';
@@ -86,6 +90,18 @@ class const DataBoxJobDetailsResponse({
   /// Shipping address of the customer.
   final pulumi.Input<ShippingAddressResponse?>? shippingAddress,
 }) {
+  /// Typed view of [copyLogDetails].
+  pulumi.Output<List<DataBoxJobDetailsResponseCopyLogDetailsUnion>>
+  get copyLogDetailsValue => copyLogDetails
+      .toOutput()
+      .apply<List<DataBoxJobDetailsResponseCopyLogDetailsUnion>>(
+        (items) =>
+            pulumi.decodeList<DataBoxJobDetailsResponseCopyLogDetailsUnion>(
+              items,
+              DataBoxJobDetailsResponseCopyLogDetailsUnion.fromValue,
+            ),
+      );
+
   /// Typed view of [datacenterAddress].
   pulumi.Output<DataBoxJobDetailsResponseDatacenterAddressUnion>
   get datacenterAddressValue =>
@@ -295,6 +311,109 @@ class const DataBoxJobDetailsResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'copyLogDetailsType' wire property.
+sealed class DataBoxJobDetailsResponseCopyLogDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataBoxJobDetailsResponseCopyLogDetailsUnion item => item,
+    DataBoxAccountCopyLogDetailsResponse item =>
+      DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxAccountCopyLogDetailsResponse(
+        item,
+      ),
+    DataBoxCustomerDiskCopyLogDetailsResponse item =>
+      DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxCustomerDiskCopyLogDetailsResponse(
+        item,
+      ),
+    DataBoxDiskCopyLogDetailsResponse item =>
+      DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxDiskCopyLogDetailsResponse(
+        item,
+      ),
+    DataBoxHeavyAccountCopyLogDetailsResponse item =>
+      DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxHeavyAccountCopyLogDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DataBoxJobDetailsResponseCopyLogDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataBoxJobDetailsResponseCopyLogDetailsUnion value',
+    ),
+  };
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['copyLogDetailsType']) {
+    'DataBox' =>
+      DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxAccountCopyLogDetailsResponse(
+        DataBoxAccountCopyLogDetailsResponse.fromMap(map),
+      ),
+    'DataBoxCustomerDisk' =>
+      DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxCustomerDiskCopyLogDetailsResponse(
+        DataBoxCustomerDiskCopyLogDetailsResponse.fromMap(map),
+      ),
+    'DataBoxDisk' =>
+      DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxDiskCopyLogDetailsResponse(
+        DataBoxDiskCopyLogDetailsResponse.fromMap(map),
+      ),
+    'DataBoxHeavy' =>
+      DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxHeavyAccountCopyLogDetailsResponse(
+        DataBoxHeavyAccountCopyLogDetailsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataBoxJobDetailsResponseCopyLogDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxAccountCopyLogDetailsResponse(
+  final DataBoxAccountCopyLogDetailsResponse value,
+) extends DataBoxJobDetailsResponseCopyLogDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'copyLogDetailsType': 'DataBox',
+    ...value.toMap(),
+  };
+}
+
+final class const DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxCustomerDiskCopyLogDetailsResponse(
+  final DataBoxCustomerDiskCopyLogDetailsResponse value,
+) extends DataBoxJobDetailsResponseCopyLogDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'copyLogDetailsType': 'DataBoxCustomerDisk',
+    ...value.toMap(),
+  };
+}
+
+final class const DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxDiskCopyLogDetailsResponse(
+  final DataBoxDiskCopyLogDetailsResponse value,
+) extends DataBoxJobDetailsResponseCopyLogDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'copyLogDetailsType': 'DataBoxDisk',
+    ...value.toMap(),
+  };
+}
+
+final class const DataBoxJobDetailsResponseCopyLogDetailsUnionAsDataBoxHeavyAccountCopyLogDetailsResponse(
+  final DataBoxHeavyAccountCopyLogDetailsResponse value,
+) extends DataBoxJobDetailsResponseCopyLogDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'copyLogDetailsType': 'DataBoxHeavy',
+    ...value.toMap(),
+  };
 }
 
 /// Typed variants selected by the 'datacenterAddressType' wire property.

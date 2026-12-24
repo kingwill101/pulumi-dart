@@ -4,6 +4,11 @@ import 'named_partition_scheme.dart';
 import 'scaling_policy.dart';
 import 'service_correlation.dart';
 import 'service_load_metric.dart';
+import 'service_placement_invalid_domain_policy.dart';
+import 'service_placement_non_partially_place_service_policy.dart';
+import 'service_placement_prefer_primary_domain_policy.dart';
+import 'service_placement_require_domain_distribution_policy.dart';
+import 'service_placement_required_domain_policy.dart';
 import 'singleton_partition_scheme.dart';
 import 'uniform_int64_range_partition_scheme.dart';
 
@@ -60,6 +65,27 @@ class const StatelessServiceProperties({
       .decodeUnionInput<StatelessServicePropertiesPartitionDescriptionUnion>(
         partitionDescription,
         StatelessServicePropertiesPartitionDescriptionUnion.fromValue,
+      );
+
+  /// Typed view of [servicePlacementPolicies].
+  pulumi.Output<List<StatelessServicePropertiesServicePlacementPoliciesUnion>?>?
+  get servicePlacementPoliciesValue => servicePlacementPolicies
+      ?.toOutput()
+      .apply<List<StatelessServicePropertiesServicePlacementPoliciesUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<
+              List<StatelessServicePropertiesServicePlacementPoliciesUnion>
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeList<
+                    StatelessServicePropertiesServicePlacementPoliciesUnion
+                  >(
+                    items,
+                    StatelessServicePropertiesServicePlacementPoliciesUnion
+                        .fromValue,
+                  ),
+            ),
       );
 
   Map<String, dynamic> toMap() {
@@ -249,6 +275,119 @@ final class const StatelessServicePropertiesPartitionDescriptionUnionAsUniformIn
   @override
   Map<String, dynamic> toMap() => {
     'partitionScheme': 'UniformInt64Range',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class StatelessServicePropertiesServicePlacementPoliciesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    StatelessServicePropertiesServicePlacementPoliciesUnion item => item,
+    ServicePlacementInvalidDomainPolicy item =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementInvalidDomainPolicy(
+        item,
+      ),
+    ServicePlacementNonPartiallyPlaceServicePolicy item =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementNonPartiallyPlaceServicePolicy(
+        item,
+      ),
+    ServicePlacementPreferPrimaryDomainPolicy item =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementPreferPrimaryDomainPolicy(
+        item,
+      ),
+    ServicePlacementRequiredDomainPolicy item =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementRequiredDomainPolicy(
+        item,
+      ),
+    ServicePlacementRequireDomainDistributionPolicy item =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementRequireDomainDistributionPolicy(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      StatelessServicePropertiesServicePlacementPoliciesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid StatelessServicePropertiesServicePlacementPoliciesUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'InvalidDomain' =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementInvalidDomainPolicy(
+        ServicePlacementInvalidDomainPolicy.fromMap(map),
+      ),
+    'NonPartiallyPlaceService' =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementNonPartiallyPlaceServicePolicy(
+        ServicePlacementNonPartiallyPlaceServicePolicy.fromMap(map),
+      ),
+    'PreferredPrimaryDomain' =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementPreferPrimaryDomainPolicy(
+        ServicePlacementPreferPrimaryDomainPolicy.fromMap(map),
+      ),
+    'RequiredDomain' =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementRequiredDomainPolicy(
+        ServicePlacementRequiredDomainPolicy.fromMap(map),
+      ),
+    'RequiredDomainDistribution' =>
+      StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementRequireDomainDistributionPolicy(
+        ServicePlacementRequireDomainDistributionPolicy.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown StatelessServicePropertiesServicePlacementPoliciesUnion discriminator',
+    ),
+  };
+}
+
+final class const StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementInvalidDomainPolicy(
+  final ServicePlacementInvalidDomainPolicy value,
+) extends StatelessServicePropertiesServicePlacementPoliciesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'InvalidDomain', ...value.toMap()};
+}
+
+final class const StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementNonPartiallyPlaceServicePolicy(
+  final ServicePlacementNonPartiallyPlaceServicePolicy value,
+) extends StatelessServicePropertiesServicePlacementPoliciesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'NonPartiallyPlaceService',
+    ...value.toMap(),
+  };
+}
+
+final class const StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementPreferPrimaryDomainPolicy(
+  final ServicePlacementPreferPrimaryDomainPolicy value,
+) extends StatelessServicePropertiesServicePlacementPoliciesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'PreferredPrimaryDomain',
+    ...value.toMap(),
+  };
+}
+
+final class const StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementRequiredDomainPolicy(
+  final ServicePlacementRequiredDomainPolicy value,
+) extends StatelessServicePropertiesServicePlacementPoliciesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'RequiredDomain', ...value.toMap()};
+}
+
+final class const StatelessServicePropertiesServicePlacementPoliciesUnionAsServicePlacementRequireDomainDistributionPolicy(
+  final ServicePlacementRequireDomainDistributionPolicy value,
+) extends StatelessServicePropertiesServicePlacementPoliciesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'RequiredDomainDistribution',
     ...value.toMap(),
   };
 }

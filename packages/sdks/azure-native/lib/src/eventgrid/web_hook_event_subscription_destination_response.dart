@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'dynamic_delivery_attribute_mapping_response.dart';
+import 'static_delivery_attribute_mapping_response.dart';
+
 /// Information about the webhook destination for an event subscription.
 class WebHookEventSubscriptionDestinationResponse {
   /// The Azure Active Directory Application ID or URI to get the access token that will be included as the bearer token in delivery requests.
@@ -53,6 +56,36 @@ class WebHookEventSubscriptionDestinationResponse {
   }) : maxEventsPerBatch = maxEventsPerBatch ?? pulumi.Input.fromValue(1),
        preferredBatchSizeInKilobytes =
            preferredBatchSizeInKilobytes ?? pulumi.Input.fromValue(64);
+
+  /// Typed view of [deliveryAttributeMappings].
+  pulumi.Output<
+    List<
+      WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+    >?
+  >?
+  get deliveryAttributeMappingsValue =>
+      deliveryAttributeMappings?.toOutput().apply<
+        List<
+          WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+        >?
+      >(
+        (value) =>
+            pulumi.decodeOptional<
+              List<
+                WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+              >
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeList<
+                    WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+                  >(
+                    items,
+                    WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+                        .fromValue,
+                  ),
+            ),
+      );
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -109,4 +142,68 @@ class WebHookEventSubscriptionDestinationResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+    item =>
+      item,
+    DynamicDeliveryAttributeMappingResponse item =>
+      WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMappingResponse(
+        item,
+      ),
+    StaticDeliveryAttributeMappingResponse item =>
+      WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMappingResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Dynamic' =>
+      WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMappingResponse(
+        DynamicDeliveryAttributeMappingResponse.fromMap(map),
+      ),
+    'Static' =>
+      WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMappingResponse(
+        StaticDeliveryAttributeMappingResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion discriminator',
+    ),
+  };
+}
+
+final class const WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMappingResponse(
+  final DynamicDeliveryAttributeMappingResponse value,
+) extends
+    WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Dynamic', ...value.toMap()};
+}
+
+final class const WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMappingResponse(
+  final StaticDeliveryAttributeMappingResponse value,
+) extends
+    WebHookEventSubscriptionDestinationResponseDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Static', ...value.toMap()};
 }

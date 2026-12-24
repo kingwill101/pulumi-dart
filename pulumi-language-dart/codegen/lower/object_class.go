@@ -17,7 +17,7 @@ func ObjectClass(spec schemair.ObjectClass, imports []dartir.Import, docsMacro s
 			property.Required = false
 		}
 		var taggedName string
-		if tagged := property.TypeSpec.TaggedUnion; tagged != nil {
+		if tagged := property.TypeSpec.CollectionLeaf().TaggedUnion; tagged != nil {
 			field := []rune(property.FieldName)
 			if len(field) > 0 {
 				field[0] = unicode.ToUpper(field[0])

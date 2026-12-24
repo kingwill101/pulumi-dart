@@ -1,13 +1,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'aml_token_response.dart';
+import 'custom_model_job_input_response.dart';
+import 'custom_model_job_output_response.dart';
 import 'job_service_response.dart';
+import 'literal_job_input_response.dart';
 import 'managed_identity_response.dart';
+import 'mlflow_model_job_input_response.dart';
+import 'mlflow_model_job_output_response.dart';
+import 'mltable_job_input_response.dart';
+import 'mltable_job_output_response.dart';
 import 'notification_setting_response.dart';
 import 'queue_settings_response.dart';
 import 'spark_job_python_entry_response.dart';
 import 'spark_job_scala_entry_response.dart';
 import 'spark_resource_configuration_response.dart';
+import 'triton_model_job_input_response.dart';
+import 'triton_model_job_output_response.dart';
+import 'uri_file_job_input_response.dart';
+import 'uri_file_job_output_response.dart';
+import 'uri_folder_job_input_response.dart';
+import 'uri_folder_job_output_response.dart';
 import 'user_identity_response.dart';
 
 /// Spark job definition.
@@ -173,6 +186,32 @@ class SparkJobResponse {
               : SparkJobResponseIdentityUnion.fromValue(value),
         ),
       };
+
+  /// Typed view of [inputs].
+  pulumi.Output<Map<String, SparkJobResponseInputsUnion>?>? get inputsValue =>
+      inputs?.toOutput().apply<Map<String, SparkJobResponseInputsUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<Map<String, SparkJobResponseInputsUnion>>(
+              value,
+              (items) => pulumi.decodeMap<SparkJobResponseInputsUnion>(
+                items,
+                SparkJobResponseInputsUnion.fromValue,
+              ),
+            ),
+      );
+
+  /// Typed view of [outputs].
+  pulumi.Output<Map<String, SparkJobResponseOutputsUnion>?>? get outputsValue =>
+      outputs?.toOutput().apply<Map<String, SparkJobResponseOutputsUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<Map<String, SparkJobResponseOutputsUnion>>(
+              value,
+              (items) => pulumi.decodeMap<SparkJobResponseOutputsUnion>(
+                items,
+                SparkJobResponseOutputsUnion.fromValue,
+              ),
+            ),
+      );
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -445,6 +484,246 @@ final class const SparkJobResponseIdentityUnionAsUserIdentityResponse(
   @override
   Map<String, dynamic> toMap() => {
     'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'jobInputType' wire property.
+sealed class SparkJobResponseInputsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SparkJobResponseInputsUnion item => item,
+    CustomModelJobInputResponse item =>
+      SparkJobResponseInputsUnionAsCustomModelJobInputResponse(item),
+    LiteralJobInputResponse item =>
+      SparkJobResponseInputsUnionAsLiteralJobInputResponse(item),
+    MLFlowModelJobInputResponse item =>
+      SparkJobResponseInputsUnionAsMLFlowModelJobInputResponse(item),
+    MLTableJobInputResponse item =>
+      SparkJobResponseInputsUnionAsMLTableJobInputResponse(item),
+    TritonModelJobInputResponse item =>
+      SparkJobResponseInputsUnionAsTritonModelJobInputResponse(item),
+    UriFileJobInputResponse item =>
+      SparkJobResponseInputsUnionAsUriFileJobInputResponse(item),
+    UriFolderJobInputResponse item =>
+      SparkJobResponseInputsUnionAsUriFolderJobInputResponse(item),
+    Map map => pulumi.decodeObject(map, SparkJobResponseInputsUnion.fromMap),
+    _ => throw FormatException('Invalid SparkJobResponseInputsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobInputType']) {
+    'custom_model' => SparkJobResponseInputsUnionAsCustomModelJobInputResponse(
+      CustomModelJobInputResponse.fromMap(map),
+    ),
+    'literal' => SparkJobResponseInputsUnionAsLiteralJobInputResponse(
+      LiteralJobInputResponse.fromMap(map),
+    ),
+    'mlflow_model' => SparkJobResponseInputsUnionAsMLFlowModelJobInputResponse(
+      MLFlowModelJobInputResponse.fromMap(map),
+    ),
+    'mltable' => SparkJobResponseInputsUnionAsMLTableJobInputResponse(
+      MLTableJobInputResponse.fromMap(map),
+    ),
+    'triton_model' => SparkJobResponseInputsUnionAsTritonModelJobInputResponse(
+      TritonModelJobInputResponse.fromMap(map),
+    ),
+    'uri_file' => SparkJobResponseInputsUnionAsUriFileJobInputResponse(
+      UriFileJobInputResponse.fromMap(map),
+    ),
+    'uri_folder' => SparkJobResponseInputsUnionAsUriFolderJobInputResponse(
+      UriFolderJobInputResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SparkJobResponseInputsUnion discriminator',
+    ),
+  };
+}
+
+final class const SparkJobResponseInputsUnionAsCustomModelJobInputResponse(
+  final CustomModelJobInputResponse value,
+) extends SparkJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'custom_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseInputsUnionAsLiteralJobInputResponse(
+  final LiteralJobInputResponse value,
+) extends SparkJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobInputType': 'literal', ...value.toMap()};
+}
+
+final class const SparkJobResponseInputsUnionAsMLFlowModelJobInputResponse(
+  final MLFlowModelJobInputResponse value,
+) extends SparkJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'mlflow_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseInputsUnionAsMLTableJobInputResponse(
+  final MLTableJobInputResponse value,
+) extends SparkJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobInputType': 'mltable', ...value.toMap()};
+}
+
+final class const SparkJobResponseInputsUnionAsTritonModelJobInputResponse(
+  final TritonModelJobInputResponse value,
+) extends SparkJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'triton_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseInputsUnionAsUriFileJobInputResponse(
+  final UriFileJobInputResponse value,
+) extends SparkJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'uri_file',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseInputsUnionAsUriFolderJobInputResponse(
+  final UriFolderJobInputResponse value,
+) extends SparkJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'uri_folder',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'jobOutputType' wire property.
+sealed class SparkJobResponseOutputsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SparkJobResponseOutputsUnion item => item,
+    CustomModelJobOutputResponse item =>
+      SparkJobResponseOutputsUnionAsCustomModelJobOutputResponse(item),
+    MLFlowModelJobOutputResponse item =>
+      SparkJobResponseOutputsUnionAsMLFlowModelJobOutputResponse(item),
+    MLTableJobOutputResponse item =>
+      SparkJobResponseOutputsUnionAsMLTableJobOutputResponse(item),
+    TritonModelJobOutputResponse item =>
+      SparkJobResponseOutputsUnionAsTritonModelJobOutputResponse(item),
+    UriFileJobOutputResponse item =>
+      SparkJobResponseOutputsUnionAsUriFileJobOutputResponse(item),
+    UriFolderJobOutputResponse item =>
+      SparkJobResponseOutputsUnionAsUriFolderJobOutputResponse(item),
+    Map map => pulumi.decodeObject(map, SparkJobResponseOutputsUnion.fromMap),
+    _ => throw FormatException('Invalid SparkJobResponseOutputsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobOutputType']) {
+    'custom_model' =>
+      SparkJobResponseOutputsUnionAsCustomModelJobOutputResponse(
+        CustomModelJobOutputResponse.fromMap(map),
+      ),
+    'mlflow_model' =>
+      SparkJobResponseOutputsUnionAsMLFlowModelJobOutputResponse(
+        MLFlowModelJobOutputResponse.fromMap(map),
+      ),
+    'mltable' => SparkJobResponseOutputsUnionAsMLTableJobOutputResponse(
+      MLTableJobOutputResponse.fromMap(map),
+    ),
+    'triton_model' =>
+      SparkJobResponseOutputsUnionAsTritonModelJobOutputResponse(
+        TritonModelJobOutputResponse.fromMap(map),
+      ),
+    'uri_file' => SparkJobResponseOutputsUnionAsUriFileJobOutputResponse(
+      UriFileJobOutputResponse.fromMap(map),
+    ),
+    'uri_folder' => SparkJobResponseOutputsUnionAsUriFolderJobOutputResponse(
+      UriFolderJobOutputResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SparkJobResponseOutputsUnion discriminator',
+    ),
+  };
+}
+
+final class const SparkJobResponseOutputsUnionAsCustomModelJobOutputResponse(
+  final CustomModelJobOutputResponse value,
+) extends SparkJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'custom_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseOutputsUnionAsMLFlowModelJobOutputResponse(
+  final MLFlowModelJobOutputResponse value,
+) extends SparkJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'mlflow_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseOutputsUnionAsMLTableJobOutputResponse(
+  final MLTableJobOutputResponse value,
+) extends SparkJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'mltable',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseOutputsUnionAsTritonModelJobOutputResponse(
+  final TritonModelJobOutputResponse value,
+) extends SparkJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'triton_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseOutputsUnionAsUriFileJobOutputResponse(
+  final UriFileJobOutputResponse value,
+) extends SparkJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'uri_file',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseOutputsUnionAsUriFolderJobOutputResponse(
+  final UriFolderJobOutputResponse value,
+) extends SparkJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'uri_folder',
     ...value.toMap(),
   };
 }

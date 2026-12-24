@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'categorical_prediction_drift_metric_threshold.dart';
 import 'fixed_input_data.dart';
+import 'numerical_prediction_drift_metric_threshold.dart';
 import 'rolling_input_data.dart';
 import 'static_input_data.dart';
 
@@ -26,6 +28,18 @@ class const PredictionDriftMonitoringSignal({
   /// Expected value is 'PredictionDrift'.
   required final pulumi.Input<String> signalType,
 }) {
+  /// Typed view of [metricThresholds].
+  pulumi.Output<List<PredictionDriftMonitoringSignalMetricThresholdsUnion>>
+  get metricThresholdsValue => metricThresholds
+      .toOutput()
+      .apply<List<PredictionDriftMonitoringSignalMetricThresholdsUnion>>(
+        (items) => pulumi
+            .decodeList<PredictionDriftMonitoringSignalMetricThresholdsUnion>(
+              items,
+              PredictionDriftMonitoringSignalMetricThresholdsUnion.fromValue,
+            ),
+      );
+
   /// Typed view of [productionData].
   pulumi.Output<PredictionDriftMonitoringSignalProductionDataUnion>
   get productionDataValue => pulumi
@@ -80,6 +94,65 @@ class const PredictionDriftMonitoringSignal({
       signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'dataType' wire property.
+sealed class PredictionDriftMonitoringSignalMetricThresholdsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PredictionDriftMonitoringSignalMetricThresholdsUnion item => item,
+    CategoricalPredictionDriftMetricThreshold item =>
+      PredictionDriftMonitoringSignalMetricThresholdsUnionAsCategoricalPredictionDriftMetricThreshold(
+        item,
+      ),
+    NumericalPredictionDriftMetricThreshold item =>
+      PredictionDriftMonitoringSignalMetricThresholdsUnionAsNumericalPredictionDriftMetricThreshold(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      PredictionDriftMonitoringSignalMetricThresholdsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PredictionDriftMonitoringSignalMetricThresholdsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dataType']) {
+    'Categorical' =>
+      PredictionDriftMonitoringSignalMetricThresholdsUnionAsCategoricalPredictionDriftMetricThreshold(
+        CategoricalPredictionDriftMetricThreshold.fromMap(map),
+      ),
+    'Numerical' =>
+      PredictionDriftMonitoringSignalMetricThresholdsUnionAsNumericalPredictionDriftMetricThreshold(
+        NumericalPredictionDriftMetricThreshold.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown PredictionDriftMonitoringSignalMetricThresholdsUnion discriminator',
+    ),
+  };
+}
+
+final class const PredictionDriftMonitoringSignalMetricThresholdsUnionAsCategoricalPredictionDriftMetricThreshold(
+  final CategoricalPredictionDriftMetricThreshold value,
+) extends PredictionDriftMonitoringSignalMetricThresholdsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'Categorical', ...value.toMap()};
+}
+
+final class const PredictionDriftMonitoringSignalMetricThresholdsUnionAsNumericalPredictionDriftMetricThreshold(
+  final NumericalPredictionDriftMetricThreshold value,
+) extends PredictionDriftMonitoringSignalMetricThresholdsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'Numerical', ...value.toMap()};
 }
 
 /// Typed variants selected by the 'inputDataType' wire property.

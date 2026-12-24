@@ -10,6 +10,38 @@ class const ExampleArgs({
   final pulumi.Input<dynamic>? stringOrIntegerProperty,
   final pulumi.Input<dynamic>? typedEnumProperty,
 }) {
+  /// Typed view of [mapMapUnionProperty].
+  pulumi.Output<Map<String, Map<String, pulumi.Union<String, List<String>>>>?>?
+  get mapMapUnionPropertyValue => mapMapUnionProperty
+      ?.toOutput()
+      .apply<Map<String, Map<String, pulumi.Union<String, List<String>>>>?>(
+        (value) =>
+            pulumi.decodeOptional<
+              Map<String, Map<String, pulumi.Union<String, List<String>>>>
+            >(
+              value,
+              (items) => pulumi
+                  .decodeMap<Map<String, pulumi.Union<String, List<String>>>>(
+                    items,
+                    (items) =>
+                        pulumi.decodeMap<pulumi.Union<String, List<String>>>(
+                          items,
+                          (entry) => switch (entry) {
+                            String item =>
+                              pulumi.Union<String, List<String>>.fromT0(item),
+                            List item =>
+                              pulumi.Union<String, List<String>>.fromT1(
+                                pulumi.decodeList(item, pulumi.decodeString),
+                              ),
+                            _ => throw FormatException(
+                              'Invalid value for mapMapUnionProperty',
+                            ),
+                          },
+                        ),
+                  ),
+            ),
+      );
+
   /// Typed view of [stringOrIntegerProperty].
   pulumi.Output<pulumi.StringOrInt?>? get stringOrIntegerPropertyValue =>
       stringOrIntegerProperty?.toOutput().apply<pulumi.StringOrInt?>(

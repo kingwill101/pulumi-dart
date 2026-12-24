@@ -1,7 +1,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'retry_policy.dart';
+import 'self_dependency_tumbling_window_trigger_reference.dart';
+import 'trigger_dependency_reference.dart';
 import 'trigger_pipeline_reference.dart';
+import 'tumbling_window_trigger_dependency_reference.dart';
 
 /// Trigger that schedules pipeline runs for all fixed time interval windows from a start time without gaps and also supports backfill scenarios (when start time is in the past).
 class const TumblingWindowTrigger({
@@ -42,6 +45,20 @@ class const TumblingWindowTrigger({
   /// Expected value is 'TumblingWindowTrigger'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [dependsOn].
+  pulumi.Output<List<TumblingWindowTriggerDependsOnUnion>?>?
+  get dependsOnValue =>
+      dependsOn?.toOutput().apply<List<TumblingWindowTriggerDependsOnUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<List<TumblingWindowTriggerDependsOnUnion>>(
+              value,
+              (items) => pulumi.decodeList<TumblingWindowTriggerDependsOnUnion>(
+                items,
+                TumblingWindowTriggerDependsOnUnion.fromValue,
+              ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -101,4 +118,85 @@ class const TumblingWindowTrigger({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class TumblingWindowTriggerDependsOnUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    TumblingWindowTriggerDependsOnUnion item => item,
+    SelfDependencyTumblingWindowTriggerReference item =>
+      TumblingWindowTriggerDependsOnUnionAsSelfDependencyTumblingWindowTriggerReference(
+        item,
+      ),
+    TriggerDependencyReference item =>
+      TumblingWindowTriggerDependsOnUnionAsTriggerDependencyReference(item),
+    TumblingWindowTriggerDependencyReference item =>
+      TumblingWindowTriggerDependsOnUnionAsTumblingWindowTriggerDependencyReference(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      TumblingWindowTriggerDependsOnUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid TumblingWindowTriggerDependsOnUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'SelfDependencyTumblingWindowTriggerReference' =>
+      TumblingWindowTriggerDependsOnUnionAsSelfDependencyTumblingWindowTriggerReference(
+        SelfDependencyTumblingWindowTriggerReference.fromMap(map),
+      ),
+    'TriggerDependencyReference' =>
+      TumblingWindowTriggerDependsOnUnionAsTriggerDependencyReference(
+        TriggerDependencyReference.fromMap(map),
+      ),
+    'TumblingWindowTriggerDependencyReference' =>
+      TumblingWindowTriggerDependsOnUnionAsTumblingWindowTriggerDependencyReference(
+        TumblingWindowTriggerDependencyReference.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown TumblingWindowTriggerDependsOnUnion discriminator',
+    ),
+  };
+}
+
+final class const TumblingWindowTriggerDependsOnUnionAsSelfDependencyTumblingWindowTriggerReference(
+  final SelfDependencyTumblingWindowTriggerReference value,
+) extends TumblingWindowTriggerDependsOnUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SelfDependencyTumblingWindowTriggerReference',
+    ...value.toMap(),
+  };
+}
+
+final class const TumblingWindowTriggerDependsOnUnionAsTriggerDependencyReference(
+  final TriggerDependencyReference value,
+) extends TumblingWindowTriggerDependsOnUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'TriggerDependencyReference',
+    ...value.toMap(),
+  };
+}
+
+final class const TumblingWindowTriggerDependsOnUnionAsTumblingWindowTriggerDependencyReference(
+  final TumblingWindowTriggerDependencyReference value,
+) extends TumblingWindowTriggerDependsOnUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'TumblingWindowTriggerDependencyReference',
+    ...value.toMap(),
+  };
 }

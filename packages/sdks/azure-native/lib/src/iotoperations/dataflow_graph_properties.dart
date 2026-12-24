@@ -1,6 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'dataflow_graph_destination_node.dart';
+import 'dataflow_graph_graph_node.dart';
 import 'dataflow_graph_node_connection.dart';
+import 'dataflow_graph_source_node.dart';
 
 /// DataflowGraph properties.
 class DataflowGraphProperties {
@@ -27,6 +30,15 @@ class DataflowGraphProperties {
     required this.nodes,
     this.requestDiskPersistence,
   }) : mode = mode ?? pulumi.Input.fromValue('Enabled');
+
+  /// Typed view of [nodes].
+  pulumi.Output<List<DataflowGraphPropertiesNodesUnion>> get nodesValue =>
+      nodes.toOutput().apply<List<DataflowGraphPropertiesNodesUnion>>(
+        (items) => pulumi.decodeList<DataflowGraphPropertiesNodesUnion>(
+          items,
+          DataflowGraphPropertiesNodesUnion.fromValue,
+        ),
+      );
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -66,4 +78,70 @@ class DataflowGraphProperties {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'nodeType' wire property.
+sealed class DataflowGraphPropertiesNodesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataflowGraphPropertiesNodesUnion item => item,
+    DataflowGraphDestinationNode item =>
+      DataflowGraphPropertiesNodesUnionAsDataflowGraphDestinationNode(item),
+    DataflowGraphGraphNode item =>
+      DataflowGraphPropertiesNodesUnionAsDataflowGraphGraphNode(item),
+    DataflowGraphSourceNode item =>
+      DataflowGraphPropertiesNodesUnionAsDataflowGraphSourceNode(item),
+    Map map => pulumi.decodeObject(
+      map,
+      DataflowGraphPropertiesNodesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataflowGraphPropertiesNodesUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['nodeType']) {
+    'Destination' =>
+      DataflowGraphPropertiesNodesUnionAsDataflowGraphDestinationNode(
+        DataflowGraphDestinationNode.fromMap(map),
+      ),
+    'Graph' => DataflowGraphPropertiesNodesUnionAsDataflowGraphGraphNode(
+      DataflowGraphGraphNode.fromMap(map),
+    ),
+    'Source' => DataflowGraphPropertiesNodesUnionAsDataflowGraphSourceNode(
+      DataflowGraphSourceNode.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DataflowGraphPropertiesNodesUnion discriminator',
+    ),
+  };
+}
+
+final class const DataflowGraphPropertiesNodesUnionAsDataflowGraphDestinationNode(
+  final DataflowGraphDestinationNode value,
+) extends DataflowGraphPropertiesNodesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'nodeType': 'Destination', ...value.toMap()};
+}
+
+final class const DataflowGraphPropertiesNodesUnionAsDataflowGraphGraphNode(
+  final DataflowGraphGraphNode value,
+) extends DataflowGraphPropertiesNodesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'nodeType': 'Graph', ...value.toMap()};
+}
+
+final class const DataflowGraphPropertiesNodesUnionAsDataflowGraphSourceNode(
+  final DataflowGraphSourceNode value,
+) extends DataflowGraphPropertiesNodesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'nodeType': 'Source', ...value.toMap()};
 }

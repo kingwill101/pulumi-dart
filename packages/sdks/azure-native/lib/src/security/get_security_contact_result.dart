@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'notifications_source_alert_response.dart';
+import 'notifications_source_attack_path_response.dart';
 import 'security_contact_properties_notifications_by_role_response.dart';
 import 'system_data_response.dart';
 
@@ -36,6 +38,18 @@ class const GetSecurityContactResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [notificationsSources].
+  List<GetSecurityContactResultNotificationsSourcesUnion>?
+  get notificationsSourcesValue => pulumi
+      .decodeOptional<List<GetSecurityContactResultNotificationsSourcesUnion>>(
+        notificationsSources,
+        (items) => pulumi
+            .decodeList<GetSecurityContactResultNotificationsSourcesUnion>(
+              items,
+              GetSecurityContactResultNotificationsSourcesUnion.fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -77,4 +91,66 @@ class const GetSecurityContactResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'sourceType' wire property.
+sealed class GetSecurityContactResultNotificationsSourcesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetSecurityContactResultNotificationsSourcesUnion item => item,
+    NotificationsSourceAlertResponse item =>
+      GetSecurityContactResultNotificationsSourcesUnionAsNotificationsSourceAlertResponse(
+        item,
+      ),
+    NotificationsSourceAttackPathResponse item =>
+      GetSecurityContactResultNotificationsSourcesUnionAsNotificationsSourceAttackPathResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetSecurityContactResultNotificationsSourcesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetSecurityContactResultNotificationsSourcesUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['sourceType']) {
+    'Alert' =>
+      GetSecurityContactResultNotificationsSourcesUnionAsNotificationsSourceAlertResponse(
+        NotificationsSourceAlertResponse.fromMap(map),
+      ),
+    'AttackPath' =>
+      GetSecurityContactResultNotificationsSourcesUnionAsNotificationsSourceAttackPathResponse(
+        NotificationsSourceAttackPathResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetSecurityContactResultNotificationsSourcesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetSecurityContactResultNotificationsSourcesUnionAsNotificationsSourceAlertResponse(
+  final NotificationsSourceAlertResponse value,
+) extends GetSecurityContactResultNotificationsSourcesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'sourceType': 'Alert', ...value.toMap()};
+}
+
+final class const GetSecurityContactResultNotificationsSourcesUnionAsNotificationsSourceAttackPathResponse(
+  final NotificationsSourceAttackPathResponse value,
+) extends GetSecurityContactResultNotificationsSourcesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'sourceType': 'AttackPath',
+    ...value.toMap(),
+  };
 }

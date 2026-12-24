@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'add_action_groups.dart';
 import 'condition.dart';
+import 'remove_all_action_groups.dart';
 import 'schedule.dart';
 
 /// Alert processing rule properties defining scopes, conditions and scheduling logic for alert processing rule.
@@ -38,6 +40,16 @@ class AlertProcessingRuleProperties {
     this.schedule,
     required this.scopes,
   }) : enabled = enabled ?? pulumi.Input.fromValue(true);
+
+  /// Typed view of [actions].
+  pulumi.Output<List<AlertProcessingRulePropertiesActionsUnion>>
+  get actionsValue =>
+      actions.toOutput().apply<List<AlertProcessingRulePropertiesActionsUnion>>(
+        (items) => pulumi.decodeList<AlertProcessingRulePropertiesActionsUnion>(
+          items,
+          AlertProcessingRulePropertiesActionsUnion.fromValue,
+        ),
+      );
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -89,4 +101,65 @@ class AlertProcessingRuleProperties {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'actionType' wire property.
+sealed class AlertProcessingRulePropertiesActionsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AlertProcessingRulePropertiesActionsUnion item => item,
+    AddActionGroups item =>
+      AlertProcessingRulePropertiesActionsUnionAsAddActionGroups(item),
+    RemoveAllActionGroups item =>
+      AlertProcessingRulePropertiesActionsUnionAsRemoveAllActionGroups(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AlertProcessingRulePropertiesActionsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AlertProcessingRulePropertiesActionsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['actionType']) {
+    'AddActionGroups' =>
+      AlertProcessingRulePropertiesActionsUnionAsAddActionGroups(
+        AddActionGroups.fromMap(map),
+      ),
+    'RemoveAllActionGroups' =>
+      AlertProcessingRulePropertiesActionsUnionAsRemoveAllActionGroups(
+        RemoveAllActionGroups.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AlertProcessingRulePropertiesActionsUnion discriminator',
+    ),
+  };
+}
+
+final class const AlertProcessingRulePropertiesActionsUnionAsAddActionGroups(
+  final AddActionGroups value,
+) extends AlertProcessingRulePropertiesActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'AddActionGroups',
+    ...value.toMap(),
+  };
+}
+
+final class const AlertProcessingRulePropertiesActionsUnionAsRemoveAllActionGroups(
+  final RemoveAllActionGroups value,
+) extends AlertProcessingRulePropertiesActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'RemoveAllActionGroups',
+    ...value.toMap(),
+  };
 }

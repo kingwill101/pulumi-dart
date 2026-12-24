@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'automation_rule_add_incident_task_action.dart';
+import 'automation_rule_modify_properties_action.dart';
+import 'automation_rule_run_playbook_action.dart';
 import 'automation_rule_triggering_logic.dart';
 
 /// {@template pulumi_securityinsights_automation_rule_args_doc}
@@ -28,6 +31,15 @@ class const AutomationRuleArgs({
   /// The name of the workspace.
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [actions].
+  pulumi.Output<List<AutomationRuleArgsActionsUnion>> get actionsValue =>
+      actions.toOutput().apply<List<AutomationRuleArgsActionsUnion>>(
+        (items) => pulumi.decodeList<AutomationRuleArgsActionsUnion>(
+          items,
+          AutomationRuleArgsActionsUnion.fromValue,
+        ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': actions,
@@ -70,4 +82,78 @@ class const AutomationRuleArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'actionType' wire property.
+sealed class AutomationRuleArgsActionsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AutomationRuleArgsActionsUnion item => item,
+    AutomationRuleAddIncidentTaskAction item =>
+      AutomationRuleArgsActionsUnionAsAutomationRuleAddIncidentTaskAction(item),
+    AutomationRuleModifyPropertiesAction item =>
+      AutomationRuleArgsActionsUnionAsAutomationRuleModifyPropertiesAction(
+        item,
+      ),
+    AutomationRuleRunPlaybookAction item =>
+      AutomationRuleArgsActionsUnionAsAutomationRuleRunPlaybookAction(item),
+    Map map => pulumi.decodeObject(map, AutomationRuleArgsActionsUnion.fromMap),
+    _ => throw FormatException('Invalid AutomationRuleArgsActionsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['actionType']) {
+    'AddIncidentTask' =>
+      AutomationRuleArgsActionsUnionAsAutomationRuleAddIncidentTaskAction(
+        AutomationRuleAddIncidentTaskAction.fromMap(map),
+      ),
+    'ModifyProperties' =>
+      AutomationRuleArgsActionsUnionAsAutomationRuleModifyPropertiesAction(
+        AutomationRuleModifyPropertiesAction.fromMap(map),
+      ),
+    'RunPlaybook' =>
+      AutomationRuleArgsActionsUnionAsAutomationRuleRunPlaybookAction(
+        AutomationRuleRunPlaybookAction.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AutomationRuleArgsActionsUnion discriminator',
+    ),
+  };
+}
+
+final class const AutomationRuleArgsActionsUnionAsAutomationRuleAddIncidentTaskAction(
+  final AutomationRuleAddIncidentTaskAction value,
+) extends AutomationRuleArgsActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'AddIncidentTask',
+    ...value.toMap(),
+  };
+}
+
+final class const AutomationRuleArgsActionsUnionAsAutomationRuleModifyPropertiesAction(
+  final AutomationRuleModifyPropertiesAction value,
+) extends AutomationRuleArgsActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'ModifyProperties',
+    ...value.toMap(),
+  };
+}
+
+final class const AutomationRuleArgsActionsUnionAsAutomationRuleRunPlaybookAction(
+  final AutomationRuleRunPlaybookAction value,
+) extends AutomationRuleArgsActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'RunPlaybook',
+    ...value.toMap(),
+  };
 }

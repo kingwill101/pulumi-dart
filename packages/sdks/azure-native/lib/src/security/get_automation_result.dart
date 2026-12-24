@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'automation_action_event_hub_response.dart';
+import 'automation_action_logic_app_response.dart';
+import 'automation_action_workspace_response.dart';
 import 'automation_scope_response.dart';
 import 'automation_source_response.dart';
 import 'system_data_response.dart';
@@ -48,6 +51,16 @@ class const GetAutomationResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [actions].
+  List<GetAutomationResultActionsUnion>? get actionsValue =>
+      pulumi.decodeOptional<List<GetAutomationResultActionsUnion>>(
+        actions,
+        (items) => pulumi.decodeList<GetAutomationResultActionsUnion>(
+          items,
+          GetAutomationResultActionsUnion.fromValue,
+        ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': ?actions,
@@ -122,4 +135,70 @@ class const GetAutomationResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'actionType' wire property.
+sealed class GetAutomationResultActionsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetAutomationResultActionsUnion item => item,
+    AutomationActionEventHubResponse item =>
+      GetAutomationResultActionsUnionAsAutomationActionEventHubResponse(item),
+    AutomationActionLogicAppResponse item =>
+      GetAutomationResultActionsUnionAsAutomationActionLogicAppResponse(item),
+    AutomationActionWorkspaceResponse item =>
+      GetAutomationResultActionsUnionAsAutomationActionWorkspaceResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetAutomationResultActionsUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid GetAutomationResultActionsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['actionType']) {
+    'EventHub' =>
+      GetAutomationResultActionsUnionAsAutomationActionEventHubResponse(
+        AutomationActionEventHubResponse.fromMap(map),
+      ),
+    'LogicApp' =>
+      GetAutomationResultActionsUnionAsAutomationActionLogicAppResponse(
+        AutomationActionLogicAppResponse.fromMap(map),
+      ),
+    'Workspace' =>
+      GetAutomationResultActionsUnionAsAutomationActionWorkspaceResponse(
+        AutomationActionWorkspaceResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetAutomationResultActionsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetAutomationResultActionsUnionAsAutomationActionEventHubResponse(
+  final AutomationActionEventHubResponse value,
+) extends GetAutomationResultActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'actionType': 'EventHub', ...value.toMap()};
+}
+
+final class const GetAutomationResultActionsUnionAsAutomationActionLogicAppResponse(
+  final AutomationActionLogicAppResponse value,
+) extends GetAutomationResultActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'actionType': 'LogicApp', ...value.toMap()};
+}
+
+final class const GetAutomationResultActionsUnionAsAutomationActionWorkspaceResponse(
+  final AutomationActionWorkspaceResponse value,
+) extends GetAutomationResultActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'actionType': 'Workspace', ...value.toMap()};
 }

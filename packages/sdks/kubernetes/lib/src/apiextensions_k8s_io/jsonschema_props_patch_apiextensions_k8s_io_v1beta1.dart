@@ -157,6 +157,68 @@ class const JSONSchemaPropsPatchApiextensionsK8sIoV1beta1({
         },
       );
 
+  /// Typed view of [dependencies].
+  pulumi.Output<
+    Map<
+      String,
+      pulumi.Union<JSONSchemaPropsApiextensionsK8sIoV1beta1, List<String>>
+    >?
+  >?
+  get dependenciesValue =>
+      dependencies?.toOutput().apply<
+        Map<
+          String,
+          pulumi.Union<JSONSchemaPropsApiextensionsK8sIoV1beta1, List<String>>
+        >?
+      >(
+        (value) =>
+            pulumi.decodeOptional<
+              Map<
+                String,
+                pulumi.Union<
+                  JSONSchemaPropsApiextensionsK8sIoV1beta1,
+                  List<String>
+                >
+              >
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeMap<
+                    pulumi.Union<
+                      JSONSchemaPropsApiextensionsK8sIoV1beta1,
+                      List<String>
+                    >
+                  >(
+                    items,
+                    (entry) => switch (entry) {
+                      JSONSchemaPropsApiextensionsK8sIoV1beta1 item =>
+                        pulumi.Union<
+                          JSONSchemaPropsApiextensionsK8sIoV1beta1,
+                          List<String>
+                        >.fromT0(item),
+                      Map item =>
+                        pulumi.Union<
+                          JSONSchemaPropsApiextensionsK8sIoV1beta1,
+                          List<String>
+                        >.fromT0(
+                          pulumi.decodeObject(
+                            item,
+                            JSONSchemaPropsApiextensionsK8sIoV1beta1.fromMap,
+                          ),
+                        ),
+                      List item =>
+                        pulumi.Union<
+                          JSONSchemaPropsApiextensionsK8sIoV1beta1,
+                          List<String>
+                        >.fromT1(pulumi.decodeList(item, pulumi.decodeString)),
+                      _ => throw FormatException(
+                        'Invalid value for dependencies',
+                      ),
+                    },
+                  ),
+            ),
+      );
+
   /// Typed view of [items].
   pulumi.Output<
     pulumi.Union<JSONSchemaPropsApiextensionsK8sIoV1beta1, List<dynamic>>?

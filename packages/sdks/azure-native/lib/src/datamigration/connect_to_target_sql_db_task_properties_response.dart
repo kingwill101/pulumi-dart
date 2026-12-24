@@ -2,6 +2,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'connect_to_target_sql_db_task_input_response.dart';
 import 'connect_to_target_sql_db_task_output_response.dart';
+import 'migrate_misync_complete_command_properties_response.dart';
+import 'migrate_sync_complete_command_properties_response.dart';
 import 'odata_error_response.dart';
 
 /// Properties for the task that validates connection to SQL DB and target server requirements
@@ -32,6 +34,20 @@ class const ConnectToTargetSqlDbTaskPropertiesResponse({
   /// Expected value is 'ConnectToTarget.SqlDb'.
   required final pulumi.Input<String> taskType,
 }) {
+  /// Typed view of [commands].
+  pulumi.Output<List<ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion>>
+  get commandsValue => commands
+      .toOutput()
+      .apply<List<ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion>>(
+        (items) =>
+            pulumi.decodeList<
+              ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion
+            >(
+              items,
+              ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion.fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
@@ -104,4 +120,69 @@ class const ConnectToTargetSqlDbTaskPropertiesResponse({
       taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'commandType' wire property.
+sealed class ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion item => item,
+    MigrateMISyncCompleteCommandPropertiesResponse item =>
+      ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    MigrateSyncCompleteCommandPropertiesResponse item =>
+      ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['commandType']) {
+    'Migrate.SqlServer.AzureDbSqlMi.Complete' =>
+      ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        MigrateMISyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    'Migrate.Sync.Complete.Database' =>
+      ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        MigrateSyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion discriminator',
+    ),
+  };
+}
+
+final class const ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+  final MigrateMISyncCompleteCommandPropertiesResponse value,
+) extends ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.SqlServer.AzureDbSqlMi.Complete',
+    ...value.toMap(),
+  };
+}
+
+final class const ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+  final MigrateSyncCompleteCommandPropertiesResponse value,
+) extends ConnectToTargetSqlDbTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.Sync.Complete.Database',
+    ...value.toMap(),
+  };
 }

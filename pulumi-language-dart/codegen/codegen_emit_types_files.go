@@ -20,7 +20,8 @@ func generatedObjectClassFile(
 	internalImports := map[string]struct{}{}
 	refs := referencedTypesFromProperties(objectClass.Properties)
 	for _, property := range objectClass.Properties {
-		if pair := property.TypeSpec.WirePair; pair != nil {
+		leaf := property.TypeSpec.CollectionLeaf()
+		if pair := leaf.WirePair; pair != nil {
 			hasUnion = true
 			for _, member := range pair {
 				if member.ElementType != nil {
@@ -31,7 +32,7 @@ func generatedObjectClassFile(
 				}
 			}
 		}
-		if union := property.TypeSpec.TaggedUnion; union != nil {
+		if union := leaf.TaggedUnion; union != nil {
 			hasUnion = true
 			for _, variant := range union.Variants {
 				refs = append(refs, variant.TypeName)

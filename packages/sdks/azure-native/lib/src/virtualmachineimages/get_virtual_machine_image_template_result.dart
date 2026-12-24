@@ -1,15 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'image_template_auto_run_response.dart';
+import 'image_template_file_customizer_response.dart';
 import 'image_template_identity_response.dart';
 import 'image_template_last_run_status_response.dart';
+import 'image_template_managed_image_distributor_response.dart';
 import 'image_template_managed_image_source_response.dart';
 import 'image_template_platform_image_source_response.dart';
+import 'image_template_power_shell_customizer_response.dart';
 import 'image_template_properties_response_error_handling.dart';
 import 'image_template_properties_response_optimize.dart';
 import 'image_template_properties_response_validate.dart';
+import 'image_template_restart_customizer_response.dart';
+import 'image_template_shared_image_distributor_response.dart';
 import 'image_template_shared_image_version_source_response.dart';
+import 'image_template_shell_customizer_response.dart';
+import 'image_template_vhd_distributor_response.dart';
 import 'image_template_vm_profile_response.dart';
+import 'image_template_windows_update_customizer_response.dart';
 import 'provisioning_error_response.dart';
 import 'system_data_response.dart';
 
@@ -134,6 +142,32 @@ class GetVirtualMachineImageTemplateResult {
     this.vmProfile,
   }) : buildTimeoutInMinutes = buildTimeoutInMinutes ?? 0;
 
+  /// Typed view of [customize].
+  List<GetVirtualMachineImageTemplateResultCustomizeUnion>?
+  get customizeValue => pulumi
+      .decodeOptional<List<GetVirtualMachineImageTemplateResultCustomizeUnion>>(
+        customize,
+        (items) => pulumi
+            .decodeList<GetVirtualMachineImageTemplateResultCustomizeUnion>(
+              items,
+              GetVirtualMachineImageTemplateResultCustomizeUnion.fromValue,
+            ),
+      );
+
+  /// Typed view of [distribute].
+  List<GetVirtualMachineImageTemplateResultDistributeUnion>?
+  get distributeValue =>
+      pulumi.decodeOptional<
+        List<GetVirtualMachineImageTemplateResultDistributeUnion>
+      >(
+        distribute,
+        (items) => pulumi
+            .decodeList<GetVirtualMachineImageTemplateResultDistributeUnion>(
+              items,
+              GetVirtualMachineImageTemplateResultDistributeUnion.fromValue,
+            ),
+      );
+
   /// Typed view of [source].
   GetVirtualMachineImageTemplateResultSourceUnion? get sourceValue =>
       pulumi.decodeOptional(
@@ -250,6 +284,184 @@ class GetVirtualMachineImageTemplateResult {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetVirtualMachineImageTemplateResultCustomizeUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetVirtualMachineImageTemplateResultCustomizeUnion item => item,
+    ImageTemplateFileCustomizerResponse item =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateFileCustomizerResponse(
+        item,
+      ),
+    ImageTemplatePowerShellCustomizerResponse item =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplatePowerShellCustomizerResponse(
+        item,
+      ),
+    ImageTemplateShellCustomizerResponse item =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateShellCustomizerResponse(
+        item,
+      ),
+    ImageTemplateRestartCustomizerResponse item =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateRestartCustomizerResponse(
+        item,
+      ),
+    ImageTemplateWindowsUpdateCustomizerResponse item =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateWindowsUpdateCustomizerResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetVirtualMachineImageTemplateResultCustomizeUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetVirtualMachineImageTemplateResultCustomizeUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'File' =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateFileCustomizerResponse(
+        ImageTemplateFileCustomizerResponse.fromMap(map),
+      ),
+    'PowerShell' =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplatePowerShellCustomizerResponse(
+        ImageTemplatePowerShellCustomizerResponse.fromMap(map),
+      ),
+    'Shell' =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateShellCustomizerResponse(
+        ImageTemplateShellCustomizerResponse.fromMap(map),
+      ),
+    'WindowsRestart' =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateRestartCustomizerResponse(
+        ImageTemplateRestartCustomizerResponse.fromMap(map),
+      ),
+    'WindowsUpdate' =>
+      GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateWindowsUpdateCustomizerResponse(
+        ImageTemplateWindowsUpdateCustomizerResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetVirtualMachineImageTemplateResultCustomizeUnion discriminator',
+    ),
+  };
+}
+
+final class const GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateFileCustomizerResponse(
+  final ImageTemplateFileCustomizerResponse value,
+) extends GetVirtualMachineImageTemplateResultCustomizeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'File', ...value.toMap()};
+}
+
+final class const GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplatePowerShellCustomizerResponse(
+  final ImageTemplatePowerShellCustomizerResponse value,
+) extends GetVirtualMachineImageTemplateResultCustomizeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'PowerShell', ...value.toMap()};
+}
+
+final class const GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateShellCustomizerResponse(
+  final ImageTemplateShellCustomizerResponse value,
+) extends GetVirtualMachineImageTemplateResultCustomizeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Shell', ...value.toMap()};
+}
+
+final class const GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateRestartCustomizerResponse(
+  final ImageTemplateRestartCustomizerResponse value,
+) extends GetVirtualMachineImageTemplateResultCustomizeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'WindowsRestart', ...value.toMap()};
+}
+
+final class const GetVirtualMachineImageTemplateResultCustomizeUnionAsImageTemplateWindowsUpdateCustomizerResponse(
+  final ImageTemplateWindowsUpdateCustomizerResponse value,
+) extends GetVirtualMachineImageTemplateResultCustomizeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'WindowsUpdate', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetVirtualMachineImageTemplateResultDistributeUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetVirtualMachineImageTemplateResultDistributeUnion item => item,
+    ImageTemplateManagedImageDistributorResponse item =>
+      GetVirtualMachineImageTemplateResultDistributeUnionAsImageTemplateManagedImageDistributorResponse(
+        item,
+      ),
+    ImageTemplateSharedImageDistributorResponse item =>
+      GetVirtualMachineImageTemplateResultDistributeUnionAsImageTemplateSharedImageDistributorResponse(
+        item,
+      ),
+    ImageTemplateVhdDistributorResponse item =>
+      GetVirtualMachineImageTemplateResultDistributeUnionAsImageTemplateVhdDistributorResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetVirtualMachineImageTemplateResultDistributeUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetVirtualMachineImageTemplateResultDistributeUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ManagedImage' =>
+      GetVirtualMachineImageTemplateResultDistributeUnionAsImageTemplateManagedImageDistributorResponse(
+        ImageTemplateManagedImageDistributorResponse.fromMap(map),
+      ),
+    'SharedImage' =>
+      GetVirtualMachineImageTemplateResultDistributeUnionAsImageTemplateSharedImageDistributorResponse(
+        ImageTemplateSharedImageDistributorResponse.fromMap(map),
+      ),
+    'VHD' =>
+      GetVirtualMachineImageTemplateResultDistributeUnionAsImageTemplateVhdDistributorResponse(
+        ImageTemplateVhdDistributorResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetVirtualMachineImageTemplateResultDistributeUnion discriminator',
+    ),
+  };
+}
+
+final class const GetVirtualMachineImageTemplateResultDistributeUnionAsImageTemplateManagedImageDistributorResponse(
+  final ImageTemplateManagedImageDistributorResponse value,
+) extends GetVirtualMachineImageTemplateResultDistributeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ManagedImage', ...value.toMap()};
+}
+
+final class const GetVirtualMachineImageTemplateResultDistributeUnionAsImageTemplateSharedImageDistributorResponse(
+  final ImageTemplateSharedImageDistributorResponse value,
+) extends GetVirtualMachineImageTemplateResultDistributeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SharedImage', ...value.toMap()};
+}
+
+final class const GetVirtualMachineImageTemplateResultDistributeUnionAsImageTemplateVhdDistributorResponse(
+  final ImageTemplateVhdDistributorResponse value,
+) extends GetVirtualMachineImageTemplateResultDistributeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'VHD', ...value.toMap()};
 }
 
 /// Typed variants selected by the 'type' wire property.

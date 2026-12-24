@@ -2,6 +2,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_tde_certificates_sql_task_input_response.dart';
 import 'get_tde_certificates_sql_task_output_response.dart';
+import 'migrate_misync_complete_command_properties_response.dart';
+import 'migrate_sync_complete_command_properties_response.dart';
 import 'odata_error_response.dart';
 
 /// Properties for the task that gets TDE certificates in Base64 encoded format.
@@ -29,6 +31,21 @@ class const GetTdeCertificatesSqlTaskPropertiesResponse({
   /// Expected value is 'GetTDECertificates.Sql'.
   required final pulumi.Input<String> taskType,
 }) {
+  /// Typed view of [commands].
+  pulumi.Output<List<GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion>>
+  get commandsValue => commands
+      .toOutput()
+      .apply<List<GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion>>(
+        (items) =>
+            pulumi.decodeList<
+              GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion
+            >(
+              items,
+              GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion
+                  .fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
@@ -96,4 +113,69 @@ class const GetTdeCertificatesSqlTaskPropertiesResponse({
       taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'commandType' wire property.
+sealed class GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion item => item,
+    MigrateMISyncCompleteCommandPropertiesResponse item =>
+      GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    MigrateSyncCompleteCommandPropertiesResponse item =>
+      GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['commandType']) {
+    'Migrate.SqlServer.AzureDbSqlMi.Complete' =>
+      GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        MigrateMISyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    'Migrate.Sync.Complete.Database' =>
+      GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        MigrateSyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+  final MigrateMISyncCompleteCommandPropertiesResponse value,
+) extends GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.SqlServer.AzureDbSqlMi.Complete',
+    ...value.toMap(),
+  };
+}
+
+final class const GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+  final MigrateSyncCompleteCommandPropertiesResponse value,
+) extends GetTdeCertificatesSqlTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.Sync.Complete.Database',
+    ...value.toMap(),
+  };
 }

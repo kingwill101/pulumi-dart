@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'dynamic_delivery_attribute_mapping.dart';
+import 'static_delivery_attribute_mapping.dart';
+
 /// Information about the HybridConnection destination for an event subscription.
 class const HybridConnectionEventSubscriptionDestination({
   /// Delivery attribute details.
@@ -12,6 +15,36 @@ class const HybridConnectionEventSubscriptionDestination({
   /// The Azure Resource ID of an hybrid connection that is the destination of an event subscription.
   final pulumi.Input<String?>? resourceId,
 }) {
+  /// Typed view of [deliveryAttributeMappings].
+  pulumi.Output<
+    List<
+      HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+    >?
+  >?
+  get deliveryAttributeMappingsValue =>
+      deliveryAttributeMappings?.toOutput().apply<
+        List<
+          HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+        >?
+      >(
+        (value) =>
+            pulumi.decodeOptional<
+              List<
+                HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+              >
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeList<
+                    HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+                  >(
+                    items,
+                    HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+                        .fromValue,
+                  ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryAttributeMappings': ?deliveryAttributeMappings,
@@ -36,4 +69,68 @@ class const HybridConnectionEventSubscriptionDestination({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+    item =>
+      item,
+    DynamicDeliveryAttributeMapping item =>
+      HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMapping(
+        item,
+      ),
+    StaticDeliveryAttributeMapping item =>
+      HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMapping(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Dynamic' =>
+      HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMapping(
+        DynamicDeliveryAttributeMapping.fromMap(map),
+      ),
+    'Static' =>
+      HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMapping(
+        StaticDeliveryAttributeMapping.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion discriminator',
+    ),
+  };
+}
+
+final class const HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMapping(
+  final DynamicDeliveryAttributeMapping value,
+) extends
+    HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Dynamic', ...value.toMap()};
+}
+
+final class const HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMapping(
+  final StaticDeliveryAttributeMapping value,
+) extends
+    HybridConnectionEventSubscriptionDestinationDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Static', ...value.toMap()};
 }

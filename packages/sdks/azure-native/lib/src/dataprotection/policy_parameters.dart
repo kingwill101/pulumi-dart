@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'azure_operational_store_parameters.dart';
+import 'blob_backup_datasource_parameters.dart';
+import 'kubernetes_cluster_backup_datasource_parameters.dart';
 
 /// Parameters in Policy
 class const PolicyParameters({
@@ -11,6 +13,27 @@ class const PolicyParameters({
   final pulumi.Input<List<AzureOperationalStoreParameters>?>?
   dataStoreParametersList,
 }) {
+  /// Typed view of [backupDatasourceParametersList].
+  pulumi.Output<List<PolicyParametersBackupDatasourceParametersListUnion>?>?
+  get backupDatasourceParametersListValue => backupDatasourceParametersList
+      ?.toOutput()
+      .apply<List<PolicyParametersBackupDatasourceParametersListUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<
+              List<PolicyParametersBackupDatasourceParametersListUnion>
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeList<
+                    PolicyParametersBackupDatasourceParametersListUnion
+                  >(
+                    items,
+                    PolicyParametersBackupDatasourceParametersListUnion
+                        .fromValue,
+                  ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupDatasourceParametersList': ?backupDatasourceParametersList,
@@ -44,4 +67,69 @@ class const PolicyParameters({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'objectType' wire property.
+sealed class PolicyParametersBackupDatasourceParametersListUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PolicyParametersBackupDatasourceParametersListUnion item => item,
+    BlobBackupDatasourceParameters item =>
+      PolicyParametersBackupDatasourceParametersListUnionAsBlobBackupDatasourceParameters(
+        item,
+      ),
+    KubernetesClusterBackupDatasourceParameters item =>
+      PolicyParametersBackupDatasourceParametersListUnionAsKubernetesClusterBackupDatasourceParameters(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      PolicyParametersBackupDatasourceParametersListUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PolicyParametersBackupDatasourceParametersListUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['objectType']) {
+    'BlobBackupDatasourceParameters' =>
+      PolicyParametersBackupDatasourceParametersListUnionAsBlobBackupDatasourceParameters(
+        BlobBackupDatasourceParameters.fromMap(map),
+      ),
+    'KubernetesClusterBackupDatasourceParameters' =>
+      PolicyParametersBackupDatasourceParametersListUnionAsKubernetesClusterBackupDatasourceParameters(
+        KubernetesClusterBackupDatasourceParameters.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown PolicyParametersBackupDatasourceParametersListUnion discriminator',
+    ),
+  };
+}
+
+final class const PolicyParametersBackupDatasourceParametersListUnionAsBlobBackupDatasourceParameters(
+  final BlobBackupDatasourceParameters value,
+) extends PolicyParametersBackupDatasourceParametersListUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'objectType': 'BlobBackupDatasourceParameters',
+    ...value.toMap(),
+  };
+}
+
+final class const PolicyParametersBackupDatasourceParametersListUnionAsKubernetesClusterBackupDatasourceParameters(
+  final KubernetesClusterBackupDatasourceParameters value,
+) extends PolicyParametersBackupDatasourceParametersListUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'objectType': 'KubernetesClusterBackupDatasourceParameters',
+    ...value.toMap(),
+  };
 }

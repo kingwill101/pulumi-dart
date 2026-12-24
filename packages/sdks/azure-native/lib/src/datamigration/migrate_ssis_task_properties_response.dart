@@ -1,6 +1,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'migrate_misync_complete_command_properties_response.dart';
 import 'migrate_ssis_task_input_response.dart';
+import 'migrate_ssis_task_output_migration_level_response.dart';
+import 'migrate_ssis_task_output_project_level_response.dart';
+import 'migrate_sync_complete_command_properties_response.dart';
 import 'odata_error_response.dart';
 
 /// Properties for task that migrates SSIS packages from SQL Server databases to Azure SQL Database Managed Instance.
@@ -27,6 +31,30 @@ class const MigrateSsisTaskPropertiesResponse({
   /// Expected value is 'Migrate.Ssis'.
   required final pulumi.Input<String> taskType,
 }) {
+  /// Typed view of [commands].
+  pulumi.Output<List<MigrateSsisTaskPropertiesResponseCommandsUnion>>
+  get commandsValue => commands
+      .toOutput()
+      .apply<List<MigrateSsisTaskPropertiesResponseCommandsUnion>>(
+        (items) =>
+            pulumi.decodeList<MigrateSsisTaskPropertiesResponseCommandsUnion>(
+              items,
+              MigrateSsisTaskPropertiesResponseCommandsUnion.fromValue,
+            ),
+      );
+
+  /// Typed view of [output].
+  pulumi.Output<List<MigrateSsisTaskPropertiesResponseOutputUnion>>
+  get outputValue => output
+      .toOutput()
+      .apply<List<MigrateSsisTaskPropertiesResponseOutputUnion>>(
+        (items) =>
+            pulumi.decodeList<MigrateSsisTaskPropertiesResponseOutputUnion>(
+              items,
+              MigrateSsisTaskPropertiesResponseOutputUnion.fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
@@ -80,4 +108,134 @@ class const MigrateSsisTaskPropertiesResponse({
       taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'commandType' wire property.
+sealed class MigrateSsisTaskPropertiesResponseCommandsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MigrateSsisTaskPropertiesResponseCommandsUnion item => item,
+    MigrateMISyncCompleteCommandPropertiesResponse item =>
+      MigrateSsisTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    MigrateSyncCompleteCommandPropertiesResponse item =>
+      MigrateSsisTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MigrateSsisTaskPropertiesResponseCommandsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MigrateSsisTaskPropertiesResponseCommandsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['commandType']) {
+    'Migrate.SqlServer.AzureDbSqlMi.Complete' =>
+      MigrateSsisTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        MigrateMISyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    'Migrate.Sync.Complete.Database' =>
+      MigrateSsisTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        MigrateSyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MigrateSsisTaskPropertiesResponseCommandsUnion discriminator',
+    ),
+  };
+}
+
+final class const MigrateSsisTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+  final MigrateMISyncCompleteCommandPropertiesResponse value,
+) extends MigrateSsisTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.SqlServer.AzureDbSqlMi.Complete',
+    ...value.toMap(),
+  };
+}
+
+final class const MigrateSsisTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+  final MigrateSyncCompleteCommandPropertiesResponse value,
+) extends MigrateSsisTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.Sync.Complete.Database',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'resultType' wire property.
+sealed class MigrateSsisTaskPropertiesResponseOutputUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MigrateSsisTaskPropertiesResponseOutputUnion item => item,
+    MigrateSsisTaskOutputMigrationLevelResponse item =>
+      MigrateSsisTaskPropertiesResponseOutputUnionAsMigrateSsisTaskOutputMigrationLevelResponse(
+        item,
+      ),
+    MigrateSsisTaskOutputProjectLevelResponse item =>
+      MigrateSsisTaskPropertiesResponseOutputUnionAsMigrateSsisTaskOutputProjectLevelResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MigrateSsisTaskPropertiesResponseOutputUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MigrateSsisTaskPropertiesResponseOutputUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['resultType']) {
+    'MigrationLevelOutput' =>
+      MigrateSsisTaskPropertiesResponseOutputUnionAsMigrateSsisTaskOutputMigrationLevelResponse(
+        MigrateSsisTaskOutputMigrationLevelResponse.fromMap(map),
+      ),
+    'SsisProjectLevelOutput' =>
+      MigrateSsisTaskPropertiesResponseOutputUnionAsMigrateSsisTaskOutputProjectLevelResponse(
+        MigrateSsisTaskOutputProjectLevelResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MigrateSsisTaskPropertiesResponseOutputUnion discriminator',
+    ),
+  };
+}
+
+final class const MigrateSsisTaskPropertiesResponseOutputUnionAsMigrateSsisTaskOutputMigrationLevelResponse(
+  final MigrateSsisTaskOutputMigrationLevelResponse value,
+) extends MigrateSsisTaskPropertiesResponseOutputUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resultType': 'MigrationLevelOutput',
+    ...value.toMap(),
+  };
+}
+
+final class const MigrateSsisTaskPropertiesResponseOutputUnionAsMigrateSsisTaskOutputProjectLevelResponse(
+  final MigrateSsisTaskOutputProjectLevelResponse value,
+) extends MigrateSsisTaskPropertiesResponseOutputUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resultType': 'SsisProjectLevelOutput',
+    ...value.toMap(),
+  };
 }

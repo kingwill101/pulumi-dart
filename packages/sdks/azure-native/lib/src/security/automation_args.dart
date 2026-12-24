@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'automation_action_event_hub.dart';
+import 'automation_action_logic_app.dart';
+import 'automation_action_workspace.dart';
 import 'automation_scope.dart';
 import 'automation_source.dart';
 
@@ -38,6 +41,18 @@ class const AutomationArgs({
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [actions].
+  pulumi.Output<List<AutomationArgsActionsUnion>?>? get actionsValue =>
+      actions?.toOutput().apply<List<AutomationArgsActionsUnion>?>(
+        (value) => pulumi.decodeOptional<List<AutomationArgsActionsUnion>>(
+          value,
+          (items) => pulumi.decodeList<AutomationArgsActionsUnion>(
+            items,
+            AutomationArgsActionsUnion.fromValue,
+          ),
+        ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': ?actions,
@@ -116,4 +131,64 @@ class const AutomationArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'actionType' wire property.
+sealed class AutomationArgsActionsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AutomationArgsActionsUnion item => item,
+    AutomationActionEventHub item =>
+      AutomationArgsActionsUnionAsAutomationActionEventHub(item),
+    AutomationActionLogicApp item =>
+      AutomationArgsActionsUnionAsAutomationActionLogicApp(item),
+    AutomationActionWorkspace item =>
+      AutomationArgsActionsUnionAsAutomationActionWorkspace(item),
+    Map map => pulumi.decodeObject(map, AutomationArgsActionsUnion.fromMap),
+    _ => throw FormatException('Invalid AutomationArgsActionsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['actionType']) {
+    'EventHub' => AutomationArgsActionsUnionAsAutomationActionEventHub(
+      AutomationActionEventHub.fromMap(map),
+    ),
+    'LogicApp' => AutomationArgsActionsUnionAsAutomationActionLogicApp(
+      AutomationActionLogicApp.fromMap(map),
+    ),
+    'Workspace' => AutomationArgsActionsUnionAsAutomationActionWorkspace(
+      AutomationActionWorkspace.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AutomationArgsActionsUnion discriminator',
+    ),
+  };
+}
+
+final class const AutomationArgsActionsUnionAsAutomationActionEventHub(
+  final AutomationActionEventHub value,
+) extends AutomationArgsActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'actionType': 'EventHub', ...value.toMap()};
+}
+
+final class const AutomationArgsActionsUnionAsAutomationActionLogicApp(
+  final AutomationActionLogicApp value,
+) extends AutomationArgsActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'actionType': 'LogicApp', ...value.toMap()};
+}
+
+final class const AutomationArgsActionsUnionAsAutomationActionWorkspace(
+  final AutomationActionWorkspace value,
+) extends AutomationArgsActionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'actionType': 'Workspace', ...value.toMap()};
 }

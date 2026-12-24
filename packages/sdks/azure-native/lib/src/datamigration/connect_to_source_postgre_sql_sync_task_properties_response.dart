@@ -2,6 +2,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'connect_to_source_postgre_sql_sync_task_input_response.dart';
 import 'connect_to_source_postgre_sql_sync_task_output_response.dart';
+import 'migrate_misync_complete_command_properties_response.dart';
+import 'migrate_sync_complete_command_properties_response.dart';
 import 'odata_error_response.dart';
 
 /// Properties for the task that validates connection to PostgreSQL server and source server requirements for online migration
@@ -31,6 +33,24 @@ class const ConnectToSourcePostgreSqlSyncTaskPropertiesResponse({
   /// Expected value is 'ConnectToSource.PostgreSql.Sync'.
   required final pulumi.Input<String> taskType,
 }) {
+  /// Typed view of [commands].
+  pulumi.Output<
+    List<ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion>
+  >
+  get commandsValue =>
+      commands.toOutput().apply<
+        List<ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion>
+      >(
+        (items) =>
+            pulumi.decodeList<
+              ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion
+            >(
+              items,
+              ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion
+                  .fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientData': ?clientData,
@@ -98,4 +118,70 @@ class const ConnectToSourcePostgreSqlSyncTaskPropertiesResponse({
       taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'commandType' wire property.
+sealed class ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion item =>
+      item,
+    MigrateMISyncCompleteCommandPropertiesResponse item =>
+      ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    MigrateSyncCompleteCommandPropertiesResponse item =>
+      ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['commandType']) {
+    'Migrate.SqlServer.AzureDbSqlMi.Complete' =>
+      ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+        MigrateMISyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    'Migrate.Sync.Complete.Database' =>
+      ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+        MigrateSyncCompleteCommandPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion discriminator',
+    ),
+  };
+}
+
+final class const ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateMISyncCompleteCommandPropertiesResponse(
+  final MigrateMISyncCompleteCommandPropertiesResponse value,
+) extends ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.SqlServer.AzureDbSqlMi.Complete',
+    ...value.toMap(),
+  };
+}
+
+final class const ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnionAsMigrateSyncCompleteCommandPropertiesResponse(
+  final MigrateSyncCompleteCommandPropertiesResponse value,
+) extends ConnectToSourcePostgreSqlSyncTaskPropertiesResponseCommandsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'commandType': 'Migrate.Sync.Complete.Database',
+    ...value.toMap(),
+  };
 }

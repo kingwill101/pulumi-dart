@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'pscredential_execution_parameter_response.dart';
+import 'script_secure_string_execution_parameter_response.dart';
+import 'script_string_execution_parameter_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getScriptExecution.
@@ -66,6 +69,28 @@ class const GetScriptExecutionResult({
   /// Standard warning out stream from the powershell execution
   final List<String>? warnings,
 }) {
+  /// Typed view of [hiddenParameters].
+  List<GetScriptExecutionResultHiddenParametersUnion>?
+  get hiddenParametersValue => pulumi
+      .decodeOptional<List<GetScriptExecutionResultHiddenParametersUnion>>(
+        hiddenParameters,
+        (items) =>
+            pulumi.decodeList<GetScriptExecutionResultHiddenParametersUnion>(
+              items,
+              GetScriptExecutionResultHiddenParametersUnion.fromValue,
+            ),
+      );
+
+  /// Typed view of [parameters].
+  List<GetScriptExecutionResultParametersUnion>? get parametersValue =>
+      pulumi.decodeOptional<List<GetScriptExecutionResultParametersUnion>>(
+        parameters,
+        (items) => pulumi.decodeList<GetScriptExecutionResultParametersUnion>(
+          items,
+          GetScriptExecutionResultParametersUnion.fromValue,
+        ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -154,4 +179,152 @@ class const GetScriptExecutionResult({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetScriptExecutionResultHiddenParametersUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetScriptExecutionResultHiddenParametersUnion item => item,
+    PSCredentialExecutionParameterResponse item =>
+      GetScriptExecutionResultHiddenParametersUnionAsPSCredentialExecutionParameterResponse(
+        item,
+      ),
+    ScriptSecureStringExecutionParameterResponse item =>
+      GetScriptExecutionResultHiddenParametersUnionAsScriptSecureStringExecutionParameterResponse(
+        item,
+      ),
+    ScriptStringExecutionParameterResponse item =>
+      GetScriptExecutionResultHiddenParametersUnionAsScriptStringExecutionParameterResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetScriptExecutionResultHiddenParametersUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetScriptExecutionResultHiddenParametersUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Credential' =>
+      GetScriptExecutionResultHiddenParametersUnionAsPSCredentialExecutionParameterResponse(
+        PSCredentialExecutionParameterResponse.fromMap(map),
+      ),
+    'SecureValue' =>
+      GetScriptExecutionResultHiddenParametersUnionAsScriptSecureStringExecutionParameterResponse(
+        ScriptSecureStringExecutionParameterResponse.fromMap(map),
+      ),
+    'Value' =>
+      GetScriptExecutionResultHiddenParametersUnionAsScriptStringExecutionParameterResponse(
+        ScriptStringExecutionParameterResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetScriptExecutionResultHiddenParametersUnion discriminator',
+    ),
+  };
+}
+
+final class const GetScriptExecutionResultHiddenParametersUnionAsPSCredentialExecutionParameterResponse(
+  final PSCredentialExecutionParameterResponse value,
+) extends GetScriptExecutionResultHiddenParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Credential', ...value.toMap()};
+}
+
+final class const GetScriptExecutionResultHiddenParametersUnionAsScriptSecureStringExecutionParameterResponse(
+  final ScriptSecureStringExecutionParameterResponse value,
+) extends GetScriptExecutionResultHiddenParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureValue', ...value.toMap()};
+}
+
+final class const GetScriptExecutionResultHiddenParametersUnionAsScriptStringExecutionParameterResponse(
+  final ScriptStringExecutionParameterResponse value,
+) extends GetScriptExecutionResultHiddenParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Value', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetScriptExecutionResultParametersUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetScriptExecutionResultParametersUnion item => item,
+    PSCredentialExecutionParameterResponse item =>
+      GetScriptExecutionResultParametersUnionAsPSCredentialExecutionParameterResponse(
+        item,
+      ),
+    ScriptSecureStringExecutionParameterResponse item =>
+      GetScriptExecutionResultParametersUnionAsScriptSecureStringExecutionParameterResponse(
+        item,
+      ),
+    ScriptStringExecutionParameterResponse item =>
+      GetScriptExecutionResultParametersUnionAsScriptStringExecutionParameterResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetScriptExecutionResultParametersUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetScriptExecutionResultParametersUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Credential' =>
+      GetScriptExecutionResultParametersUnionAsPSCredentialExecutionParameterResponse(
+        PSCredentialExecutionParameterResponse.fromMap(map),
+      ),
+    'SecureValue' =>
+      GetScriptExecutionResultParametersUnionAsScriptSecureStringExecutionParameterResponse(
+        ScriptSecureStringExecutionParameterResponse.fromMap(map),
+      ),
+    'Value' =>
+      GetScriptExecutionResultParametersUnionAsScriptStringExecutionParameterResponse(
+        ScriptStringExecutionParameterResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetScriptExecutionResultParametersUnion discriminator',
+    ),
+  };
+}
+
+final class const GetScriptExecutionResultParametersUnionAsPSCredentialExecutionParameterResponse(
+  final PSCredentialExecutionParameterResponse value,
+) extends GetScriptExecutionResultParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Credential', ...value.toMap()};
+}
+
+final class const GetScriptExecutionResultParametersUnionAsScriptSecureStringExecutionParameterResponse(
+  final ScriptSecureStringExecutionParameterResponse value,
+) extends GetScriptExecutionResultParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureValue', ...value.toMap()};
+}
+
+final class const GetScriptExecutionResultParametersUnionAsScriptStringExecutionParameterResponse(
+  final ScriptStringExecutionParameterResponse value,
+) extends GetScriptExecutionResultParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Value', ...value.toMap()};
 }

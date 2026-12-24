@@ -3,17 +3,30 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 import 'aml_token.dart';
 import 'bandit_policy.dart';
 import 'bayesian_sampling_algorithm.dart';
+import 'custom_model_job_input.dart';
+import 'custom_model_job_output.dart';
 import 'grid_sampling_algorithm.dart';
 import 'job_service.dart';
+import 'literal_job_input.dart';
 import 'managed_identity.dart';
 import 'median_stopping_policy.dart';
+import 'mlflow_model_job_input.dart';
+import 'mlflow_model_job_output.dart';
+import 'mltable_job_input.dart';
+import 'mltable_job_output.dart';
 import 'notification_setting.dart';
 import 'objective.dart';
 import 'queue_settings.dart';
 import 'random_sampling_algorithm.dart';
 import 'sweep_job_limits.dart';
 import 'trial_component.dart';
+import 'triton_model_job_input.dart';
+import 'triton_model_job_output.dart';
 import 'truncation_selection_policy.dart';
+import 'uri_file_job_input.dart';
+import 'uri_file_job_output.dart';
+import 'uri_folder_job_input.dart';
+import 'uri_folder_job_output.dart';
 import 'user_identity.dart';
 
 /// Sweep job definition.
@@ -153,6 +166,30 @@ class SweepJob {
               value == null ? null : SweepJobIdentityUnion.fromValue(value),
         ),
       };
+
+  /// Typed view of [inputs].
+  pulumi.Output<Map<String, SweepJobInputsUnion>?>? get inputsValue =>
+      inputs?.toOutput().apply<Map<String, SweepJobInputsUnion>?>(
+        (value) => pulumi.decodeOptional<Map<String, SweepJobInputsUnion>>(
+          value,
+          (items) => pulumi.decodeMap<SweepJobInputsUnion>(
+            items,
+            SweepJobInputsUnion.fromValue,
+          ),
+        ),
+      );
+
+  /// Typed view of [outputs].
+  pulumi.Output<Map<String, SweepJobOutputsUnion>?>? get outputsValue =>
+      outputs?.toOutput().apply<Map<String, SweepJobOutputsUnion>?>(
+        (value) => pulumi.decodeOptional<Map<String, SweepJobOutputsUnion>>(
+          value,
+          (items) => pulumi.decodeMap<SweepJobOutputsUnion>(
+            items,
+            SweepJobOutputsUnion.fromValue,
+          ),
+        ),
+      );
 
   /// Typed view of [samplingAlgorithm].
   pulumi.Output<SweepJobSamplingAlgorithmUnion> get samplingAlgorithmValue =>
@@ -410,6 +447,231 @@ final class const SweepJobIdentityUnionAsUserIdentity(final UserIdentity value)
   @override
   Map<String, dynamic> toMap() => {
     'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'jobInputType' wire property.
+sealed class SweepJobInputsUnion implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SweepJobInputsUnion item => item,
+    CustomModelJobInput item => SweepJobInputsUnionAsCustomModelJobInput(item),
+    LiteralJobInput item => SweepJobInputsUnionAsLiteralJobInput(item),
+    MLFlowModelJobInput item => SweepJobInputsUnionAsMLFlowModelJobInput(item),
+    MLTableJobInput item => SweepJobInputsUnionAsMLTableJobInput(item),
+    TritonModelJobInput item => SweepJobInputsUnionAsTritonModelJobInput(item),
+    UriFileJobInput item => SweepJobInputsUnionAsUriFileJobInput(item),
+    UriFolderJobInput item => SweepJobInputsUnionAsUriFolderJobInput(item),
+    Map map => pulumi.decodeObject(map, SweepJobInputsUnion.fromMap),
+    _ => throw FormatException('Invalid SweepJobInputsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobInputType']) {
+    'custom_model' => SweepJobInputsUnionAsCustomModelJobInput(
+      CustomModelJobInput.fromMap(map),
+    ),
+    'literal' => SweepJobInputsUnionAsLiteralJobInput(
+      LiteralJobInput.fromMap(map),
+    ),
+    'mlflow_model' => SweepJobInputsUnionAsMLFlowModelJobInput(
+      MLFlowModelJobInput.fromMap(map),
+    ),
+    'mltable' => SweepJobInputsUnionAsMLTableJobInput(
+      MLTableJobInput.fromMap(map),
+    ),
+    'triton_model' => SweepJobInputsUnionAsTritonModelJobInput(
+      TritonModelJobInput.fromMap(map),
+    ),
+    'uri_file' => SweepJobInputsUnionAsUriFileJobInput(
+      UriFileJobInput.fromMap(map),
+    ),
+    'uri_folder' => SweepJobInputsUnionAsUriFolderJobInput(
+      UriFolderJobInput.fromMap(map),
+    ),
+    _ => throw FormatException('Unknown SweepJobInputsUnion discriminator'),
+  };
+}
+
+final class const SweepJobInputsUnionAsCustomModelJobInput(
+  final CustomModelJobInput value,
+) extends SweepJobInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'custom_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobInputsUnionAsLiteralJobInput(
+  final LiteralJobInput value,
+) extends SweepJobInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobInputType': 'literal', ...value.toMap()};
+}
+
+final class const SweepJobInputsUnionAsMLFlowModelJobInput(
+  final MLFlowModelJobInput value,
+) extends SweepJobInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'mlflow_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobInputsUnionAsMLTableJobInput(
+  final MLTableJobInput value,
+) extends SweepJobInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobInputType': 'mltable', ...value.toMap()};
+}
+
+final class const SweepJobInputsUnionAsTritonModelJobInput(
+  final TritonModelJobInput value,
+) extends SweepJobInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'triton_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobInputsUnionAsUriFileJobInput(
+  final UriFileJobInput value,
+) extends SweepJobInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'uri_file',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobInputsUnionAsUriFolderJobInput(
+  final UriFolderJobInput value,
+) extends SweepJobInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'uri_folder',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'jobOutputType' wire property.
+sealed class SweepJobOutputsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SweepJobOutputsUnion item => item,
+    CustomModelJobOutput item => SweepJobOutputsUnionAsCustomModelJobOutput(
+      item,
+    ),
+    MLFlowModelJobOutput item => SweepJobOutputsUnionAsMLFlowModelJobOutput(
+      item,
+    ),
+    MLTableJobOutput item => SweepJobOutputsUnionAsMLTableJobOutput(item),
+    TritonModelJobOutput item => SweepJobOutputsUnionAsTritonModelJobOutput(
+      item,
+    ),
+    UriFileJobOutput item => SweepJobOutputsUnionAsUriFileJobOutput(item),
+    UriFolderJobOutput item => SweepJobOutputsUnionAsUriFolderJobOutput(item),
+    Map map => pulumi.decodeObject(map, SweepJobOutputsUnion.fromMap),
+    _ => throw FormatException('Invalid SweepJobOutputsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobOutputType']) {
+    'custom_model' => SweepJobOutputsUnionAsCustomModelJobOutput(
+      CustomModelJobOutput.fromMap(map),
+    ),
+    'mlflow_model' => SweepJobOutputsUnionAsMLFlowModelJobOutput(
+      MLFlowModelJobOutput.fromMap(map),
+    ),
+    'mltable' => SweepJobOutputsUnionAsMLTableJobOutput(
+      MLTableJobOutput.fromMap(map),
+    ),
+    'triton_model' => SweepJobOutputsUnionAsTritonModelJobOutput(
+      TritonModelJobOutput.fromMap(map),
+    ),
+    'uri_file' => SweepJobOutputsUnionAsUriFileJobOutput(
+      UriFileJobOutput.fromMap(map),
+    ),
+    'uri_folder' => SweepJobOutputsUnionAsUriFolderJobOutput(
+      UriFolderJobOutput.fromMap(map),
+    ),
+    _ => throw FormatException('Unknown SweepJobOutputsUnion discriminator'),
+  };
+}
+
+final class const SweepJobOutputsUnionAsCustomModelJobOutput(
+  final CustomModelJobOutput value,
+) extends SweepJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'custom_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobOutputsUnionAsMLFlowModelJobOutput(
+  final MLFlowModelJobOutput value,
+) extends SweepJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'mlflow_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobOutputsUnionAsMLTableJobOutput(
+  final MLTableJobOutput value,
+) extends SweepJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'mltable',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobOutputsUnionAsTritonModelJobOutput(
+  final TritonModelJobOutput value,
+) extends SweepJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'triton_model',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobOutputsUnionAsUriFileJobOutput(
+  final UriFileJobOutput value,
+) extends SweepJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'uri_file',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobOutputsUnionAsUriFolderJobOutput(
+  final UriFolderJobOutput value,
+) extends SweepJobOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'uri_folder',
     ...value.toMap(),
   };
 }

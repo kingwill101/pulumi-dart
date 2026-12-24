@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'firewall_policy_filter_rule_collection_response.dart';
+import 'firewall_policy_nat_rule_collection_response.dart';
+
 /// Result data returned by getFirewallPolicyRuleCollectionGroup.
 class const GetFirewallPolicyRuleCollectionGroupResult({
   /// The Azure API version of the resource.
@@ -29,6 +32,23 @@ class const GetFirewallPolicyRuleCollectionGroupResult({
   /// Rule Group type.
   final String? type,
 }) {
+  /// Typed view of [ruleCollections].
+  List<GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion>?
+  get ruleCollectionsValue =>
+      pulumi.decodeOptional<
+        List<GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion>
+      >(
+        ruleCollections,
+        (items) =>
+            pulumi.decodeList<
+              GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion
+            >(
+              items,
+              GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion
+                  .fromValue,
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,4 +85,71 @@ class const GetFirewallPolicyRuleCollectionGroupResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'ruleCollectionType' wire property.
+sealed class GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion item => item,
+    FirewallPolicyFilterRuleCollectionResponse item =>
+      GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnionAsFirewallPolicyFilterRuleCollectionResponse(
+        item,
+      ),
+    FirewallPolicyNatRuleCollectionResponse item =>
+      GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnionAsFirewallPolicyNatRuleCollectionResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion value',
+    ),
+  };
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['ruleCollectionType']) {
+    'FirewallPolicyFilterRuleCollection' =>
+      GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnionAsFirewallPolicyFilterRuleCollectionResponse(
+        FirewallPolicyFilterRuleCollectionResponse.fromMap(map),
+      ),
+    'FirewallPolicyNatRuleCollection' =>
+      GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnionAsFirewallPolicyNatRuleCollectionResponse(
+        FirewallPolicyNatRuleCollectionResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnionAsFirewallPolicyFilterRuleCollectionResponse(
+  final FirewallPolicyFilterRuleCollectionResponse value,
+) extends GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'ruleCollectionType': 'FirewallPolicyFilterRuleCollection',
+    ...value.toMap(),
+  };
+}
+
+final class const GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnionAsFirewallPolicyNatRuleCollectionResponse(
+  final FirewallPolicyNatRuleCollectionResponse value,
+) extends GetFirewallPolicyRuleCollectionGroupResultRuleCollectionsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'ruleCollectionType': 'FirewallPolicyNatRuleCollection',
+    ...value.toMap(),
+  };
 }

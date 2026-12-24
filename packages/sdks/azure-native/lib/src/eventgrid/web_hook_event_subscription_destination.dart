@@ -1,5 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'dynamic_delivery_attribute_mapping.dart';
+import 'static_delivery_attribute_mapping.dart';
+
 /// Information about the webhook destination for an event subscription.
 class WebHookEventSubscriptionDestination {
   /// The Azure Active Directory Application ID or URI to get the access token that will be included as the bearer token in delivery requests.
@@ -48,6 +51,32 @@ class WebHookEventSubscriptionDestination {
   }) : maxEventsPerBatch = maxEventsPerBatch ?? pulumi.Input.fromValue(1),
        preferredBatchSizeInKilobytes =
            preferredBatchSizeInKilobytes ?? pulumi.Input.fromValue(64);
+
+  /// Typed view of [deliveryAttributeMappings].
+  pulumi.Output<
+    List<WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion>?
+  >?
+  get deliveryAttributeMappingsValue =>
+      deliveryAttributeMappings?.toOutput().apply<
+        List<WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion>?
+      >(
+        (value) =>
+            pulumi.decodeOptional<
+              List<
+                WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+              >
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeList<
+                    WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+                  >(
+                    items,
+                    WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+                        .fromValue,
+                  ),
+            ),
+      );
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -99,4 +128,64 @@ class WebHookEventSubscriptionDestination {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion item =>
+      item,
+    DynamicDeliveryAttributeMapping item =>
+      WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMapping(
+        item,
+      ),
+    StaticDeliveryAttributeMapping item =>
+      WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMapping(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Dynamic' =>
+      WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMapping(
+        DynamicDeliveryAttributeMapping.fromMap(map),
+      ),
+    'Static' =>
+      WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMapping(
+        StaticDeliveryAttributeMapping.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion discriminator',
+    ),
+  };
+}
+
+final class const WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsDynamicDeliveryAttributeMapping(
+  final DynamicDeliveryAttributeMapping value,
+) extends WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Dynamic', ...value.toMap()};
+}
+
+final class const WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnionAsStaticDeliveryAttributeMapping(
+  final StaticDeliveryAttributeMapping value,
+) extends WebHookEventSubscriptionDestinationDeliveryAttributeMappingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Static', ...value.toMap()};
 }

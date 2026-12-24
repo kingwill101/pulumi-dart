@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'arm_resource_definition_resource_element_template_details_response.dart';
+import 'network_function_definition_resource_element_template_details_response.dart';
 import 'nfvi_details_response.dart';
 import 'referenced_resource_response.dart';
 
@@ -24,6 +26,36 @@ class const NetworkServiceDesignVersionPropertiesFormatResponse({
   /// The network service design version state.
   required final pulumi.Input<String> versionState,
 }) {
+  /// Typed view of [resourceElementTemplates].
+  pulumi.Output<
+    List<
+      NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion
+    >?
+  >?
+  get resourceElementTemplatesValue =>
+      resourceElementTemplates?.toOutput().apply<
+        List<
+          NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion
+        >?
+      >(
+        (value) =>
+            pulumi.decodeOptional<
+              List<
+                NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion
+              >
+            >(
+              value,
+              (items) =>
+                  pulumi.decodeList<
+                    NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion
+                  >(
+                    items,
+                    NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion
+                        .fromValue,
+                  ),
+            ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationGroupSchemaReferences':
@@ -86,4 +118,80 @@ class const NetworkServiceDesignVersionPropertiesFormatResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'resourceElementType' wire property.
+sealed class NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion
+    item =>
+      item,
+    ArmResourceDefinitionResourceElementTemplateDetailsResponse item =>
+      NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnionAsArmResourceDefinitionResourceElementTemplateDetailsResponse(
+        item,
+      ),
+    NetworkFunctionDefinitionResourceElementTemplateDetailsResponse item =>
+      NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnionAsNetworkFunctionDefinitionResourceElementTemplateDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion value',
+    ),
+  };
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['resourceElementType']) {
+    'ArmResourceDefinition' =>
+      NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnionAsArmResourceDefinitionResourceElementTemplateDetailsResponse(
+        ArmResourceDefinitionResourceElementTemplateDetailsResponse.fromMap(
+          map,
+        ),
+      ),
+    'NetworkFunctionDefinition' =>
+      NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnionAsNetworkFunctionDefinitionResourceElementTemplateDetailsResponse(
+        NetworkFunctionDefinitionResourceElementTemplateDetailsResponse.fromMap(
+          map,
+        ),
+      ),
+    _ => throw FormatException(
+      'Unknown NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion discriminator',
+    ),
+  };
+}
+
+final class const NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnionAsArmResourceDefinitionResourceElementTemplateDetailsResponse(
+  final ArmResourceDefinitionResourceElementTemplateDetailsResponse value,
+) extends
+    NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceElementType': 'ArmResourceDefinition',
+    ...value.toMap(),
+  };
+}
+
+final class const NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnionAsNetworkFunctionDefinitionResourceElementTemplateDetailsResponse(
+  final NetworkFunctionDefinitionResourceElementTemplateDetailsResponse value,
+) extends
+    NetworkServiceDesignVersionPropertiesFormatResponseResourceElementTemplatesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceElementType': 'NetworkFunctionDefinition',
+    ...value.toMap(),
+  };
 }

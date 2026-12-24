@@ -2,14 +2,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'aml_token_response.dart';
 import 'command_job_limits_response.dart';
+import 'custom_model_job_input_response.dart';
+import 'custom_model_job_output_response.dart';
 import 'job_resource_configuration_response.dart';
 import 'job_service_response.dart';
+import 'literal_job_input_response.dart';
 import 'managed_identity_response.dart';
+import 'mlflow_model_job_input_response.dart';
+import 'mlflow_model_job_output_response.dart';
+import 'mltable_job_input_response.dart';
+import 'mltable_job_output_response.dart';
 import 'mpi_response.dart';
 import 'notification_setting_response.dart';
 import 'py_torch_response.dart';
 import 'queue_settings_response.dart';
 import 'tensor_flow_response.dart';
+import 'triton_model_job_input_response.dart';
+import 'triton_model_job_output_response.dart';
+import 'uri_file_job_input_response.dart';
+import 'uri_file_job_output_response.dart';
+import 'uri_folder_job_input_response.dart';
+import 'uri_folder_job_output_response.dart';
 import 'user_identity_response.dart';
 
 /// Command job definition.
@@ -167,6 +180,33 @@ class CommandJobResponse {
                 : CommandJobResponseIdentityUnion.fromValue(value),
           ),
       };
+
+  /// Typed view of [inputs].
+  pulumi.Output<Map<String, CommandJobResponseInputsUnion>?>? get inputsValue =>
+      inputs?.toOutput().apply<Map<String, CommandJobResponseInputsUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<Map<String, CommandJobResponseInputsUnion>>(
+              value,
+              (items) => pulumi.decodeMap<CommandJobResponseInputsUnion>(
+                items,
+                CommandJobResponseInputsUnion.fromValue,
+              ),
+            ),
+      );
+
+  /// Typed view of [outputs].
+  pulumi.Output<Map<String, CommandJobResponseOutputsUnion>?>?
+  get outputsValue =>
+      outputs?.toOutput().apply<Map<String, CommandJobResponseOutputsUnion>?>(
+        (value) =>
+            pulumi.decodeOptional<Map<String, CommandJobResponseOutputsUnion>>(
+              value,
+              (items) => pulumi.decodeMap<CommandJobResponseOutputsUnion>(
+                items,
+                CommandJobResponseOutputsUnion.fromValue,
+              ),
+            ),
+      );
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -445,6 +485,249 @@ final class const CommandJobResponseIdentityUnionAsUserIdentityResponse(
   @override
   Map<String, dynamic> toMap() => {
     'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'jobInputType' wire property.
+sealed class CommandJobResponseInputsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CommandJobResponseInputsUnion item => item,
+    CustomModelJobInputResponse item =>
+      CommandJobResponseInputsUnionAsCustomModelJobInputResponse(item),
+    LiteralJobInputResponse item =>
+      CommandJobResponseInputsUnionAsLiteralJobInputResponse(item),
+    MLFlowModelJobInputResponse item =>
+      CommandJobResponseInputsUnionAsMLFlowModelJobInputResponse(item),
+    MLTableJobInputResponse item =>
+      CommandJobResponseInputsUnionAsMLTableJobInputResponse(item),
+    TritonModelJobInputResponse item =>
+      CommandJobResponseInputsUnionAsTritonModelJobInputResponse(item),
+    UriFileJobInputResponse item =>
+      CommandJobResponseInputsUnionAsUriFileJobInputResponse(item),
+    UriFolderJobInputResponse item =>
+      CommandJobResponseInputsUnionAsUriFolderJobInputResponse(item),
+    Map map => pulumi.decodeObject(map, CommandJobResponseInputsUnion.fromMap),
+    _ => throw FormatException('Invalid CommandJobResponseInputsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobInputType']) {
+    'custom_model' =>
+      CommandJobResponseInputsUnionAsCustomModelJobInputResponse(
+        CustomModelJobInputResponse.fromMap(map),
+      ),
+    'literal' => CommandJobResponseInputsUnionAsLiteralJobInputResponse(
+      LiteralJobInputResponse.fromMap(map),
+    ),
+    'mlflow_model' =>
+      CommandJobResponseInputsUnionAsMLFlowModelJobInputResponse(
+        MLFlowModelJobInputResponse.fromMap(map),
+      ),
+    'mltable' => CommandJobResponseInputsUnionAsMLTableJobInputResponse(
+      MLTableJobInputResponse.fromMap(map),
+    ),
+    'triton_model' =>
+      CommandJobResponseInputsUnionAsTritonModelJobInputResponse(
+        TritonModelJobInputResponse.fromMap(map),
+      ),
+    'uri_file' => CommandJobResponseInputsUnionAsUriFileJobInputResponse(
+      UriFileJobInputResponse.fromMap(map),
+    ),
+    'uri_folder' => CommandJobResponseInputsUnionAsUriFolderJobInputResponse(
+      UriFolderJobInputResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown CommandJobResponseInputsUnion discriminator',
+    ),
+  };
+}
+
+final class const CommandJobResponseInputsUnionAsCustomModelJobInputResponse(
+  final CustomModelJobInputResponse value,
+) extends CommandJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'custom_model',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseInputsUnionAsLiteralJobInputResponse(
+  final LiteralJobInputResponse value,
+) extends CommandJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobInputType': 'literal', ...value.toMap()};
+}
+
+final class const CommandJobResponseInputsUnionAsMLFlowModelJobInputResponse(
+  final MLFlowModelJobInputResponse value,
+) extends CommandJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'mlflow_model',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseInputsUnionAsMLTableJobInputResponse(
+  final MLTableJobInputResponse value,
+) extends CommandJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobInputType': 'mltable', ...value.toMap()};
+}
+
+final class const CommandJobResponseInputsUnionAsTritonModelJobInputResponse(
+  final TritonModelJobInputResponse value,
+) extends CommandJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'triton_model',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseInputsUnionAsUriFileJobInputResponse(
+  final UriFileJobInputResponse value,
+) extends CommandJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'uri_file',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseInputsUnionAsUriFolderJobInputResponse(
+  final UriFolderJobInputResponse value,
+) extends CommandJobResponseInputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobInputType': 'uri_folder',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'jobOutputType' wire property.
+sealed class CommandJobResponseOutputsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CommandJobResponseOutputsUnion item => item,
+    CustomModelJobOutputResponse item =>
+      CommandJobResponseOutputsUnionAsCustomModelJobOutputResponse(item),
+    MLFlowModelJobOutputResponse item =>
+      CommandJobResponseOutputsUnionAsMLFlowModelJobOutputResponse(item),
+    MLTableJobOutputResponse item =>
+      CommandJobResponseOutputsUnionAsMLTableJobOutputResponse(item),
+    TritonModelJobOutputResponse item =>
+      CommandJobResponseOutputsUnionAsTritonModelJobOutputResponse(item),
+    UriFileJobOutputResponse item =>
+      CommandJobResponseOutputsUnionAsUriFileJobOutputResponse(item),
+    UriFolderJobOutputResponse item =>
+      CommandJobResponseOutputsUnionAsUriFolderJobOutputResponse(item),
+    Map map => pulumi.decodeObject(map, CommandJobResponseOutputsUnion.fromMap),
+    _ => throw FormatException('Invalid CommandJobResponseOutputsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobOutputType']) {
+    'custom_model' =>
+      CommandJobResponseOutputsUnionAsCustomModelJobOutputResponse(
+        CustomModelJobOutputResponse.fromMap(map),
+      ),
+    'mlflow_model' =>
+      CommandJobResponseOutputsUnionAsMLFlowModelJobOutputResponse(
+        MLFlowModelJobOutputResponse.fromMap(map),
+      ),
+    'mltable' => CommandJobResponseOutputsUnionAsMLTableJobOutputResponse(
+      MLTableJobOutputResponse.fromMap(map),
+    ),
+    'triton_model' =>
+      CommandJobResponseOutputsUnionAsTritonModelJobOutputResponse(
+        TritonModelJobOutputResponse.fromMap(map),
+      ),
+    'uri_file' => CommandJobResponseOutputsUnionAsUriFileJobOutputResponse(
+      UriFileJobOutputResponse.fromMap(map),
+    ),
+    'uri_folder' => CommandJobResponseOutputsUnionAsUriFolderJobOutputResponse(
+      UriFolderJobOutputResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown CommandJobResponseOutputsUnion discriminator',
+    ),
+  };
+}
+
+final class const CommandJobResponseOutputsUnionAsCustomModelJobOutputResponse(
+  final CustomModelJobOutputResponse value,
+) extends CommandJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'custom_model',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseOutputsUnionAsMLFlowModelJobOutputResponse(
+  final MLFlowModelJobOutputResponse value,
+) extends CommandJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'mlflow_model',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseOutputsUnionAsMLTableJobOutputResponse(
+  final MLTableJobOutputResponse value,
+) extends CommandJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'mltable',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseOutputsUnionAsTritonModelJobOutputResponse(
+  final TritonModelJobOutputResponse value,
+) extends CommandJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'triton_model',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseOutputsUnionAsUriFileJobOutputResponse(
+  final UriFileJobOutputResponse value,
+) extends CommandJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'uri_file',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseOutputsUnionAsUriFolderJobOutputResponse(
+  final UriFolderJobOutputResponse value,
+) extends CommandJobResponseOutputsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobOutputType': 'uri_folder',
     ...value.toMap(),
   };
 }

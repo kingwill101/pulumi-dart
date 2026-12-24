@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'event_mqtt_destination.dart';
+import 'event_storage_destination.dart';
 import 'namespace_event_data_point.dart';
 
 /// Defines the event properties.
@@ -22,6 +24,19 @@ class const NamespaceEvent({
   /// URI or type definition ID.
   final pulumi.Input<String?>? typeRef,
 }) {
+  /// Typed view of [destinations].
+  pulumi.Output<List<NamespaceEventDestinationsUnion>?>?
+  get destinationsValue =>
+      destinations?.toOutput().apply<List<NamespaceEventDestinationsUnion>?>(
+        (value) => pulumi.decodeOptional<List<NamespaceEventDestinationsUnion>>(
+          value,
+          (items) => pulumi.decodeList<NamespaceEventDestinationsUnion>(
+            items,
+            NamespaceEventDestinationsUnion.fromValue,
+          ),
+        ),
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataPoints':
@@ -67,4 +82,55 @@ class const NamespaceEvent({
       typeRef: pulumi.decodeOptionalInput(map['typeRef'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'target' wire property.
+sealed class NamespaceEventDestinationsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    NamespaceEventDestinationsUnion item => item,
+    EventMqttDestination item =>
+      NamespaceEventDestinationsUnionAsEventMqttDestination(item),
+    EventStorageDestination item =>
+      NamespaceEventDestinationsUnionAsEventStorageDestination(item),
+    Map map => pulumi.decodeObject(
+      map,
+      NamespaceEventDestinationsUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid NamespaceEventDestinationsUnion value'),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['target']) {
+    'Mqtt' => NamespaceEventDestinationsUnionAsEventMqttDestination(
+      EventMqttDestination.fromMap(map),
+    ),
+    'Storage' => NamespaceEventDestinationsUnionAsEventStorageDestination(
+      EventStorageDestination.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown NamespaceEventDestinationsUnion discriminator',
+    ),
+  };
+}
+
+final class const NamespaceEventDestinationsUnionAsEventMqttDestination(
+  final EventMqttDestination value,
+) extends NamespaceEventDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Mqtt', ...value.toMap()};
+}
+
+final class const NamespaceEventDestinationsUnionAsEventStorageDestination(
+  final EventStorageDestination value,
+) extends NamespaceEventDestinationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'target': 'Storage', ...value.toMap()};
 }

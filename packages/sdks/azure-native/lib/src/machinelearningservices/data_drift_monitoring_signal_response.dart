@@ -1,9 +1,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'all_features_response.dart';
+import 'categorical_data_drift_metric_threshold_response.dart';
 import 'feature_importance_settings_response.dart';
 import 'feature_subset_response.dart';
 import 'fixed_input_data_response.dart';
+import 'numerical_data_drift_metric_threshold_response.dart';
 import 'rolling_input_data_response.dart';
 import 'static_input_data_response.dart';
 import 'top_nfeatures_by_attribution_response.dart';
@@ -49,6 +51,18 @@ class const DataDriftMonitoringSignalResponse({
             : DataDriftMonitoringSignalResponseFeaturesUnion.fromValue(value),
       ),
   };
+
+  /// Typed view of [metricThresholds].
+  pulumi.Output<List<DataDriftMonitoringSignalResponseMetricThresholdsUnion>>
+  get metricThresholdsValue => metricThresholds
+      .toOutput()
+      .apply<List<DataDriftMonitoringSignalResponseMetricThresholdsUnion>>(
+        (items) => pulumi
+            .decodeList<DataDriftMonitoringSignalResponseMetricThresholdsUnion>(
+              items,
+              DataDriftMonitoringSignalResponseMetricThresholdsUnion.fromValue,
+            ),
+      );
 
   /// Typed view of [productionData].
   pulumi.Output<DataDriftMonitoringSignalResponseProductionDataUnion>
@@ -196,6 +210,65 @@ final class const DataDriftMonitoringSignalResponseFeaturesUnionAsTopNFeaturesBy
     'filterType': 'TopNByAttribution',
     ...value.toMap(),
   };
+}
+
+/// Typed variants selected by the 'dataType' wire property.
+sealed class DataDriftMonitoringSignalResponseMetricThresholdsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataDriftMonitoringSignalResponseMetricThresholdsUnion item => item,
+    CategoricalDataDriftMetricThresholdResponse item =>
+      DataDriftMonitoringSignalResponseMetricThresholdsUnionAsCategoricalDataDriftMetricThresholdResponse(
+        item,
+      ),
+    NumericalDataDriftMetricThresholdResponse item =>
+      DataDriftMonitoringSignalResponseMetricThresholdsUnionAsNumericalDataDriftMetricThresholdResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DataDriftMonitoringSignalResponseMetricThresholdsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataDriftMonitoringSignalResponseMetricThresholdsUnion value',
+    ),
+  };
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dataType']) {
+    'Categorical' =>
+      DataDriftMonitoringSignalResponseMetricThresholdsUnionAsCategoricalDataDriftMetricThresholdResponse(
+        CategoricalDataDriftMetricThresholdResponse.fromMap(map),
+      ),
+    'Numerical' =>
+      DataDriftMonitoringSignalResponseMetricThresholdsUnionAsNumericalDataDriftMetricThresholdResponse(
+        NumericalDataDriftMetricThresholdResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataDriftMonitoringSignalResponseMetricThresholdsUnion discriminator',
+    ),
+  };
+}
+
+final class const DataDriftMonitoringSignalResponseMetricThresholdsUnionAsCategoricalDataDriftMetricThresholdResponse(
+  final CategoricalDataDriftMetricThresholdResponse value,
+) extends DataDriftMonitoringSignalResponseMetricThresholdsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'Categorical', ...value.toMap()};
+}
+
+final class const DataDriftMonitoringSignalResponseMetricThresholdsUnionAsNumericalDataDriftMetricThresholdResponse(
+  final NumericalDataDriftMetricThresholdResponse value,
+) extends DataDriftMonitoringSignalResponseMetricThresholdsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'Numerical', ...value.toMap()};
 }
 
 /// Typed variants selected by the 'inputDataType' wire property.
