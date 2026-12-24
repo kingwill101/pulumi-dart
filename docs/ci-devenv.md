@@ -1,7 +1,7 @@
 # devenv integration CI
 
 The Dart integration workflow uses the same devenv environment locally and on
-GitHub Actions. The environment pins Go 1.26.x, Dart 3.11.0, and Pulumi CLI
+GitHub Actions. The environment pins Go 1.26.x, Dart 3.13.2, and Pulumi CLI
 3.283.0 on supported macOS arm64 and Linux x86-64 hosts.
 
 ## CI architecture

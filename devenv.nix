@@ -6,7 +6,7 @@ let
       go = "go1.26.6.darwin-arm64.tar.gz";
       goHash = "sha256-Lclc5GdYKfLfDoayi87zKDY1kCBipfBYDKZZv1cPMgQ=";
       dart = "dartsdk-macos-arm64-release.zip";
-      dartHash = "sha256-IjJFpC6rG4EeUC4VYluGcHX/4BLenrU3Skzd4u4IdTQ=";
+      dartHash = "sha256-Hnn1E0GTf4TMFWOj/K1KkXBuNd7nK9pp9OlVBlwONzo=";
       pulumi = "pulumi-v3.283.0-darwin-arm64.tar.gz";
       pulumiHash = "sha256-/mXLtGQbFWKILjh4zIB9OOuPZtM4nYBF/1fisHR1w1Q=";
     };
@@ -14,7 +14,7 @@ let
       go = "go1.26.6.linux-amd64.tar.gz";
       goHash = "sha256-cI7/t3S+gjdXDQrdFjIlq7369PyiiyYR3xZ766T+74k=";
       dart = "dartsdk-linux-x64-release.zip";
-      dartHash = "sha256-8xcptWe+MYx8wjva/muamX+n3b+CnfUBbwZiJ7aqDJk=";
+      dartHash = "sha256-KJUcn2vMoAWnOqJM1eEUeN1lVfU+jpajPvTYaLbvqes=";
       pulumi = "pulumi-v3.283.0-linux-x64.tar.gz";
       pulumiHash = "sha256-S36zXs+Uke87uPYaLITyjr3vB7igTFMUD0VQ42QDkSU=";
     };
@@ -38,9 +38,9 @@ let
   };
   dartPackage = pkgs.stdenvNoCC.mkDerivation {
     pname = "dart-sdk";
-    version = "3.11.0";
+    version = "3.13.2";
     src = pkgs.fetchurl {
-      url = "https://storage.googleapis.com/dart-archive/channels/stable/release/3.11.0/sdk/${platform.dart}";
+      url = "https://storage.googleapis.com/dart-archive/channels/stable/release/3.13.2/sdk/${platform.dart}";
       hash = platform.dartHash;
     };
     nativeBuildInputs = [ pkgs.unzip ];
@@ -181,7 +181,7 @@ in
       --root integration_tests \
       --output .local-prewarm \
       --language-host "$PWD/pulumi-language-dart/pulumi-language-dart" \
-      --dart-sdk-version 3.11.0 \
+      --dart-sdk-version 3.13.2 \
       --jobs "''${PREWARM_JOBS:-4}"
 
     echo "Prewarm artifacts: $PWD/.local-prewarm"
@@ -203,7 +203,7 @@ in
       --root integration_tests \
       --output "$artifact_root/prewarm" \
       --language-host "$artifact_root/bin/pulumi-language-dart" \
-      --dart-sdk-version 3.11.0 \
+      --dart-sdk-version 3.13.2 \
       --jobs "''${PREWARM_JOBS:-4}"
     "$artifact_root/bin/repodoc" integration:matrix \
       --package-dir integration_tests \
