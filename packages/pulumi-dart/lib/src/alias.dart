@@ -26,22 +26,15 @@ class Alias {
   final bool _noParent;
 
   Alias._internal({
-    String? urn,
-    Input<String>? name,
-    Input<String>? type,
-    Input<String>? stack,
-    Input<String>? project,
-    Resource? parent,
-    Input<String>? parentUrn,
-    required bool noParent,
-  }) : _urn = urn,
-       _name = name,
-       _type = type,
-       _stack = stack,
-       _project = project,
-       _parent = parent,
-       _parentUrn = parentUrn,
-       _noParent = noParent;
+    this._urn,
+    this._name,
+    this._type,
+    this._stack,
+    this._project,
+    this._parent,
+    this._parentUrn,
+    required this._noParent,
+  });
 
   /// Creates an alias from either a full URN or partial alias spec fields.
   ///

@@ -93,8 +93,9 @@ class AutomationInstallOptions {
 }
 
 /// Callback used to provide additional CLI arguments per stack operation.
-typedef AutomationArgsSerializer =
-    Future<List<String>> Function(String stackName);
+typedef AutomationArgsSerializer = Future<List<String>> Function(
+  String stackName,
+);
 
 /// Callback invoked after a stack operation command completes.
 typedef AutomationPostCommandCallback = Future<void> Function(String stackName);
@@ -271,10 +272,10 @@ class LocalWorkspace {
     required this.remoteArgs,
     required this.serializeArgsForOp,
     required this.postCommandCallback,
-    required PulumiCommandRunner commandRunner,
+    required this._commandRunner,
     required this.stdoutEncoding,
     required this.stderrEncoding,
-  }) : _commandRunner = commandRunner;
+  });
 
   /// Creates a workspace from [options].
   static Future<LocalWorkspace> create([
@@ -514,6 +515,9 @@ class LocalWorkspace {
     Map<String, String>? extraEnvironment,
   }) async {
     final effectiveArgs = _remoteArgsForCommand(arguments);
+    final pulumiHomeValue = pulumiHome != null && pulumiHome!.trim().isNotEmpty
+        ? pulumiHome
+        : null;
 
     final request = PulumiCommandRequest(
       executable: pulumiBinary,
@@ -522,10 +526,9 @@ class LocalWorkspace {
       environment: <String, String>{
         ...Platform.environment,
         ...environmentVariables,
-        if (pulumiHome != null && pulumiHome!.trim().isNotEmpty)
-          'PULUMI_HOME': pulumiHome!,
+        'PULUMI_HOME': ?pulumiHomeValue,
         if (remote) 'PULUMI_EXPERIMENTAL': 'true',
-        if (extraEnvironment != null) ...extraEnvironment,
+        ...?extraEnvironment,
       },
       runInShell: runInShell,
       stdoutEncoding: stdoutEncoding,
@@ -1168,9 +1171,8 @@ class LocalWorkspace {
     final filePath = p.join(tempDir.path, 'stack-state.json');
     try {
       final encoder = const JsonEncoder.withIndent('  ');
-      await File(
-        filePath,
-      ).writeAsString(encoder.convert(state), encoding: utf8);
+      await File(filePath)
+          .writeAsString(encoder.convert(state), encoding: utf8);
       await runPulumiCommand(<String>[
         'stack',
         'import',

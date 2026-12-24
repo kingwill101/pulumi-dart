@@ -30,13 +30,10 @@ class Serializer {
   final bool _excludeResourceReferencesFromDependencies;
 
   Serializer({
-    bool excessiveDebugOutput = false,
-    bool collapseUnknownCollections = true,
-    bool excludeResourceReferencesFromDependencies = false,
-  }) : _excessiveDebugOutput = excessiveDebugOutput,
-       _collapseUnknownCollections = collapseUnknownCollections,
-       _excludeResourceReferencesFromDependencies =
-           excludeResourceReferencesFromDependencies;
+    this._excessiveDebugOutput = false,
+    this._collapseUnknownCollections = true,
+    this._excludeResourceReferencesFromDependencies = false,
+  });
 
   /// Serializes [prop] in context [ctx].
   ///

@@ -1,5 +1,6 @@
 import 'output.dart';
 import 'resource/resource.dart';
+
 import 'dart:async';
 
 /// {@template pulumi.output_completion_source.summary}
@@ -65,10 +66,9 @@ class _TypedOutputCompletionSource<T> implements IOutputCompletionSource {
   /// Creates a typed output completion source for one property.
   _TypedOutputCompletionSource(
     this._resource, {
-    Object? Function(Object?)? decoder,
-    bool isSecret = false,
-  }) : _decoder = decoder,
-       _isSecret = isSecret;
+    this._decoder,
+    this._isSecret = false,
+  });
 
   /// Target type represented by `T`.
   @override
