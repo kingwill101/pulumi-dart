@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final target = pulumi_simple_index.ResourceType('target', args: .new(value: .input(true), ));
-    final deletedWith = pulumi_simple_index.ResourceType('deletedWith', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(deletedWith: target, ));
+    final deletedWith = pulumi_simple_index.ResourceType('deletedWith', args: .new(value: .input(true), ), options: .new(deletedWith: target, ));
     final notDeletedWith = pulumi_simple_index.ResourceType('notDeletedWith', args: .new(value: .input(true), ));
 
     _outputProperties = [

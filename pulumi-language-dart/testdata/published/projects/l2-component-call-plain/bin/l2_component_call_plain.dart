@@ -9,8 +9,8 @@ class GeneratedStack extends pulumi.Stack {
 
   Future<void> initialize() async {
     final configurer = pulumi_configurer_index.Configurer('configurer', args: .new(providerConfig: .input('propagated'), ));
-    final customFromPlainProvider = pulumi_configurer_index.Custom('customFromPlainProvider', args: .new(value: .input('from-plain-provider'), ), options: pulumi.CustomResourceOptions(provider: (await configurer.plainProvider()), ));
-    final customFromNestedPlainProvider = pulumi_configurer_index.Custom('customFromNestedPlainProvider', args: .new(value: .input('from-nested-plain-provider'), ), options: pulumi.CustomResourceOptions(provider: (await configurer.nestedPlainProvider()).provider, ));
+    final customFromPlainProvider = pulumi_configurer_index.Custom('customFromPlainProvider', args: .new(value: .input('from-plain-provider'), ), options: .new(provider: (await configurer.plainProvider()), ));
+    final customFromNestedPlainProvider = pulumi_configurer_index.Custom('customFromNestedPlainProvider', args: .new(value: .input('from-nested-plain-provider'), ), options: .new(provider: (await configurer.nestedPlainProvider()).provider, ));
 
     _outputProperties = [
       pulumi.OutputProperty('plainValue', pulumi.output((await configurer.plainValue())).apply<Object?>((value) => value)),

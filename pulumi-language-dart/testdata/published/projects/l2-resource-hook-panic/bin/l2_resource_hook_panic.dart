@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final panicHook = pulumi.ResourceHook('panicHook', (args) => pulumi.runResourceHookCommand(<String>[throw StateError(('hook panic').toString())]));
-    final res = pulumi_simple_index.ResourceType('res', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(hooks: pulumi.ResourceHookBinding(afterCreate: [panicHook]), ));
+    final res = pulumi_simple_index.ResourceType('res', args: .new(value: .input(true), ), options: .new(hooks: pulumi.ResourceHookBinding(afterCreate: [panicHook]), ));
 
     _outputProperties = [
     ];

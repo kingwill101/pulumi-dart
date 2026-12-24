@@ -15,8 +15,8 @@ class KeywordComponent extends pulumi.ComponentResource {
 
   KeywordComponent(String name, {required KeywordComponentArgs args, bool registerInputs = true, pulumi.ComponentResourceOptions? options})
       : super('components:index:KeywordComponent', name, registerInputs ? pulumi.Input.mapToInputs(args.toMap()) : const {}, options) {
-    final this_ = pulumi_simple_index.ResourceType(name + '-' + ('this'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ), options: pulumi.CustomResourceOptions(parent: this, ));
-    final parent = pulumi_simple_index.ResourceType(name + '-' + ('parent'), args: .new(value: .input(pulumi.output(this_.value).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ), options: pulumi.CustomResourceOptions(parent: this, ));
+    final this_ = pulumi_simple_index.ResourceType(name + '-' + ('this'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ), options: .new(parent: this, ));
+    final parent = pulumi_simple_index.ResourceType(name + '-' + ('parent'), args: .new(value: .input(pulumi.output(this_.value).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ), options: .new(parent: this, ));
     result = pulumi.output(parent.value);
     registerOutputs({'result': result, });
   }
@@ -26,7 +26,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final comp = KeywordComponent('comp', args: KeywordComponentArgs(input: .input(pulumi.output(true).apply<bool>((value) => value as bool)), ));
+    final comp = KeywordComponent('comp', args: .new(input: .input(pulumi.output(true).apply<bool>((value) => value as bool)), ));
 
     _outputProperties = [
       pulumi.OutputProperty('result', pulumi.output(comp.result).apply<Object?>((value) => value)),

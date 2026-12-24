@@ -6,7 +6,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final prov = pulumi_simple_providers.ProviderProvider('prov', options: pulumi.CustomResourceOptions(envVarMappings: {'MY_VAR': 'PROVIDER_VAR', 'OTHER_VAR': 'TARGET_VAR'}, ));
+    final prov = pulumi_simple_providers.ProviderProvider('prov', options: .new(envVarMappings: {'MY_VAR': 'PROVIDER_VAR', 'OTHER_VAR': 'TARGET_VAR'}, ));
 
     _outputProperties = [
     ];

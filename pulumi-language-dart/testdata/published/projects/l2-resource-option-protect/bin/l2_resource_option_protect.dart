@@ -6,8 +6,8 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final protected = pulumi_simple_index.ResourceType('protected', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(protect: true, ));
-    final unprotected = pulumi_simple_index.ResourceType('unprotected', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(protect: false, ));
+    final protected = pulumi_simple_index.ResourceType('protected', args: .new(value: .input(true), ), options: .new(protect: true, ));
+    final unprotected = pulumi_simple_index.ResourceType('unprotected', args: .new(value: .input(true), ), options: .new(protect: false, ));
     final defaulted = pulumi_simple_index.ResourceType('defaulted', args: .new(value: .input(true), ));
 
     _outputProperties = [

@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final withIgnoreChanges = pulumi_conformance_component_index.Simple('withIgnoreChanges', args: .new(value: .input(true), ), options: pulumi.ComponentResourceOptions(ignoreChanges: ['value'], ));
+    final withIgnoreChanges = pulumi_conformance_component_index.Simple('withIgnoreChanges', args: .new(value: .input(true), ), options: .new(ignoreChanges: ['value'], ));
     final withoutIgnoreChanges = pulumi_conformance_component_index.Simple('withoutIgnoreChanges', args: .new(value: .input(true), ));
     final simpleResource = pulumi_simple_index.ResourceType('simpleResource', args: .new(value: .input(false), ));
 

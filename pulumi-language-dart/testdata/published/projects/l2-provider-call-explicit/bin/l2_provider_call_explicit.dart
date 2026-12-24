@@ -8,12 +8,12 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final explicitProv = pulumi_call_providers.ProviderProvider('explicitProv', args: .new(value: .input('explicitProvValue'), ));
-    final explicitRes = pulumi_call_index.Custom('explicitRes', args: .new(value: .input('explicitValue'), ), options: pulumi.CustomResourceOptions(provider: explicitProv, ));
+    final explicitRes = pulumi_call_index.Custom('explicitRes', args: .new(value: .input('explicitValue'), ), options: .new(provider: explicitProv, ));
 
     _outputProperties = [
       pulumi.OutputProperty('explicitProviderValue', pulumi.output(pulumi.output(explicitRes.providerValue()).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
       pulumi.OutputProperty('explicitProvFromIdentity', pulumi.output(pulumi.output(explicitProv.identity()).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
-      pulumi.OutputProperty('explicitProvFromPrefixed', pulumi.output(pulumi.output(explicitProv.prefixed(args: pulumi_call_providers.ProviderPrefixedArgs(prefix: .input('call-prefix-')))).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
+      pulumi.OutputProperty('explicitProvFromPrefixed', pulumi.output(pulumi.output(explicitProv.prefixed(args: .new(prefix: .input('call-prefix-')))).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
     ];
   }
 

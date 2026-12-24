@@ -9,8 +9,8 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final prov = pulumi_output_providers.ProviderProvider('prov', args: .new(elideUnknowns: .input(true), ));
-    final unknown = pulumi_output_index.ResourceType('unknown', args: .new(value: .input((1).toDouble()), ), options: pulumi.CustomResourceOptions(provider: prov, ));
-    final complex = pulumi_output_index.ComplexResource('complex', args: .new(value: .input((1).toDouble()), ), options: pulumi.CustomResourceOptions(provider: prov, ));
+    final unknown = pulumi_output_index.ResourceType('unknown', args: .new(value: .input((1).toDouble()), ), options: .new(provider: prov, ));
+    final complex = pulumi_output_index.ComplexResource('complex', args: .new(value: .input((1).toDouble()), ), options: .new(provider: prov, ));
     final res = pulumi_simple_index.ResourceType('res', args: .new(value: .input(pulumi.output(pulumi.output([unknown.output, 'hello']).apply<dynamic>((values) => (values[0] == values[1]))).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ));
     final resArray = pulumi_simple_index.ResourceType('resArray', args: .new(value: .input(pulumi.output(pulumi.output([complex.outputArray.apply<dynamic>((value) => pulumi.indexValue(value, 0)), 'hello']).apply<dynamic>((values) => (values[0] == values[1]))).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ));
     final resMap = pulumi_simple_index.ResourceType('resMap', args: .new(value: .input(pulumi.output(pulumi.output([complex.outputMap.apply<dynamic>((value) => pulumi.indexValue(value, 'x')), 'hello']).apply<dynamic>((values) => (values[0] == values[1]))).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ));

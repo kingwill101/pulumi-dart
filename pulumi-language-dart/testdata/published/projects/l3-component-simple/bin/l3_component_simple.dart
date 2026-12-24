@@ -15,7 +15,7 @@ class MyComponent extends pulumi.ComponentResource {
 
   MyComponent(String name, {required MyComponentArgs args, bool registerInputs = true, pulumi.ComponentResourceOptions? options})
       : super('components:index:MyComponent', name, registerInputs ? pulumi.Input.mapToInputs(args.toMap()) : const {}, options) {
-    final res = pulumi_simple_index.ResourceType(name + '-' + ('res'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ), options: pulumi.CustomResourceOptions(parent: this, ));
+    final res = pulumi_simple_index.ResourceType(name + '-' + ('res'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ), options: .new(parent: this, ));
     output = pulumi.output(res.value);
     registerOutputs({'output': output, });
   }
@@ -26,7 +26,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final input = pulumi_simple_index.ResourceType('input', args: .new(value: .input(true), ));
-    final someComponent = MyComponent('someComponent', args: MyComponentArgs(input: .input(pulumi.output(input.value).apply<bool>((value) => value as bool)), ));
+    final someComponent = MyComponent('someComponent', args: .new(input: .input(pulumi.output(input.value).apply<bool>((value) => value as bool)), ));
 
     _outputProperties = [
       pulumi.OutputProperty('result', pulumi.output(someComponent.output).apply<Object?>((value) => value)),

@@ -6,8 +6,8 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final withV2 = pulumi_simple_index.ResourceType('withV2', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(version: '2.0.0', ));
-    final withV26 = pulumi_simple_index.ResourceType('withV26', args: .new(value: .input(false), ), options: pulumi.CustomResourceOptions(version: '26.0.0', ));
+    final withV2 = pulumi_simple_index.ResourceType('withV2', args: .new(value: .input(true), ), options: .new(version: '2.0.0', ));
+    final withV26 = pulumi_simple_index.ResourceType('withV26', args: .new(value: .input(false), ), options: .new(version: '26.0.0', ));
     final withDefault = pulumi_simple_index.ResourceType('withDefault', args: .new(value: .input(true), ));
 
     _outputProperties = [

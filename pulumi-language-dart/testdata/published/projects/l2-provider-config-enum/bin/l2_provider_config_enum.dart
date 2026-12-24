@@ -8,7 +8,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final prov = pulumi_config_enum_providers.ProviderProvider('prov', args: .new(aString: .input('hello'), aEnum: .input(pulumi_config_enum_index.MyEnum.fromValue('two')), ));
-    final res = pulumi_config_enum_index.ResourceType('res', args: .new(theString: .input(pulumi.output(prov.aString).apply<String>((value) => (value).toString())), theEnum: .input(prov.aEnum), ), options: pulumi.CustomResourceOptions(provider: prov, ));
+    final res = pulumi_config_enum_index.ResourceType('res', args: .new(theString: .input(pulumi.output(prov.aString).apply<String>((value) => (value).toString())), theEnum: .input(prov.aEnum), ), options: .new(provider: prov, ));
 
     _outputProperties = [
     ];

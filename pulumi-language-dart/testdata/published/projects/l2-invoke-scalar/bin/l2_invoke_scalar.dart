@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     _outputProperties = [
-      pulumi.OutputProperty('scalar', pulumi.output(pulumi_simple_invoke_with_scalar_return_index.myInvokeScalarOutput(pulumi_simple_invoke_with_scalar_return_index.MyInvokeScalarArgs(value: .input('goodbye')))).apply<Object?>((value) => value)),
+      pulumi.OutputProperty('scalar', pulumi.output(pulumi_simple_invoke_with_scalar_return_index.myInvokeScalarOutput(.new(value: .input('goodbye')))).apply<Object?>((value) => value)),
     ];
   }
 

@@ -4,7 +4,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final ref = pulumi.StackReference('ref', args: pulumi.StackReferenceArgs(name: .input('organization/other/dev')));
+    final ref = pulumi.StackReference('ref', args: .new(name: .input('organization/other/dev')));
 
     _outputProperties = [
       pulumi.OutputProperty('plain', pulumi.output(ref.getOutput(.input('plain'))).apply<Object?>((value) => value)),

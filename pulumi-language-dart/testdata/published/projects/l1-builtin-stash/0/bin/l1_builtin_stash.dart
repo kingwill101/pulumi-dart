@@ -4,7 +4,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final myStash = pulumi.Stash('myStash', pulumi.StashArgs(input: .input({'key': ['value', 's'], '': false})));
+    final myStash = pulumi.Stash('myStash', .new(input: .input({'key': ['value', 's'], '': false})));
 
     _outputProperties = [
       pulumi.OutputProperty('stashInput', pulumi.output(myStash.input).apply<Object?>((value) => value)),

@@ -8,7 +8,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final prov = pulumi_goodbye_providers.ProviderProvider('prov', args: .new(text: .input('World'), ));
-    final res = pulumi_goodbye_index.Goodbye('res', options: pulumi.CustomResourceOptions(provider: prov, ));
+    final res = pulumi_goodbye_index.Goodbye('res', options: .new(provider: prov, ));
 
     _outputProperties = [
       pulumi.OutputProperty('parameterValue', pulumi.output(res.parameterValue).apply<Object?>((value) => value)),

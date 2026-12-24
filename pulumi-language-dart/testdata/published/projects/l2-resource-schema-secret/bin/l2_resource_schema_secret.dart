@@ -9,8 +9,8 @@ class GeneratedStack extends pulumi.Stack {
   GeneratedStack() {
     final provElided = pulumi_output_providers.ProviderProvider('provElided', args: .new(elideUnknowns: .input(true), ));
     final provNotElided = pulumi_output_providers.ProviderProvider('provNotElided');
-    final topLevelElided = pulumi_output_index.ResourceType('topLevelElided', args: .new(value: .input((1).toDouble()), ), options: pulumi.CustomResourceOptions(provider: provElided, ));
-    final topLevelNotElided = pulumi_output_index.ResourceType('topLevelNotElided', args: .new(value: .input((1).toDouble()), ), options: pulumi.CustomResourceOptions(provider: provNotElided, ));
+    final topLevelElided = pulumi_output_index.ResourceType('topLevelElided', args: .new(value: .input((1).toDouble()), ), options: .new(provider: provElided, ));
+    final topLevelNotElided = pulumi_output_index.ResourceType('topLevelNotElided', args: .new(value: .input((1).toDouble()), ), options: .new(provider: provNotElided, ));
 
     _outputProperties = [
       pulumi.OutputProperty('topLevelElided', pulumi.output(topLevelElided.secretOutput).apply<Object?>((value) => value)),

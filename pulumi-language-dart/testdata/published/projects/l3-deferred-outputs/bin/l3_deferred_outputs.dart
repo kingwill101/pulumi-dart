@@ -16,8 +16,8 @@ class First extends pulumi.ComponentResource {
 
   First(String name, {required FirstArgs args, bool registerInputs = true, pulumi.ComponentResourceOptions? options})
       : super('components:index:First', name, registerInputs ? pulumi.Input.mapToInputs(args.toMap()) : const {}, options) {
-    final firstUntainted = pulumi_simple_index.ResourceType(name + '-' + ('first-untainted'), args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(parent: this, ));
-    final firstTainted = pulumi_simple_index.ResourceType(name + '-' + ('first-tainted'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => !(value))), ), options: pulumi.CustomResourceOptions(parent: this, ));
+    final firstUntainted = pulumi_simple_index.ResourceType(name + '-' + ('first-untainted'), args: .new(value: .input(true), ), options: .new(parent: this, ));
+    final firstTainted = pulumi_simple_index.ResourceType(name + '-' + ('first-tainted'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => !(value))), ), options: .new(parent: this, ));
     untainted = pulumi.output(firstUntainted.value);
     tainted = pulumi.output(firstTainted.value);
     registerOutputs({'untainted': untainted, 'tainted': tainted, });
@@ -38,8 +38,8 @@ class Second extends pulumi.ComponentResource {
 
   Second(String name, {required SecondArgs args, bool registerInputs = true, pulumi.ComponentResourceOptions? options})
       : super('components:index:Second', name, registerInputs ? pulumi.Input.mapToInputs(args.toMap()) : const {}, options) {
-    final secondUntainted = pulumi_simple_index.ResourceType(name + '-' + ('second-untainted'), args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(parent: this, ));
-    final secondTainted = pulumi_simple_index.ResourceType(name + '-' + ('second-tainted'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => !(value))), ), options: pulumi.CustomResourceOptions(parent: this, ));
+    final secondUntainted = pulumi_simple_index.ResourceType(name + '-' + ('second-untainted'), args: .new(value: .input(true), ), options: .new(parent: this, ));
+    final secondTainted = pulumi_simple_index.ResourceType(name + '-' + ('second-tainted'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => !(value))), ), options: .new(parent: this, ));
     untainted = pulumi.output(secondUntainted.value);
     tainted = pulumi.output(secondTainted.value);
     registerOutputs({'untainted': untainted, 'tainted': tainted, });
@@ -51,12 +51,12 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final (firstSecondUntainted, firstSecondUntaintedResolve) = pulumi.deferredOutput<bool>();
-    final first = First('first', args: FirstArgs(input: .input(pulumi.output(firstSecondUntainted).apply<bool>((value) => value as bool)), ), registerInputs: false);
-    final second = Second('second', args: SecondArgs(input: .input(pulumi.output(first.untainted).apply<bool>((value) => value as bool)), ));
+    final first = First('first', args: .new(input: .input(pulumi.output(firstSecondUntainted).apply<bool>((value) => value as bool)), ), registerInputs: false);
+    final second = Second('second', args: .new(input: .input(pulumi.output(first.untainted).apply<bool>((value) => value as bool)), ));
     firstSecondUntaintedResolve(pulumi.Input.output<bool>(second.untainted));
     final (anotherLoopingOverMany, anotherLoopingOverManyResolve) = pulumi.deferredOutput<List<dynamic>>();
-    final another = First('another', args: FirstArgs(input: .input(pulumi.output(pulumi.output([pulumi.output(['', anotherLoopingOverMany]).apply<String>((values) => (values[1] as Iterable).join(values[0].toString())), 'xyz']).apply<dynamic>((values) => (values[0] == values[1]))).apply<bool>((value) => value as bool)), ), registerInputs: false);
-    final many = [for (final range in pulumi.rangeEntries(2)) Second('many' + '-' + range.key.toString(), args: SecondArgs(input: .input(pulumi.output(another.untainted).apply<bool>((value) => value as bool)), ))];
+    final another = First('another', args: .new(input: .input(pulumi.output(pulumi.output([pulumi.output(['', anotherLoopingOverMany]).apply<String>((values) => (values[1] as Iterable).join(values[0].toString())), 'xyz']).apply<dynamic>((values) => (values[0] == values[1]))).apply<bool>((value) => value as bool)), ), registerInputs: false);
+    final many = [for (final range in pulumi.rangeEntries(2)) Second('many' + '-' + range.key.toString(), args: .new(input: .input(pulumi.output(another.untainted).apply<bool>((value) => value as bool)), ))];
     anotherLoopingOverManyResolve(pulumi.Input.output<List<dynamic>>(pulumi.output([for (final (resource, v) in (many as Iterable).indexed) pulumi.output(v.untainted).apply<dynamic>((value) => value ? 'a' : 'b')]).apply<List<dynamic>>((value) => (value as List).cast<dynamic>())));
 
     _outputProperties = [

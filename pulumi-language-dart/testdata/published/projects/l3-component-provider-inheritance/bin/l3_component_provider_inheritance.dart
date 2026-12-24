@@ -8,7 +8,7 @@ class Local extends pulumi.ComponentResource {
 
   Local(String name, {pulumi.ComponentResourceOptions? options})
       : super('components:index:Local', name, const {}, options) {
-    final mlc = pulumi_component_index.ComponentForeignChild(name + '-' + ('mlc'), args: .new(value: .input(true), ), options: pulumi.ComponentResourceOptions(parent: this, ));
+    final mlc = pulumi_component_index.ComponentForeignChild(name + '-' + ('mlc'), args: .new(value: .input(true), ), options: .new(parent: this, ));
     result = pulumi.output(mlc.value);
     registerOutputs({'result': result, });
   }
@@ -19,7 +19,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final explicit = pulumi_simple_providers.ProviderProvider('explicit');
-    final withProviders = Local('withProviders', options: pulumi.ComponentResourceOptions(providers: [explicit], ));
+    final withProviders = Local('withProviders', options: .new(providers: [explicit], ));
 
     _outputProperties = [
       pulumi.OutputProperty('result', pulumi.output(withProviders.result).apply<Object?>((value) => value)),

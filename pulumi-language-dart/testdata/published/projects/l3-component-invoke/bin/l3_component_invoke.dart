@@ -9,8 +9,8 @@ class InvokeComponent extends pulumi.ComponentResource {
 
   InvokeComponent(String name, {pulumi.ComponentResourceOptions? options})
       : super('components:index:InvokeComponent', name, const {}, options) {
-    final greeting = pulumi_multi_argument_invoke_index.multiArgumentInvokeOutput(.input('hello'), null, options: pulumi.InvokeOutputOptions(parent: this));
-    final providerConfig = pulumi_config_index.getConfigOutput(pulumi_config_index.GetConfigArgs(text: .input(pulumi.output(greeting.apply<dynamic>((value) => value.result)).apply<String>((value) => value as String))), options: pulumi.InvokeOutputOptions(parent: this));
+    final greeting = pulumi_multi_argument_invoke_index.multiArgumentInvokeOutput(.input('hello'), null, options: .new(parent: this));
+    final providerConfig = pulumi_config_index.getConfigOutput(.new(text: .input(pulumi.output(greeting.apply<dynamic>((value) => value.result)).apply<String>((value) => value as String))), options: .new(parent: this));
     result = pulumi.output(providerConfig.apply<dynamic>((value) => value.text));
     registerOutputs({'result': result, });
   }
@@ -21,7 +21,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final prov = pulumi_config_providers.ProviderProvider('prov', args: .new(name: .input('my config'), ));
-    final myComponent = InvokeComponent('myComponent', options: pulumi.ComponentResourceOptions(providers: [prov], ));
+    final myComponent = InvokeComponent('myComponent', options: .new(providers: [prov], ));
 
     _outputProperties = [
     ];

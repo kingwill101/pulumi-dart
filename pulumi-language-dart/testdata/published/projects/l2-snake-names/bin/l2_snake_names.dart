@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final first = pulumi_snake_names_cool_module.SomeResource('first', args: .new(theInput: .input(true), nested: .input(pulumi_snake_names_cool_module.NestedInput(nestedValue: .input('nested'))), ));
-    final third = pulumi_snake_names_cool_module.AnotherResource('third', args: .new(theInput: .input(pulumi.output(pulumi_snake_names_cool_module.someDataOutput(pulumi_snake_names_cool_module.SomeDataArgs(theInput: .input(pulumi.output(first.theOutput.apply<dynamic>((value) => pulumi.indexValue(pulumi.indexValue(value, 'someKey'), 0)?.nestedOutput)).apply<String>((value) => (value).toString())), nested: .input(<pulumi_snake_names_cool_module.Entry>[pulumi_snake_names_cool_module.Entry(value: .input('fuzz'))]))).apply<dynamic>((value) => pulumi.indexValue(pulumi.indexValue(value.nestedOutput, 0), 'key').value)).apply<String>((value) => (value).toString())), ));
+    final third = pulumi_snake_names_cool_module.AnotherResource('third', args: .new(theInput: .input(pulumi.output(pulumi_snake_names_cool_module.someDataOutput(.new(theInput: .input(pulumi.output(first.theOutput.apply<dynamic>((value) => pulumi.indexValue(pulumi.indexValue(value, 'someKey'), 0)?.nestedOutput)).apply<String>((value) => (value).toString())), nested: .input(<pulumi_snake_names_cool_module.Entry>[.new(value: .input('fuzz'))]))).apply<dynamic>((value) => pulumi.indexValue(pulumi.indexValue(value.nestedOutput, 0), 'key').value)).apply<String>((value) => (value).toString())), ));
 
     _outputProperties = [
       pulumi.OutputProperty('theOutput', pulumi.output(first.theOutput).apply<Object?>((value) => value)),

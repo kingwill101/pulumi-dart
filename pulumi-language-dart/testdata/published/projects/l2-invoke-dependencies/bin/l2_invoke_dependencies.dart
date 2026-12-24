@@ -8,9 +8,9 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final first = pulumi_simple_index.ResourceType('first', args: .new(value: .input(false), ));
-    final second = pulumi_simple_index.ResourceType('second', args: .new(value: .input(pulumi.output(pulumi_simple_invoke_index.secretInvokeOutput(pulumi_simple_invoke_index.SecretInvokeArgs(value: .input('hello'), secretResponse: .input(pulumi.output(first.value).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)))).apply<dynamic>((value) => value.secret)).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ));
+    final second = pulumi_simple_index.ResourceType('second', args: .new(value: .input(pulumi.output(pulumi_simple_invoke_index.secretInvokeOutput(.new(value: .input('hello'), secretResponse: .input(pulumi.output(first.value).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)))).apply<dynamic>((value) => value.secret)).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ));
     final third = pulumi_simple_invoke_index.StringResource('third', args: .new(text: .input('third'), ));
-    final data = pulumi_simple_invoke_index.getTextOutput(pulumi_simple_invoke_index.GetTextArgs(text: .input(pulumi.output(third.text).apply<String>((value) => (value).toString()))));
+    final data = pulumi_simple_invoke_index.getTextOutput(.new(text: .input(pulumi.output(third.text).apply<String>((value) => (value).toString()))));
     final fourth = pulumi_simple_invoke_index.StringResource('fourth', args: .new(text: .input(pulumi.output(data.apply<dynamic>((value) => value.result)).apply<String>((value) => (value).toString())), ));
 
     _outputProperties = [

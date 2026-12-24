@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final config = pulumi.Config();
-    final myInvokeResult = pulumi_simple_invoke_index.myInvokeOutput(pulumi_simple_invoke_index.MyInvokeArgs(value: .input('hello')));
+    final myInvokeResult = pulumi_simple_invoke_index.myInvokeOutput(.new(value: .input('hello')));
     final defaultFromInvoke = config.get('defaultFromInvoke') ?? myInvokeResult.apply<dynamic>((value) => value.result);
 
     _outputProperties = [

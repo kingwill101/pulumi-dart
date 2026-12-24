@@ -9,7 +9,7 @@ class GeneratedStack extends pulumi.Stack {
     final config = pulumi.Config();
     final hookTestFile = config.require('hookTestFile');
     final retryHook = pulumi.ErrorHook('retryHook', (args) => pulumi.runErrorHookCommand(<String>['touch', hookTestFile]));
-    final res = pulumi_flaky_index.FlakyCreate('res', options: pulumi.CustomResourceOptions(hooks: pulumi.ResourceHookBinding(onError: [retryHook]), ));
+    final res = pulumi_flaky_index.FlakyCreate('res', options: .new(hooks: pulumi.ResourceHookBinding(onError: [retryHook]), ));
 
     _outputProperties = [
     ];

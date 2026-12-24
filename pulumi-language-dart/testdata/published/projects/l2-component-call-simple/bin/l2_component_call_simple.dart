@@ -10,7 +10,7 @@ class GeneratedStack extends pulumi.Stack {
 
     _outputProperties = [
       pulumi.OutputProperty('from_identity', pulumi.output(pulumi.output(component1.identity()).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
-      pulumi.OutputProperty('from_prefixed', pulumi.output(pulumi.output(component1.prefixed(args: pulumi_component_index.ComponentCallablePrefixedArgs(prefix: .input('foo-')))).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
+      pulumi.OutputProperty('from_prefixed', pulumi.output(pulumi.output(component1.prefixed(args: .new(prefix: .input('foo-')))).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
     ];
   }
 

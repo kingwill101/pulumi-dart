@@ -9,7 +9,7 @@ class GeneratedStack extends pulumi.Stack {
 
   Future<void> initialize() async {
     final source = pulumi_nestedobject_index.Container('source', args: .new(inputs: .input(<String>['alpha', 'bravo', 'charlie']), ));
-    final values = pulumi_nestedobject_index.getValuesOutput(pulumi_nestedobject_index.GetValuesArgs(names: .input(pulumi.output(source.inputs).apply<List<String>>((value) => (value as List).cast<String>()))));
+    final values = pulumi_nestedobject_index.getValuesOutput(.new(names: .input(pulumi.output(source.inputs).apply<List<String>>((value) => (value as List).cast<String>()))));
     final routes = [for (final range in await pulumi.resolveRangeEntries(pulumi.output(values.apply<dynamic>((value) => value.results)).apply<int>((value) => (value as dynamic).length as int))) pulumi_nestedobject_index.Target('routes-' + range.key.toString(), args: .new(name: .input(pulumi.output(pulumi.output([values.apply<dynamic>((value) => value.results), range.value]).apply<dynamic>((values) => pulumi.indexValue(values[0], values[1]))).apply<String>((value) => (value).toString())), ))];
 
     _outputProperties = [

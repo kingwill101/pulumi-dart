@@ -7,11 +7,11 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final replacementTrigger = pulumi_simple_index.ResourceType('replacementTrigger', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(replacementTrigger: 'test2', ));
+    final replacementTrigger = pulumi_simple_index.ResourceType('replacementTrigger', args: .new(value: .input(true), ), options: .new(replacementTrigger: 'test2', ));
     final unknown = pulumi_output_index.ResourceType('unknown', args: .new(value: .input((2).toDouble()), ));
-    final unknownReplacementTrigger = pulumi_simple_index.ResourceType('unknownReplacementTrigger', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(replacementTrigger: unknown.output, ));
+    final unknownReplacementTrigger = pulumi_simple_index.ResourceType('unknownReplacementTrigger', args: .new(value: .input(true), ), options: .new(replacementTrigger: unknown.output, ));
     final notReplacementTrigger = pulumi_simple_index.ResourceType('notReplacementTrigger', args: .new(value: .input(true), ));
-    final secretReplacementTrigger = pulumi_simple_index.ResourceType('secretReplacementTrigger', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(replacementTrigger: pulumi.secret([3, 2, 1]), ));
+    final secretReplacementTrigger = pulumi_simple_index.ResourceType('secretReplacementTrigger', args: .new(value: .input(true), ), options: .new(replacementTrigger: pulumi.secret([3, 2, 1]), ));
 
     _outputProperties = [
     ];

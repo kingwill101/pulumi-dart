@@ -11,7 +11,7 @@ class GeneratedStack extends pulumi.Stack {
     final aliasURN = pulumi_simple_index.ResourceType('aliasURN', args: .new(value: .input(true), ));
     final aliasName = pulumi_simple_index.ResourceType('aliasName', args: .new(value: .input(true), ));
     final aliasNoParent = pulumi_simple_index.ResourceType('aliasNoParent', args: .new(value: .input(true), ));
-    final aliasParent = pulumi_simple_index.ResourceType('aliasParent', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(parent: aliasURN, ));
+    final aliasParent = pulumi_simple_index.ResourceType('aliasParent', args: .new(value: .input(true), ), options: .new(parent: aliasURN, ));
     final aliasType = pulumi_component_index.Custom('aliasType', args: .new(value: .input('true'), ));
 
     _outputProperties = [

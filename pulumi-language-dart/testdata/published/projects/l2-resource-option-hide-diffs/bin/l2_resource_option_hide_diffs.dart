@@ -6,7 +6,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final hideDiffs = pulumi_simple_index.ResourceType('hideDiffs', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(hideDiffs: ['value'], ));
+    final hideDiffs = pulumi_simple_index.ResourceType('hideDiffs', args: .new(value: .input(true), ), options: .new(hideDiffs: ['value'], ));
     final notHideDiffs = pulumi_simple_index.ResourceType('notHideDiffs', args: .new(value: .input(true), ));
 
     _outputProperties = [

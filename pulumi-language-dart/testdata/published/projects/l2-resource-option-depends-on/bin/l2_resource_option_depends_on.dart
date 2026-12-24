@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final noDependsOn = pulumi_simple_index.ResourceType('noDependsOn', args: .new(value: .input(true), ));
-    final withDependsOn = pulumi_simple_index.ResourceType('withDependsOn', args: .new(value: .input(false), ), options: pulumi.CustomResourceOptions(dependsOn: [noDependsOn], ));
+    final withDependsOn = pulumi_simple_index.ResourceType('withDependsOn', args: .new(value: .input(false), ), options: .new(dependsOn: [noDependsOn], ));
 
     _outputProperties = [
     ];

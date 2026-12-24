@@ -15,7 +15,7 @@ class OuterComponent extends pulumi.ComponentResource {
 
   OuterComponent(String name, {required OuterComponentArgs args, bool registerInputs = true, pulumi.ComponentResourceOptions? options})
       : super('components:index:OuterComponent', name, registerInputs ? pulumi.Input.mapToInputs(args.toMap()) : const {}, options) {
-    final innerComponent = InnerComponent(name + '-innerComponent', args: InnerComponentArgs(input: .input(pulumi.output(pulumi.output(args.input).apply<bool>((value) => !(value))).apply<bool>((value) => value as bool)), ), options: pulumi.ComponentResourceOptions(parent: this, ));
+    final innerComponent = InnerComponent(name + '-innerComponent', args: .new(input: .input(pulumi.output(pulumi.output(args.input).apply<bool>((value) => !(value))).apply<bool>((value) => value as bool)), ), options: .new(parent: this, ));
     output = pulumi.output(innerComponent.output);
     registerOutputs({'output': output, });
   }
@@ -34,7 +34,7 @@ class InnerComponent extends pulumi.ComponentResource {
 
   InnerComponent(String name, {required InnerComponentArgs args, bool registerInputs = true, pulumi.ComponentResourceOptions? options})
       : super('components:index:InnerComponent', name, registerInputs ? pulumi.Input.mapToInputs(args.toMap()) : const {}, options) {
-    final res = pulumi_simple_index.ResourceType(name + '-' + ('res'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => !(value))), ), options: pulumi.CustomResourceOptions(parent: this, ));
+    final res = pulumi_simple_index.ResourceType(name + '-' + ('res'), args: .new(value: .input(pulumi.output(args.input).apply<bool>((value) => !(value))), ), options: .new(parent: this, ));
     output = pulumi.output(res.value);
     registerOutputs({'output': output, });
   }
@@ -44,7 +44,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final outerComponent = OuterComponent('outerComponent', args: OuterComponentArgs(input: .input(pulumi.output(true).apply<bool>((value) => value as bool)), ));
+    final outerComponent = OuterComponent('outerComponent', args: .new(input: .input(pulumi.output(true).apply<bool>((value) => value as bool)), ));
 
     _outputProperties = [
       pulumi.OutputProperty('result', pulumi.output(outerComponent.output).apply<Object?>((value) => value)),

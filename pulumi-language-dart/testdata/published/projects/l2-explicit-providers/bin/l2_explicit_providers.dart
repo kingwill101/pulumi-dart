@@ -8,8 +8,8 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final explicit = pulumi_component_providers.ProviderProvider('explicit');
-    final list = pulumi_component_index.ComponentCallable('list', args: .new(value: .input('value'), ), options: pulumi.ComponentResourceOptions(providers: [explicit], ));
-    final map = pulumi_component_index.ComponentCallable('map', args: .new(value: .input('value'), ), options: pulumi.ComponentResourceOptions(providers: [explicit], ));
+    final list = pulumi_component_index.ComponentCallable('list', args: .new(value: .input('value'), ), options: .new(providers: [explicit], ));
+    final map = pulumi_component_index.ComponentCallable('map', args: .new(value: .input('value'), ), options: .new(providers: [explicit], ));
 
     _outputProperties = [
     ];
